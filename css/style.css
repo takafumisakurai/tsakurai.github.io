@@ -1,14 +1,16 @@
 :root {
-  --paper: #f7f6ef;
-  --surface: #fffef8;
-  --text: #152c25;
-  --muted: #465950;
-  --line: #c5cdc1;
-  --forest: #123e33;
-  --evergreen: #0c2922;
-  --lime: #d3f494;
-  --on-dark: #f7faef;
-  --on-dark-muted: #d1dfd3;
+  --bg: #f4f5f6;
+  --surface: #ffffff;
+  --surface-muted: #e8eaed;
+  --text: #08090b;
+  --muted: #4b525c;
+  --line: rgba(8, 9, 11, 0.16);
+  --accent: #08090b;
+  --accent-dark: #05070a;
+  --teal: #525a64;
+  --panel-bg: rgba(255, 255, 255, 0.66);
+  --panel-border: rgba(8, 9, 11, 0.14);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.08);
 }
 
 * {
@@ -17,7 +19,7 @@
 
 html {
   scroll-behavior: smooth;
-  background: var(--paper);
+  background: #070a10;
 }
 
 body {
@@ -27,19 +29,32 @@ body {
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   line-height: 1.6;
   color: var(--text);
-  background: var(--paper);
+  background: transparent;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+body::before {
+  z-index: -2;
+  background: url("https://i.pinimg.com/736x/83/07/c9/8307c99a4b5692c649a8d77e7ad7d4da.jpg") center center / cover no-repeat;
+}
+
+body::after {
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(247, 248, 249, 0.76), rgba(247, 248, 249, 0.54) 42%, rgba(244, 245, 246, 0.84)),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.48) 50%, rgba(255, 255, 255, 0.14));
 }
 
 a {
   color: inherit;
   text-decoration: none;
-}
-
-.site-header a:focus-visible,
-main a:focus-visible,
-.site-footer a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
 }
 
 img {
@@ -56,9 +71,9 @@ img {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.9rem clamp(1rem, 4vw, 3rem);
-  color: var(--on-dark);
-  background: var(--evergreen);
-  border-bottom: 1px solid #486055;
+  background: var(--panel-bg);
+  border-bottom: 1px solid var(--panel-border);
+  backdrop-filter: blur(22px);
 }
 
 .brand {
@@ -73,7 +88,7 @@ img {
 .brand img {
   width: 40px;
   height: 40px;
-  border: 1px solid #73877a;
+  border: 1px solid rgba(8, 9, 11, 0.2);
   border-radius: 50%;
 }
 
@@ -85,7 +100,7 @@ img {
   display: flex;
   align-items: center;
   gap: clamp(0.75rem, 2vw, 1.5rem);
-  color: var(--on-dark-muted);
+  color: var(--muted);
   font-size: 0.84rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -97,9 +112,7 @@ img {
 
 .site-nav a:hover,
 .site-nav a:focus-visible {
-  color: var(--lime);
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
+  color: var(--accent);
 }
 
 main {
@@ -108,49 +121,12 @@ main {
 }
 
 .hero {
-  position: relative;
-  isolation: isolate;
-  color: var(--on-dark);
   min-height: 78vh;
   display: grid;
   align-items: center;
   justify-items: stretch;
   padding: clamp(5rem, 11vw, 9rem) 0 clamp(4rem, 8vw, 6rem);
   text-align: left;
-}
-
-/* Paint the full-width bands without changing the measured section boxes. */
-.hero::before,
-#impact::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-color: var(--evergreen);
-  box-shadow: 0 0 0 100vmax var(--evergreen);
-  clip-path: inset(0 -100vmax);
-}
-
-.hero::before {
-  background-image:
-    linear-gradient(90deg, var(--evergreen) 22%, transparent 86%),
-    linear-gradient(#b7d6ac12 1px, transparent 1px),
-    linear-gradient(90deg, #b7d6ac12 1px, transparent 1px),
-    radial-gradient(ellipse at 90% 48%, #244e3d, var(--evergreen) 70%);
-  background-size: auto, 64px 64px, 64px 64px, auto;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: url("../image/lucky-me-s-iconic-logo.png") right center / min(45vw, 35rem) auto no-repeat;
-  mix-blend-mode: screen;
-  opacity: 0.42;
-  mask-image: linear-gradient(90deg, transparent 43%, #000 92%);
 }
 
 .hero-inner {
@@ -160,7 +136,7 @@ main {
 .eyebrow,
 .section-label {
   margin: 0 0 0.9rem;
-  color: var(--forest);
+  color: var(--teal);
   font-size: 0.78rem;
   font-weight: 900;
   letter-spacing: 0;
@@ -183,7 +159,7 @@ main {
   margin: 0;
   max-width: 100%;
   padding: 0;
-  color: var(--on-dark);
+  color: #05070a;
   background: none;
   border: 0;
   border-radius: 0;
@@ -200,7 +176,7 @@ main {
 
 .name-jp {
   margin: 1rem 0 0;
-  color: var(--on-dark-muted);
+  color: var(--muted);
   font-size: clamp(1.1rem, 2vw, 1.35rem);
   font-weight: 600;
 }
@@ -210,9 +186,9 @@ main {
   width: fit-content;
   max-width: 100%;
   padding: 0.4rem 0.75rem;
-  color: var(--on-dark);
-  background: var(--forest);
-  border: 1px solid #73877a;
+  color: var(--accent-dark);
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(8, 9, 11, 0.16);
   border-radius: 2px;
   font-size: clamp(0.95rem, 2vw, 1.1rem);
   font-weight: 700;
@@ -221,7 +197,7 @@ main {
 .hero-copy {
   max-width: 760px;
   margin: 2rem 0 0;
-  color: var(--on-dark-muted);
+  color: #1c1f24;
   font-size: clamp(1.08rem, 2.2vw, 1.35rem);
   text-shadow: none;
 }
@@ -249,22 +225,18 @@ main {
 .button:hover,
 .button:focus-visible {
   transform: translateY(-1px);
-  box-shadow: inset 0 0 0 1px currentColor;
 }
 
 .button-primary {
-  color: var(--evergreen);
-  background: var(--lime);
+  color: #ffffff;
+  background: var(--accent);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
 }
 
 .button-secondary {
-  color: var(--on-dark);
-  background: var(--evergreen);
-  border-color: #8aa294;
-}
-
-main .button:focus-visible {
-  outline-color: var(--on-dark);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.64);
+  border-color: rgba(8, 9, 11, 0.22);
 }
 
 .signal-strip {
@@ -280,15 +252,15 @@ main .button:focus-visible {
 .signal-strip div {
   min-height: 118px;
   padding: clamp(1rem, 2.2vw, 1.35rem);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 0;
-  box-shadow: inset 0 4px var(--forest);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 2px;
+  backdrop-filter: blur(22px);
 }
 
 .signal-value {
   display: block;
-  color: var(--forest);
+  color: #05070a;
   font-size: clamp(2.35rem, 5.4vw, 4.7rem);
   line-height: 0.86;
   font-weight: 900;
@@ -302,7 +274,7 @@ main .button:focus-visible {
 
 .section {
   padding: clamp(4.5rem, 9vw, 7rem) 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(8, 9, 11, 0.18);
 }
 
 .section-heading {
@@ -316,7 +288,7 @@ main .button:focus-visible {
 .section h2,
 .contact-section h2 {
   margin: 0;
-  color: var(--text);
+  color: #0b1220;
   font-size: clamp(2.2rem, 5.4vw, 4.9rem);
   line-height: 0.98;
   font-weight: 900;
@@ -326,7 +298,7 @@ main .button:focus-visible {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: clamp(1rem, 4vw, 2rem);
-  color: var(--muted);
+  color: #2f343a;
   font-size: clamp(1.05rem, 1.7vw, 1.22rem);
 }
 
@@ -347,48 +319,18 @@ main .button:focus-visible {
 .impact-card {
   min-height: 100%;
   padding: clamp(1.1rem, 2.4vw, 1.45rem);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 0;
-}
-
-.expertise-card {
-  box-shadow: inset 0 3px var(--forest);
-}
-
-.credential-card {
-  background: transparent;
-  border-color: transparent;
-  border-top-color: var(--forest);
-}
-
-.credential-card li::marker {
-  color: var(--forest);
-}
-
-#impact {
-  position: relative;
-  isolation: isolate;
-  --text: var(--on-dark);
-  --muted: var(--on-dark-muted);
-}
-
-#impact .section-label,
-.impact-card span {
-  color: var(--lime);
-}
-
-.impact-card {
-  background: transparent;
-  border-color: transparent;
-  border-top-color: #728c7c;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 2px;
+  box-shadow: none;
+  backdrop-filter: blur(22px);
 }
 
 .expertise-card h3,
 .credential-card h3,
 .timeline-item h3 {
   margin: 0 0 0.7rem;
-  color: var(--text);
+  color: #08090b;
   font-size: 1rem;
   font-weight: 900;
 }
@@ -401,6 +343,7 @@ main .button:focus-visible {
 
 .impact-card span {
   display: block;
+  color: #05070a;
   font-size: clamp(3rem, 7vw, 5.4rem);
   line-height: 0.84;
   font-weight: 900;
@@ -422,23 +365,24 @@ main .button:focus-visible {
   grid-template-columns: 24px 1fr;
   gap: 1rem;
   padding: clamp(1.2rem, 2.6vw, 1.55rem);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 0;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(8, 9, 11, 0.14);
+  border-radius: 2px;
+  backdrop-filter: blur(22px);
 }
 
 .timeline-marker {
   width: 14px;
   height: 14px;
   margin-top: 0.35rem;
-  background: var(--lime);
-  border: 3px solid var(--forest);
+  background: #05070a;
+  border: 3px solid rgba(8, 9, 11, 0.18);
   border-radius: 50%;
 }
 
 .timeline-company {
   margin-bottom: 0.3rem;
-  color: var(--forest);
+  color: #2f343a;
   font-weight: 900;
 }
 
@@ -450,7 +394,7 @@ main .button:focus-visible {
 
 .role-item {
   padding-top: 0.85rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(8, 9, 11, 0.14);
 }
 
 .role-item:first-child {
@@ -464,7 +408,7 @@ main .button:focus-visible {
 
 .timeline-date {
   margin-bottom: 0.85rem !important;
-  color: var(--forest) !important;
+  color: #2f343a !important;
   font-weight: 800;
 }
 
@@ -478,7 +422,7 @@ main .button:focus-visible {
 
 .award-line {
   margin-top: 0.9rem !important;
-  color: var(--forest) !important;
+  color: #2f343a !important;
   font-weight: 800;
 }
 
@@ -501,10 +445,10 @@ main .button:focus-visible {
   align-items: center;
   min-height: 36px;
   padding: 0.35rem 0.65rem;
-  color: var(--forest);
-  background: #edf0e3;
-  border: 1px solid var(--line);
-  border-radius: 1.5rem;
+  color: #08090b;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(8, 9, 11, 0.16);
+  border-radius: 2px;
   font-weight: 800;
 }
 
@@ -515,16 +459,15 @@ main .button:focus-visible {
   gap: 1.5rem;
   margin: clamp(3rem, 7vw, 5rem) 0;
   padding: clamp(1.5rem, 4vw, 2.2rem);
-  --text: var(--on-dark);
-  color: var(--on-dark);
-  background: var(--forest);
-  border: 1px solid var(--forest);
-  border-radius: 0;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(8, 9, 11, 0.16);
+  border-radius: 2px;
+  backdrop-filter: blur(22px);
 }
 
 .contact-section .section-label {
   margin-bottom: 0.6rem;
-  color: var(--lime);
 }
 
 .contact-links {
@@ -540,12 +483,6 @@ main .button:focus-visible {
   padding: 0 0 2rem;
   color: var(--muted);
   text-align: center;
-}
-
-.site-footer a {
-  color: var(--forest);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 @media (max-width: 900px) {
@@ -606,12 +543,6 @@ main .button:focus-visible {
   .hero {
     min-height: auto;
     padding-top: 3rem;
-  }
-
-  .hero::after {
-    background-position: right top;
-    background-size: 58% auto;
-    opacity: 0.24;
   }
 
   .button,
