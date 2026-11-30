@@ -15,6 +15,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
@@ -25,6 +26,10 @@ jobs:
         run: node tests/web-sdk-lab.test.cjs
       - name: Target Lab consent and delivery behavior
         run: node tests/target-lab.test.cjs
+      - name: Portfolio links, section exposure and scroll measurements in Chrome
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node tests/portfolio-browser.cjs "$BASE_SHA"
       - name: JavaScript syntax
         run: python3 tests/check-syntax.py
       - name: Verify published Launch and record site / library pairing
