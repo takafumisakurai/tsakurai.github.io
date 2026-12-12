@@ -20,6 +20,7 @@
   <url><loc>https://www.tsakurai.com/lab/evaluator.html</loc></url>
   <url><loc>https://www.tsakurai.com/lab/evar.html</loc></url>
   <url><loc>https://www.tsakurai.com/ja/lab/evar.html</loc></url>
+  <url><loc>https://www.tsakurai.com/projects/event-inspector.html</loc></url>
   <url><loc>https://www.tsakurai.com/lab/flow.html</loc></url>
   <url><loc>https://www.tsakurai.com/ja/lab/flow.html</loc></url>
   <url><loc>https://www.tsakurai.com/lab/har.html</loc></url>
@@ -38,9 +39,12 @@
   <url><loc>https://www.tsakurai.com/reference.html</loc></url>
   <url><loc>https://www.tsakurai.com/lab/segments.html</loc></url>
   <url><loc>https://www.tsakurai.com/ja/lab/segments.html</loc></url>
+  <url><loc>https://www.tsakurai.com/projects/signal-studio.html</loc></url>
   <url><loc>https://www.tsakurai.com/start.html</loc></url>
   <url><loc>https://www.tsakurai.com/lab/tags.html</loc></url>
   <url><loc>https://www.tsakurai.com/ja/lab/tags.html</loc></url>
+  <url><loc>https://www.tsakurai.com/projects/target-feed-validator.html</loc></url>
+  <url><loc>https://www.tsakurai.com/projects/trace-classifier.html</loc></url>
   <url><loc>https://www.tsakurai.com/traffic.html</loc></url>
   <url><loc>https://www.tsakurai.com/lab/troubleshoot.html</loc></url>
 </urlset>

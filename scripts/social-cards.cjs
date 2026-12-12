@@ -52,6 +52,29 @@ const wave=(phase=0)=>n(54,i=>{
   return box(7.5*i+10,210-h/2,5.4,h,2.7,ramp(Math.floor(i/10)%4));
 });
 const cards = {
+  'trace-classifier':['Trace','Classifier',()=>grid()+n(3,k=>n(86,i=>{
+    const angle=i*2.39996+k, r=Math.sqrt(i/85);
+    const dx=r*99*Math.cos(angle), dy=r*71*Math.sin(angle)-dx*.48;
+    return dot([111,298,261][k]+dx,[177,96,310][k]+dy,5,ramp([0,2,4][k]));
+  })) + dot(210,203,51,'none',ink,2.5)+dot(210,203,12,ink,paper,4)],
+  'event-inspector':['Event','Inspector',()=>n(23,i=>n(23,j=>{
+    const d=Math.abs(i-11-5.5*Math.cos(.3*j+.28)-1.5*Math.sin(.75*j));
+    const level=Math.min(5,Math.floor(d/(1.1+.75*Math.sin(j*.65)**2)));
+    return box(5+18*j,5+18*i,14,14,3,level===5?soft:ramp(level));
+  }))],
+  'signal-studio':['Signal','Studio',()=>n(48,i=>{
+    const angle=i/47*Math.PI;
+    const points=n(241,j=>{
+      const t=j/120*Math.PI, r=146+59*Math.cos(3*t+angle);
+      const x=210+r*Math.sin(t), y=210+r*Math.cos(t);
+      return (j?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);
+    });
+    return path(points+'Z',1.1,ramp(Math.floor(i/12)),.92);
+  })],
+  'target-feed-validator':['Target Feed','Validator',()=>
+    n(12,i=>n(6,j=>box(9+j*67,38+i*30,26+(i*17+j*11)%33,13,5,ramp((i+2*j)%6))))+
+    dot(307,303,93,paper)+tick(307,303,78)],
+
   incident:['Technical Support','Lab',()=>dots(10,(x,y,i)=>i<83?dot(x,y,14,ramp(Math.floor(i/20)%3)):dot(x,y,12,paper,violet,3.5))],
   har:['Network Request','Analyzer',()=>timeline()],
   'har-diff':['HAR Diff','Analyzer',()=>timeline(true)],

@@ -34,7 +34,7 @@ for(const file of cards){
   assert.equal(png.readUInt32BE(16),1200,file);
   assert.equal(png.readUInt32BE(20),630,file);
   const page=file.replace(/png$/,'html');
-  assert.ok(read(fs.existsSync(page)?page:'lab/'+page).includes('/image/share/'+file));
+  assert.ok(read([page,'lab/'+page,'projects/'+page].find(n=>fs.existsSync(n))).includes('/image/share/'+file));
 }
 for(const page of ['har-diff','web-sdk','shop','xdm','media']){
   const url='/lab/'+page+'.html';

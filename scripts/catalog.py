@@ -67,6 +67,7 @@ for card in sorted((ROOT/'image/share').glob('*.png')):
     slug=card.stem
     source=ROOT/(slug+'.html')
     if not source.is_file(): source=ROOT/'lab'/source.name
+    if not source.is_file(): source=ROOT/'projects'/source.name
     path='/'+str(source.relative_to(ROOT))
     s=clean(source.read_text())
     s=re.sub(r' *<link rel="canonical" [^>]*>\n','',s)

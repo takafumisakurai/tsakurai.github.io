@@ -29,6 +29,10 @@ Personal portfolio and technology lab in Tokyo, Japan. Nine projects and twenty-
 - [Adobe Tags Simulator](https://www.tsakurai.com/lab/tags.html) — Change rule order and conditions to recover 17 orders.
 - [Web SDK Migration Lab](https://www.tsakurai.com/lab/migration.html) — Fix purchase, price and eVar differences after migration.
 - [CJA Data View Simulator](https://www.tsakurai.com/lab/data-view.html) — See why a longer session shifts ¥8,000 to Email.
+- [Trace Classifier](https://www.tsakurai.com/projects/trace-classifier.html) — Compare four stages with synthetic examples.
+- [Event Inspector](https://www.tsakurai.com/projects/event-inspector.html) — Turn cart actions into sample payloads.
+- [Signal Studio](https://www.tsakurai.com/projects/signal-studio.html) — Draw and export the homepage illustration.
+- [Target Feed Validator](https://www.tsakurai.com/projects/target-feed-validator.html) — Check sample CSV data locally.
 - [Projects](https://www.tsakurai.com/#projects) — Open Trace Classifier, Event Inspector, Signal Studio and Target Feed Validator directly on the home page.
 - [Interactive Case Study](https://www.tsakurai.com/lab/case-study.html) — Diagnose missing purchases or double-counted cart additions, test a rule change and draft a customer report.
 - [Network Request Analyzer](https://www.tsakurai.com/lab/har.html) — Inspect a sample or a sanitized local HAR file in the browser for Analytics, Web SDK and Target requests.

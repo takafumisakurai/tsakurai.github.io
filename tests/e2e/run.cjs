@@ -172,6 +172,12 @@ async function dashboard(page) {
   await page.locator('#tr-reset').click();
   await page.locator('#tr-options [data-next="missing"]').waitFor();
   await visit(page, '/changelog.html');
+  for (const slug of ['trace-classifier','event-inspector','signal-studio','target-feed-validator']) {
+    await visit(page, '/projects/'+slug+'.html');
+    await follow(page,'.project-intro a.lab-button','/');
+    const id = await page.locator('#'+slug).getAttribute('aria-controls');
+    await page.locator('#'+id+'[open] .project-share[href="/projects/'+slug+'.html"]').waitFor();
+  }
 }
 
 async function japanese(page) {

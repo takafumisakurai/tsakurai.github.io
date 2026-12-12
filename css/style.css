@@ -291,3 +291,5 @@ body #measurement-consent a {color: var(--accent) !important; padding: 6px 0; te
   :root {scroll-behavior: auto}
   *, *::before, *::after {transition: none !important}
 }
+
+.project-share {display:inline-block;margin-top:22px;font-size:14px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
