@@ -24,6 +24,8 @@ test('The dashboard lists real CI steps separately from dated manual checks', ()
   assert.equal(snapshot.checks.browser,'unknown');
   assert.equal(snapshot.checks.cdn,'passed');
   assert.equal(manual.transport,'observed');
+  assert.equal(manual.delivery,'observed');
+  assert.match(html,/rendered variation B/);
   assert.ok(html.includes('HTTP 200'));
   assert.equal(state({status:'completed', conclusion:'cancelled'}),'skipped');
   assert.equal(state({status:'in_progress', conclusion:null}),'running');

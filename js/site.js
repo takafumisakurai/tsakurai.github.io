@@ -127,10 +127,12 @@
   }
   // Search sends only a reviewed destination. The string typed in the box stays local.
   document.addEventListener('portfolio:result', e => {
-    if (!e.detail) return;
+    if (typeof e.detail !== 'string' || !e.detail.startsWith('/')) return;
     const path = e.detail;
     const fixed = {
       '/':'home','/ja/':'ja','/sitemap_with_titles.html':'sitemap',
+      '/#projects':'projects','/#lab':'lab','/#insights':'insights','/#about':'about',
+      '/1.html':'browser','/2.html':'time','/4.html':'transitions',
       '/#trace-classifier':'classifier','/#event-inspector':'inspector',
       '/#signal-studio':'studio','/#target-feed-validator':'feed-validator',
       '/5.html#commerce':'commerce','/3.html':'links','/customlink/custom_scroll.html':'scroll',

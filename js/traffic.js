@@ -21,6 +21,7 @@
     health:'Measurement Health', traffic:'Portfolio clicks', reference:'Solution Design Reference',
     qa:'Implementation QA Checklist', troubleshoot:'Troubleshooting', changelog:'Changelog', ja:'日本語',
     projects:'Projects', lab:'Analytics Lab', insights:'Insights', about:'About', top:'Home', home:'Home',
+    browser:'Browser information', time:'Time and clicks', transitions:'Page transitions',
     content:'Skip to content', sitemap:'Site map', privacy:'Privacy & measurement'
   };
   const sampleCSV = [

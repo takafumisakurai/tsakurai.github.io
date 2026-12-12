@@ -17,11 +17,11 @@
     checks: {routing:'passed', sdk:'passed', target:'passed', cdn:'passed', links:'unknown', browser:'unknown'}
   };
   // Dated evidence is maintained in the manual review section of health.html.
-  const manual = {transport:'observed', workspace:'manual', delivery:'manual'};
+  const manual = {transport:'observed', workspace:'manual', delivery:'observed'};
   const repo = 'takafumisakurai/tsakurai.github.io';
   const endpoint = 'https://api.github.com/repos/' + repo + '/actions/';
   const names = {
-    observed: ['Observed','通信確認済み'], passed: ['Passed','合格'], failed: ['Check failed','要調査'], unknown:['No result','記録なし'],
+    observed: ['Observed','確認済み'], passed: ['Passed','合格'], failed: ['Check failed','要調査'], unknown:['No result','記録なし'],
     running: ['In progress','実行中'], manual:['Unverified','未確認'], skipped:['Not run','未実施']
   };
   function state(item) {

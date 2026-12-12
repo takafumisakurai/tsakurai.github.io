@@ -178,7 +178,7 @@
         const href = link?.getAttribute('href');
         if (!href || href.startsWith('//') || href === '/ja/' || link.hasAttribute('download') || link.lang === 'en') return;
         const dest = new URL(href, location.href);
-        if (!/^\/(?:ja\/)?(?:$|(?:lab\/)?[a-z-]+\.html$)/.test(dest.pathname) || /^\/lab\/web-sdk/.test(dest.pathname)) return;
+        if (!/^\/(?:ja\/)?(?:$|(?:(?:lab|projects)\/)?[a-z-]+\.html$)/.test(dest.pathname) || /^\/lab\/web-sdk/.test(dest.pathname)) return;
         if (dest.pathname.startsWith('/ja/') && document.documentElement.lang === 'ja') dest.searchParams.delete('lang');
         else dest.searchParams.set('lang',document.documentElement.lang);
         link.setAttribute('href',dest.pathname+dest.search+dest.hash);
