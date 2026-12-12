@@ -143,6 +143,12 @@ for(const home of [true,false]){
   assert.ok(modal.open);
   input.value='no-hits-here';input.fire('input');
   assert.equal(count.textContent,'0件の検索結果');
+  modal.fire('keydown',{key:'Escape',target:input,isComposing:true});
+  assert.ok(modal.open);
+  modal.fire('keydown',{key:'Escape',target:input});
+  assert.ok(!modal.open);
+  assert.equal(input.value,'');
+  button.click();
   head.children[1].click();
   doc.fire('keydown',{key:'K',ctrlKey:true});
   assert.ok(modal.open);

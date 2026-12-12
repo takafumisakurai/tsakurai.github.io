@@ -195,6 +195,7 @@ async function main() {
   if (process.argv.includes('--fixtures')) return;
   const {chromium} = require('playwright-core');
   const browser = await chromium.launch({channel:'chrome', headless:true, chromiumSandbox:true});
+  const failures = [];
   try {
     for (const viewport of [{width:1366,height:850},{width:390,height:844}]) {
       const context = await browser.newContext({viewport, locale:'en-US', reducedMotion:'reduce', serviceWorkers:'block'});
@@ -224,11 +225,14 @@ async function main() {
           assert.deepEqual(problems, []);
         } catch (error) {
           console.error('Browser check failed', viewport.width, test.name, page.url(), problems);
-          throw error;
+          console.error(error);
+          failures.push(viewport.width + ' ' + test.name);
+          problems.length = 0;
         }
       }
       await context.close();
     }
+    assert.deepEqual(failures, [],'Review failed browser journeys above');
     console.log('PASS Chrome desktop and mobile viewport flows, no external traffic.');
   } finally {
     await browser.close();

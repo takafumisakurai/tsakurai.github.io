@@ -267,7 +267,10 @@
     dialog.addEventListener('close',()=>{ input.value='';results.replaceChildren(); });
     input.addEventListener('input',draw);
     dialog.addEventListener('keydown',e=>{
-      if(e.isComposing || e.keyCode===229 || !results.querySelector('a'))return;
+      if(e.isComposing || e.keyCode===229)return;
+      // A search input otherwise consumes the first Escape to clear the query.
+      if(e.key==='Escape'){e.preventDefault();dialog.close();return;}
+      if(!results.querySelector('a'))return;
       if(e.key==='ArrowDown'||e.key==='ArrowUp'){
         e.preventDefault();
         mark(selected+(e.key==='ArrowDown'?1:-1));
