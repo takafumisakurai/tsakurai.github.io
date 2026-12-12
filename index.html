@@ -34,10 +34,12 @@
 }
 </script>
 <script src="/js/measurement.js?v=809467384310"></script>
-<link rel="stylesheet" href="css/style.css?v=lab-1">
+<link rel="stylesheet" href="css/style.css?v=lab-2">
 <script src="js/trace-model.js?v=1" defer></script>
-<script src="js/signals.js?v=1" defer></script>
-<script src="js/site.js?v=lab-1" defer></script>
+<script src="js/signals.js?v=2" defer></script>
+<script src="js/feed-validator.js?v=1" defer></script>
+<script src="js/feed-ui.js?v=1" defer></script>
+<script src="js/site.js?v=lab-2" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
@@ -119,19 +121,31 @@
         </button>
         <p data-ja="波のねじれや視点を変えて、トップの立体図形を自分で描けます。">Shape the lines in the opening illustration and export your own version.</p>
       </article>
+      <article data-category="analytics">
+        <button class="project" data-open="feed-validator" aria-haspopup="dialog">
+          <span class="cover"><canvas id="records" width="840" height="500" aria-hidden="true"></canvas></span>
+          <span class="project-title">Target Feed Validator<svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+        </button>
+        <p data-ja="Adobe Targetのレコメンド用CSVで、商品IDの重複や価格の書き方をチェックします。">Catch duplicate IDs and price formatting errors in a Target Recommendations feed.</p>
+      </article>
     </div>
   </section>
 
   <section class="block split" id="lab" data-section-id="lab" aria-labelledby="lab-title">
     <div class="section-info">
       <h2 id="lab-title" data-ja="計測ラボ">Analytics lab</h2>
-      <p data-ja="Adobe製品の実装を試せる検証環境です。計測を許可すると、テスト操作が検証用の環境に送信されます。">Test actual Adobe integrations. With your permission, test events go to a separate lab environment.</p>
+      <p data-ja="ブラウザだけで試せるデモと、Adobe製品の実装を検証するラボです。計測を許可すると、テストイベントは検証用の環境に送信されます。">Explore browser demos and real Adobe integrations. With your permission, test events go to a separate lab environment.</p>
+      <a class="text-link" href="/sitemap_with_titles.html"><span data-ja="サイトマップ">Site map</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <div class="entries">
-      <a class="entry" data-lab="web-sdk" href="/lab/web-sdk.html"><div><h3>Web SDK</h3><p data-ja="テストクリックを送信し、Edge Networkの応答を確認。">Send a test click and check the Edge Network response.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <a class="entry" data-lab="analytics" href="/5.html"><div><h3>Adobe Analytics</h3><p data-ja="AppMeasurementで購入や仮想ページ遷移を再現。">Simulate a purchase or a virtual page view with AppMeasurement.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <a class="entry" data-lab="target" href="/lab/target/"><div><h3>Adobe Target</h3><p data-ja="A/Bテストから自動配分まで、7種類の配信を検証。">Explore seven activity types, including A/B tests and Auto-Allocate.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <a class="entry" data-lab="pdf" href="/pdf_embed/index.html"><div><h3>PDF Embed</h3><p data-ja="PDFビューアーの操作で発生するイベントを観察。">Observe the events that a PDF viewer produces as you read.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="entry" data-lab="web-sdk" href="/lab/web-sdk.html"><div><h3>Web SDK</h3><p data-ja="XDMの中身を確認し、テスト送信でEdgeの応答を確認。">Preview XDM events and check a live Edge response.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="entry" data-lab="analytics" href="/5.html#catalog"><div><h3>Adobe Analytics</h3><p data-ja="カスタムイベントや仮想ページビューを試す。">Try custom events and virtual page views.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="entry" data-lab="target" href="/lab/target/"><div><h3>Adobe Target</h3><p data-ja="A/Bテストからレコメンドまで7種類の配信を検証。">Explore seven activity types, from A/B tests to Recommendations.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="entry" data-lab="pdf" href="/pdf_embed/index.html"><div><h3>PDF Embed</h3><p data-ja="サンプルPDFを開いて閲覧イベントを確認。">Open a sample PDF and follow viewer events.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="entry" data-lab="scroll" href="/customlink/custom_scroll.html"><div><h3>Scroll Tracking</h3><p data-ja="5つの通過点と実際にスクロールした深さを比較。">Compare five checkpoints with your actual scroll depth.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="entry" data-lab="links" href="/3.html"><div><h3>Link Tracking</h3><p data-ja="カスタム、ダウンロード、外部リンクの計測を比較。">Compare custom, download and exit link events.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="entry" data-lab="consent" href="/Cookie/index.html"><div><h3>Cookie &amp; Consent</h3><p data-ja="同意の前後でCookieやブラウザの保存項目を比較。">Compare browser storage before and after consent.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="entry" data-lab="commerce" href="/5.html#commerce"><div><h3>E-commerce Sandbox</h3><p data-ja="商品閲覧から購入までの操作と計測イベントを照合。">Follow a demo order from product view to purchase.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </section>
 
@@ -240,6 +254,36 @@
       <button class="primary" id="download"><span data-ja="PNGを保存">Save PNG</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></button>
       <button id="reset-figure" data-ja="元に戻す">Reset</button>
     </div>
+  </div>
+</dialog>
+<dialog id="feed-validator" aria-labelledby="feed-title">
+  <div class="dialog-body">
+    <button class="close icon-btn" aria-label="Close" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="eyebrow" data-ja="CSVの事前検証">CSV preflight</div>
+    <h2 id="feed-title">Target Feed Validator</h2>
+    <p data-ja="Adobe Target Recommendations用のCSVをこのブラウザ内で検証します。入力内容は送信・保存しません。機密データは使わないでください。">Check a Recommendations feed in this browser. The tool never uploads or saves the CSV. Use non-sensitive test data.</p>
+    <div class="feed-tools">
+      <button id="feed-good" data-ja="正常サンプル">Valid sample</button>
+      <button id="feed-broken" data-ja="エラー入りサンプル">Sample with errors</button>
+      <button id="feed-choose" data-ja="ファイルを選択">Choose CSV</button>
+      <input type="file" id="feed-file" accept=".csv,text/csv" hidden>
+    </div>
+    <div class="log-title">
+      <label for="feed-csv" data-ja="CSVを貼り付け・編集">Paste or edit CSV</label>
+      <span id="feed-limit">UTF-8 · ≤ 2 MiB</span>
+    </div>
+    <textarea id="feed-csv" aria-describedby="feed-limit" rows="5" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    <div class="feed-run">
+      <button class="primary" id="feed-run" data-ja="検証する">Validate</button>
+      <button id="feed-clear" data-ja="クリア">Clear</button>
+    </div>
+    <div class="reading" aria-live="polite" aria-atomic="true">
+      <h3 id="feed-status"></h3>
+      <p id="feed-counts"></p>
+    </div>
+    <ol id="feed-issues"></ol>
+    <p class="footnote" data-ja="検証は最大256列までです。実際の取り込み結果はAdobe Targetで確認してください。">Checks cover up to 256 columns. Confirm the final import in Adobe Target.</p>
+    <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://experienceleague.adobe.com/en/docs/target/using/recommendations/entities/feeds/feeds"><span data-ja="Adobeのフィード仕様">Adobe feed requirements</span><svg aria-hidden="true"><use href="#diagonal"/></svg></a>
   </div>
 </dialog>
 </body>

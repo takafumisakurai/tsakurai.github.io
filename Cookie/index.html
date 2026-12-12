@@ -1,56 +1,77 @@
-<!DOCTYPE html>
-<html lang="ja">
-
+<!doctype html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Cookie 読み取りサンプル</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cookie &amp; Consent | Takafumi Sakurai</title>
+    <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/lab-shell.css">
+    <link rel="stylesheet" href="/css/lab-bench.css">
     <!-- Adobe Launch タグ -->
     <script src="/js/measurement.js?v=809467384310"></script>
-    <style>
-        body {
-            font-family: sans-serif;
-            padding: 1rem;
-        }
-
-        pre {
-            background: #f5f5f5;
-            padding: 1rem;
-            border-radius: 4px;
-        }
-    </style>
 </head>
 
-<body>
-    <h1>Cookie 読み取りサンプル</h1>
-    <p>Cookie 名だけを表示します。値はマスクされ、計測には送信されません。</p>
-    <pre id="cookie-output">読み取り中...</pre>
+<body class="lab-page">
+    <header data-lab-header></header>
+    <main class="lab-main">
+        <section class="lab-intro">
+            <p class="lab-kicker">Browser storage · Privacy</p>
+            <h1>Cookie &amp; Consent</h1>
+            <p data-ja="計測の設定を変えると、ブラウザーに残る名前はどう変わるでしょうか。サンプルで試すか、このページから読み取れる名前を比較できます。">What changes in browser storage when you change your measurement choice? Compare two examples or inspect the names visible to this page.</p>
+        </section>
 
-    <script>
-        // ドキュメントに設定されているすべての Cookie を文字列で取得
-        const cookieString = document.cookie;
-        // "key1=val1; key2=val2; ..." の形式からオブジェクトに変換
-        const cookies = cookieString
-            .split('; ')
-            .filter(entry => entry.includes('='))
-            .reduce((obj, entry) => {
-                const [rawKey, rawVal] = entry.split('=');
-                const key = rawKey.trim();
-                const val = decodeURIComponent(rawVal);
-                obj[key] = '[masked]';
-                return obj;
-            }, {});
+        <section class="lab-panel">
+            <div class="bench-heading">
+                <h2 data-ja="保存された名前の比較">Compare names</h2>
+                <div class="lab-actions snapshot-modes">
+                    <button type="button" class="lab-button secondary" id="sample-mode" aria-pressed="true" data-ja="サンプル">Example</button>
+                    <button type="button" class="lab-button secondary" id="browser-mode" aria-pressed="false" data-ja="このブラウザーを調べる">Inspect this browser</button>
+                </div>
+            </div>
+            <p class="lab-note" id="sample-description" data-ja="架空の2時点を比較しています。サンプルは計測を許可しなくても使えます。ブラウザーの保存内容や計測の設定は変わりません。">These two fictional snapshots work without measurement permission. The example leaves your browser storage and measurement choice unchanged.</p>
+            <div id="browser-controls" hidden>
+                <p class="lab-note" data-ja="最初に読み取った名前を基準にします。別タブで設定を変えたら、ここで再取得してください。基準を更新すると、直近の一覧と次の結果を比較できます。">The first reading is your baseline. After changing a setting in another tab, refresh here. Use the latest reading as a new baseline to start another comparison.</p>
+                <div class="lab-actions">
+                    <button type="button" class="lab-button" id="refresh-names" data-ja="名前を再取得">Refresh names</button>
+                    <button type="button" class="lab-button secondary" id="reset-baseline" data-ja="直近の一覧を基準にする">Use latest as baseline</button>
+                </div>
+            </div>
+            <div class="bench-heading snapshot-summary" role="status">
+                <strong id="snapshot-diff"></strong>
+                <span id="snapshot-time"></span>
+            </div>
+            <div id="cookie-output">
+                <section>
+                    <h3>Cookies</h3>
+                    <ul class="storage-list" id="cookie-names"></ul>
+                </section>
+                <section>
+                    <h3>localStorage</h3>
+                    <ul class="storage-list" id="local-names"></ul>
+                </section>
+                <section>
+                    <h3>sessionStorage</h3>
+                    <ul class="storage-list" id="session-names"></ul>
+                </section>
+            </div>
+            <p class="lab-note" data-ja="この一覧に表示するのは JavaScript で読める名前だけです。値は常に伏せ、比較結果や名前は送信しません。HttpOnly の Cookie や同じ名前の値の変化は検出できません。">This tool lists only names visible to JavaScript. It masks values and keeps names and comparisons on this page. It cannot detect HttpOnly cookies or changes to values under the same name.</p>
+        </section>
 
-        // ページに出力
-        const output = document.getElementById('cookie-output');
-        if (Object.keys(cookies).length === 0) {
-            output.textContent = '取得できる Cookie がありません。';
-        } else {
-            output.textContent = JSON.stringify(cookies, null, 2);
-        }
-
-        // コンソールにも出力
-        // Cookie values are never logged.
-    </script>
+        <div class="lab-grid">
+            <section class="lab-panel">
+                <h2 data-ja="実際の計測設定">Your measurement choice</h2>
+                <p id="measurement-choice-status" role="status"></p>
+                <p class="lab-note" data-ja="プライバシーページの「Change measurement choice」で変更できます。許可を取り消すと、このタブも再読み込みされ、比較の基準がリセットされる場合があります。">Use “Change measurement choice” on the privacy page. Withdrawing permission can reload this tab and reset your comparison.</p>
+                <a href="/privacy.html" target="_blank" rel="noopener" class="lab-button secondary" data-ja="プライバシーを別タブで開く ↗">Open privacy in a new tab ↗</a>
+            </section>
+            <section class="lab-panel">
+                <h2 data-ja="結果の読み方">Interpreting the results</h2>
+                <p class="lab-note" data-ja="Adobe 製品のラベルは Cookie 名のパターンから推定しています。名前だけでは作成元や送信の有無を確認できません。計測を停止した後も、以前の Cookie が残ることがあります。">Adobe labels indicate possible matches by cookie name. A name alone cannot confirm who set a cookie or whether data was sent. Existing cookies may remain after measurement stops.</p>
+                <p class="lab-note" data-ja="localStorage は同じオリジンのタブで共有されます。sessionStorage はこのタブの同じオリジンが対象です。">Tabs on the same origin share localStorage. The sessionStorage list covers this origin in the current tab.</p>
+            </section>
+        </div>
+    </main>
+    <script defer src="/js/lab-shell.js"></script>
+    <script defer src="/js/cookie-lab.js"></script>
 </body>
-
 </html>

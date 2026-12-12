@@ -1,0 +1,118 @@
+/* Link Tracking and Cookie & Consent */
+.bench-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.bench-heading > div:not(.lab-actions) {flex: 1 1 28rem}
+.bench-heading h2 {margin-block: 0}
+.bench-heading + .lab-note, .bench-heading h2 + .lab-note, #browser-controls {margin-top: 14px}
+.link-trials, #scenarioForm {display: grid; gap: 10px; margin-top: 22px}
+.link-trials button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: start;
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.link-trials button:hover, .link-trials button:focus-visible {border-color: var(--accent); color: var(--accent)}
+.link-trials code {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: var(--tint);
+  font: 600 16px/1 var(--mono);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.link-trials svg {
+  margin-inline-start: auto;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#scenarioForm label {font-size: 14px; font-weight: 600}
+#scenarioForm select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  font: inherit;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+#scenarioForm button {justify-self: start; margin-top: 14px}
+#link-feedback, .snapshot-summary {
+  margin: 18px 0 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#link-feedback {font: 13px/1.7 var(--mono)}
+.link-history, .storage-list {list-style: none; margin: 0; padding: 0}
+.link-history li {
+  display: grid;
+  grid-template-columns: 6rem 9rem 1fr auto;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 16px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.link-history li + li, .storage-list li {border-top: 1px solid var(--line)}
+.link-history time, .link-history code, .link-history strong, #snapshot-time {font: 13px/1.6 var(--mono)}
+.link-history strong {font-weight: 600}
+.link-history small {display: block; font-weight: 400; color: var(--muted); font-size: 12px}
+.link-history time, .link-history span, #snapshot-time {color: var(--soft)}
+.link-history code, #measurement-choice-status {color: var(--accent)}
+.snapshot-modes {margin-top: 0}
+.snapshot-modes .lab-button[aria-pressed="true"] {border-color: var(--ink); background: var(--ink); color: var(--paper)}
+#browser-controls .lab-actions {margin-top: 16px}
+#cookie-output {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 28px; margin: 22px 0}
+#cookie-output h3 {font: 600 15px/1.6 var(--mono); margin: 0 0 12px}
+.storage-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  padding: 12px 0;
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.storage-list code {font: 14px/1.5 var(--mono); color: var(--ink); unicode-bidi: isolate}
+.storage-list span {letter-spacing: .1em}
+.storage-list small {grid-column: 1/-1; font-size: 13px}
+.storage-list [data-change="added"] small {color: var(--accent)}
+.storage-list [data-change="removed"] code {text-decoration: line-through; color: var(--muted)}
+#measurement-choice-status {margin-block: 14px; font-weight: 600}
+#measurement-choice-status + .lab-note + a {margin-top: 16px}
+@media (max-width: 840px) {
+  #cookie-output {grid-template-columns: minmax(0, 1fr)}
+  .link-history li {grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)}
+}
+@media (max-width: 500px) {
+  .link-history li {grid-template-columns: auto 1fr}
+  .link-history strong, .link-history span {grid-column: 1/-1}
+  .link-trials button {gap: 10px}
+  .snapshot-modes {gap: 6px}
+  .snapshot-modes .lab-button.secondary {padding-inline: 11px}
+}

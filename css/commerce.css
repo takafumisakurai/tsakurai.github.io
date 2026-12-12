@@ -1,0 +1,133 @@
+/* The commerce demo and the existing Analytics catalog share one entry page. */
+html { background: var(--bg); }
+#commerce { padding-top: 24px; }
+#catalog { margin-top: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); padding-top: 26px; }
+.commerce-links {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  margin-bottom: 22px; font-size: 14px; font-weight: 550;
+}
+.commerce-links a, #catalog .panel a { color: var(--accent); text-underline-offset: 4px; }
+.commerce-links a { text-decoration: none; }
+.commerce-links a:hover { text-decoration: underline; }
+#commerceTitle, #catalogTitle {
+  margin: 0; font-size: clamp(32px, 5vw, 60px);
+  font-weight: 550; letter-spacing: -.055em; line-height: 1.08;
+}
+#catalogTitle { font-size: clamp(28px, 4vw, 44px); }
+.commerce-intro { color: var(--soft); max-width: 68ch; margin: 16px 0 28px; line-height: 1.7; }
+.commerce-layout {
+  display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(350px, 1fr);
+  gap: 18px;
+}
+.commerce-shop, .commerce-trace, #catalog .panel {
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: 16px; min-width: 0; box-shadow: none;
+}
+.commerce-shop {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 1fr);
+  padding: 10px;
+}
+.commerce-image {
+  position: relative; display: grid; place-items: center; border-radius: 10px;
+  background: radial-gradient(ellipse at 44% 30%, #f5f3ff, #ddd8f8 76%, #cbc4f4);
+}
+.commerce-image svg {
+  display: block; width: 100%; height: auto; max-height: 318px;
+  filter: drop-shadow(2px 9px 6px #24235533);
+}
+.commerce-image code {
+  position: absolute; left: 18px; bottom: 15px; font: 11px var(--mono);
+  letter-spacing: .06em; color: #464265; padding: 0; background: none; border: 0;
+}
+.commerce-product, .commerce-trace { padding: clamp(20px, 2.3vw, 32px); }
+.commerce-product { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.commerce-label { margin: 0 0 13px; color: var(--accent); font: 600 12px/1.5 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+#commerceName {
+  margin: 0; font-size: clamp(28px, 2.7vw, 36px); font-weight: 550;
+  line-height: 1.09; letter-spacing: -.045em;
+}
+.commerce-price { font-size: 20px; font-weight: 550; margin: 18px 0 5px; letter-spacing: -.02em; }
+.commerce-price small, .commerce-trace small { font: 12px var(--mono); color: var(--muted); }
+#commerceSummary { margin: 0; font-size: 14px; color: var(--soft); overflow-wrap: anywhere; }
+#commerceSizes { display: flex; gap: 5px; border: 0; margin: 14px 0 0; padding: 0; min-width: 0; }
+#commerceSizes legend { font-weight: 550; font-size: 14px; margin-bottom: 5px; }
+#commerceSizes label { position: relative; display: grid; flex: 1; }
+#commerceSizes input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+#commerceSizes span { padding: 7px 0; text-align: center; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; }
+#commerceSizes input:checked + span { color: var(--accent); border-color: currentColor; background: var(--tint); }
+#commerceSizes input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.commerce-actions { margin-top: 22px; }
+.commerce-actions .lab-button { width: 100%; min-height: 46px; justify-content: center; }
+.commerce-actions button:not(.secondary)::after { content: '→'; margin-left: 10px; }
+.commerce-trace-heading { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+#commerceTraceTitle { margin: 0; font-size: 21px; font-weight: 550; letter-spacing: -.035em; }
+.commerce-trace ol { margin: 14px 0; padding: 0; list-style: none; counter-reset: stage; }
+.commerce-trace li {
+  position: relative; display: flex; gap: 10px; align-items: center;
+  counter-increment: stage; min-height: 49px; color: var(--muted);
+}
+.commerce-trace li::before {
+  display: grid; place-items: center; content: counter(stage);
+  width: 26px; height: 26px; border-radius: 50%; font: 12px var(--mono);
+  background: var(--wash); flex: none;
+}
+.commerce-trace li:not(:last-child)::after {
+  content: ''; position: absolute; top: calc(50% + 13px); left: 13px;
+  height: calc(100% - 26px); width: 1px; background: var(--line);
+}
+.commerce-trace li[data-state="next"] { color: var(--accent); }
+.commerce-trace li[data-state="next"]::before { background: var(--tint); box-shadow: inset 0 0 0 1px currentColor; }
+.commerce-trace li[data-state="done"] { color: var(--ink); }
+.commerce-trace li[data-state="done"]::before { content: '✓'; background: var(--accent); color: var(--paper); }
+.commerce-trace output { margin-left: auto; font-size: 13px; text-align: right; }
+.commerce-trace code { border: none; background: none; padding: 0; font: 14px var(--mono); }
+.commerce-fixture { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; justify-content: space-between; margin: 0; border-top: 1px solid var(--line); padding-top: 15px; font-weight: 550; font-size: 13px; }
+.commerce-fixture code { font-size: 13px; }
+.commerce-mapping { margin-top: 12px; color: var(--soft); font-size: 13px; }
+.commerce-mapping summary { color: var(--accent); }
+.commerce-mapping p { margin-top: 10px; }
+.commerce-mapping dl { margin: 12px 0; font: 12px/1.7 var(--mono); }
+.commerce-mapping dt { color: var(--ink); font-weight: 600; }
+.commerce-mapping dd { margin: 0 0 7px; }
+.commerce-footnote, #commerceLocal { margin: 12px 0 0; color: var(--soft); font-size: 13px; line-height: 1.6; }
+#commerceLocal { color: var(--accent); font-weight: 600; }
+
+/* Match the catalog's legacy validation controls to the lab palette. */
+#catalog .test-nav { justify-content: flex-start; }
+#catalog .panel h2 { font-size: clamp(20px, 2.3vw, 25px); font-weight: 550; letter-spacing: -.025em; line-height: 1.25; }
+#catalog .panel p { color: var(--soft); }
+#catalog .button, #catalog .test-nav a[aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 550; }
+#catalog .button-secondary, #catalog .test-nav a:not([aria-current]),
+#catalog input, #catalog select { background: var(--paper); color: var(--ink); border-color: var(--line); font-weight: 500; }
+#catalog .button:is(:hover,:focus-visible), #catalog .test-nav a:hover { color: var(--accent); border-color: var(--accent); background: var(--tint); }
+#catalog :is(.route-state, .media-card, .data-layer-output, .tracking-log li, .tracking-status) {
+  background: var(--wash); color: var(--ink); border-color: var(--line);
+  font-weight: 500; overflow-wrap: anywhere;
+}
+#catalog :is(.tracking-log span, .tracking-status.is-warning, #siteConsentState) { color: var(--accent); }
+#catalog .meter { background: var(--paper); }
+#catalog .meter span { background: var(--accent); }
+#catalog .grid > :is(.panel, .panel-wide) { overflow-wrap: anywhere; }
+#catalog :is(.mini-form input, .scenario-stack input, select) { min-width: 0; width: 100%; }
+#catalog .zone-row { grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); }
+#catalog .site-consent { border: 1px solid var(--line); background: var(--tint); border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+#catalog .button:disabled { cursor: default; opacity: .6; }
+
+@media (max-width: 960px) {
+  .commerce-layout { grid-template-columns: minmax(0, 1fr); }
+  .commerce-image svg { max-height: 286px; padding-block: 12px 26px; }
+  .commerce-shop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .commerce-trace li { min-height: 43px; }
+}
+@media (max-width: 600px) {
+  .commerce-shop { grid-template-columns: minmax(0, 1fr); }
+  .commerce-image svg { height: 186px; padding: 0; }
+  .commerce-image code { font-size: 10px; left: 9px; bottom: 7px; }
+  .commerce-product { padding: 18px 10px 10px; }
+  .commerce-label { margin-bottom: 6px; }
+  .commerce-price { margin: 10px 0 4px; }
+  .commerce-actions { margin-top: 16px; }
+  .commerce-trace { padding: 20px; }
+  .commerce-links { font-size: 13px; }
+  .commerce-intro { font-size: 15px; margin: 12px 0 20px; }
+}

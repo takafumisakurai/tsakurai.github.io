@@ -1,122 +1,83 @@
-<!DOCTYPE html>
-<html lang="ja">
-
+<!doctype html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SignalScope Lab | Static Check</title>
-    <link rel="stylesheet" href="css/validation.css">
+    <title>Link Tracking Lab | Takafumi Sakurai</title>
+    <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/lab-shell.css">
+    <link rel="stylesheet" href="/css/lab-bench.css">
 
     <!-- Adobe Launch -->
     <script src="/js/measurement.js?v=809467384310"></script>
     <!-- End Adobe Launch -->
 </head>
 
-<body>
-    <div class="shell">
-        <header class="site-header">
-            <a class="brand" href="1.html">
-                <span class="brand-mark">S</span>
-                <span class="brand-copy">
-                    <span class="brand-title">SignalScope Lab</span>
-                    <span class="brand-subtitle">AEP &amp; Tracking Validation</span>
-                </span>
-            </a>
-            <nav class="test-nav" aria-label="検証ページ">
-                <a href="1.html">1.html</a>
-                <a href="2.html">2.html</a>
-                <a href="3.html" aria-current="page">3.html</a>
-                <a href="4.html">4.html</a>
-                <a href="5.html">5.html</a>
-                <a href="/lab/target/">Target Lab</a>
-            </nav>
-        </header>
+<body class="lab-page">
+    <header data-lab-header></header>
+    <main class="lab-main">
+        <section class="lab-intro">
+            <p class="lab-kicker">Adobe Analytics · AppMeasurement</p>
+            <h1>Link Tracking Lab</h1>
+            <p data-ja="リンクやフォームを操作して、イベント名とリンクタイプを比べます。計測を許可しなくても、このページのログで違いを確認できます。">Try a link or submit the sample form to compare event names and link types. The local log works even with measurement off.</p>
+        </section>
 
-        <main>
-            <section class="hero simple-page">
-                <div>
-                    <p class="eyebrow">Test 03</p>
-                    <h1>SignalScope Lab</h1>
-                    <p class="lead">AEP &amp; Tracking Validation</p>
+        <div class="lab-grid">
+            <section class="lab-panel">
+                <h2 data-ja="リンクの種類">Link types</h2>
+                <p class="lab-note" data-ja="ダウンロードと外部サイトへの移動はシミュレーションです。">Download and exit are simulated. No file is saved and you stay on this page.</p>
+                <div class="link-trials">
+                    <button type="button" id="customLinkButton">
+                        <code>o</code><span data-ja="カスタムリンク">Custom link</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3l15 9-7 1-3 7zM14 14l6 6"/></svg>
+                    </button>
+                    <button type="button" id="downloadLinkButton">
+                        <code>d</code><span data-ja="ダウンロードリンク">Download link</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+                    </button>
+                    <button type="button" id="exitLinkButton">
+                        <code>e</code><span data-ja="外部リンク">Exit link</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 13v7H4V9h7M9 15 20 4M13 4h7v7"/></svg>
+                    </button>
                 </div>
-                <div class="status-pill">Static<br>Check</div>
             </section>
 
-            <section class="grid">
-                <article class="panel">
-                    <h2>Static validation check</h2>
-                    <p>AEP &amp; Tracking Validation</p>
-                    <a class="button button-secondary" href="4.html">4.html へ進む</a>
-                </article>
-
-                <article class="panel">
-                    <h2>Link type testbench</h2>
-                    <p>Adobe Analytics の link type を分けて検証します。</p>
-                    <div class="tracking-actions">
-                        <button class="button" id="customLinkButton">Custom link</button>
-                        <button class="button button-secondary" id="downloadLinkButton">Download link</button>
-                        <button class="button button-secondary" id="exitLinkButton">Exit link</button>
-                    </div>
-                </article>
-
-                <article class="panel panel-wide">
-                    <h2>フォーム送信イベント検証</h2>
-                    <form class="mini-form" id="scenarioForm">
-                        <label for="scenarioSelect">検証シナリオ</label>
-                        <select id="scenarioSelect">
-                            <option value="support-case">Support case</option>
-                            <option value="campaign-debug">Campaign debug</option>
-                            <option value="tag-release">Tag release</option>
-                        </select>
-                        <button class="button" type="submit">フォーム送信を計測</button>
-                    </form>
-                </article>
-
-                <article class="panel panel-wide tracking-console">
-                    <h2>Adobe Analytics 検証ログ</h2>
-                    <p>Custom / Download / Exit / Form のクリック計測をこのページでまとめて確認できます。</p>
-                    <p class="tracking-status" id="tracking-status">Ready for link type validation.</p>
-                    <ol class="tracking-log" id="tracking-log"></ol>
-                </article>
+            <section class="lab-panel">
+                <h2 data-ja="フォームの送信">Form submission</h2>
+                <p class="lab-note" data-ja="送信操作はカスタムリンク（o）として記録します。選んだシナリオは、このページのログにだけ表示します。">Submission uses the custom type (o). The selected scenario appears only in this page’s log.</p>
+                <form id="scenarioForm">
+                    <label for="scenarioSelect" data-ja="シナリオ">Scenario</label>
+                    <select id="scenarioSelect">
+                        <option value="support-case" data-ja="サポートへの問い合わせ">Support case</option>
+                        <option value="campaign-debug" data-ja="キャンペーンの調査">Campaign debug</option>
+                        <option value="tag-release" data-ja="タグの公開">Tag release</option>
+                    </select>
+                    <button class="lab-button" type="submit" data-ja="送信を試す">Simulate submission</button>
+                </form>
             </section>
-        </main>
-    </div>
+        </div>
+
+        <section class="lab-panel">
+            <div class="bench-heading">
+                <h2 data-ja="操作ログ">Activity log</h2>
+                <button type="button" class="lab-button secondary" id="clearHistory" disabled data-ja="ログを消去">Clear log</button>
+            </div>
+            <p class="lab-note" data-ja="直近6件を新しい順に表示します。計測を許可すると Lab 用のイベントが送信されます。SDK の呼び出しだけでは、受信やレポートへの反映までは確認できません。">The latest six actions appear first. With permission, these events go to the lab. An SDK call alone cannot confirm delivery or reporting.</p>
+            <p id="link-feedback" role="status"></p>
+            <ol class="link-history" id="link-history"></ol>
+        </section>
+
+        <section class="lab-panel bench-heading">
+            <div>
+                <h2 data-ja="実際のページ遷移を試す">Try a real page transition</h2>
+                <p class="lab-note" data-ja="次のページで、遷移元とクリック位置を示す aa_* パラメーターを URL で確認できます。">Follow the link and inspect the aa_* parameters in the URL for the source page and click position.</p>
+            </div>
+            <a class="button lab-button secondary" href="4.html" data-ja="4.html を開く →">Open 4.html →</a>
+        </section>
+    </main>
 
     <script src="js/validation-tracking.js"></script>
-    <script>
-        document.getElementById('customLinkButton').addEventListener('click', function () {
-            window.SignalScope.trackAdobeLink({
-                linkName: 'lab_custom_action',
-                linkType: 'o',
-                detail: 'static-check'
-            });
-        });
-
-        document.getElementById('downloadLinkButton').addEventListener('click', function () {
-            window.SignalScope.trackAdobeLink({
-                linkName: 'lab_download_asset',
-                linkType: 'd',
-                detail: 'download-link-type'
-            });
-        });
-
-        document.getElementById('exitLinkButton').addEventListener('click', function () {
-            window.SignalScope.trackAdobeLink({
-                linkName: 'lab_exit_link',
-                linkType: 'e',
-                detail: 'exit-link-type'
-            });
-        });
-
-        document.getElementById('scenarioForm').addEventListener('submit', function (event) {
-            event.preventDefault();
-            window.SignalScope.trackAdobeLink({
-                linkName: 'lab_form_submit',
-                linkType: 'o',
-                detail: `scenario=${document.getElementById('scenarioSelect').value}`
-            });
-        });
-    </script>
+    <script defer src="/js/lab-shell.js"></script>
+    <script defer src="/js/link-tracking-lab.js"></script>
 </body>
-
 </html>

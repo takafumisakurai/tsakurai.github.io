@@ -1,78 +1,189 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AA Implementation Catalog | SignalScope Lab</title>
+    <title>E-commerce Sandbox &amp; AA Implementation Catalog | SignalScope Lab</title>
+    <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+    <meta name="description" content="Walk through a demo order and inspect native Adobe Analytics commerce events, then try the AppMeasurement test catalog.">
     <link rel="stylesheet" href="css/validation.css">
+    <link rel="stylesheet" href="/css/lab-shell.css">
+    <link rel="stylesheet" href="/css/commerce.css">
+    <script defer src="/js/lab-shell.js"></script>
+    <script defer src="/js/commerce.js"></script>
 
     <!-- Adobe Launch -->
     <script src="/js/measurement.js?v=809467384310"></script>
     <!-- End Adobe Launch -->
 </head>
 
-<body>
-    <div class="shell">
-        <header class="site-header">
-            <a class="brand" href="1.html">
-                <span class="brand-mark">S</span>
-                <span class="brand-copy">
-                    <span class="brand-title">SignalScope Lab</span>
-                    <span class="brand-subtitle">AEP &amp; Tracking Validation</span>
-                </span>
-            </a>
-            <nav class="test-nav" aria-label="検証ページ">
-                <a href="1.html">1.html</a>
-                <a href="2.html">2.html</a>
-                <a href="3.html">3.html</a>
-                <a href="4.html">4.html</a>
-                <a href="5.html" aria-current="page">5.html</a>
+<body class="lab-page">
+    <header data-lab-header></header>
+    <main class="lab-main">
+        <section id="commerce" aria-labelledby="commerceTitle">
+            <div class="commerce-links">
+                <span class="lab-kicker">Adobe Analytics · AppMeasurement</span>
+                <a href="#catalog" data-ja="その他の計測テスト ↓">More Analytics tests ↓</a>
+            </div>
+            <h1 id="commerceTitle">E-commerce Sandbox</h1>
+            <p class="commerce-intro" data-ja="商品閲覧から購入までの 4 つの操作と、Adobe Analytics のイベントを見比べられます。実際の注文や決済は発生しません。">Follow four steps from product view to purchase and see the Adobe Analytics events for each. No real orders or payments.</p>
+
+            <div class="commerce-layout">
+                <article class="commerce-shop" aria-labelledby="commerceName">
+                    <div class="commerce-image">
+                        <svg viewBox="0 0 320 340" aria-hidden="true" focusable="false">
+                            <defs>
+                                <linearGradient id="fabric" x1="0" y1="0" x2=".94" y2=".35">
+                                    <stop stop-color="#5b5e89"/><stop offset=".32" stop-color="#353956"/>
+                                    <stop offset=".78" stop-color="#2d304a"/><stop offset="1" stop-color="#1d2037"/>
+                                </linearGradient>
+                                <linearGradient id="rib" x2="0" y2="1">
+                                    <stop stop-color="#1c2035"/><stop offset="1" stop-color="#353958"/>
+                                </linearGradient>
+                                <linearGradient id="lining" x1=".5" x2=".5" y2="1">
+                                    <stop stop-color="#121424"/><stop offset="1" stop-color="#333856"/>
+                                </linearGradient>
+                                <pattern id="knit" width="3.2" height="6" patternUnits="userSpaceOnUse">
+                                    <path stroke="#9b9dd3" opacity=".2" d="M1 0v6"/>
+                                </pattern>
+                                <g id="sleeve" fill="url(#rib)">
+                                    <path fill="url(#fabric)" d="M102 79 65 93Q50 98 44 120L19 246Q14 269 23 275L55 283Q62 280 63 266L92 165Z"/>
+                                    <path fill="#121426" opacity=".54" d="m78 138-15 80-13 42-21 4 29 11 28-117Z"/>
+                                    <path fill="#939acd" opacity=".12" d="m65 100-15 17-25 135 11-19 7-33Z"/>
+                                    <path fill="none" stroke="#141828" opacity=".48" stroke-width="2" d="m29 257 27-8-9 7m-22 13 30 4"/>
+                                    <path id="cuff" d="m22 271 34 8-5 21q-1 3-4 2l-28-7q-3-1-2-4Z"/>
+                                    <use href="#cuff" fill="url(#knit)"/>
+                                </g>
+                            </defs>
+                            <use href="#sleeve"/>
+                            <use href="#sleeve" transform="translate(320) scale(-1 1)"/>
+                            <path fill="url(#fabric)" d="M110 74q50-12 100 0l45 19-17 85 5 84q3 16-7 21H84q-10-5-7-21l5-84-17-85Z"/>
+                            <path fill="#181b2d" opacity=".55" d="m246 132-8 46 5 84q3 16-7 21H83l28-10 53 3 65-12-32-3 35-6-3-69Z"/>
+                            <path fill="#959acd" opacity=".13" d="M86 261 82 167 68 104l40-20-25 27 12 52Z"/>
+                            <path fill="none" stroke="#21233d" stroke-width="2" d="M65 93q26 59 17 85m173-85q-26 59-17 85"/>
+                            <path fill="url(#rib)" d="M82 278q78 5 156 0v20q0 4-4 4H86q-4 0-4-4Z"/>
+                            <rect x="83" y="281" width="154" height="21" fill="url(#knit)"/>
+                            <path fill="#141727" opacity=".65" d="M93 82q34 31 67 38 47-13 68-43l-38-19-77 14Z"/>
+                            <path fill="url(#fabric)" d="M99 81q-4-58 43-64 18-3 36 0 47 6 43 64-20 19-61 31-41-12-61-31Z"/>
+                            <path fill="url(#lining)" d="M111 70q7-44 49-44t49 44q-8 17-49 32-41-15-49-32Z"/>
+                            <path fill="#1d2036" d="M117 77q43-23 86 0l-43 25Z"/>
+                            <path fill="#d8d9f5" d="M151 67h18v8h-18z"/>
+                            <path fill="#898ab3" d="M155 70h10v2h-10z"/>
+                            <path stroke="#8d8eb8" opacity=".46" fill="none" d="M109 66q6-42 51-42t51 42m-108 5q24 23 60 31m54-31q-31 27-62 37"/>
+                            <path stroke="#17192b" stroke-width="3" fill="none" d="M141 99q-5 12-3 37m41-37q7 11 4 43"/>
+                            <path stroke="#8b8ba9" stroke-width="2" fill="none" d="M140 99q-5 12-3 35m41-35q7 11 4 41"/>
+                            <path stroke="#dddff3" stroke-width="2" d="M137 130v6m45-1v6"/>
+                            <path fill="#191c33" d="M126 206h68q1 23 19 31l-1 29H108l-1-29q18-8 19-31Z"/>
+                            <path fill="url(#fabric)" d="M126 205h68q1 21 18 30v28H108v-28q17-9 18-30Z"/>
+                            <path stroke="#7a7ea7" opacity=".48" fill="none" d="M129 209h62m2 3q2 16 16 25m-82-25q-2 16-16 25m2 23h94"/>
+                            <g fill="none" stroke="#dedaff" stroke-width="3.4" stroke-linecap="round">
+                                <path d="M142 160v5m6-10v15m6-21v27m6-21v15m6-10v5m6-10v15m6-10v5"/>
+                            </g>
+                            <path fill="#bbb1ff" d="M217 282h10v15h-10z"/>
+                            <path fill="#323452" d="M220 286h4v2h-4zm0 4h4v2h-4z"/>
+                        </svg>
+                        <code>LAB-SKU-001</code>
+                    </div>
+                    <div class="commerce-product">
+                        <div aria-live="polite" aria-atomic="true">
+                            <p id="commerceStage" class="commerce-label">Collection</p>
+                            <h2 id="commerceName">SignalScope Hoodie</h2>
+                            <p class="commerce-price">¥19,800 <small>JPY</small></p>
+                            <p id="commerceSummary"></p>
+                        </div>
+                        <fieldset id="commerceSizes" hidden>
+                            <legend data-ja="サイズ">Size</legend>
+                            <label><input type="radio" name="demoSize" value="S"><span>S</span></label>
+                            <label><input type="radio" name="demoSize" value="M" checked><span>M</span></label>
+                            <label><input type="radio" name="demoSize" value="L"><span>L</span></label>
+                            <label><input type="radio" name="demoSize" value="XL"><span>XL</span></label>
+                        </fieldset>
+                        <div class="commerce-actions">
+                            <button type="button" class="lab-button" id="productViewButton" data-ja="商品詳細を見る">View product</button>
+                            <button type="button" class="lab-button" id="cartAddButton" hidden data-ja="カートに追加">Add to cart</button>
+                            <button type="button" class="lab-button" id="checkoutButton" hidden data-ja="注文内容を確認">Go to checkout</button>
+                            <button type="button" class="lab-button" id="purchaseButton" hidden data-ja="デモ注文を確定">Complete demo order</button>
+                            <button type="button" class="lab-button secondary" id="commerceReplay" hidden data-ja="計測せずにもう一度">Replay locally</button>
+                        </div>
+                    </div>
+                </article>
+                <aside class="commerce-trace" aria-labelledby="commerceTraceTitle">
+                    <div class="commerce-trace-heading">
+                        <h2 id="commerceTraceTitle" data-ja="イベント履歴">Event trace</h2>
+                        <small>AppMeasurement</small>
+                    </div>
+                    <ol>
+                        <li id="commerceEvent0"><code>prodView</code><output>Next</output></li>
+                        <li id="commerceEvent1"><code>scAdd</code><output>—</output></li>
+                        <li id="commerceEvent2"><code>scCheckout</code><output>—</output></li>
+                        <li id="commerceEvent3"><code>purchase</code><output>—</output></li>
+                    </ol>
+                    <p class="commerce-fixture"><span data-ja="商品データ">Products</span> <code>;LAB-SKU-001;1;19800</code></p>
+                    <details class="commerce-mapping">
+                        <summary data-ja="想定される計測内容">Expected event mapping</summary>
+                        <p data-ja="各操作で event160 に以下のイベントを加えます。下段はカスタムリンク名です。">Each action pairs event160 with a native event and a custom link name.</p>
+                        <dl>
+                            <dt>prodView</dt><dd>ts:commerce_product_view</dd>
+                            <dt>scAdd</dt><dd>ts:commerce_cart_add</dd>
+                            <dt>scCheckout</dt><dd>ts:commerce_checkout_start</dd>
+                            <dt>purchase</dt><dd>ts:commerce_purchase_complete</dd>
+                        </dl>
+                    </details>
+                    <p class="commerce-footnote" data-ja="各操作時点の状態です。計測に同意しなくても操作できます。SDK の呼び出しは受信の保証ではありません。">Status at each click. You can try every step without consent. An SDK call does not confirm delivery.</p>
+                    <p id="commerceLocal" hidden data-ja="再生中は追加の計測を行いません。">Local replay · No new commerce events are sent.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section id="catalog" aria-labelledby="catalogTitle">
+            <div class="commerce-links">
+                <a href="/#lab" data-ja="← ラボ一覧">← All labs</a>
+                <a href="#commerce" data-ja="購入デモに戻る ↑">E-commerce Sandbox ↑</a>
+            </div>
+            <h2 id="catalogTitle">AA Implementation Catalog</h2>
+            <p class="commerce-intro" data-ja="各操作で AppMeasurement のイベント名と固定の検証項目を確認できます。入力値や検索条件は画面内だけで使います。">Try AppMeasurement events with fixed test attributes. Text fields and search filters are for the on-page preview only.</p>
+            <nav class="test-nav" aria-label="SignalScope Lab">
+                <a href="1.html">01 · Browser</a>
+                <a href="2.html">02 · Time</a>
+                <a href="3.html">03 · Link types</a>
+                <a href="4.html">04 · Navigation</a>
+                <a href="5.html#catalog" aria-current="page">05 · Catalog</a>
                 <a href="/lab/target/">Target Lab</a>
             </nav>
-        </header>
 
-        <main>
-            <section class="hero">
-                <div>
-                    <p class="eyebrow">Test 05</p>
-                    <h1>AA Implementation Catalog</h1>
-                    <p class="lead">Campaign, internal search, commerce, forms, media, SPA, consent, and variable preview scenarios for Adobe Analytics validation.</p>
-                </div>
-                <div class="status-pill">AA Catalog<br>Test Harness</div>
-            </section>
-
-            <section class="grid">
+            <div class="grid">
                 <article class="panel panel-wide">
-                    <h2>ページ遷移計測パラメータ</h2>
-                    <p>1.html から 5.html の内部リンクには、Adobe Analytics で遷移元、遷移先、リンク位置を見られるように <code>aa_nav</code>、<code>aa_from</code>、<code>aa_to</code>、<code>aa_slot</code> を付与します。4.html から 5.html への遷移では <code>codex=6f6c85b</code> も保持します。</p>
+                    <h2 data-ja="ページ遷移パラメータ">Navigation parameters</h2>
+                    <p data-ja="検証ページ間のリンクに付く aa_nav、aa_from、aa_to、aa_slot、codex を画面で確認できます。これらの値は Analytics の変数には設定しません。">Inspect aa_nav, aa_from, aa_to, aa_slot and codex on links between test pages. These values are shown here without mapping them to Analytics dimensions.</p>
                     <p class="route-state" id="transitionParamState">Current transition parameters: loading</p>
                 </article>
 
                 <article class="panel">
-                    <h2>実装モード切替</h2>
-                    <p>このページは AppMeasurement の検証専用です。独立した <a href="/lab/web-sdk.html">Web SDK Lab</a> では、実際のWeb SDKで検証できます。Web SDKラベルはこのページのSDKを切り替えません。</p>
-                    <div class="tracking-actions" role="group" aria-label="Implementation mode">
+                    <h2 data-ja="実装方式のラベル">Implementation labels</h2>
+                    <p data-ja="このページの SDK は AppMeasurement です。ボタンは検証用のラベルだけを変更します。実際の Web SDK は別ページで検証できます。">Both buttons log a sample label. This page always uses AppMeasurement. Try the separate lab to test the Web SDK.</p>
+                    <a href="/lab/web-sdk.html">Web SDK Lab →</a>
+                    <div class="tracking-actions" role="group" aria-label="Implementation label">
                         <button class="button" id="modeAppMeasurement">AppMeasurement</button>
-                        <button class="button button-secondary" id="modeWebSdk">Web SDK label only</button>
+                        <button class="button button-secondary" id="modeWebSdk" data-ja="Web SDK（ラベルのみ）">Web SDK label only</button>
                     </div>
                 </article>
 
                 <article class="panel">
-                    <h2>Campaign Landing</h2>
-                    <p>流入コード、UTM、内部キャンペーンの格納先を検証します。</p>
+                    <h2 data-ja="キャンペーン流入">Campaign Landing</h2>
+                    <p data-ja="キャンペーンコードと流入元を画面下のログで確認します。">Preview the campaign code and source in the log below.</p>
                     <form class="mini-form" id="campaignForm">
                         <label for="campaignCode">Campaign code</label>
                         <input id="campaignCode" type="text" value="spring_sale_2026">
                         <label for="campaignSource">Source / medium</label>
                         <input id="campaignSource" type="text" value="newsletter / email">
-                        <button class="button" type="submit">Campaign hit を送信</button>
+                        <button class="button" type="submit" data-ja="流入イベントを試す">Test campaign event</button>
                     </form>
                 </article>
 
                 <article class="panel">
-                    <h2>Internal Search</h2>
-                    <p>検索語、検索結果件数、0 件検索、フィルターを検証します。</p>
+                    <h2 data-ja="サイト内検索">Internal Search</h2>
+                    <p data-ja="検索結果が 0 件のときと、それ以外のイベントを試せます。">Compare the events for searches with and without results.</p>
                     <form class="mini-form" id="searchForm">
                         <label for="searchTerm">Search term</label>
                         <input id="searchTerm" type="search" value="analytics">
@@ -83,51 +194,38 @@
                             <option value="type:product">type:product</option>
                             <option value="zero-result">force zero result</option>
                         </select>
-                        <button class="button" type="submit">Search hit を送信</button>
+                        <button class="button" type="submit" data-ja="検索イベントを試す">Test search event</button>
                     </form>
                 </article>
 
                 <article class="panel">
-                    <h2>Commerce Mini Funnel</h2>
-                    <p>商品閲覧、カート追加、チェックアウト、購入完了を product string 付きで検証します。</p>
-                    <div class="product-mini">
-                        <div>
-                            <strong>LAB-SKU-001</strong>
-                            <span>SignalScope Hoodie / 19,800 JPY</span>
-                        </div>
-                        <div class="tracking-actions">
-                            <button class="button button-secondary" id="productViewButton">prodView</button>
-                            <button class="button" id="cartAddButton">scAdd</button>
-                            <button class="button button-secondary" id="checkoutButton">scCheckout</button>
-                            <button class="button" id="purchaseButton">purchase</button>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="panel">
-                    <h2>SPA / Component Events</h2>
-                    <p>Virtual page view、タブ、モーダルなど SPA でミスしやすいイベントを検証します。</p>
+                    <h2 data-ja="SPA とコンポーネント">SPA / Component Events</h2>
+                    <p data-ja="仮想ページビューとモーダルのイベントを模擬します。">Simulate a virtual page view or a modal event.</p>
                     <div class="tracking-actions">
                         <button class="button" id="routeAButton">Route A</button>
                         <button class="button button-secondary" id="routeBButton">Route B</button>
-                        <button class="button button-secondary" id="modalButton">Modal open</button>
+                        <button class="button button-secondary" id="modalButton" data-ja="モーダルを模擬">Simulate modal</button>
                     </div>
                     <p class="route-state" id="routeState">Current route: /lab/home</p>
                 </article>
 
                 <article class="panel">
-                    <h2>Consent / Error Case</h2>
-                    <p>同意状態、API エラー、404 相当の失敗ケースをカスタムリンクとして残します。</p>
-                    <div class="tracking-actions">
-                        <button class="button" id="consentInButton">Opt-in</button>
-                        <button class="button button-secondary" id="consentOutButton">Opt-out</button>
-                        <button class="button button-secondary" id="apiErrorButton">API error</button>
+                    <h2 data-ja="サイト全体の計測設定">Site-wide measurement</h2>
+                    <div class="site-consent">
+                        <p id="siteConsentNotice" data-ja="以下のボタンで、このブラウザでのサイト全体の Adobe Analytics と Adobe Target の設定が実際に変わります。選択は 180 日間保存され、許可を取り消すとページが再読み込みされる場合があります。">These buttons change your actual Adobe Analytics and Adobe Target preferences across this site in this browser for 180 days. Withdrawing consent may reload the page.</p>
+                        <p id="siteConsentState" role="status"></p>
+                        <a href="/privacy.html" data-ja="プライバシーの詳細">Privacy details</a>
+                        <div class="tracking-actions">
+                            <button class="button button-secondary" id="consentInButton" aria-describedby="siteConsentNotice" data-ja="サイト全体で許可">Allow site-wide</button>
+                            <button class="button button-secondary" id="consentOutButton" aria-describedby="siteConsentNotice" data-ja="サイト全体で拒否">Decline site-wide</button>
+                        </div>
                     </div>
+                    <button class="button button-secondary" id="apiErrorButton" data-ja="API エラーを模擬">Simulate API error</button>
                 </article>
 
                 <article class="panel">
-                    <h2>Form Funnel</h2>
-                    <p>フォーム開始、バリデーションエラー、成功送信の各状態を検証します。</p>
+                    <h2 data-ja="フォーム">Form Funnel</h2>
+                    <p data-ja="フォーム開始、入力エラー、送信成功を模擬します。メールアドレスの入力は不要です。">Simulate form start, validation error and success. No personal email needed.</p>
                     <div class="scenario-stack">
                         <input id="leadEmail" type="email" value="lab@example.com" aria-label="Lead email">
                         <div class="tracking-actions">
@@ -139,8 +237,8 @@
                 </article>
 
                 <article class="panel">
-                    <h2>Account Lifecycle</h2>
-                    <p>ログイン、会員登録、ログアウトなどのユーザー状態変更を検証します。</p>
+                    <h2 data-ja="アカウント">Account Lifecycle</h2>
+                    <p data-ja="登録、ログイン、ログアウトのイベントを模擬します。">Simulate account creation, login and logout.</p>
                     <div class="tracking-actions">
                         <button class="button" id="signupButton">Signup</button>
                         <button class="button button-secondary" id="loginButton">Login</button>
@@ -149,8 +247,8 @@
                 </article>
 
                 <article class="panel">
-                    <h2>Media Progress</h2>
-                    <p>動画/音声プレイヤーの開始、25%、50%、完了イベントを想定します。</p>
+                    <h2 data-ja="メディアの再生">Media Progress</h2>
+                    <p data-ja="再生開始から完了までのイベントを模擬します。">Simulate playback milestones from start to finish.</p>
                     <div class="media-card">
                         <strong>SignalScope Demo Clip</strong>
                         <div class="meter" aria-hidden="true"><span id="mediaMeter"></span></div>
@@ -164,35 +262,34 @@
                 </article>
 
                 <article class="panel">
-                    <h2>Activity Map CTA</h2>
-                    <p>同じリンク文言を複数配置し、クリック箇所の文脈差分を検証します。</p>
+                    <h2 data-ja="同じ文言のボタン">Repeated button labels</h2>
+                    <p data-ja="同名のボタンを押すと、配置の違いを画面下のログで確認できます。">Compare three identical labels by placement in the on-page log.</p>
                     <div class="zone-row">
-                        <button class="button button-secondary activity-cta" data-zone="hero">詳しく見る</button>
-                        <button class="button button-secondary activity-cta" data-zone="product">詳しく見る</button>
-                        <button class="button button-secondary activity-cta" data-zone="footer">詳しく見る</button>
+                        <button class="button button-secondary activity-cta" data-zone="hero" data-ja="詳しく見る">Learn more</button>
+                        <button class="button button-secondary activity-cta" data-zone="product" data-ja="詳しく見る">Learn more</button>
+                        <button class="button button-secondary activity-cta" data-zone="footer" data-ja="詳しく見る">Learn more</button>
                     </div>
                 </article>
 
                 <article class="panel panel-wide">
-                    <h2>Data Layer Snapshot</h2>
-                    <p>AA へ送る前の状態を JSON として表示し、データレイヤー更新タイミングを検証します。</p>
-                    <button class="button" id="dataLayerButton">Snapshot を生成</button>
+                    <h2 data-ja="データレイヤーの例">Data Layer Snapshot</h2>
+                    <p data-ja="digitalData のサンプルを表示します。Analytics へ送るデータとは異なります。">Generate a sample digitalData object for local inspection. The JSON stays on this page.</p>
+                    <button class="button" id="dataLayerButton" data-ja="サンプルを生成">Generate sample</button>
                     <pre class="data-layer-output" id="dataLayerOutput">{}</pre>
                 </article>
 
                 <article class="panel panel-wide tracking-console">
-                    <h2>Expected Beacon Viewer</h2>
-                    <p>操作名と計測APIの呼び出し状態を表示します。実際の通信・レポート反映は別途確認してください。入力内容は画面内の検証表示だけに使い、送信しません。</p>
-                    <p class="tracking-status" id="tracking-status">Ready for AA implementation catalog validation.</p>
+                    <h2 data-ja="カタログの操作ログ">Catalog event log</h2>
+                    <p data-ja="操作名と計測 API の呼び出し状態を表示します。通信やレポート反映は別途ご確認ください。">Review catalog actions and SDK calls. Check network delivery and reporting separately.</p>
+                    <p class="tracking-status" id="tracking-status" role="status">Ready for AA implementation catalog validation.</p>
                     <ol class="tracking-log" id="tracking-log"></ol>
                 </article>
-            </section>
-        </main>
-    </div>
+            </div>
+        </section>
+    </main>
 
     <script src="js/validation-tracking.js"></script>
     <script>
-        const productString = ';LAB-SKU-001;1;19800';
         const pageParams = new URLSearchParams(window.location.search);
         const transitionParamKeys = ['aa_nav', 'aa_from', 'aa_to', 'aa_slot', 'codex'];
         const transitionParamText = transitionParamKeys
@@ -201,15 +298,6 @@
             })
             .join('; ');
         document.getElementById('transitionParamState').textContent = `Current transition parameters: ${transitionParamText}`;
-
-        function createPurchaseId() {
-            var key = 'signalscope.fixture-order.v1';
-            try {
-                var saved = sessionStorage.getItem(key);
-                if (!saved) { saved = 'LAB-' + Date.now(); sessionStorage.setItem(key, saved); }
-                return saved;
-            } catch (_) { return 'LAB-current-page'; }
-        }
 
         function trackCatalog(linkName, detail, config) {
             window.SignalScope.trackAdobeLink(Object.assign({
@@ -220,27 +308,18 @@
         }
 
         document.getElementById('modeAppMeasurement').addEventListener('click', function () {
-            trackCatalog('implementation_mode_select', 'mode=AppMeasurement', {
-                vars: { eVar30: 'AppMeasurement', prop30: 'implementation-mode' },
-                events: 'event30'
-            });
+            trackCatalog('implementation_mode_select', 'mode=AppMeasurement');
         });
 
         document.getElementById('modeWebSdk').addEventListener('click', function () {
-            trackCatalog('implementation_mode_select', 'mode=Web SDK style', {
-                vars: { eVar30: 'Web SDK style', prop30: 'implementation-mode' },
-                events: 'event30'
-            });
+            trackCatalog('implementation_mode_select', 'mode=Web SDK style');
         });
 
         document.getElementById('campaignForm').addEventListener('submit', function (event) {
             event.preventDefault();
             const code = document.getElementById('campaignCode').value.trim() || 'unknown';
             const source = document.getElementById('campaignSource').value.trim() || 'unknown';
-            trackCatalog('campaign_parameter_capture', `campaign=${code}; source=${source}`, {
-                vars: { campaign: code, eVar10: source, prop10: 'campaign-landing' },
-                events: 'event10'
-            });
+            trackCatalog('campaign_parameter_capture', `campaign=${code}; source=${source}`);
         });
 
         document.getElementById('searchForm').addEventListener('submit', function (event) {
@@ -248,66 +327,35 @@
             const term = document.getElementById('searchTerm').value.trim() || 'empty';
             const filter = document.getElementById('searchFilter').value;
             const resultCount = filter === 'zero-result' || term.toLowerCase() === 'zzzzz' ? 0 : 12;
-            trackCatalog(resultCount === 0 ? 'zero_result_search' : 'internal_search', `term=${term}; filter=${filter}; results=${resultCount}`, {
-                vars: { eVar11: term, prop11: filter, list1: filter === 'none' ? '' : filter },
-                events: resultCount === 0 ? 'event12' : 'event11'
-            });
-        });
-
-        document.getElementById('productViewButton').addEventListener('click', function () {
-            trackCatalog('commerce_product_view', 'sku=LAB-SKU-001', {
-                products: productString,
-                events: 'prodView,event20',
-                vars: { eVar20: 'product-detail', eVar21: 'catalog-browse' }
-            });
-        });
-
-        document.getElementById('cartAddButton').addEventListener('click', function () {
-            trackCatalog('commerce_cart_add', 'sku=LAB-SKU-001; qty=1', {
-                products: productString,
-                events: 'scAdd,event21',
-                vars: { eVar21: 'catalog-browse' }
-            });
-        });
-
-        document.getElementById('checkoutButton').addEventListener('click', function () {
-            trackCatalog('commerce_checkout_start', 'cart=LAB-SKU-001', {
-                products: productString,
-                events: 'scCheckout,event22'
-            });
-        });
-
-        document.getElementById('purchaseButton').addEventListener('click', function () {
-            const purchaseId = createPurchaseId();
-            trackCatalog('commerce_purchase_complete', `purchaseID=${purchaseId}`, {
-                products: productString,
-                events: 'purchase,event23',
-                vars: { purchaseID: purchaseId, currencyCode: 'JPY', eVar22: 'SPRING10' }
-            });
+            trackCatalog(resultCount === 0 ? 'zero_result_search' : 'internal_search', `term=${term}; filter=${filter}; results=${resultCount}`);
         });
 
         document.getElementById('routeAButton').addEventListener('click', function () {
             document.getElementById('routeState').textContent = 'Current route: /lab/route-a';
-            trackCatalog('spa_virtual_page_view', 'route=/lab/route-a', {
-                vars: { pageName: 'SignalScope Lab: Route A', eVar40: 'route-a', prop40: 'spa-route' },
-                events: 'event40'
-            });
+            trackCatalog('spa_virtual_page_view', 'route=/lab/route-a', {vars: {eVar40: "route-a"}});
         });
 
         document.getElementById('routeBButton').addEventListener('click', function () {
             document.getElementById('routeState').textContent = 'Current route: /lab/route-b';
-            trackCatalog('spa_virtual_page_view', 'route=/lab/route-b', {
-                vars: { pageName: 'SignalScope Lab: Route B', eVar40: 'route-b', prop40: 'spa-route' },
-                events: 'event40'
-            });
+            trackCatalog('spa_virtual_page_view', 'route=/lab/route-b', {vars: {eVar40: "route-b"}});
         });
 
         document.getElementById('modalButton').addEventListener('click', function () {
-            trackCatalog('spa_modal_open', 'component=pricing-modal', {
-                vars: { eVar41: 'pricing-modal', prop41: 'modal' },
-                events: 'event41'
-            });
+            trackCatalog('spa_modal_open', 'component=pricing-modal');
         });
+
+        function showConsent() {
+            const consent = window.tsMeasurement?.getStatus().consent;
+            const japanese = document.documentElement.lang === 'ja';
+            const status = { granted: ['Allowed', '許可'], denied: ['Declined', '拒否'], pending: ['Undecided', '未選択'] };
+            document.getElementById('siteConsentState').textContent = (japanese ? '現在の設定　' : 'Current choice · ') +
+                (status[consent] || ['Unavailable', '利用できません'])[japanese ? 1 : 0];
+            document.getElementById('consentInButton').disabled = !consent || consent === 'granted';
+            document.getElementById('consentOutButton').disabled = !consent || consent === 'denied';
+        }
+        showConsent();
+        document.addEventListener('ts:consent-changed', showConsent);
+        document.addEventListener('lab:language', showConsent);
 
         document.getElementById('consentInButton').addEventListener('click', function () {
             window.tsMeasurement.setConsent("granted");
@@ -318,53 +366,32 @@
         });
 
         document.getElementById('apiErrorButton').addEventListener('click', function () {
-            trackCatalog('api_error_case', 'endpoint=/api/lab; status=500', {
-                vars: { eVar60: '/api/lab', prop60: '500' },
-                events: 'event60'
-            });
+            trackCatalog('api_error_case', 'endpoint=/api/lab; status=500');
         });
 
         document.getElementById('formStartButton').addEventListener('click', function () {
             const email = document.getElementById('leadEmail').value.trim() || 'empty';
-            trackCatalog('form_start', `form=lead; emailState=${email === 'empty' ? 'empty' : 'entered'}`, {
-                vars: { eVar70: 'lead-form', prop70: 'start' },
-                events: 'event70'
-            });
+            trackCatalog('form_start', `form=lead; emailState=${email === 'empty' ? 'empty' : 'entered'}`);
         });
 
         document.getElementById('formErrorButton').addEventListener('click', function () {
-            trackCatalog('form_validation_error', 'form=lead; field=email; type=format', {
-                vars: { eVar70: 'lead-form', prop70: 'email-format', list2: 'email,required-consent' },
-                events: 'event71'
-            });
+            trackCatalog('form_validation_error', 'form=lead; field=email; type=format');
         });
 
         document.getElementById('formSubmitButton').addEventListener('click', function () {
-            trackCatalog('form_success', 'form=lead; step=complete', {
-                vars: { eVar70: 'lead-form', prop70: 'success' },
-                events: 'event72'
-            });
+            trackCatalog('form_success', 'form=lead; step=complete');
         });
 
         document.getElementById('signupButton').addEventListener('click', function () {
-            trackCatalog('account_signup_start', 'memberState=prospect', {
-                vars: { eVar80: 'prospect', eVar130: 'signup' },
-                events: 'event80'
-            });
+            trackCatalog('account_signup_start', 'memberState=prospect');
         });
 
         document.getElementById('loginButton').addEventListener('click', function () {
-            trackCatalog('account_login_success', 'memberState=logged-in; tier=gold', {
-                vars: { eVar80: 'logged-in', eVar81: 'gold', eVar130: 'login' },
-                events: 'event81'
-            });
+            trackCatalog('account_login_success', 'memberState=logged-in; tier=gold');
         });
 
         document.getElementById('logoutButton').addEventListener('click', function () {
-            trackCatalog('account_logout', 'memberState=logged-out', {
-                vars: { eVar80: 'logged-out', eVar130: 'logout' },
-                events: 'event82'
-            });
+            trackCatalog('account_logout', 'memberState=logged-out');
         });
 
         document.querySelectorAll('[data-media-progress]').forEach(function (button) {
@@ -372,20 +399,13 @@
                 const progress = button.dataset.mediaProgress;
                 const percent = progress === 'start' ? 0 : progress === 'complete' ? 100 : Number(progress);
                 document.getElementById('mediaMeter').style.width = `${percent}%`;
-                trackCatalog(progress === 'complete' ? 'media_complete' : 'media_progress', `media=demo-clip; progress=${progress}`, {
-                    vars: { eVar90: 'SignalScope Demo Clip', eVar140: progress },
-                    events: progress === 'complete' ? 'event91' : 'event90'
-                });
+                trackCatalog(progress === 'complete' ? 'media_complete' : 'media_progress', `media=demo-clip; progress=${progress}`);
             });
         });
 
         document.querySelectorAll('.activity-cta').forEach(function (button) {
             button.addEventListener('click', function () {
-                trackCatalog('activity_map_duplicate_cta', `cta=詳しく見る; zone=${button.dataset.zone}`, {
-                    linkObject: button,
-                    vars: { eVar95: button.dataset.zone, eVar145: 'duplicate-cta' },
-                    events: 'event95'
-                });
+                trackCatalog('activity_map_duplicate_cta', `cta=${button.textContent}; zone=${button.dataset.zone}`);
             });
         });
 
@@ -394,10 +414,10 @@
                 page: {
                     name: 'SignalScope Lab: AA Implementation Catalog',
                     type: 'validation',
-                    language: 'ja'
+                    language: document.documentElement.lang
                 },
                 user: {
-                    consent: 'opt-in',
+                    consent: window.tsMeasurement?.getStatus().consent || 'unknown',
                     memberState: 'anonymous'
                 },
                 commerce: {
@@ -407,10 +427,7 @@
             };
             window.digitalData = Object.assign({}, window.digitalData, snapshot);
             document.getElementById('dataLayerOutput').textContent = JSON.stringify(snapshot, null, 2);
-            trackCatalog('data_layer_snapshot', 'digitalData snapshot generated', {
-                vars: { eVar100: 'validation', eVar150: 'data-layer' },
-                events: 'event100'
-            });
+            trackCatalog('data_layer_snapshot', 'digitalData snapshot generated');
         });
     </script>
 </body>

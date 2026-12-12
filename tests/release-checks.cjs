@@ -5,6 +5,14 @@ const crypto = require('node:crypto');
 const { setup } = require('./measurement.test.cjs');
 require('./portfolio-tags.test.cjs');
 require('./trace-model.test.cjs');
+require('./feed-validator.test.cjs');
+require('./feed-ui.test.cjs');
+require('./lab-shell.test.cjs');
+require('./commerce.test.cjs');
+require('./link-cookie.test.cjs');
+require('./scroll-lab.test.cjs');
+require('./web-sdk-experiments.test.cjs');
+require('./pdf-viewer.test.cjs');
 const manifest = JSON.parse(fs.readFileSync('adobe/release-manifest.json','utf8'));
 let checks = 0;
 function check(name, run) { run(); checks++; console.log('PASS ' + name); }
