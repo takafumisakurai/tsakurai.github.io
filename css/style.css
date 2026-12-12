@@ -104,8 +104,8 @@ figcaption svg {width: 16px; height: 16px}
 .filters button {font-size: 14px; border-radius: 99px; color: var(--soft); min-height: 36px; padding: 6px 16px}
 .filters button:hover {background: var(--wash)}
 .filters button[aria-pressed=true] {background: var(--ink); color: var(--bg)}
-.project-grid {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2vw, 32px)}
-.project {width: 100%; text-align: left; border-radius: 14px}
+.project-grid {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 3.4vw, 52px) clamp(18px, 2vw, 32px)}
+.project {display:block; width: 100%; text-align: left; border-radius: 14px}
 .project:hover {color: var(--accent)}
 .cover {display: block; border-radius: 14px; overflow: hidden; background: var(--wash)}
 .cover canvas {transition: transform .45s cubic-bezier(.2,.6,.2,1)}
@@ -168,12 +168,17 @@ body #measurement-consent p {flex: 1 1 340px; margin: 0 10px 0 0; color: var(--s
 body #measurement-consent button {background: var(--ink); color: var(--bg); padding: 9px 14px; border-radius: 30px; border: 1px solid var(--ink); margin: 0}
 body #measurement-consent button + button {color: var(--ink); background: transparent; border-color: var(--line)}
 body #measurement-consent a {color: var(--accent) !important; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px}
-#lab .text-link, #feed-validator .text-link {display:inline-flex; margin-top:18px; font-size:15px}
+.section-info .text-link, #analyze-trace, #feed-validator .text-link {display:inline-flex; margin-top:18px; font-size:15px}
+#analyze-trace {color:var(--accent);font-weight:550}
+#analyze-trace:hover, #insights .text-link:hover {text-decoration:underline;text-underline-offset:4px}
+#classifier .method {margin-top:12px}
+.lab-filters {margin-top:24px;flex-wrap:wrap;gap:4px}
+.lab-filters button {padding:6px 12px;font-size:14px}
 #lab .entries {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,52px)}
 #lab .entry {gap:12px;align-items:flex-start;padding:22px 0}
 #lab .entry svg {margin-top:4px}
-#lab .entry:nth-child(-n+2) {padding-top:2px;border-top:0}
-#lab .entry:nth-last-child(-n+2) {padding-bottom:0}
+#lab .entry:nth-child(-n+2 of :not([hidden])) {padding-top:2px;border-top:0}
+#lab .entry:nth-last-child(-n+2 of :not([hidden])) {padding-bottom:0}
 #lab .entry h3 {font-size:clamp(19px,1.5vw,22px)}
 #lab .entry p {font-size:15px}
 #feed-validator {width:min(730px,100% - 28px)}
@@ -192,7 +197,7 @@ body #measurement-consent a {color: var(--accent) !important; padding: 6px 0; te
 #feed-issues strong {display:block;margin-bottom:4px;font:600 13px/1.6 var(--mono);color:var(--accent)}
 #feed-issues .error {color:#af3425}
 [data-theme=dark] #feed-issues .error {color:#ff9884}
-@media (max-width: 1150px) {
+@media (max-width: 930px) {
   .project-grid {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
 }
 @media (min-width:791px) and (max-width:1080px) {
@@ -238,8 +243,8 @@ body #measurement-consent a {color: var(--accent) !important; padding: 6px 0; te
 }
 @media (max-width: 630px) {
   .project-grid, #lab .entries {grid-template-columns:1fr}
-  #lab .entry:nth-child(2) {padding-top:22px;border-top:1px solid var(--line)}
-  #lab .entry:nth-last-child(2) {padding-bottom:22px}
+  #lab .entry:nth-child(2 of :not([hidden])) {padding-top:22px;border-top:1px solid var(--line)}
+  #lab .entry:nth-last-child(2 of :not([hidden])) {padding-bottom:22px}
   #feed-csv {font-size:16px}
 }
 @media (max-width: 520px) {

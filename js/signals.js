@@ -135,6 +135,64 @@
         records.fillRect(x, y + wave - .11 * (x - 210), 4 + rand() * 16, 2 + intensity * 2);
       }
     }
+
+    // Compact circuit traces. One path crosses the entire diagnostic grid.
+    const routes = scene(doc.getElementById('routes'), 420, 250);
+    routes.fillStyle = '#fff0b3'; routes.fillRect(0, 0, 420, 250);
+    routes.lineJoin = 'round';
+    routes.lineCap = 'round';
+    const wire = (points, color, width) => {
+      routes.strokeStyle = color;
+      routes.lineWidth = width;
+      routes.beginPath();
+      for (const [x,y] of points) routes.lineTo(x,y);
+      routes.stroke();
+    };
+    const terminal = (x, y, radius, color) => {
+      routes.beginPath(); routes.arc(x, y, radius, 0, PI * 2);
+      routes.fillStyle = color; routes.fill();
+    };
+    for (let y = -2; y < 16; y++) {
+      for (let x = -1; x < 24; x++) {
+        const u = x * 18 + 4, v = y * 18 + 8;
+        const end = rand() < .5 ? [u + 18, v] : [u, v + 18];
+        wire([[u,v],end], '#946d12', 1.65);
+        if (rand() < .16) terminal(u, v, 3, '#553e09');
+      }
+    }
+    const route = [[-6,188],[58,188],[58,152],[94,152],[94,170],[148,170],[148,98],
+      [184,98],[184,134],[238,134],[238,80],[292,80],[292,44],[346,44],[346,98],[426,98]];
+    wire(route, '#fff0b3', 11);
+    wire(route, '#dc3b15', 5);
+    for (const i of [2,6,9,12]) {
+      const [x,y] = route[i];
+      terminal(x,y,8.5,'#fff0b3'); terminal(x,y,6.5,'#2c210a'); terminal(x,y,2.6,'#fff0b3');
+    }
+
+    // An isolated excursion across otherwise correlated log streams.
+    const pulse = scene(doc.getElementById('pulse'), 420, 250);
+    pulse.fillStyle = '#211832'; pulse.fillRect(0, 0, 420, 250);
+    for (let x = 0; x < 420; x += 14) {
+      for (let y = 0; y < 250; y += 14) {
+        pulse.fillStyle = '#665674'; pulse.fillRect(x, y, 1, 1);
+      }
+    }
+    const signal = (x, n) => {
+      const t = x - 239 - n * 1.35;
+      return 122 + n * 7.8 + 7 * sin(x / 21 + n / 8) + 3 * sin(x / 8 - n / 4)
+        - (n === 0 ? 91 : 34) * Math.exp(-t * t / 390) * cos(t / 4.8)
+        + 23 * Math.exp(-((x - 100 - n * 2) ** 2) / 750) * sin(x / 6 + n / 7);
+    };
+    function line(n, color, width) {
+      pulse.strokeStyle = color; pulse.lineWidth = width;
+      pulse.beginPath();
+      for (let x = -2; x <= 422; x++) pulse.lineTo(x, signal(x, n));
+      pulse.stroke();
+    }
+    for (let i = -20; i <= 20; i++) if (i !== 0) line(i, '#b495df', 1.15);
+    line(0, '#211832', 6); line(0, '#ff795e', 2.8);
+    pulse.beginPath(); pulse.arc(239, signal(239,0), 5, 0, 2 * PI);
+    pulse.fillStyle = '#ff795e'; pulse.fill(); pulse.strokeStyle = '#211832'; pulse.lineWidth = 2; pulse.stroke();
   }
 
   w.Signals = { draw, forms, covers };

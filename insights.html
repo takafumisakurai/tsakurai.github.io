@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ten practical notes on investigating analytics gaps with a sample data set and browser exercises.">
+  <link rel="canonical" href="https://www.tsakurai.com/insights.html">
+  <title>Insights | Takafumi Sakurai</title>
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/insights.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/insights.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header="insights"></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker">Takafumi Sakurai · Field notes</p>
+      <h1 data-ja="検証ノート">Insights</h1>
+      <p data-ja="計測のずれを見つけたとき、次に何を確認するか。架空データで試せる7つの例と、このサイトでの3つの調査記録をまとめました。">What should you check when the numbers disagree? Explore seven worked examples with synthetic data and three investigations from this site.</p>
+    </section>
+    <div class="notebook">
+      <aside class="subjects">
+        <h2 class="lab-kicker" data-ja="テーマ">Topics</h2>
+        <div id="topics" role="group" aria-label="Topics">
+          <button data-topic="all" aria-pressed="true"><span data-ja="すべて">All notes</span><small>10</small></button>
+          <button data-topic="diagnosis" aria-pressed="false"><span data-ja="原因調査">Diagnosis</span><small>03</small></button>
+          <button data-topic="data" aria-pressed="false"><span data-ja="集計・ID">Data &amp; identity</span><small>03</small></button>
+          <button data-topic="implementation" aria-pressed="false"><span data-ja="実装">Implementation</span><small>04</small></button>
+        </div>
+        <a href="/#projects" data-ja="作品一覧に戻る →">Browse projects →</a>
+      </aside>
+      <div class="notes">
+        <details class="note" data-section="diagnosis" id="offsets" open>
+          <summary><span class="note-no">01</span><span data-ja="操作100件、集計100件。それでも何がずれたのか？">100 actions, 100 in the report. What went wrong?</span><span class="fold" aria-hidden="true"></span></summary>
+          <div class="note-body">
+            <p data-ja="サンプルを2つに分けます。最初の50操作で送信を60回試み、6回は成功応答がなく、集計は54件でした。次の50操作では送信を46回しか試みず、46件すべてが集計されました。">Split the sample in two. The first 50 actions led to 60 attempts. Six attempts lacked a success response, leaving 54 in the report. The next 50 actions led to just 46 attempts. All 46 appear in the report.</p>
+            <p data-ja="最初の組で4件多く、次の組で4件少ないため、総数は一致します。どの操作が重複したか、どれが欠落したかを件数だけで特定することはできません。">The two batches end four above and four below their starting counts. Their totals match even though the intermediate stages diverge. The counts alone cannot tell us which actions were duplicated or lost.</p>
+            <p data-ja="混在サンプルを開き、行ごとの差を見比べます。修正案を出す前に、テスト用の操作IDを1つ決め、発火、通信、集計を順に追います。">Open the mixed sample. Compare each row, then check one synthetic action ID across the trigger, request and report before proposing a fix.</p>
+            <a class="note-try" href="/lab/analyzer.html#mixed">AI Log Analyzer →</a>
+          </div>
+        </details>
+        <details class="note" data-section="diagnosis" id="missing-orders">
+          <summary><span class="note-no">02</span><span data-ja="購入17件の差は、どこから調べる？">Where would you start looking for 17 missing purchases?</span><span class="fold" aria-hidden="true"></span></summary>
+          <div class="note-body">
+            <p data-ja="注文システムは購入完了100件、レポートは83件です。ブラウザが83件しか送ろうとしなかった場合も、100件の成功応答があって83件だけ集計された場合も、両端の数字は同じです。">The order system shows 100 completed purchases and the report shows 83. Two different sequences can produce that pair of numbers. The browser may have tried to send only 83. Or all 100 may have received a success response before the report counted 83.</p>
+            <p data-ja="前者なら同意状態、購入完了イベント、タグの条件を照合します。後者なら集計先、期間、フィルターを確認します。一括再送すると、すでに集計された注文が重複するかもしれません。">For the first sequence, check consent, the completion event and the tag condition. For the second, check the reporting destination, time range and applied filters. A blanket retry could duplicate purchases already counted.</p>
+            <p data-ja="ケース01の「通信」でリクエスト件数を確認し、どの購入経路で送られたかを調べてから、原因を選んでください。">In case 01, inspect Network before choosing an explanation. Count the outgoing requests, then ask which checkout paths produced them.</p>
+            <a class="note-try" href="/lab/challenges.html#case-1">Debugging Challenge · 01 →</a>
+          </div>
+        </details>
+        <details class="note" data-section="diagnosis" id="date-window">
+          <summary><span class="note-no">03</span><span data-ja="同じ注文なのに日付が違うのはなぜ？">How can one order appear on two different dates?</span><span class="fold" aria-hidden="true"></span></summary>
+          <div class="note-body">
+            <p data-ja="東京の12月12日0時20分に発生した注文は、UTCでは12月11日15時20分です。両方のシステムで「12月12日」を指定して抽出すると、この注文は片方にしか入りません。">An order at 00:20 on December 12 in Tokyo is stamped 15:20 on December 11 in UTC. Exporting December 12 in both systems includes this order in just one of them.</p>
+            <p data-ja="東京の12月12日は、UTCの12月11日15時から12月12日15時の直前までです。終了時刻ちょうどを含めないことで、翌日の午前0時の注文を前日に数えずに済みます。">A Tokyo day starting on December 12 spans December 11 at 15:00 UTC up to, but excluding, December 12 at 15:00 UTC. Using an exclusive end keeps an event exactly at the next midnight out of the earlier day.</p>
+            <p data-ja="両端の時刻にタイムゾーンを添え、同じ区間の注文IDを突き合わせてから日別合計を比較します。">Write both boundaries with their time zones. Match the order IDs in that interval before comparing daily totals.</p>
+            <a class="note-try" href="/lab/challenges.html#case-5">Debugging Challenge · 05 →</a>
+          </div>
+        </details>
+        <details class="note" data-section="data" id="people">
+          <summary><span class="note-no">04</span><span data-ja="同じ12件が7訪問にも3セッションにもなる理由">How do 12 events become seven visits or three sessions?</span><span class="fold" aria-hidden="true"></span></summary>
+          <div class="note-body">
+            <p data-ja="サンプルの全イベントには端末IDと会員IDがあります。Webとアプリの両方を対象に、無操作時間を30分にすると、端末IDは3つで7訪問です。会員IDでまとめると2人で6セッションになります。">The sample assigns a device ID and a member ID to every event. With both Web and App selected and a 30-minute timeout, three device IDs produce seven visits. Grouping by the two member IDs brings the count to six sessions.</p>
+            <p data-ja="会員IDはそのままで、区切りを60分に延ばすと、元の12件は3セッションにまとまります。この例では人物の分け方と時間の区切り方を別々に変えています。">Keep the member IDs and extend the timeout to 60 minutes. The same 12 events now form three sessions. In this example, one setting changes how events are grouped by person and the other changes the boundary between sessions.</p>
+            <p data-ja="最初に両側のIDと無操作時間をそろえ、片方だけ変えてみてください。この例では端末を結ぶ会員IDをあらかじめ用意しています。実際のデータでその値がどこから来るかも確認しましょう。">Match the identifier and timeout on both sides first. Then vary one setting. The sample supplies the cross-device link explicitly, so verify where that link would come from in your own data.</p>
+            <a class="note-try" href="/lab/compare.html">Analytics vs CJA →</a>
+            <a class="note-source" href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/combined-dataset" rel="noreferrer">Adobe · CJA · Combined event datasets ↗</a>
+          </div>
+        </details>
+        <details class="note" data-section="data" id="segments">
+          <summary><span class="note-no">05</span><span data-ja="購入セグメントにサポートページが入るのはなぜ？">Why does a purchase segment include a support page?</span><span class="fold" aria-hidden="true"></span></summary>
+          <div class="note-body">
+            <p data-ja="「購入」と2日間を選びます。全18ヒットのうち、購入は2ヒットです。Hitではこの2件、Visitでは購入があった訪問の他の操作も含めて6件になります。">Choose Purchase and both days. Of 18 hits, two are purchases. The Hit container includes those two. The Visit container brings in the rest of each purchasing visit for a total of six hits.</p>
+            <p data-ja="Visitorでは11件になります。訪問者Bは1日目に購入し、2日目にサポートページを開きました。対象期間内に同じ訪問者が購入しているため、翌日の訪問も抽出されます。">The Visitor container includes 11 hits. Visitor B bought on day one and returned for support on day two. The return visit qualifies because the same visitor purchased within the selected range.</p>
+            <p data-ja="期間を2日目だけにすると、Bの購入は対象期間から外れます。サポートページの色がどう変わるかを、購入そのもののヒットと見比べてください。">Switch to day two only. B’s purchase is now outside the date range. Check the support hit again and compare the highlighted context with the actual purchase hits.</p>
+            <a class="note-try" href="/lab/segments.html">Segment Visualizer →</a>
+            <a class="note-source" href="https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/seg-containers" rel="noreferrer">Adobe · Analytics · Segment containers ↗</a>
+          </div>
+        </details>
+        <details class="note" data-section="data" id="tablet">
+          <summary><span class="note-no">06</span><span data-ja="共用タブレットで2人のIDがつながるとき">What connects two customers on a shared tablet?</span><span class="fold" aria-hidden="true"></span></summary>
+          <div class="note-body">
+            <p data-ja="Akiはスマホとタブレット、RenはノートPCと同じタブレットでログインします。すべてのログインの線を残すと、スマホからタブレットを経てノートPCまでたどれるようになります。">Aki signs in on a phone and a tablet. Ren signs in on a laptop and later on the same tablet. If the graph keeps every login link, a path now runs from the phone through the tablet to the laptop.</p>
+            <p data-ja="タブレットの記録から分かるのは、同じブラウザを両方のアカウントが使ったことです。2人が同一人物かどうかは判断できません。もう一方のデモルールでは、ブラウザごとに最後のログインの線だけを残します。">The tablet shows that the accounts used one browser. That observation alone cannot establish that Aki and Ren are the same person. The demo’s alternative rule keeps just the most recent login link for each browser.</p>
+            <p data-ja="ルールを切り替え、タブレットでAkiが再びログインしたときに動く線を追います。ここでの簡略ルールと、利用環境のID連携ルールを比較してください。">Change the rule and sign in again as Aki on the tablet. Follow the edge that changes. Compare this simplified policy with the identity rules configured in your own environment.</p>
+            <a class="note-try" href="/lab/identity.html">Identity Playground →</a>
+            <a class="note-source" href="https://experienceleague.adobe.com/en/docs/experience-platform/identity/features/identity-graph-linking-rules/overview" rel="noreferrer">Adobe · AEP · Identity graph linking rules ↗</a>
+          </div>
+        </details>
+        <details class="note" data-section="implementation" id="xdm-events">
+          <summary><span class="note-no">07</span><span data-ja="Web SDKへの移行で購入イベントが消えたら">Where did the purchase event go during migration?</span><span class="fold" aria-hidden="true"></span></summary>
+          <div class="note-body">
+            <p data-ja="購入サンプルにはpurchaseとevent101があります。XDMモードではcommerce配下の購入を、Analyticsのdataモードではdata.__adobe.analytics.eventsに並ぶ2つのイベントを探します。">Start with the purchase sample, which includes purchase and event101. In XDM mode, look for the purchase under commerce. In Analytics data mode, look for the two events together in data.__adobe.analytics.events.</p>
+            <p data-ja="Adobe Analyticsでは、XDMから導かれるイベント群より、同時に渡したdata.__adobe.analytics.eventsの指定が優先されます。ここにevent101しか入っていないと、XDM側に購入があってもAnalyticsでは購入が欠ける可能性があります。">When Adobe Analytics processes a payload containing both, its recognized events string takes precedence over the set derived from XDM. Supplying just event101 in that string can therefore leave purchase out of Analytics even when XDM contains it.</p>
+            <p data-ja="両方の出力を見比べます。送信するイベント一式をどちらで定義するか決め、検証用の注文で最終的な集計を確認します。">Compare the two outputs side by side. Choose one source for the complete event list and verify the final Analytics result using a test order.</p>
+            <a class="note-try" href="/lab/xdm.html">XDM Mapper →</a>
+            <a class="note-source" href="https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping" rel="noreferrer">Adobe · Analytics · Data object variable mapping ↗</a>
+          </div>
+        </details>
+        <details class="note" data-section="implementation" id="page-id">
+          <summary><span class="note-no">08</span><span data-ja="ページは開くのに、なぜ計測上は「見つかりません」になる？">Why did a working page look like a 404?</span><span class="fold" aria-hidden="true"></span></summary>
+          <div class="note-body">
+            <p data-ja="2026年9月の検証では、/Cookie/ を開くとサーバーは HTTP 200 を返しました。一方、当時の計測コードをモックで実行すると、ページ名は not-found になりました。">In September 2026, a request for /Cookie/ returned HTTP 200. When I ran the measurement code with a mock tracker, it assigned the page name not-found.</p>
+            <p data-ja="サーバーは /Cookie/ と /Cookie/index.html で同じページを表示します。計測側の許可リストには、ファイル名まで含む後者だけが登録されていました。">The server served the same document at /Cookie/ and /Cookie/index.html. The tracking code recognized only the second path.</p>
+            <p data-ja="修正するなら、既知のディレクトリだけを対応するファイル名に変換します。未知のパスは個人情報を含む可能性があるため、固定値のままにします。この検証だけでは、本番レポートへの影響件数は分かりません。">I would map known directory aliases to their file names and keep unknown paths anonymous. A raw path might contain personal data. The test did not establish how many visits were affected in reporting.</p>
+            <a class="note-try" href="/Cookie/index.html">Cookie &amp; Consent →</a>
+          </div>
+        </details>
+        <details class="note" data-section="implementation" id="placement">
+          <summary><span class="note-no">09</span><span data-ja="3つのボタンが、なぜ同じクリックに見えたのか">Three buttons, one indistinguishable click</span><span class="fold" aria-hidden="true"></span></summary>
+          <div class="note-body">
+            <p data-ja="計測ラボのボタンを上部、商品欄、下部の順に押してみました。2026年9月に記録したSDK入力を比較すると、3か所とも同じイベント名で、位置を表す値がありませんでした。">I tried the buttons at the top, in the product section and in the footer of a lab page. In the September 2026 test, all three produced the same event name and no placement field at the SDK boundary.</p>
+            <p data-ja="まず、レポートよりも手前で値を比べます。ボタン自体に位置の情報があっても、SDKへの変換処理でその値を渡していませんでした。">I compared the values before opening a report. The page knew the placement, but the adapter passed only the scenario to the SDK for these clicks.</p>
+            <p data-ja="位置を分析したい場合は、hero、product、footer の3つに値を限定します。ボタンの表示文言を変えても比較でき、自由入力の文字列も送りません。">For placement analysis, I would pass one of three fixed values — hero, product or footer. The comparison survives copy changes, and no free text has to leave the page.</p>
+            <a class="note-try" href="/5.html#catalog">Adobe Analytics →</a>
+          </div>
+        </details>
+        <details class="note" data-section="implementation" id="edge">
+          <summary><span class="note-no">10</span><span data-ja="送信成功で、どこまで確認できたと言えるのか">What does a successful response prove?</span><span class="fold" aria-hidden="true"></span></summary>
+          <div class="note-body">
+            <p data-ja="Web SDKラボでは、SDKが成功を返した時点をEdgeの応答として表示します。ここで確認できるのは送信先との通信までです。">The Web SDK lab records a successful Edge response when the SDK call resolves. That confirms one step in a longer chain.</p>
+            <p data-ja="集計の確認には、イベント名、テスト時刻、送信先を控え、対象のレポートスイートで同じ時間帯の値を確認します。再送する前に、表示期間やフィルターもそろえます。">To check reporting, I record the event name, test time and destination, then compare them with the matching report suite. Before sending again, I check the date range and filters.</p>
+            <p data-ja="お客様への第一報は「送信先からの正常応答を確認しました。続いて、対象レポートにテスト操作が1件反映されたかを照合します」と伝えます。">My first update to a customer would be “The endpoint responded successfully. I’m now checking whether the test produced one event in the intended report.”</p>
+            <a class="note-try" href="/lab/web-sdk.html">Web SDK →</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

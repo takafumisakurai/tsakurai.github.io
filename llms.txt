@@ -1,8 +1,10 @@
 # Takafumi Sakurai
 
-Personal portfolio and technology lab in Tokyo, Japan. The site explores web analytics, machine learning and generative design through four interactive projects, eight labs and notes from first-hand tests.
+Personal portfolio and technology lab in Tokyo, Japan. Six projects and twelve labs explore analytics, support engineering, machine learning and generative design. The exercises use synthetic data.
 
-- [Projects](https://www.tsakurai.com/#projects) — Trace Classifier, Event Inspector, Signal Studio and Target Feed Validator.
-- [Analytics lab](https://www.tsakurai.com/#lab) — Web SDK, Adobe Analytics, Adobe Target, PDF Embed, scroll and link tracking, cookie consent and a simulated checkout.
-- [Insights](https://www.tsakurai.com/#insights)
+- [Projects](https://www.tsakurai.com/#projects) — Debugging Challenge, AI Log Analyzer, Trace Classifier, Event Inspector, Signal Studio and Target Feed Validator.
+- [Debugging Challenge](https://www.tsakurai.com/lab/challenges.html) — Five fictional investigations with evidence and explanations.
+- [AI Log Analyzer](https://www.tsakurai.com/lab/analyzer.html) — Local event-count classification and bilingual response drafts.
+- [Analytics lab](https://www.tsakurai.com/#lab) — Analytics vs CJA, XDM Mapper, Identity Playground, Segment Visualizer, Web SDK, Adobe Analytics, Adobe Target, PDF Embed, scroll and link tracking, cookie consent and a simulated checkout.
+- [Insights](https://www.tsakurai.com/insights.html) — Ten notes on debugging measurement and interpreting results.
 - [About and contact](https://www.tsakurai.com/#about)

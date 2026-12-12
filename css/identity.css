@@ -1,0 +1,141 @@
+.identity-layout {
+  --green:#007669;
+  --amber:#984709;
+  --warning:#fff3e3;
+  display:grid;
+  grid-template-columns:minmax(0,1.7fr) minmax(315px,1fr);
+  gap:22px;
+  align-items:start;
+}
+[data-theme="dark"] .identity-layout {--green:#65dec6;--amber:#ffc085;--warning:#382a21}
+.identity-examples,.identity-rules,.identity-key {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.identity-examples {margin-bottom:18px;font-size:15px}
+.identity-examples > span {color:var(--soft);margin-right:6px}
+.identity-examples button {
+  background:none;
+  border:1px solid var(--line);
+  border-radius:40px;
+  padding:10px 16px;
+  line-height:1.4;
+}
+.identity-examples button[aria-pressed="true"] {background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.identity-examples button:hover {box-shadow:0 0 0 2px var(--accent)}
+.identity-rules {padding:0;border:0;min-width:0;margin:0 0 20px}
+.identity-rules legend,.identity-controls label > span {
+  font-size:14px;
+  color:var(--soft);
+  padding:0;
+  display:block;
+  margin-bottom:6px;
+}
+.identity-rules label {display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;min-height:36px;padding-right:10px}
+.identity-rules input {width:18px;height:18px;accent-color:var(--accent);margin:0}
+.identity-rules input:checked + span {color:var(--accent);font-weight:600}
+.identity-graph {
+  background:radial-gradient(circle,var(--line) .85px,transparent 1px) center/15px 15px,var(--bg);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:26px 8px;
+}
+.member-row,.browser-row {display:grid;justify-items:center;grid-template-columns:repeat(2,minmax(0,1fr))}
+.browser-row {grid-template-columns:repeat(3,minmax(0,1fr))}
+.identity-graph .aki {color:var(--accent)}
+.identity-graph .ren {color:var(--green)}
+.member,.browser {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--paper);
+  border:1px solid;
+  padding:10px;
+  font-weight:600;
+  border-radius:14px;
+  width:min(100% - 8px,164px);
+  box-shadow:0 3px 10px #12112308;
+  line-height:1.4;
+}
+.member {gap:9px}
+.member > span {
+  flex:none;
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  background:var(--accent);
+  color:var(--paper);
+  border-radius:50%;
+}
+.member.ren > span {background:var(--green)}
+.identity-graph code {display:block;font:12px/1.5 var(--mono);color:var(--soft);font-weight:400;white-space:nowrap}
+.identity-wires {display:block;width:100%;height:clamp(100px,10vw,146px);overflow:visible}
+.identity-wires path {fill:none;stroke:currentColor;stroke-width:3;vector-effect:non-scaling-stroke;transition:opacity .2s}
+.identity-wires [data-state="absent"],.identity-wires path:not([data-state]) {opacity:0}
+.identity-wires [data-state="excluded"] {stroke-dasharray:5 5;opacity:.55;stroke-width:2}
+.browser {flex-direction:column;border-color:var(--line);text-align:center;font-size:15px}
+.browser svg {margin:3px 0 5px;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.browser strong {font-size:13px;font-weight:500;margin-top:6px;min-height:1.45em}
+.browser strong[data-shared="true"] {color:var(--amber);font-weight:600}
+.browser:has([data-shared="true"]) {border-color:var(--amber)}
+.identity-key {gap:4px 18px;margin-top:12px}
+.identity-key span {display:inline-flex;gap:8px;align-items:center;font-size:13px}
+.identity-key span::before {content:"";width:20px;border-top:2px solid}
+.identity-key span+span::before {border-top-style:dashed}
+.identity-controls {display:grid;grid-template-columns:1fr 1.25fr auto;align-items:end;gap:10px;margin-top:20px}
+.identity-controls label {min-width:0}
+.identity-controls select {
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:6px 10px;
+  background:var(--bg);
+  min-height:44px;
+  cursor:pointer;
+}
+.identity-counts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0}
+.identity-counts div+div {border-left:1px solid var(--line);padding-left:18px}
+.identity-counts dt {font-size:14px;color:var(--soft)}
+.identity-counts dd {font:500 35px/1.15 var(--mono);letter-spacing:-.06em;margin:4px 0 0}
+.identity-finding {border-radius:14px;background:var(--tint);padding:18px}
+.identity-finding strong {color:var(--accent)}
+.identity-finding p {font-size:15px;margin-top:5px}
+.identity-finding[data-conflict="true"] {background:var(--warning)}
+.identity-finding[data-conflict="true"] strong {color:var(--amber)}
+.identity-results h3 {font-size:18px;margin:26px 0 6px}
+.identity-results ol {list-style:none;padding:0;margin:10px 0 0}
+.identity-results li {display:flex;gap:12px;align-items:center;font-size:15px;padding:8px 0}
+.identity-results li+li {border-top:1px solid var(--line)}
+.identity-results code {color:var(--muted);font-size:13px}
+.identity-results code:last-child {margin-left:auto}
+.identity-notes {border-top:1px solid var(--line);margin-top:44px;padding-top:32px}
+.identity-notes p {max-width:86ch;color:var(--soft)}
+.identity-notes .lab-actions {gap:12px 24px;font-size:15px}
+.identity-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1030px) {
+  .identity-layout {grid-template-columns:minmax(0,1fr)}
+  .identity-results {width:100%}
+  .identity-results li {max-width:460px}
+  .identity-finding p {max-width:68ch}
+}
+@media(max-width:620px) {
+  .identity-layout .lab-panel {padding:18px 14px}
+  .identity-examples > span {flex-basis:100%}
+  .identity-examples button {font-size:14px;padding:9px 12px}
+  .identity-graph {padding:20px 2px}
+  .identity-graph code {font-size:11px}
+  .member,.browser {width:min(100% - 6px,150px);padding:9px 2px;font-size:14px}
+  .member {gap:6px}
+  .member > span {width:24px;height:24px}
+  .browser strong {font-size:12px}
+  .identity-controls {grid-template-columns:1fr 1.15fr}
+  .identity-controls button {grid-column:1/-1}
+  .identity-rules {gap:3px 12px}
+  .identity-rules label {padding:0;font-size:14px}
+  .identity-counts div+div {padding-left:10px}
+  .identity-finding {padding:14px}
+}
+@media(max-width:380px) {
+  .member > span {display:none}
+  .browser span {font-size:12px}
+  .identity-graph code {font-size:10px}
+}
+@media(prefers-reduced-motion:reduce) {.identity-wires path {transition:none}}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Identity Playground | Takafumi Sakurai</title>
+  <meta name="description" content="Explore how two members sharing a browser can become linked through a single ECID. Compare two rules on the same sample sign-ins.">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/identity.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/identity.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker">Adobe Experience Platform · Identity Service</p>
+      <h1>Identity Playground</h1>
+      <p data-ja="2人が同じタブレットでログインすると、IDはどうつながるでしょうか。ログイン履歴を変えずに、2種類のルールを切り替えてみましょう。">Two members sign in on the same tablet. What connects their accounts? Switch the linking rule and watch the same sign-ins produce a different graph.</p>
+      <p class="lab-note" data-ja="架空の会員とブラウザーを使ったシミュレーションです。実際のIDは取得せず、ログイン履歴を保存・送信しません。">This simulation uses fictional accounts and browsers. It reads no real IDs and never saves or sends the sign-ins.</p>
+    </section>
+    <div class="identity-examples" role="group" aria-labelledby="examples-heading">
+      <span id="examples-heading" data-ja="シナリオ">Scenarios</span>
+      <button type="button" data-example="separate" aria-pressed="false" data-ja="端末を使い分ける">Separate devices</button>
+      <button type="button" data-example="shared" aria-pressed="true" data-ja="タブレットを共有">Shared tablet</button>
+      <button type="button" data-example="return" aria-pressed="false" data-ja="最初の会員が再ログイン">Aki returns</button>
+    </div>
+    <noscript>Enable JavaScript to explore this graph. グラフの操作には JavaScript が必要です。</noscript>
+    <div class="identity-layout">
+      <section class="lab-panel identity-board" aria-labelledby="graph-title">
+        <h2 id="graph-title" data-ja="IDのつながり">Identity graph</h2>
+        <fieldset class="identity-rules">
+          <legend data-ja="リンクのルール">Linking rule</legend>
+          <label><input type="radio" name="rule" value="all" checked><span data-ja="すべてのリンク">All links</span></label>
+          <label><input type="radio" name="rule" value="latest"><span data-ja="ECIDごとに直近のみ">Latest per ECID</span></label>
+        </fieldset>
+        <div class="identity-graph">
+          <div class="member-row">
+            <div class="member aki"><span aria-hidden="true">A</span><div>Aki<code>CRMID M01</code></div></div>
+            <div class="member ren"><span aria-hidden="true">R</span><div>Ren<code>CRMID M02</code></div></div>
+          </div>
+          <svg class="identity-wires" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-labelledby="graph-title" aria-describedby="graph-description">
+            <path class="aki" id="edge-0-0" d="M150 0 C150 90 100 60 100 150"/>
+            <path class="aki" id="edge-0-1" d="M150 0 C150 88 285 62 285 150"/>
+            <path class="aki" id="edge-0-2" d="M150 0 C150 105 485 45 485 150"/>
+            <path class="ren" id="edge-1-0" d="M450 0 C450 105 115 45 115 150"/>
+            <path class="ren" id="edge-1-1" d="M450 0 C450 88 315 62 315 150"/>
+            <path class="ren" id="edge-1-2" d="M450 0 C450 90 500 60 500 150"/>
+          </svg>
+          <div class="browser-row">
+            <div class="browser">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg>
+              <span data-ja="スマホ">Phone</span><code>ECID E01</code><strong id="owners-0"></strong>
+            </div>
+            <div class="browser">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="2" width="17" height="20" rx="2"/><path d="M11 19h2"/></svg>
+              <span data-ja="タブレット">Tablet</span><code>ECID E02</code><strong id="owners-1"></strong>
+            </div>
+            <div class="browser">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="1.5"/><path d="M2 20h20"/></svg>
+              <span data-ja="ノートPC">Laptop</span><code>ECID E03</code><strong id="owners-2"></strong>
+            </div>
+          </div>
+        </div>
+        <p id="graph-description" class="identity-sr"></p>
+        <p class="lab-note identity-key"><span data-ja="実線は有効なリンク">Solid lines are active</span><span data-ja="破線は除外したリンク">Dashed lines are excluded</span></p>
+        <div class="identity-controls">
+          <label><span data-ja="会員">Member</span><select id="member"><option value="0">Aki</option><option value="1">Ren</option></select></label>
+          <label><span data-ja="ブラウザー">Browser</span><select id="browser">
+            <option value="0" data-ja="スマホ">Phone</option>
+            <option value="1" selected data-ja="タブレット">Tablet</option>
+            <option value="2" data-ja="ノートPC">Laptop</option>
+          </select></label>
+          <button type="button" id="add-login" class="lab-button" data-ja="ログインを追加">Add sign-in</button>
+        </div>
+      </section>
+      <aside class="lab-panel identity-results" aria-labelledby="results-title">
+        <h2 id="results-title" data-ja="ルールの適用結果">What changed?</h2>
+        <dl class="identity-counts">
+          <div><dt data-ja="有効なリンク">Active links</dt><dd id="links"></dd></div>
+          <div><dt data-ja="会員グループ">Member groups</dt><dd id="groups"></dd></div>
+        </dl>
+        <div class="identity-finding" id="finding" role="status" aria-atomic="true">
+          <strong id="result"></strong>
+          <p id="explanation"></p>
+          <span class="identity-sr" id="announcement"></span>
+        </div>
+        <h3 id="history-title" data-ja="ログイン履歴">Sign-in history</h3>
+        <p class="lab-note" data-ja="新しい順です。同じ組み合わせで再ログインしても、リンクは増えません。">Newest first. Signing in again with the same pair refreshes the link.</p>
+        <ol id="history" aria-labelledby="history-title"></ol>
+        <div class="lab-actions">
+          <button type="button" id="undo" class="lab-button secondary" data-ja="1つ戻す">Undo last</button>
+          <button type="button" id="reset" class="lab-button secondary" data-ja="リセット">Reset</button>
+        </div>
+      </aside>
+    </div>
+    <section class="identity-notes" aria-labelledby="model-title">
+      <h2 id="model-title" data-ja="このモデルの読み方">How to read the model</h2>
+      <p data-ja="ここでは、端末ごとにブラウザーを1つだけ使います。ECIDはブラウザー、CRMIDは会員アカウントを表します。ログイン時に観測したIDの組を履歴に残し、選択したルールで有効な組だけを実線で結びます。">Each sample device has one browser. The ECID represents that browser and the CRMID represents a member account. Sign-ins record observed pairs. The selected rule determines which pairs stay connected.</p>
+      <p data-ja="有効なリンクでつながった会員IDを1グループと数えます。ログインのない端末は集計に含みません。グループ数から実人数やレポートの訪問者数は確定できません。">A member group contains all accounts connected by active links. Unused browsers are excluded. Group counts alone cannot tell us how many people visited or how many visitors a report will show.</p>
+      <p data-ja="「直近のみ」は、CRMIDを一意に設定した場合の共有端末の例を簡略化したルールです。Adobe Experience Platformでは名前空間の一意性、優先度、時刻などの条件が適用されます。">“Latest per ECID” models a simple shared-device example with a unique CRMID namespace. Adobe Experience Platform also considers namespace priorities, event timestamps and other configuration details.</p>
+      <div class="lab-actions">
+        <a href="/lab/compare.html" data-ja="Analytics と CJA の集計を比較 →">Compare Analytics and CJA →</a>
+        <a href="https://experienceleague.adobe.com/en/docs/experience-platform/identity/features/identity-graph-linking-rules/overview" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · グラフのリンクルール ↗">Adobe · Graph linking rules ↗</a>
+        <a href="https://experienceleague.adobe.com/en/docs/experience-platform/identity/features/identity-graph-linking-rules/identity-optimization-algorithm" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · 共有端末の例 ↗">Adobe · Shared-device examples ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="lab-footer">
+    <a href="/insights.html#tablet" data-ja="関連する検証ノート →">Read the field note →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>
