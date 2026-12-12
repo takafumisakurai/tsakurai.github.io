@@ -42,7 +42,7 @@ for (const A of rules) for (const B of rules) for (const order of ['AB','BA']) {
 const html = fs.readFileSync('lab/tags.html', 'utf8');
 const js = fs.readFileSync('js/tags.js','utf8');
 assert.match(html,/connect-src 'none'/);
-assert.deepEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]), ['/js/lab-shell.js','/js/order-sample.js','/js/tags.js','/js/resource-links.js', '/js/discovery.js']);
+assert.deepEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]), ['/js/lab-shell.js','/js/order-sample.js','/js/tags.js','/js/resource-links.js', '/js/discovery.js','/js/lab-export.js']);
 assert.doesNotMatch(js, /\b(fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|innerHTML|eval|tsMeasurement)\b|document\.cookie/);
 
 class Element {

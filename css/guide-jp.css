@@ -1,0 +1,16 @@
+.hero,.jp-row {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:clamp(44px,6vw,86px) 0}
+.hero h1 {font-size:clamp(38px,5.3vw,76px);font-weight:650;line-height:1.22;letter-spacing:-.05em}
+.hero em {color:var(--accent);font-style:normal}
+.hero canvas {width:100%;height:auto}
+.hero p:not(.lab-kicker),.jp-row p:not(.lab-kicker) {color:var(--soft);line-height:1.9;max-width:34em;line-break:strict}
+.hero h1+p {margin:22px 0 26px}
+.hero .primary {border-radius:100px;padding:.85em 1.45em;background:var(--ink);color:var(--bg);text-decoration:none}
+.hero .primary:hover {background:var(--accent)}
+.jp-row {align-items:start;border-top:1px solid var(--line);grid-template-columns:36% 1fr}
+.jp-row h2 {line-height:1.45}
+.jp-row a {display:flex;gap:16px;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:520}
+.jp-row a::after {content:'→';color:var(--accent)}
+.jp-row a:hover {color:var(--accent)}
+.jp-row a:first-child{padding-top:3px}
+.jp-row a:last-child{border-bottom:none}
+@media(max-width:760px){.hero,.jp-row {grid-template-columns:1fr;gap:20px}.hero h1{font-size:clamp(38px,9.8vw,56px)}.hero canvas{max-width:335px;justify-self:center}.hero p:not(.lab-kicker),.jp-row a{font-size:15px}.jp-row h2{margin:0}}

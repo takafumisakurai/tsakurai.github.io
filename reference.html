@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Solution Design Reference | Takafumi Sakurai</title>
+  <meta name="description" content="Look up the Adobe Analytics events and eVars used by this portfolio. Compare the Web SDK data object with local prop and XDM examples.">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/reference.css">
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/reference.js"></script>
+  <script defer src="/js/discovery.js"></script>
+  <!-- public catalog -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.tsakurai.com/reference.html">
+  <meta property="og:title" content="Solution Design Reference | Takafumi Sakurai">
+  <meta property="og:description" content="Look up the Adobe Analytics events and eVars used by this portfolio. Compare the Web SDK data object with local prop and XDM examples.">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/reference.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Solution Design Reference | Takafumi Sakurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.tsakurai.com/reference.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Solution Design Reference | Takafumi Sakurai","url":"https://www.tsakurai.com/reference.html","inLanguage":"en","description":"Look up the Adobe Analytics events and eVars used by this portfolio. Compare the Web SDK data object with local prop and XDM examples.","image":"https://www.tsakurai.com/image/share/reference.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <!-- end catalog -->
+</head>
+<body class="lab-page">
+  <header data-lab-header="home"></header>
+  <main class="lab-main" id="sdr">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="このサイトの計測仕様">Measurement on this site</p>
+      <h1 data-ja="計測設計リファレンス">Solution Design Reference</h1>
+      <p data-ja="クリックした場所はどの変数に入る？ eVar154 から計測条件と値の例を確認できます。各行を開くと、実装とレポートで確認すべき点がわかります。">Which variable tells you where a visitor clicked? Try eVar154. Open any row to see the mapping, a sample value and what to verify in reporting.</p>
+    </section>
+    <noscript>Enable JavaScript to filter the fields. 検索には JavaScript が必要です。</noscript>
+    <div class="ref-tools">
+      <div class="ref-filter" role="group" aria-label="Fields">
+        <button data-type="all" aria-pressed="true" data-ja="すべて">All</button>
+        <button data-type="eVar" aria-pressed="false">eVar</button>
+        <button data-type="event" aria-pressed="false">event</button>
+        <button data-type="prop" aria-pressed="false">prop</button>
+        <button data-type="XDM" aria-pressed="false">XDM</button>
+      </div>
+      <label class="ref-search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="ref-query" maxlength="80" autocomplete="off" spellcheck="false" aria-label="Find a field">
+      </label>
+    </div>
+    <div class="ref-line">
+      <span id="ref-count" role="status"></span>
+      <button id="ref-reset" data-ja="絞り込みを解除">Clear filters</button>
+    </div>
+    <div id="ref-list"></div>
+    <div class="ref-notes">
+      <section>
+        <h2 data-ja="実装と集計を分けて確認">Checking the implementation</h2>
+        <p class="lab-note" data-ja="設計書での eVar151〜162 はテキスト型、配分は最新、有効期限はヒットです。event151〜162 はカウンターです。実際の設定と集計結果は、対象スイートの管理画面と Workspace で照合してください。">The design specifies text eVars 151–162 with last allocation and hit expiration, and counters for events 151–162. Confirm current settings in the destination suite and processed counts in Workspace.</p>
+        <a href="/lab/qa.html" data-ja="実装チェックリストを開く →">Run the QA checklist →</a>
+      </section>
+      <section>
+        <h2 data-ja="Web SDK の送信内容">What Web SDK sends</h2>
+        <p class="lab-note" data-ja="Web SDK ラボで実際に送るのは、同意後の固定データ（data.__adobe.analytics）です。ここで示す XDM と prop はブラウザ内で試す変換例です。">With consent, the Web SDK lab sends fixed fields in data.__adobe.analytics. The XDM and prop examples here come from local previews and stay in the browser.</p>
+        <a href="/lab/xdm.html" data-ja="XDM の変換例を見る →">Try the XDM mapper →</a>
+      </section>
+    </div>
+  </main>
+  <footer class="lab-footer">
+    <a href="/health.html" data-ja="計測の検証状況">Measurement health</a>
+    <a href="/lab/troubleshoot.html" data-ja="トラブルシューティング">Troubleshooting</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

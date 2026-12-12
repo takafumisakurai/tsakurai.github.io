@@ -6,7 +6,8 @@ const {replay} = require('../js/case-study.js');
 const html = fs.readFileSync('lab/case-study.html','utf8');
 const source = fs.readFileSync('js/case-study.js','utf8');
 assert.doesNotMatch(source, /\b(?:fetch|sendBeacon|XMLHttpRequest|WebSocket|innerHTML|tsMeasurement|localStorage|sessionStorage|cookie)\b/);
-assert.doesNotMatch(html, /measurement\.js|https?:|github\.com/);
+// Local-only interaction. Canonical/social links and schema identifiers are inert metadata.
+assert.doesNotMatch(html.replace(/<!-- public catalog -->[\s\S]*?<!-- end catalog -->/,' '), /measurement\.js|https?:|github\.com/);
 assert.match(html, /data-lab-header="projects"/);
 assert.match(html, /href="\/lab\/assistant.html#purchase"/);
 

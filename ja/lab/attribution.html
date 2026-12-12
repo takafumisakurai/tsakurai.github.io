@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja" data-locale="ja">
+<head>
+  <!-- Generated from /lab/attribution.html by scripts/catalog.py -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>アトリビューションの比較 | Takafumi Sakurai</title>
+  <meta name="description" content="購入前の接点と集計対象期間を変え、初回接触や最終接触など5種類のモデルで売上の配分を比較します。">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/attribution.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/attribution.js"></script>
+  <script defer src="/js/resource-links.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+  <link rel="stylesheet" href="/css/lab-export.css">
+  <script defer src="/js/lab-export.js"></script>
+  <!-- public catalog -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://www.tsakurai.com/ja/lab/attribution.html">
+  <meta property="og:title" content="アトリビューションの比較 | Takafumi Sakurai">
+  <meta property="og:description" content="購入前の接点と集計対象期間を変え、初回接触や最終接触など5種類のモデルで売上の配分を比較します。">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/attribution.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="アトリビューションの比較 | Takafumi Sakurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/lab/attribution.html">
+  <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/attribution.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/attribution.html">
+  <link rel="canonical" href="https://www.tsakurai.com/ja/lab/attribution.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"アトリビューションの比較 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/attribution.html","inLanguage":"ja","description":"購入前の接点と集計対象期間を変え、初回接触や最終接触など5種類のモデルで売上の配分を比較します。","image":"https://www.tsakurai.com/image/share/attribution.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <!-- end catalog -->
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="Adobe Analytics · 貢献度の比較" data-en="Adobe Analytics · Channel credit">Adobe Analytics · 貢献度の比較</p>
+      <h1 data-ja="アトリビューションの比較" data-en="Attribution Playground">アトリビューションの比較</h1>
+      <p data-ja="1人の顧客が複数のチャネルを経由して購入しました。注文金額をどのチャネルに割り当てるか、5つのモデルで比べてみましょう。" data-en="One shopper places one order after five interactions. Change their path and see how five models split the revenue.">1人の顧客が複数のチャネルを経由して購入しました。注文金額をどのチャネルに割り当てるか、5つのモデルで比べてみましょう。</p>
+    </section>
+    <section class="lab-panel" id="path-editor" aria-labelledby="path-label">
+      <div class="at-row">
+        <h2 id="path-label" data-ja="購入までの経路" data-en="Path to purchase">購入までの経路</h2>
+        <div class="at-presets">
+          <button type="button" class="lab-button secondary" id="at-return" data-ja="メールから再訪する例" data-en="Repeat email visits">メールから再訪する例</button>
+          <button type="button" class="lab-button secondary" id="at-reset" data-ja="リセット" data-en="Reset">リセット</button>
+        </div>
+      </div>
+      <div class="at-line" id="at-path"></div>
+      <div class="at-controls">
+        <label><span data-ja="注文金額（円）" data-en="Order value (JPY)">注文金額（円）</span><input id="at-revenue" type="number" min="1" max="1000000" step="1" inputmode="numeric" value="12000" aria-describedby="at-error"></label>
+        <label><span data-ja="ルックバック期間" data-en="Lookback window">ルックバック期間</span>
+          <select id="at-window">
+            <option value="720" data-ja="30日間" data-en="30 days">30日間</option>
+            <option value="168" data-ja="7日間" data-en="7 days">7日間</option>
+            <option value="24" data-ja="24時間" data-en="24 hours">24時間</option>
+            <option value="1" data-ja="1時間" data-en="1 hour">1時間</option>
+          </select>
+        </label>
+        <label><span data-ja="時間減衰の半減期" data-en="Time decay half-life">時間減衰の半減期</span>
+          <select id="at-half">
+            <option value="1" data-ja="1日" data-en="1 day">1日</option>
+            <option value="3" data-ja="3日" data-en="3 days">3日</option>
+            <option value="7" selected data-ja="7日" data-en="7 days">7日</option>
+            <option value="14" data-ja="14日" data-en="14 days">14日</option>
+          </select>
+        </label>
+      </div>
+      <p id="at-error" role="alert" hidden data-ja="注文金額は1〜1,000,000円の整数で入力してください。" data-en="Enter a whole number between 1 and 1,000,000 yen.">注文金額は1〜1,000,000円の整数で入力してください。</p>
+      <noscript>This simulator requires JavaScript. このシミュレーターにはJavaScriptが必要です。</noscript>
+    </section>
+    <section class="lab-panel" id="at-results" aria-labelledby="chart-label">
+      <div class="at-row">
+        <h2 id="chart-label" data-ja="チャネル別の配分" data-en="Revenue by channel">チャネル別の配分</h2>
+        <p id="at-meta" class="lab-note" role="status"></p>
+      </div>
+      <div class="at-legend" id="at-legend"></div>
+      <div id="at-bars"></div>
+      <div id="at-focus">
+        <h3 id="at-active"></h3>
+        <p id="at-description" aria-live="polite"></p>
+        <dl id="at-credit"></dl>
+      </div>
+      <details>
+        <summary data-ja="5モデルの配分額を一覧で見る" data-en="Compare exact amounts across models">5モデルの配分額を一覧で見る</summary>
+        <div class="at-table" tabindex="0" role="region" aria-labelledby="chart-label">
+          <table id="at-table"></table>
+        </div>
+      </details>
+    </section>
+    <section id="lab-report" data-report="attribution" aria-labelledby="lab-report-title" hidden>
+      <div class="lr-bar">
+        <div>
+          <h2 id="lab-report-title" data-ja="検証レポート" data-en="Lab report">検証レポート</h2>
+          <p class="lab-note" data-ja="現在の設定とシミュレーション結果を、端末内で出力します。" data-en="Save the current settings and simulated results on this device.">現在の設定とシミュレーション結果を、端末内で出力します。</p>
+        </div>
+        <div class="lr-actions">
+          <button type="button" class="lab-button secondary" id="lab-csv" data-ja="CSVを保存" data-en="Download CSV">CSVを保存</button>
+          <button type="button" class="lab-button" id="lab-print" data-ja="印刷・PDF保存" data-en="Print / Save PDF">印刷・PDF保存</button>
+        </div>
+      </div>
+      <p id="lr-notice" role="status"></p>
+      <details>
+        <summary data-ja="出力内容を確認" data-en="Preview report">出力内容を確認</summary>
+        <div id="lr-preview"></div>
+      </details>
+    </section>
+    <section class="at-method">
+      <h2 data-ja="この例の前提" data-en="Reading the comparison">この例の前提</h2>
+      <p data-ja="架空の訪問者1人の注文を対象に、購入までの経過時間で判定します。期間の境界を含め、対象の接点に配分した後でチャネルごとに合算します。接点がなければ全額が未割り当てになります。" data-en="The example uses one fictional visitor and includes touches at the exact window boundary. Each eligible interaction gets a weight before repeated channels are combined. If nothing qualifies, the full amount is unassigned.">架空の訪問者1人の注文を対象に、購入までの経過時間で判定します。期間の境界を含め、対象の接点に配分した後でチャネルごとに合算します。接点がなければ全額が未割り当てになります。</p>
+      <p class="lab-note" data-ja="表示額は各チャネルの小数部分が大きい順に端数を配り、円単位で合計を合わせています。レポート時の配分を学ぶための簡易モデルです。" data-en="The display assigns leftover yen to the largest fractional remainders to preserve the order total. This is a simplified reporting example.">表示額は各チャネルの小数部分が大きい順に端数を配り、円単位で合計を合わせています。レポート時の配分を学ぶための簡易モデルです。</p>
+      <div class="lab-actions">
+        <a href="/lab/evar.html" data-ja="eVarの有効期限と配分も試す →" data-en="Explore eVar expiration and allocation →">eVarの有効期限と配分も試す →</a>
+        <a href="https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/models" data-ja="Adobe公式資料 · アトリビューション ↗" target="_blank" rel="noopener noreferrer" data-en="Adobe documentation on attribution ↗">Adobe公式資料 · アトリビューション ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="lab-footer">
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ" data-en="Site map">サイトマップ</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定" data-en="Privacy &amp; measurement">プライバシー・計測設定</a>
+  </footer>
+</body>
+</html>

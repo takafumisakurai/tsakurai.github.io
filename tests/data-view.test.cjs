@@ -98,7 +98,7 @@ const html = fs.readFileSync('lab/data-view.html','utf8');
 for (const name of ['compare','segments','attribution']) assert.ok(html.includes('/lab/'+name+'.html'));
 const source = fs.readFileSync('js/data-view.js','utf8');
 assert.deepEqual([...html.matchAll(/<script defer src="([^"]+)"/g)].map(m=>m[1]),
-  ['/js/lab-shell.js','/js/data-view.js','/js/resource-links.js', '/js/discovery.js']);
+  ['/js/lab-shell.js','/js/data-view.js','/js/resource-links.js', '/js/discovery.js','/js/lab-export.js']);
 assert.doesNotMatch(source,/\b(fetch|XMLHttpRequest|sendBeacon|sessionStorage|localStorage|tsMeasurement)\b/);
 class Node {
   style={};

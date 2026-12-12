@@ -1,0 +1,57 @@
+.qa-layout {display:grid;grid-template-columns:minmax(285px,31%) minmax(0,1fr);gap:clamp(18px,4vw,56px)}
+.qa-layout .lab-panel {position:sticky;top:20px;padding:clamp(18px,2vw,28px)}
+#qa-total {font-size:clamp(28px,3.6vw,42px);font-variant-numeric:tabular-nums;margin:0}
+#qa-progress {width:100%;height:9px;accent-color:var(--accent)}
+#qa-counts {margin:14px 0 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:7px 15px;font-size:14px}
+#qa-counts span {display:flex;gap:6px;align-items:center;justify-content:space-between}
+#qa [data-result] {--result:var(--muted)}
+#qa [data-result=pass] {--result:#047562}
+#qa [data-result=fail] {--result:#b1341d}
+#qa [data-result=blocked] {--result:#8a5405}
+[data-theme=dark] #qa [data-result=pass] {--result:#75e1c1}
+[data-theme=dark] #qa [data-result=fail] {--result:#ffad99}
+[data-theme=dark] #qa [data-result=blocked] {--result:#ffd091}
+#qa-counts b {color:var(--result);font:600 15px var(--mono)}
+#qa .lab-button {font-size:14px;padding:8px 13px;flex:auto}
+#qa-clear,#qa-ask button {border:none;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--soft);font-size:14px;padding:10px 0;margin:8px 12px 0 0}
+#qa-ask {padding:14px;background:var(--wash);border-radius:10px;margin-top:16px;font-size:14px}
+#qa-ask button {margin-top:2px;padding-bottom:0;color:var(--accent)}
+.qa-options,.qa-scopes {display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.qa-options {justify-content:space-between}
+.qa-options button {border:0;border-radius:30px;padding:10px 15px;background:transparent;font-size:14px;color:var(--soft)}
+.qa-options button:hover {background:var(--wash)}
+.qa-options button[aria-pressed=true] {color:var(--bg);background:var(--ink)}
+#qa-open {border:1px solid var(--line)}
+#qa-scope {margin:14px 0 16px}
+#qa-list {border-top:1px solid var(--line)}
+#qa-list article {display:grid;align-items:start;grid-template-columns:1fr auto;gap:10px 22px;border-bottom:1px solid var(--line);padding:24px 0}
+#qa-list h2 {font-size:21px;margin:0}
+#qa-list .lab-kicker {margin-bottom:8px}
+#qa-list p:not(.lab-kicker),#qa-list details {font-size:15px;color:var(--soft);grid-column:1/-1}
+#qa-list select {min-height:44px;background:var(--paper);color:var(--result);border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-size:15px}
+#qa-list summary {font-size:14px;color:var(--accent);width:fit-content;padding:4px 0}
+#qa-list textarea {width:100%;display:block;resize:vertical;font-size:16px;color:var(--ink);border:1px solid var(--line);padding:10px 13px;background:var(--paper);border-radius:12px;margin:6px 0 0}
+#qa-empty {padding:28px 0}
+#qa-report {display:none}
+@media(max-width:850px) {
+  .qa-layout {grid-template-columns:1fr}
+  #qa-counts {grid-template-columns:repeat(4,1fr)}
+  .qa-layout .lab-panel {position:static}
+}
+@media(max-width:520px) {
+  #qa-counts {grid-template-columns:repeat(2,1fr)}
+  #qa-list article {grid-template-columns:1fr}
+  .qa-options button {padding:9px 11px;font-size:14px}
+  #qa-list select {max-width:100%;width:100%;font-size:16px}
+}
+@media print {
+  :root {color-scheme:light}
+  body.lab-page,body.lab-page .lab-main {background:white;color:black;width:100%;padding:0}
+  #qa .qa-layout,#qa #lab-monitor,.lab-page [data-lab-header],.lab-footer,.lab-intro>p,.tour-bar {display:none!important}
+  #qa-report {display:block}
+  #qa .lab-intro {padding:0}
+  #qa h1 {font-size:20pt}
+  #qa-report article {break-inside:avoid;border-top:1px solid #bbb;padding:10pt 0}
+  #qa-report h2 {font-size:12pt;margin:0}
+  #qa-report p {font-size:10pt;margin:4pt 0;white-space:pre-wrap}
+}

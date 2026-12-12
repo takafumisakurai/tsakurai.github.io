@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja" data-locale="ja">
+<head>
+  <!-- Generated from /lab/segments.html by scripts/catalog.py -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>セグメントの範囲を比較 | Takafumi Sakurai</title>
+  <meta name="description" content="ヒット、訪問、訪問者ごとに抽出されるデータを比較し、セグメントの範囲が集計に与える影響を確認します。">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/segments.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/segments.js"></script>
+  <script defer src="/js/resource-links.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+  <link rel="stylesheet" href="/css/lab-export.css">
+  <script defer src="/js/lab-export.js"></script>
+  <!-- public catalog -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://www.tsakurai.com/ja/lab/segments.html">
+  <meta property="og:title" content="セグメントの範囲を比較 | Takafumi Sakurai">
+  <meta property="og:description" content="ヒット、訪問、訪問者ごとに抽出されるデータを比較し、セグメントの範囲が集計に与える影響を確認します。">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/segments.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="セグメントの範囲を比較 | Takafumi Sakurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/lab/segments.html">
+  <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/segments.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/segments.html">
+  <link rel="canonical" href="https://www.tsakurai.com/ja/lab/segments.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"セグメントの範囲を比較 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/segments.html","inLanguage":"ja","description":"ヒット、訪問、訪問者ごとに抽出されるデータを比較し、セグメントの範囲が集計に与える影響を確認します。","image":"https://www.tsakurai.com/image/share/segments.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <!-- end catalog -->
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker">Adobe Analytics · Segmentation</p>
+      <h1 data-ja="セグメントの範囲を比較" data-en="Segment Visualizer">セグメントの範囲を比較</h1>
+      <p data-ja="「購入」を条件にしたのに、なぜサポートの閲覧も集計されるのでしょうか。3人の行動履歴で、コンテナによる違いを比較できます。" data-en="Why can a purchase segment include a support page? Switch containers and follow three shoppers across two days.">「購入」を条件にしたのに、なぜサポートの閲覧も集計されるのでしょうか。3人の行動履歴で、コンテナによる違いを比較できます。</p>
+    </section>
+
+    <section class="lab-panel" aria-labelledby="seg-title">
+      <h2 id="seg-title" data-ja="抽出条件" data-en="Segment rule">抽出条件</h2>
+      <div class="seg-rule">
+        <label><span data-ja="条件にする操作" data-en="Action equals">条件にする操作</span>
+          <select id="seg-action">
+            <option value="buy" data-ja="購入" data-en="Purchase">購入</option>
+            <option value="cart" data-ja="カートに追加" data-en="Add to cart">カートに追加</option>
+            <option value="search" data-ja="検索" data-en="Search">検索</option>
+            <option value="help" data-ja="サポート閲覧" data-en="View support">サポート閲覧</option>
+            <option value="product" data-ja="商品閲覧" data-en="View product">商品閲覧</option>
+            <option value="home" data-ja="トップ閲覧" data-en="View home">トップ閲覧</option>
+          </select>
+        </label>
+        <label><span data-ja="レポート期間" data-en="Report period">レポート期間</span>
+          <select id="seg-period">
+            <option value="both" data-ja="2日間" data-en="Both days">2日間</option>
+            <option value="1" data-ja="1日目のみ" data-en="Day 1 only">1日目のみ</option>
+            <option value="2" data-ja="2日目のみ" data-en="Day 2 only">2日目のみ</option>
+          </select>
+        </label>
+        <button type="button" class="lab-button secondary" id="seg-reset" data-ja="リセット" data-en="Reset">リセット</button>
+      </div>
+      <fieldset class="seg-options">
+        <legend data-ja="コンテナごとの抽出ヒット数" data-en="Hits included by each container">コンテナごとの抽出ヒット数</legend>
+        <div>
+          <label>
+            <input type="radio" name="container" value="hit">
+            <span class="seg-card">
+              <strong>Hit</strong>
+              <span class="seg-count" id="seg-hit"></span>
+              <span class="seg-track" aria-hidden="true"><span></span></span>
+              <span data-ja="一致するヒットのみ" data-en="Matching hits">一致するヒットのみ</span>
+            </span>
+          </label>
+          <label>
+            <input type="radio" name="container" value="visit" checked>
+            <span class="seg-card">
+              <strong>Visit</strong>
+              <span class="seg-count" id="seg-visit"></span>
+              <span class="seg-track" aria-hidden="true"><span></span></span>
+              <span data-ja="一致した訪問全体" data-en="Whole matching visits">一致した訪問全体</span>
+            </span>
+          </label>
+          <label>
+            <input type="radio" name="container" value="visitor">
+            <span class="seg-card">
+              <strong>Visitor</strong>
+              <span class="seg-count" id="seg-visitor"></span>
+              <span class="seg-track" aria-hidden="true"><span></span></span>
+              <span data-ja="該当者の期間内の全訪問" data-en="All visits by matching visitors in range">該当者の期間内の全訪問</span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <section class="seg-flow" aria-labelledby="seg-trace">
+        <h3 id="seg-trace" data-ja="行動履歴" data-en="Shopping journeys">行動履歴</h3>
+        <div class="seg-key">
+          <span class="match" data-ja="条件に一致" data-en="Matched">条件に一致</span>
+          <span class="context" data-ja="範囲内の他のヒット" data-en="Also included">範囲内の他のヒット</span>
+          <span class="outside" data-ja="対象外" data-en="Excluded">対象外</span>
+        </div>
+        <div id="seg-journeys"></div>
+        <div class="seg-result" role="status" aria-atomic="true">
+          <strong id="seg-summary"></strong>
+          <p id="seg-explanation"></p>
+        </div>
+      </section>
+    </section>
+    <section id="lab-report" data-report="segments" aria-labelledby="lab-report-title" hidden>
+      <div class="lr-bar">
+        <div>
+          <h2 id="lab-report-title" data-ja="検証レポート" data-en="Lab report">検証レポート</h2>
+          <p class="lab-note" data-ja="現在の設定とシミュレーション結果を、端末内で出力します。" data-en="Save the current settings and simulated results on this device.">現在の設定とシミュレーション結果を、端末内で出力します。</p>
+        </div>
+        <div class="lr-actions">
+          <button type="button" class="lab-button secondary" id="lab-csv" data-ja="CSVを保存" data-en="Download CSV">CSVを保存</button>
+          <button type="button" class="lab-button" id="lab-print" data-ja="印刷・PDF保存" data-en="Print / Save PDF">印刷・PDF保存</button>
+        </div>
+      </div>
+      <p id="lr-notice" role="status"></p>
+      <details>
+        <summary data-ja="出力内容を確認" data-en="Preview report">出力内容を確認</summary>
+        <div id="lr-preview"></div>
+      </details>
+    </section>
+    <aside class="seg-method">
+      <p class="lab-note" data-ja="各人が1日に1回訪問する架空のデータです。各ヒットには1つの操作を記録します。期間内のヒットに単一の包含条件を適用し、変数の持続や入れ子の条件は扱いません。計算はブラウザ内で完結します。" data-en="In this fictional data, each shopper visits once a day and each hit records one action. The model applies one inclusion rule within the selected period and omits variable persistence and nested conditions. All calculations run in your browser.">各人が1日に1回訪問する架空のデータです。各ヒットには1つの操作を記録します。期間内のヒットに単一の包含条件を適用し、変数の持続や入れ子の条件は扱いません。計算はブラウザ内で完結します。</p>
+      <a href="https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/seg-containers" id="seg-docs" data-ja="Adobe公式資料 · セグメントコンテナ ↗" target="_blank" rel="noopener noreferrer" data-en="Adobe documentation · Segment containers ↗">Adobe公式資料 · セグメントコンテナ ↗</a>
+    </aside>
+  </main>
+  <footer class="lab-footer">
+    <a href="/insights.html#segments" data-ja="関連する検証ノート →" data-en="Read the field note →">関連する検証ノート →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ" data-en="Site map">サイトマップ</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定" data-en="Privacy &amp; measurement">プライバシー・計測設定</a>
+  </footer>
+</body>
+</html>

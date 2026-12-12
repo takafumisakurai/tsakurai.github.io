@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja" data-locale="ja">
+<head>
+  <!-- Generated from /lab/incident.html by scripts/catalog.py -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>消えた17件の注文 | Takafumi Sakurai</title>
+  <meta name="description" content="100件の注文のうち、レポートに載ったのは83件。Adobe Tagsの条件を調べ、注文IDと金額の再照合から顧客への回答までを体験できます。">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/incident.css">
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/order-sample.js"></script>
+  <script defer src="/js/reconcile-model.js"></script>
+  <script defer src="/js/har.js?v=integrated-1"></script>
+  <script defer src="/js/incident.js"></script>
+  <script defer src="/js/discovery.js"></script>
+  <!-- public catalog -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://www.tsakurai.com/ja/lab/incident.html">
+  <meta property="og:title" content="消えた17件の注文 | Takafumi Sakurai">
+  <meta property="og:description" content="100件の注文のうち、レポートに載ったのは83件。Adobe Tagsの条件を調べ、注文IDと金額の再照合から顧客への回答までを体験できます。">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/incident.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="消えた17件の注文 | Takafumi Sakurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/lab/incident.html">
+  <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/incident.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/incident.html">
+  <link rel="canonical" href="https://www.tsakurai.com/ja/lab/incident.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"消えた17件の注文 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/incident.html","inLanguage":"ja","description":"100件の注文のうち、レポートに載ったのは83件。Adobe Tagsの条件を調べ、注文IDと金額の再照合から顧客への回答までを体験できます。","image":"https://www.tsakurai.com/image/share/incident.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <!-- end catalog -->
+</head>
+<body class="lab-page">
+  <header data-lab-header="projects"></header>
+  <main class="lab-main incident">
+    <section class="lab-intro">
+      <p class="lab-kicker">Technical Support Lab &nbsp; / &nbsp; Case 01</p>
+      <h1 data-ja="消えた17件の注文" data-en="17 missing orders">消えた17件の注文</h1>
+      <p data-ja="「注文は100件成立したのに、レポートには83件しかありません。残りの注文はどうなりましたか？」" data-en="“We confirmed 100 orders, but only 83 appear in our report. What happened to the other 17?”">「注文は100件成立したのに、レポートには83件しかありません。残りの注文はどうなりましたか？」</p>
+    </section>
+    <noscript>Enable JavaScript to investigate. JavaScriptを有効にしてください。</noscript>
+    <div class="ic-progress">
+      <ol id="ic-steps"></ol>
+      <button id="ic-reset" data-ja="最初から" data-en="Start over">最初から</button>
+    </div>
+    <div class="ic-grid">
+      <section class="lab-panel ic-ledger" aria-labelledby="ic-heading">
+        <div class="ic-caption">
+          <h2 id="ic-heading" data-ja="注文別の集計" data-en="Orders by ID">注文別の集計</h2>
+          <span id="ic-mode"></span>
+        </div>
+        <div class="ic-count" id="ic-count"></div>
+        <div id="ic-map" aria-hidden="true"></div>
+        <div id="ic-key"></div>
+        <label for="ic-order" class="ic-caption">
+          <span data-ja="注文を調べる" data-en="Inspect order">注文を調べる</span>
+          <strong id="ic-id"></strong>
+        </label>
+        <input id="ic-order" type="range" min="1" max="100" value="84">
+        <p class="lab-note" id="ic-detail"></p>
+      </section>
+      <section class="lab-panel ic-task" aria-labelledby="ic-title">
+        <p id="ic-kicker" class="lab-kicker"></p>
+        <h2 id="ic-title" tabindex="-1"></h2>
+        <div id="ic-work"></div>
+        <p id="ic-feedback" role="status"></p>
+        <div class="lab-actions">
+          <button class="lab-button" id="ic-next"></button>
+          <button class="lab-button secondary" id="ic-back" data-ja="戻る" data-en="Back">戻る</button>
+        </div>
+      </section>
+    </div>
+    <aside class="ic-tools">
+      <div>
+        <h2 data-ja="同じ事例を別のツールで調べる" data-en="Explore the same case">同じ事例を別のツールで調べる</h2>
+        <p class="lab-note" data-ja="すべて架空のデータです。各ツールでは、この事例の修正前または修正後のサンプルを再現します。" data-en="These tools recreate the original or corrected sample. Every order is fictional.">すべて架空のデータです。各ツールでは、この事例の修正前または修正後のサンプルを再現します。</p>
+      </div>
+      <div id="ic-links"></div>
+    </aside>
+  </main>
+  <footer class="lab-footer">
+    <a href="/lab/case-study.html#duplicate" data-ja="次の事例 · カート追加の重複 →" data-en="Next case · Double cart additions →">次の事例 · カート追加の重複 →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ" data-en="Site map">サイトマップ</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定" data-en="Privacy &amp; measurement">プライバシー・計測設定</a>
+  </footer>
+</body>
+</html>

@@ -8,7 +8,8 @@ const code = readFileSync('js/challenges.js','utf8');
 assert.deepEqual(Array.from(html.matchAll(/<script defer src="([^"]+)"/g),m=>m[1]),
   ['/js/lab-shell.js','/js/challenges.js?v=2', '/js/discovery.js']);
 assert.doesNotMatch(code,/\b(?:fetch|XMLHttpRequest|sendBeacon|cookie|localStorage|sessionStorage|innerHTML|tsMeasurement)\b/);
-assert.doesNotMatch(html,/https?:|github\.com|measurement\.js/);
+// Local-only interaction. Canonical/social links and schema identifiers are inert metadata.
+assert.doesNotMatch(html.replace(/<!-- public catalog -->[\s\S]*?<!-- end catalog -->/,' '),/https?:|github\.com|measurement\.js/);
 
 class Node {
   children=[]; events={}; style={}; dataset={}; attributes={};

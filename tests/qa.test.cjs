@@ -1,0 +1,33 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {checks,blank,totals,include,csv}=require('../js/qa.js');
+const data=blank();
+assert.equal(checks.length,12);
+assert.equal(new Set(checks.map(item=>item.id)).size,12);
+assert.deepEqual(totals(data),{pending:12,pass:0,fail:0,blocked:0});
+data[0].result='pass';data[1].result='blocked';data[2].result='fail';
+assert.deepEqual(totals(data),{pending:9,pass:1,fail:1,blocked:1});
+assert.equal(totals(blank()).pending,12);
+const count=(scope,open)=>checks.filter((item,i)=>include(item,data[i],scope,open)).length;
+assert.equal(count('all',true),11);
+assert.equal(count('sdk',true),7);
+assert.equal(count('analytics',false),8);
+assert.equal(count('all',false),12);
+assert.equal(include(checks[3],data[3],'sdk',false),false);
+const stamp='2026-12-13T02:00:00Z';
+data[0].note='\t=TEST("Hello, world")';
+const en=csv(data,0,stamp);
+assert.ok(en.startsWith('\uFEFF'));
+assert.equal(en.split('\r\n').length,14);
+assert.ok(en.includes('"\'\t=TEST(""Hello, world"")"'));
+assert.ok(en.includes('"Blocked"'));
+for(const start of ['=','+','-','@','＝','＋','－','＠']){
+  data[1].note=' '+start+'123';
+  assert.ok(csv(data,1,stamp).includes('"\' '+start+'123"'));
+}
+data[2].note='要調査\n次回';
+assert.ok(csv(data,1,stamp).includes('"要調査\n次回"'));
+assert.ok(csv(data,1,stamp).includes('"不合格"'));
+for(const file of ['lab/qa.html','js/qa.js'])assert.doesNotMatch(fs.readFileSync(file,'utf8'),/tsMeasurement|\bfetch\(|XMLHttpRequest|sendBeacon|\.innerHTML|localStorage|sessionStorage|src="\/js\/measurement/);
+console.log('PASS implementation QA filtering, progress, reset and bilingual CSV safeguards');

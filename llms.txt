@@ -1,6 +1,19 @@
 # Takafumi Sakurai
 
-Personal portfolio and technology lab in Tokyo, Japan. Nine projects and twenty-three labs explore analytics, support engineering, machine learning and generative design. The exercises use synthetic data.
+Personal portfolio and technology lab in Tokyo, Japan. Nine projects and twenty-three labs explore analytics, support engineering, machine learning and generative design. The exercises use synthetic data. The QA notes distinguish simulated checks from website measurements. A click opens a tool and does not establish that the visitor finished it.
+
+## Measurement and troubleshooting
+
+- [Japanese guide](https://www.tsakurai.com/ja/) — 日本語で読む。注文の欠落、集計設定、計測設計の検証。
+- [消えた17件の注文](https://www.tsakurai.com/ja/lab/incident.html) — 模擬注文の照合から顧客への回答まで。
+- [Measurement health](https://www.tsakurai.com/health.html) — Compare automated checks with dated evidence for the site’s collection and reporting.
+- [Solution Design Reference](https://www.tsakurai.com/reference.html) — Inspect the portfolio’s implementation mappings and sample XDM fields.
+- [QA checklist](https://www.tsakurai.com/lab/qa.html) — Record test evidence locally and export the review.
+- [Troubleshooting guide](https://www.tsakurai.com/lab/troubleshoot.html) — Narrow the investigation by symptom and evidence.
+- [Portfolio clicks](https://www.tsakurai.com/traffic.html) — Compare sample navigation data or load aggregate counts locally.
+- [Changelog](https://www.tsakurai.com/changelog.html) — Review engineering changes and their verification.
+
+## Projects and labs
 
 - [Start Here](https://www.tsakurai.com/start.html) — Choose a three, five or fifteen minute tour.
 - [Technical Support Lab](https://www.tsakurai.com/lab/incident.html) — Follow the same 100 orders from a missing purchase request to a verified reply.

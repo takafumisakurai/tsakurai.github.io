@@ -14,7 +14,8 @@ const scriptsFor = id => {
     xdm:['receipt-sample']
   };
   return ['/js/lab-shell.js', ...(shared[id] || []).map(file=>'/js/'+file+'.js'), '/js/'+id+'.js',
-    ...(id==='har' ? ['/js/order-sample.js','/js/har-diff.js'] : []), ...resourceScripts(id), '/js/discovery.js'];
+    ...(id==='har' ? ['/js/order-sample.js','/js/har-diff.js'] : []), ...resourceScripts(id), '/js/discovery.js',
+    ...(['evar','attribution','classification','profile','compare','segments'].includes(id)?['/js/lab-export.js']:[])];
 };
 const home = read('index.html');
 const notebook = read('insights.html');
@@ -46,7 +47,7 @@ for (const id of ['case-study','har','assistant','flow','evar','classification',
   const sources = [...markup.matchAll(/<script\b[^>]*src="([^"?]+)/g)].map(m=>m[1]);
   assert.deepEqual(sources, scriptsFor(id));
   assert.doesNotMatch(read('js/' + id + '.js'), /\b(?:fetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon\s*\(|tsMeasurement|localStorage|sessionStorage)/);
-  assert.equal(xml.includes('https://www.tsakurai.com' + route), ['case-study','har','assistant'].includes(id));
+  assert.equal(xml.includes('<loc>https://www.tsakurai.com' + route + '</loc>'), true);
 }
 
 const projects = ['challenges', 'analyzer'];
@@ -55,7 +56,7 @@ for (const id of [...projects, 'compare', 'xdm', 'identity', 'segments']) {
   const page = read(route.slice(1));
   const link = 'href="' + route + '"';
   assert.ok(home.includes(link) && map.includes(link), route);
-  assert.equal(xml.includes('https://www.tsakurai.com' + route), projects.includes(id));
+  assert.equal(xml.includes('<loc>https://www.tsakurai.com' + route + '</loc>'), id !== 'xdm');
   assert.equal(page.includes('data-lab-header="projects"'), projects.includes(id));
   assert.doesNotMatch(page, /href="https?:\/\/(?:www\.)?github\.com/i);
   const scripts = [...page.matchAll(/<script\b[^>]*src="([^"?]+)/g)].map(m => m[1]);

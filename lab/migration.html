@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Replay three checkouts before and after a Web SDK migration. Find an event override, a revenue discrepancy and an incorrect eVar, then test your fixes.">
   <title>Web SDK Migration Lab | Takafumi Sakurai</title>
@@ -16,6 +15,25 @@
   <script defer src="/js/resource-links.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
   <script defer src="/js/discovery.js"></script>
+  <link rel="stylesheet" href="/css/lab-export.css">
+  <script defer src="/js/lab-export.js"></script>
+  <!-- public catalog -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.tsakurai.com/lab/migration.html">
+  <meta property="og:title" content="Web SDK Migration Lab | Takafumi Sakurai">
+  <meta property="og:description" content="Replay three checkouts before and after a Web SDK migration. Find an event override, a revenue discrepancy and an incorrect eVar, then test your fixes.">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/migration.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Web SDK Migration Lab | Takafumi Sakurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/lab/migration.html">
+  <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/migration.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/migration.html">
+  <link rel="canonical" href="https://www.tsakurai.com/lab/migration.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Web SDK Migration Lab | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/migration.html","inLanguage":"en","description":"Replay three checkouts before and after a Web SDK migration. Find an event override, a revenue discrepancy and an incorrect eVar, then test your fixes.","image":"https://www.tsakurai.com/image/share/migration.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <!-- end catalog -->
 </head>
 <body class="lab-page">
   <header data-lab-header></header>
@@ -87,6 +105,23 @@
         <a id="mig-web" href="/lab/web-sdk.html">Web SDK →</a>
       </div>
       <p class="lab-note" data-ja="選択中の架空の注文IDだけを引き継ぎます。Web SDK では修正後の例を表示します。注文情報の送信はありません。計測を許可済みの場合は、Web SDK ページの表示を Lab に送信します。">Only the selected sample ID carries over. Web SDK shows the corrected example. No order data is sent. With consent, opening the Web SDK page sends a page view to Lab.</p>
+    </section>
+    <section id="lab-report" data-report="migration" aria-labelledby="lab-report-title" hidden>
+      <div class="lr-bar">
+        <div>
+          <h2 id="lab-report-title" data-ja="検証レポート">Lab report</h2>
+          <p class="lab-note" data-ja="現在の設定とシミュレーション結果を、端末内で出力します。">Save the current settings and simulated results on this device.</p>
+        </div>
+        <div class="lr-actions">
+          <button type="button" class="lab-button secondary" id="lab-csv" data-ja="CSVを保存">Download CSV</button>
+          <button type="button" class="lab-button" id="lab-print" data-ja="印刷・PDF保存">Print / Save PDF</button>
+        </div>
+      </div>
+      <p id="lr-notice" role="status"></p>
+      <details>
+        <summary data-ja="出力内容を確認">Preview report</summary>
+        <div id="lr-preview"></div>
+      </details>
     </section>
     <section class="mig-method" aria-labelledby="mig-model">
       <h2 id="mig-model" data-ja="計算方法と制限">How the replay works</h2>

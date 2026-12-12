@@ -7,7 +7,11 @@
       localStorage.setItem('portfolio.' + key, value);
     } catch (_) { /* Settings remain usable when storage is restricted. */ }
   };
-  let ja = preference('language') === 'ja';
+  const requestedLanguage = typeof location !== 'undefined' && location.search
+    ? new URLSearchParams(location.search).get('lang') : null;
+  const guide = root.dataset.guide === 'ja';
+  const defaultJapanese = root.lang === 'ja' || preference('language') === 'ja';
+  let ja = guide || requestedLanguage === 'ja' || (requestedLanguage !== 'en' && defaultJapanese);
   let dark = preference('theme') === 'dark';
   const text = (en, jp) => ja ? jp : en;
   window.LabUI = {text};
@@ -39,9 +43,14 @@
     footer.innerHTML = '<a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a><a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>';
     document.body.appendChild(footer);
   }
+  if (guide) {
+    const back = header.querySelector('nav a');
+    back.setAttribute('href','/?lang=ja#projects');
+    back.dataset.ja = '← 全作品';
+  }
   const langButton = header.querySelector('#lab-language');
   const themeButton = header.querySelector('#lab-theme');
-  const strings = Array.from(document.querySelectorAll('[data-ja]'), el => [el, el.textContent]);
+  const strings = Array.from(document.querySelectorAll('[data-ja]'), el => [el, el.dataset.en ?? el.textContent]);
   function theme() {
     root.dataset.theme = dark ? 'dark' : 'light';
     themeButton.setAttribute('aria-pressed',String(dark));
@@ -71,7 +80,15 @@
     preference('theme', root.dataset.theme);
   });
   langButton.addEventListener('click', () => {
+    if (guide) { location.assign('/?lang=en'); return; }
     ja = !ja;
+    if (requestedLanguage || root.dataset.locale) {
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set('lang', ja ? 'ja' : 'en');
+        history.replaceState(history.state,'',url.pathname + url.search + url.hash);
+      } catch (_) { /* In-page controls still work on restricted previews. */ }
+    }
     preference('language', ja ? 'ja' : 'en');
     language();
   });

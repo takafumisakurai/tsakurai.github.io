@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare visits and sessions across the same sample events by changing the ID and inactivity threshold.">
-  <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <title>Analytics vs CJA | Takafumi Sakurai</title>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
@@ -15,6 +14,25 @@
   <script defer src="/js/resource-links.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
   <script defer src="/js/discovery.js"></script>
+  <link rel="stylesheet" href="/css/lab-export.css">
+  <script defer src="/js/lab-export.js"></script>
+  <!-- public catalog -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.tsakurai.com/lab/compare.html">
+  <meta property="og:title" content="Analytics vs CJA | Takafumi Sakurai">
+  <meta property="og:description" content="Compare visits and sessions across the same sample events by changing the ID and inactivity threshold.">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/compare.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Analytics vs CJA | Takafumi Sakurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/lab/compare.html">
+  <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/compare.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/compare.html">
+  <link rel="canonical" href="https://www.tsakurai.com/lab/compare.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Analytics vs CJA | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/compare.html","inLanguage":"en","description":"Compare visits and sessions across the same sample events by changing the ID and inactivity threshold.","image":"https://www.tsakurai.com/image/share/compare.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <!-- end catalog -->
 </head>
 <body class="lab-page">
   <header data-lab-header></header>
@@ -114,6 +132,23 @@
       </details>
     </section>
 
+    <section id="lab-report" data-report="compare" aria-labelledby="lab-report-title" hidden>
+      <div class="lr-bar">
+        <div>
+          <h2 id="lab-report-title" data-ja="検証レポート">Lab report</h2>
+          <p class="lab-note" data-ja="現在の設定とシミュレーション結果を、端末内で出力します。">Save the current settings and simulated results on this device.</p>
+        </div>
+        <div class="lr-actions">
+          <button type="button" class="lab-button secondary" id="lab-csv" data-ja="CSVを保存">Download CSV</button>
+          <button type="button" class="lab-button" id="lab-print" data-ja="印刷・PDF保存">Print / Save PDF</button>
+        </div>
+      </div>
+      <p id="lr-notice" role="status"></p>
+      <details>
+        <summary data-ja="出力内容を確認">Preview report</summary>
+        <div id="lr-preview"></div>
+      </details>
+    </section>
     <section class="method">
       <h2 data-ja="このモデルの前提">How the model works</h2>
       <p data-ja="すべての行に端末ID（D）と会員ID（M）が記録済みです。M1はD1とD2、M2はD3を使います。ここではAdobe Analyticsの訪問者IDに端末IDを使います。CJAは接続で選ぶ人物IDに応じて行をまとめます。端末同士を自動で結び付ける処理は行いません。">Every row already has a device ID (D) and a member ID (M). M1 uses D1 and D2. M2 uses D3. This example uses the device ID as the Adobe Analytics visitor ID. CJA groups rows by the Person ID selected for the connection. There is no automatic identity stitching here.</p>

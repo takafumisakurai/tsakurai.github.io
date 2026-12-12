@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Changelog | Takafumi Sakurai</title>
+  <meta name="description" content="Follow changes to this portfolio, from reproducing missing purchases to validating Analytics collection and reporting.">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/discovery.js"></script>
+  <!-- public catalog -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.tsakurai.com/changelog.html">
+  <meta property="og:title" content="Changelog | Takafumi Sakurai">
+  <meta property="og:description" content="Follow changes to this portfolio, from reproducing missing purchases to validating Analytics collection and reporting.">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/changelog.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Changelog | Takafumi Sakurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.tsakurai.com/changelog.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Changelog | Takafumi Sakurai","url":"https://www.tsakurai.com/changelog.html","inLanguage":"en","description":"Follow changes to this portfolio, from reproducing missing purchases to validating Analytics collection and reporting.","image":"https://www.tsakurai.com/image/share/changelog.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <!-- end catalog -->
+</head>
+<body class="lab-page">
+  <header data-lab-header="home"></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="実装と検証の記録">Engineering notes</p>
+      <h1 data-ja="更新履歴">Changelog</h1>
+      <p data-ja="このサイトで変更したことと、動作を確かめた方法を記録しています。">What changed on this site and how I checked it.</p>
+    </section>
+    <article class="lab-panel">
+      <p class="lab-kicker"><time datetime="2026-12-13">2026.12.13</time></p>
+      <h2 data-ja="どの段階まで計測を確認できたか">How far did the event travel?</h2>
+      <p data-ja="模擬テスト、配信ライブラリの照合、実際の通信、集計結果を分けて記録するページを追加しました。Web SDKの検証用ページビューとクリックでHTTP 200を確認しました。">The new dashboard separates simulations, published library checks, browser delivery and processed reporting. The Web SDK test page view and click both returned HTTP 200.</p>
+      <p data-ja="計測設計の参照、実装チェック、症状別の切り分け、クリック分析と日本語ガイドを追加しました。10種類のシミュレーターで、設定と結果をCSVや印刷用に出力できます。">The reference, QA checklist, troubleshooting guide, click analysis and Japanese guide are now available. Ten simulators export settings and results to CSV or print.</p>
+      <div class="lab-actions"><a href="/health.html" data-ja="検証記録を確認 →">View the evidence →</a><a href="/lab/evar.html" data-ja="レポート出力を試す →">Try a report →</a><a href="/ja/" lang="ja">日本語版 →</a></div>
+    </article>
+    <article class="lab-panel">
+      <p class="lab-kicker"><time datetime="2026-12-12">2026.12.12</time></p>
+      <h2 data-ja="17件の注文を最後まで追跡">Tracing 17 missing orders</h2>
+      <p data-ja="同じ100件の模擬注文を、送信条件の調査から修正、注文IDの照合、顧客向け回答まで引き継げるようにしました。修正後の演習では100件、合計381,700円が一致します。">The support case now uses the same 100 fictional orders from the first investigation to the customer reply. After correcting the test rule, the exercise reconciles 100 IDs and ¥381,700.</p>
+      <div class="lab-actions"><a href="/lab/incident.html" data-ja="調査を始める →">Start the investigation →</a><a href="/lab/media.html" data-ja="音声の計測を試す →">Explore media events →</a></div>
+    </article>
+    <article class="lab-panel">
+      <p class="lab-kicker"><time datetime="2026-12-12">2026.12.12</time></p>
+      <h2 data-ja="開けるページが計測で404になる問題を修正">Fixing a misleading 404 in Analytics</h2>
+      <p data-ja="4つのディレクトリURLの扱いを統一しました。模擬トラッカーでファイル名の有無にかかわらずページ名が一致することを確認しました。過去の集計への影響は未確認です。">I normalized four directory URLs. A mock tracker returned matching page names with and without the index filename. The impact on historical reports is still unknown.</p>
+      <div class="lab-actions"><a href="/cases.html#alias" data-ja="修正前後を比較 →">Compare page names →</a></div>
+    </article>
+  </main>
+  <footer class="lab-footer"><a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a><a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a></footer>
+</body>
+</html>

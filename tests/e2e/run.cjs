@@ -1,0 +1,237 @@
+'use strict';
+
+// From the repository root (Node 20+, Google Chrome):
+//   npm ci --prefix tests/e2e --ignore-scripts --no-audit --no-fund
+//   node tests/e2e/run.cjs
+// Use --fixtures to check only the local assets, without launching Chrome.
+// The runner supplies Chrome. Fulfil requests directly from this checkout so
+// neither the website nor Adobe services receive test visits or form data.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = fs.realpathSync(path.resolve(__dirname, '../..'));
+const origin = 'http://127.0.0.1:4173';
+const extraReports = ['evar','classification','compare','profile','attribution','tags','migration','data-view','segments']
+  .map(id => '/lab/' + id + '.html');
+const routes = [
+  ...extraReports,
+  '/', '/ja/', '/lab/incident.html', '/ja/lab/incident.html', '/lab/assistant.html',
+  '/lab/evaluator.html', '/lab/reconcile.html', '/health.html', '/reference.html',
+  '/lab/qa.html', '/traffic.html', '/lab/troubleshoot.html', '/changelog.html'
+];
+
+function fixture(url) {
+  assert.equal(url.origin, origin);
+  const name = decodeURIComponent(url.pathname);
+  const file = fs.realpathSync(path.join(root, name, name.endsWith('/') ? 'index.html' : ''));
+  assert.ok(file.startsWith(root + path.sep) && !path.relative(root,file).split(path.sep).some(p=>p.startsWith('.')));
+  assert.match(file, /\.(?:html|js|json|css|woff2?|png|jpe?g|svg|ico|webp)$/i);
+  return file;
+}
+
+function checkFixtures() {
+  for (const route of routes) {
+    const url = new URL(route, origin);
+    const html = fs.readFileSync(fixture(url), 'utf8');
+    assert.match(html, /<h1\b/, route);
+    for (const tag of html.matchAll(/<(?:script|link)\b[^>]*>/gi)) {
+      if (!/^<script\b|rel=["'](?:stylesheet|icon)["']/i.test(tag[0])) continue;
+      const src = tag[0].match(/(?:href|src)=["']([^"']+)["']/i);
+      if (src && !src[1].startsWith('data:')) fixture(new URL(src[1],url));
+    }
+  }
+  console.log('Fixtures available:', routes.length, 'pages plus their local styles and scripts.');
+}
+
+async function layout(page) {
+  await page.locator('h1').first().waitFor();
+  const overflow = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  });
+  assert.ok(overflow <= 1, page.url() + ' overflows by ' + overflow + 'px');
+}
+
+async function visit(page, route) {
+  const response = await page.goto(origin + route);
+  assert.equal(response.status(), 200, route);
+  await layout(page);
+}
+
+async function follow(page, selector, destination) {
+  await page.locator(selector).click();
+  await page.waitForURL(url => url.pathname === destination);
+  await layout(page);
+}
+
+async function caseStudy(page) {
+  await visit(page, '/');
+  const rootElement = page.locator('html');
+  assert.equal(await rootElement.getAttribute('data-measurement-consent'), 'pending');
+  await page.getByRole('button',{name:'Decline', exact:true}).click();
+  assert.equal(await rootElement.getAttribute('data-measurement-consent'), 'denied');
+  await page.reload();
+  assert.equal(await rootElement.getAttribute('data-measurement-consent'), 'denied');
+  await page.getByRole('button',{name:'Search this site'}).click();
+  const search = page.getByRole('searchbox');
+  for (const [term, target] of [['FPID','/lab/web-sdk.html#fpid-title'],['フォーム','/5.html#form']]) {
+    await search.fill(term);
+    await page.locator('#site-search a[href="' + target + '"]').waitFor();
+  }
+  await search.press('Escape');
+  await page.locator('#site-search').waitFor({state:'hidden'});
+  await follow(page,'.hero .primary','/lab/incident.html');
+  const next = () => page.locator('#ic-next').click();
+  const count = () => page.locator('#ic-count b').innerText();
+  assert.equal(await count(), '83');
+  await next();
+  await page.getByRole('radio', {name:/excluded express checkout/}).check();
+  await next();
+  await next();
+  assert.match(await page.locator('#ic-feedback').innerText(), /missing/);
+  await page.locator('input[name="express"]').check();
+  assert.equal(await count(), '100');
+  await next();
+  const evidence = await page.locator('#ic-work').innerText();
+  assert.match(evidence, /100 \/ 100/);
+  assert.match(evidence, /¥381,700 \/ ¥381,700/);
+  await next();
+  await page.locator('input[name="claim0"]').check();
+  await page.locator('input[name="claim2"]').check();
+  await next();
+  assert.match(await page.locator('#ic-work .ic-evidence').innerText(), /All 100 orders were confirmed/);
+  await follow(page,'#ic-work a','/lab/assistant.html');
+  assert.equal(await page.locator('#phase').inputValue(), '2');
+  await page.locator('#phase').selectOption('1');
+  await follow(page,'#evaluate','/lab/evaluator.html');
+  assert.equal(await page.locator('#review-stage').inputValue(), '2');
+  assert.equal(await page.locator('[data-review="purchase"]').getAttribute('aria-pressed'), 'true');
+}
+
+async function downloadCSV(page, selector) {
+  const [download] = await Promise.all([page.waitForEvent('download'), page.locator(selector).click()]);
+  assert.match(download.suggestedFilename(), /\.csv$/i);
+  assert.equal(await download.failure(), null);
+  return fs.readFileSync(await download.path(), 'utf8');
+}
+
+async function exportReport(page) {
+  for (const route of [...extraReports,'/lab/reconcile.html#express']) {
+    await visit(page, route);
+    await page.locator('#lab-report summary').click();
+    await page.locator('#lr-preview table').nth(1).waitFor();
+    await layout(page);
+  }
+  for (const total of [83,100]) {
+    if (total === 100) await page.locator('#rc-express').check();
+    assert.equal(await page.locator('#rc-ok').innerText(), String(total));
+    const file = await downloadCSV(page,'#lab-csv');
+    assert.ok(file.split(/\r?\n/).some(line => line.includes('"Matched"') && line.includes('"'+total+'"')),
+      'Export must reflect the current matched order count ' + total);
+  }
+}
+
+async function dashboard(page) {
+  await visit(page,'/health.html');
+  const pending = page.locator('#health-ledger details[data-check="workspace"]');
+  const routing = page.locator('#health-ledger details[data-check="routing"]');
+  await routing.locator('summary').waitFor();
+  await pending.locator('summary').click();
+  await pending.locator('.check-result[data-state="manual"]').waitFor();
+  await page.locator('#health-open').click();
+  await routing.waitFor({state:'hidden'});
+  await pending.waitFor();
+  await visit(page,'/reference.html');
+  await page.locator('#ref-query').fill('eVar154');
+  await page.locator('#eVar154 summary').click();
+  assert.match(await page.locator('#eVar154 .ref-more').innerText(), /ts\.placement/);
+  await visit(page,'/lab/qa.html');
+  await page.locator('#qa-list select').first().selectOption('pass');
+  assert.equal(await page.locator('#qa-progress').evaluate(el=>el.value), 1);
+  await page.locator('#qa-list summary').first().click();
+  await page.locator('#qa-list textarea').first().fill('Synthetic test evidence');
+  assert.match(await downloadCSV(page,'#qa-csv'), /Synthetic test evidence/);
+  await page.locator('#qa-clear').click();
+  await page.locator('#qa-confirm').click();
+  assert.equal(await page.locator('#qa-progress').evaluate(el=>el.value), 0);
+  await visit(page,'/traffic.html');
+  await page.locator('#tr-source').selectOption('search');
+  assert.equal(await page.locator('#tr-count').innerText(),'72');
+  await page.locator('#tr-file').setInputFiles({
+    name:'sample.csv', mimeType:'text/csv',
+    buffer:Buffer.from('eVar154,eVar155,event152\nhero,incident,9\nprojects,incident,1\n')
+  });
+  await page.locator('#tr-reset').waitFor();
+  assert.equal(await page.locator('#tr-count').innerText(), '10');
+  await page.locator('#tr-reset').click();
+  await visit(page,'/lab/troubleshoot.html');
+  for (const id of ['missing','consented','skipped']) {
+    await page.locator('#tr-options [data-next="'+id+'"]').click();
+  }
+  await page.locator('#tr-actions a[href^="/lab/tags.html"]').waitFor();
+  await page.locator('#tr-reset').click();
+  await page.locator('#tr-options [data-next="missing"]').waitFor();
+  await visit(page, '/changelog.html');
+}
+
+async function japanese(page) {
+  const localized = () => page.locator('html[lang="ja"]').waitFor();
+  await visit(page,'/ja/');
+  await localized();
+  await follow(page,'.hero .primary','/ja/lab/incident.html');
+  await localized();
+  assert.match(await page.locator('h1').innerText(), /17件/);
+  await page.locator('#ic-next').click();
+  await page.getByRole('radio', {name:/簡易購入/}).waitFor();
+  await layout(page);
+  for (const route of ['/?lang=ja','/lab/incident.html?lang=ja']) {
+    await visit(page, route);
+    await localized();
+  }
+}
+
+async function main() {
+  checkFixtures();
+  if (process.argv.includes('--fixtures')) return;
+  const {chromium} = require('playwright-core');
+  const browser = await chromium.launch({channel:'chrome', headless:true, chromiumSandbox:true});
+  try {
+    for (const viewport of [{width:1366,height:850},{width:390,height:844}]) {
+      const context = await browser.newContext({viewport, locale:'en-US', reducedMotion:'reduce', serviceWorkers:'block'});
+      const problems = [];
+      await context.routeWebSocket('**/*', socket => {
+        problems.push('Unexpected WebSocket');
+        socket.close();
+      });
+      await context.route('**/*', async route => {
+        const request = route.request();
+        const url = new URL(request.url());
+        try {
+          assert.equal(request.method(),'GET');
+          await route.fulfill({path:fixture(url)});
+        } catch {
+          problems.push('Unexpected or missing resource: ' + url.origin + url.pathname);
+          await route.abort();
+        }
+      });
+      const page = await context.newPage();
+      page.setDefaultTimeout(7000);
+      page.on('pageerror',error=>problems.push(error.message));
+      for (const test of [caseStudy, exportReport, dashboard, japanese]) {
+        console.log('Checking', viewport.width, test.name);
+        try {
+          await test(page);
+          assert.deepEqual(problems, []);
+        } catch (error) {
+          console.error('Browser check failed', viewport.width, test.name, page.url(), problems);
+          throw error;
+        }
+      }
+      await context.close();
+    }
+    console.log('PASS Chrome desktop and mobile viewport flows, no external traffic.');
+  } finally {
+    await browser.close();
+  }
+}
+main().catch(error => { console.error(error); process.exitCode = 1; });

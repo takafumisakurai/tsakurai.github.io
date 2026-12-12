@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja" data-locale="ja">
+<head>
+  <!-- Generated from /lab/classification.html by scripts/catalog.py -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>分類ルールと過去の集計 | Takafumi Sakurai</title>
+  <meta name="description" content="Adobe Analyticsの分類ルールを変更し、過去100件の注文からセグメントに含まれる対象がどう変わるかを確かめます。">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/classification.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/classification.js"></script>
+  <script defer src="/js/resource-links.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+  <link rel="stylesheet" href="/css/lab-export.css">
+  <script defer src="/js/lab-export.js"></script>
+  <!-- public catalog -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://www.tsakurai.com/ja/lab/classification.html">
+  <meta property="og:title" content="分類ルールと過去の集計 | Takafumi Sakurai">
+  <meta property="og:description" content="Adobe Analyticsの分類ルールを変更し、過去100件の注文からセグメントに含まれる対象がどう変わるかを確かめます。">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/classification.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="分類ルールと過去の集計 | Takafumi Sakurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/lab/classification.html">
+  <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/classification.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/classification.html">
+  <link rel="canonical" href="https://www.tsakurai.com/ja/lab/classification.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"分類ルールと過去の集計 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/classification.html","inLanguage":"ja","description":"Adobe Analyticsの分類ルールを変更し、過去100件の注文からセグメントに含まれる対象がどう変わるかを確かめます。","image":"https://www.tsakurai.com/image/share/classification.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <!-- end catalog -->
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker">Adobe Analytics · Classifications</p>
+      <h1 data-ja="分類ルールと過去の集計" data-en="Classification Simulator">分類ルールと過去の集計</h1>
+      <p data-ja="11月に分類を見直すと、9月のメール経由の注文数まで変わるのはなぜでしょうか。架空の注文100件で、同じキャンペーンコードが複数の月に登場した場合を試せます。" data-en="Why would a November classification change affect September’s email orders? Follow the same campaign codes across three months and 100 fictional orders.">11月に分類を見直すと、9月のメール経由の注文数まで変わるのはなぜでしょうか。架空の注文100件で、同じキャンペーンコードが複数の月に登場した場合を試せます。</p>
+    </section>
+    <noscript>This demo needs JavaScript. このデモにはJavaScriptが必要です。</noscript>
+    <div class="lab-grid cl-grid">
+      <section class="lab-panel cl-rules" aria-labelledby="cl-rules-heading">
+        <div class="cl-header">
+          <h2 id="cl-rules-heading" data-ja="分類ルール" data-en="Classification rule">分類ルール</h2>
+          <button type="button" class="cl-reset" id="cl-reset" data-ja="リセット" data-en="Reset">リセット</button>
+        </div>
+        <label class="cl-field">
+          <span data-ja="コードの先頭が" data-en="Code starts with">コードの先頭が</span>
+          <select id="cl-prefix">
+            <option value="em-">em-</option>
+            <option value="so-">so-</option>
+            <option value="se-">se-</option>
+            <option value="em-hello">em-hello</option>
+            <option value="em-fall">em-fall</option>
+            <option value="em-trial">em-trial</option>
+          </select>
+        </label>
+        <label class="cl-field">
+          <span data-ja="割り当てるチャネル" data-en="Assign channel">割り当てるチャネル</span>
+          <select id="cl-channel">
+            <option value="email" data-ja="メール" data-en="Email">メール</option>
+            <option value="social" data-ja="ソーシャル" data-en="Social">ソーシャル</option>
+            <option value="search" data-ja="検索" data-en="Search">検索</option>
+          </select>
+        </label>
+        <label class="cl-field">
+          <span data-ja="キーの抽出期間（ルックバック）" data-en="Key lookback">キーの抽出期間（ルックバック）</span>
+          <select id="cl-lookback">
+            <option value="1" data-ja="1か月 · 11月" data-en="1 month · Nov">1か月 · 11月</option>
+            <option value="2" data-ja="2か月 · 10〜11月" data-en="2 months · Oct–Nov">2か月 · 10〜11月</option>
+            <option value="3" data-ja="3か月 · 9〜11月" data-en="3 months · Sep–Nov">3か月 · 9〜11月</option>
+          </select>
+        </label>
+        <label class="cl-field">
+          <span data-ja="分類値の更新方法" data-en="Update policy">分類値の更新方法</span>
+          <select id="cl-policy">
+            <option value="replace" data-ja="既存の値も上書き" data-en="Replace existing values">既存の値も上書き</option>
+            <option value="blank" data-ja="未分類のみ更新" data-en="Fill blanks only">未分類のみ更新</option>
+          </select>
+        </label>
+        <p class="lab-note" data-ja="各操作で元の分類から再計算します。抽出期間内に登場したキーを判定し、変更した分類をそのキーの全期間に適用します。" data-en="Each edit starts from the original labels. A key seen during the lookback can receive a new label wherever that key appears in the report.">各操作で元の分類から再計算します。抽出期間内に登場したキーを判定し、変更した分類をそのキーの全期間に適用します。</p>
+      </section>
+      <section class="lab-panel cl-report" aria-labelledby="cl-report-heading">
+        <h2 id="cl-report-heading" data-ja="セグメント内の注文数" data-en="Orders in segment">セグメント内の注文数</h2>
+        <label class="cl-field">
+          <span data-ja="ヒット単位の条件" data-en="Hit condition">ヒット単位の条件</span>
+          <select id="cl-segment">
+            <option value="email" data-ja="チャネル ＝ メール" data-en="Channel = Email">チャネル ＝ メール</option>
+            <option value="social" data-ja="チャネル ＝ ソーシャル" data-en="Channel = Social">チャネル ＝ ソーシャル</option>
+            <option value="search" data-ja="チャネル ＝ 検索" data-en="Channel = Search">チャネル ＝ 検索</option>
+            <option value="unset" data-ja="チャネルが未分類" data-en="Channel is unclassified">チャネルが未分類</option>
+            <option value="raw" data-ja="元のコードが em- で始まる" data-en="Original code starts with em-">元のコードが em- で始まる</option>
+          </select>
+        </label>
+        <div class="cl-totals" role="status" aria-atomic="true">
+          <div><span data-ja="変更前" data-en="Before">変更前</span><strong id="cl-before"></strong></div>
+          <div><span data-ja="変更後" data-en="After">変更後</span><strong id="cl-after"></strong></div>
+          <div><span data-ja="増減" data-en="Change">増減</span><strong id="cl-delta"></strong></div>
+        </div>
+        <div class="cl-header">
+          <h3 id="cl-period-heading" data-ja="レポート期間を選択" data-en="Select report period">レポート期間を選択</h3>
+          <button type="button" class="cl-all" id="cl-all" aria-pressed="true" data-ja="3か月すべて" data-en="All months">3か月すべて</button>
+        </div>
+        <div id="cl-months" role="group" aria-labelledby="cl-period-heading"></div>
+        <p id="cl-summary" class="lab-note"></p>
+      </section>
+    </div>
+    <section class="lab-panel cl-trace" aria-labelledby="cl-key-heading">
+      <div class="cl-header">
+        <h2 id="cl-key-heading" data-ja="コード別の変更履歴" data-en="Trace each code">コード別の変更履歴</h2>
+        <span id="cl-affected"></span>
+      </div>
+      <p id="cl-why"></p>
+      <p class="lab-note" id="cl-caption" data-ja="各月の数字は元の注文数です。網掛けの月に登場したコードを判定し、右端に選択期間でのセグメント内の増減を示します。" data-en="Monthly counts show the original orders. Shaded months define the key lookback. The final column shows the change in segment orders for the selected report period.">各月の数字は元の注文数です。網掛けの月に登場したコードを判定し、右端に選択期間でのセグメント内の増減を示します。</p>
+      <div class="cl-table" role="region" tabindex="0" aria-labelledby="cl-key-heading">
+        <table aria-describedby="cl-caption">
+          <thead>
+            <tr>
+              <th scope="col" data-ja="コード" data-en="Code">コード</th>
+              <th scope="col" id="cl-m0"></th>
+              <th scope="col" id="cl-m1"></th>
+              <th scope="col" id="cl-m2"></th>
+              <th scope="col" data-ja="変更前 → 変更後" data-en="Before → After">変更前 → 変更後</th>
+              <th scope="col" data-ja="ルールの判定" data-en="Rule result">ルールの判定</th>
+              <th scope="col" id="cl-shift"></th>
+            </tr>
+          </thead>
+          <tbody id="cl-rows"></tbody>
+          <tfoot id="cl-foot"></tfoot>
+        </table>
+      </div>
+    </section>
+    <section id="lab-report" data-report="classification" aria-labelledby="lab-report-title" hidden>
+      <div class="lr-bar">
+        <div>
+          <h2 id="lab-report-title" data-ja="検証レポート" data-en="Lab report">検証レポート</h2>
+          <p class="lab-note" data-ja="現在の設定とシミュレーション結果を、端末内で出力します。" data-en="Save the current settings and simulated results on this device.">現在の設定とシミュレーション結果を、端末内で出力します。</p>
+        </div>
+        <div class="lr-actions">
+          <button type="button" class="lab-button secondary" id="lab-csv" data-ja="CSVを保存" data-en="Download CSV">CSVを保存</button>
+          <button type="button" class="lab-button" id="lab-print" data-ja="印刷・PDF保存" data-en="Print / Save PDF">印刷・PDF保存</button>
+        </div>
+      </div>
+      <p id="lr-notice" role="status"></p>
+      <details>
+        <summary data-ja="出力内容を確認" data-en="Preview report">出力内容を確認</summary>
+        <div id="lr-preview"></div>
+      </details>
+    </section>
+    <aside class="cl-method">
+      <h2 data-ja="このモデルの前提" data-en="How this model works">このモデルの前提</h2>
+      <p class="lab-note" data-ja="「チャネル」はこの例の独自の分類列です。1件の注文を1ヒットとし、各ヒットにはキャンペーンコードを1つ記録します。変数の持続、取り込みの遅延、複数ルールの優先順位は扱いません。コードと注文数を固定し、変更前と変更後の対応表で同じセグメント条件を評価します。" data-en="Channel is a custom classification column in this exercise. Each order is a single hit with one campaign code. The model omits persistence, processing delays and rule priority. It uses the same codes, orders and hit condition with two versions of a lookup table.">「チャネル」はこの例の独自の分類列です。1件の注文を1ヒットとし、各ヒットにはキャンペーンコードを1つ記録します。変数の持続、取り込みの遅延、複数ルールの優先順位は扱いません。コードと注文数を固定し、変更前と変更後の対応表で同じセグメント条件を評価します。</p>
+      <p class="lab-note" data-ja="11月末時点の直近1〜3暦月をキーの抽出期間とします。上書きと未分類のみの比較は従来のルールビルダーを参考にした教材用の設定です。現行の分類セットの操作画面や処理手順は異なります。計算はブラウザ内で完結します。" data-en="The exercise uses one to three calendar months ending in November. The two update policies illustrate legacy Rule Builder behavior. Current classification sets have their own controls and processing workflow. All calculations run locally.">11月末時点の直近1〜3暦月をキーの抽出期間とします。上書きと未分類のみの比較は従来のルールビルダーを参考にした教材用の設定です。現行の分類セットの操作画面や処理手順は異なります。計算はブラウザ内で完結します。</p>
+      <div class="lab-actions">
+        <a href="https://experienceleague.adobe.com/en/docs/analytics/components/classifications/sets/set/rules" id="cl-doc-rules" target="_blank" rel="noopener noreferrer" data-ja="Adobe · 分類セットのルール ↗" data-en="Adobe · Classification sets rules ↗">Adobe · 分類セットのルール ↗</a>
+        <a href="https://experienceleague.adobe.com/en/docs/analytics/components/classifications/legacy-classifications/classifications-rulebuilder/classification-quickstart-rules" id="cl-doc-legacy" target="_blank" rel="noopener noreferrer" data-ja="Adobe · 従来のルールと過去の集計 ↗" data-en="Adobe · Legacy rules and historical reports ↗">Adobe · 従来のルールと過去の集計 ↗</a>
+      </div>
+    </aside>
+  </main>
+  <footer class="lab-footer">
+    <a href="/lab/segments.html" data-ja="Segment Visualizerで比較 →" data-en="Try Segment Visualizer →">Segment Visualizerで比較 →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ" data-en="Site map">サイトマップ</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定" data-en="Privacy &amp; measurement">プライバシー・計測設定</a>
+  </footer>
+</body>
+</html>

@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Change a CJA data view over 14 sample events. Compare channel totals, session boundaries and the exact events that get credit for each order.">
-  <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <title>CJA Data View Simulator | Takafumi Sakurai</title>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
@@ -15,6 +14,25 @@
   <script defer src="/js/resource-links.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
   <script defer src="/js/discovery.js"></script>
+  <link rel="stylesheet" href="/css/lab-export.css">
+  <script defer src="/js/lab-export.js"></script>
+  <!-- public catalog -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.tsakurai.com/lab/data-view.html">
+  <meta property="og:title" content="CJA Data View Simulator | Takafumi Sakurai">
+  <meta property="og:description" content="Change a CJA data view over 14 sample events. Compare channel totals, session boundaries and the exact events that get credit for each order.">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/data-view.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CJA Data View Simulator | Takafumi Sakurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/lab/data-view.html">
+  <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/data-view.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/data-view.html">
+  <link rel="canonical" href="https://www.tsakurai.com/lab/data-view.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CJA Data View Simulator | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/data-view.html","inLanguage":"en","description":"Change a CJA data view over 14 sample events. Compare channel totals, session boundaries and the exact events that get credit for each order.","image":"https://www.tsakurai.com/image/share/data-view.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <!-- end catalog -->
 </head>
 <body class="lab-page">
   <header data-lab-header></header>
@@ -159,6 +177,23 @@
         <a href="/lab/segments.html">Segment Visualizer →</a>
         <a href="/lab/attribution.html">Attribution Playground →</a>
       </nav>
+    </section>
+    <section id="lab-report" data-report="data-view" aria-labelledby="lab-report-title" hidden>
+      <div class="lr-bar">
+        <div>
+          <h2 id="lab-report-title" data-ja="検証レポート">Lab report</h2>
+          <p class="lab-note" data-ja="現在の設定とシミュレーション結果を、端末内で出力します。">Save the current settings and simulated results on this device.</p>
+        </div>
+        <div class="lr-actions">
+          <button type="button" class="lab-button secondary" id="lab-csv" data-ja="CSVを保存">Download CSV</button>
+          <button type="button" class="lab-button" id="lab-print" data-ja="印刷・PDF保存">Print / Save PDF</button>
+        </div>
+      </div>
+      <p id="lr-notice" role="status"></p>
+      <details>
+        <summary data-ja="出力内容を確認">Preview report</summary>
+        <div id="lr-preview"></div>
+      </details>
     </section>
     <section class="dv-method">
       <h2 data-ja="モデルの前提">How the model works</h2>
