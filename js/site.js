@@ -1,2 +1,233 @@
-var year = document.getElementById("current-year");
-if (year) year.textContent = new Date().getFullYear();
+(function () {
+  'use strict';
+  const root = document.documentElement;
+  const byId = id => document.getElementById(id);
+  const all = selector => Array.from(document.querySelectorAll(selector));
+  const pref = (key, value) => {
+    try {
+      if (value === undefined) return localStorage.getItem('portfolio.' + key);
+      localStorage.setItem('portfolio.' + key, value);
+    } catch (_) { /* The controls still work without persistent storage. */ }
+  };
+  let japanese = pref('language') === 'ja';
+  let dark = pref('theme') === 'dark';
+  const say = (en, ja) => japanese ? ja : en;
+  const label = (id, en, ja) => byId(id).setAttribute('aria-label', say(en, ja));
+  const dateFormat = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  });
+  function tick() {
+    const now = new Date();
+    byId('clock').dateTime = now.toISOString();
+    byId('clock').textContent = dateFormat.format(now) + ' JST';
+  }
+  tick();
+  setInterval(tick, 15000);
+  byId('current-year').textContent = new Date().getFullYear();
+  const menu = byId('menu');
+  function setMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    byId('navigation').classList.toggle('open', open);
+    menu.querySelector('path').setAttribute('d', open ? 'M5 5l14 14M5 19 19 5' : 'M3 8h18M3 16h18');
+  }
+  menu.addEventListener('click', e => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    setMenu(open);
+    if (open && e.detail === 0) byId('navigation').querySelector('a').focus();
+  });
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target) && menu.getAttribute('aria-expanded') === 'true') setMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+
+  // The header and studio share the same rendering code and presets.
+  let current = 0;
+  function drawFigure() {
+    const form = Signals.forms[current];
+    Signals.draw(byId('sculpture'), form, dark);
+    byId('figure-name').textContent = 'Fig. 0' + (current + 1) + '  /  ' + form.name;
+  }
+  function changeForm(delta) {
+    current = (current + delta + Signals.forms.length) % Signals.forms.length;
+    drawFigure();
+  }
+  byId('previous').addEventListener('click', () => changeForm(-1));
+  byId('next').addEventListener('click', () => changeForm(1));
+  function applyTheme() {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelector('meta[name=theme-color]').content = dark ? '#131317' : '#fafaf9';
+    byId('theme').setAttribute('aria-pressed', String(dark));
+    byId('theme').querySelector('use').setAttribute('href', dark ? '#sun' : '#moon');
+    drawFigure();
+  }
+  byId('theme').addEventListener('click', () => {
+    dark = !dark;
+    pref('theme', dark ? 'dark' : 'light');
+    applyTheme();
+  });
+  applyTheme();
+  Signals.covers(document);
+  const sliders = all('#parameters input');
+  function drawStudio() {
+    const form = { ...Signals.forms[current] };
+    for (const input of sliders) {
+      form[input.name] = input.valueAsNumber;
+      input.nextElementSibling.value = input.value + (input.name === 'tilt' ? '°' : '');
+    }
+    Signals.draw(byId('composition'), form, dark);
+  }
+  function resetStudio() {
+    for (const input of sliders) input.value = Signals.forms[current][input.name];
+    drawStudio();
+  }
+  let frame;
+  byId('parameters').addEventListener('input', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(drawStudio);
+  });
+  byId('reset-figure').addEventListener('click', resetStudio);
+  byId('download').addEventListener('click', () => {
+    const canvas = byId('composition');
+    drawStudio();
+    const link = document.createElement('a');
+    link.download = 'signal-studio.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+
+  const filters = all('[data-filter]');
+  for (const button of filters) button.addEventListener('click', () => {
+    for (const item of filters) item.setAttribute('aria-pressed', String(item === button));
+    for (const item of all('[data-category]')) {
+      item.hidden = button.dataset.filter !== 'all' && item.dataset.category !== button.dataset.filter;
+    }
+  });
+  // Hash and LinkedIn links are already handled by measurement.js. Only these
+  // new same-site destinations require an explicit, fixed navigation label.
+  function navigation(placement, destination) {
+    window.tsMeasurement?.track('navigation_click', { placement, destination });
+  }
+  for (const link of all('[data-lab]')) {
+    link.addEventListener('click', () => navigation('lab', link.dataset.lab));
+  }
+  for (const button of all('[data-open]')) {
+    button.addEventListener('click', () => {
+      const dialog = byId(button.dataset.open);
+      if (dialog.id === 'studio') resetStudio();
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      navigation('projects', dialog.id);
+    });
+  }
+  for (const dialog of all('dialog')) {
+    dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => {
+      if (e.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
+    });
+  }
+
+  // The classifier, cart and art controls only use data inside this page.
+  const example = byId('example');
+  const counts = all('#counts input');
+  function classify() {
+    const batch = {};
+    for (const input of counts) {
+      if (input.name === 'accepted') input.max = batch.attempted;
+      if (input.name === 'reported') input.max = batch.accepted;
+      batch[input.name] = input.valueAsNumber;
+      input.nextElementSibling.value = input.value;
+    }
+    const { actions, attempted, accepted, reported } = batch;
+    const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+    const { label: result, votes, k } = TraceModel.predict(batch);
+    const empty = actions === 0 && attempted === 0;
+    const suggestions = {
+      empty: [say('No activity', '操作なし'), say('Increase the action count to start a batch.', '操作数を増やして試してください。')],
+      normal: [say('Counts match', '件数は一致'), say('Check event names and values too. A missing event and a duplicate can cancel out.', 'イベント名や値も照合しましょう。欠落と重複が相殺される場合があります。')],
+      missing: [say('Check the trigger', '発火条件を確認'), say(plural(actions - attempted, 'fewer send', 'fewer sends') + ' than actions. Check consent and whether the handler ran.', '送信数が操作数より' + (actions - attempted) + '件少なくなっています。同意状態とイベントの発火条件を確認しましょう。')],
+      duplicate: [say('Check for repeat sends', '二重送信を確認'), say(plural(attempted - actions, 'extra send', 'extra sends') + '. Check for duplicate listeners or a retry.', '送信が操作より' + (attempted - actions) + '件多くなっています。イベントの二重登録や再試行を確認しましょう。')],
+      transport: [say('Check delivery', '送信結果を確認'), say(plural(attempted - accepted, 'send lacks', 'sends lack') + ' a success response. Inspect failed or blocked requests.', (attempted - accepted) + '件の送信で成功応答がありません。通信の失敗やブロックを確認しましょう。')],
+      reporting: [say('Check the report', 'レポートの条件を確認'), say(plural(accepted - reported, 'accepted event is', 'accepted events are') + ' missing from the report. Check the destination, time window and filters.', '成功応答のうち' + (accepted - reported) + '件が集計にありません。送信先、集計期間、フィルターを確認しましょう。')]
+    };
+    const [title, note] = suggestions[empty ? 'empty' : result];
+    byId('prediction').textContent = title;
+    byId('reason').textContent = note;
+    byId('votes').textContent = empty ? '' : say(votes + ' of ' + k + ' nearest examples agree', '近い事例' + k + '件中' + votes + '件が一致');
+  }
+  function useExample() {
+    const values = example.value.split(',');
+    counts.forEach((input, i) => { input.max = 100; input.value = values[i]; });
+    classify();
+  }
+  example.addEventListener('change', useExample);
+  byId('counts').addEventListener('input', () => { example.value = ''; classify(); });
+
+  let cart = 0;
+  const log = byId('event-list');
+  function inspect() {
+    const n = Number(log.value);
+    const payload = {
+      action: n ? 'add_to_cart' : 'view_item',
+      payload: { id: 'NOTE-01', quantity: n ? 1 : 0, cartCount: n, currency: 'JPY', cartValue: n * 1200 }
+    };
+    byId('event-preview').textContent = JSON.stringify(payload, null, 2);
+  }
+  function showCart() {
+    byId('total').value = say(cart + (cart === 1 ? ' item' : ' items'), cart + '点') + ' · ¥' + (cart * 1200).toLocaleString('en-US');
+    log.replaceChildren();
+    for (let n = cart; n >= Math.max(0, cart - 9); n--) {
+      log.add(new Option('#' + (n + 1) + (n ? ' add_to_cart' : ' view_item'), String(n)));
+    }
+    inspect();
+  }
+  log.addEventListener('change', inspect);
+  byId('add-item').addEventListener('click', () => { cart++; showCart(); });
+  byId('reset-cart').addEventListener('click', () => { cart = 0; showCart(); });
+
+  const localized = all('[data-ja]').map(el => [el, el.textContent]);
+  function localize() {
+    root.lang = japanese ? 'ja' : 'en';
+    for (const [el, en] of localized) el.textContent = say(en, el.dataset.ja);
+    label('language', '日本語に切り替え', 'Switch to English');
+    label('menu', 'Menu', 'メニュー');
+    label('theme', 'Dark mode', 'ダークモード');
+    label('navigation', 'Main', 'メイン');
+    label('previous', 'Previous form', '前の図形');
+    label('next', 'Next form', '次の図形');
+    label('sculpture', 'A folded loop made of violet lines', '紫の線で描いた立体的な輪');
+    label('composition', 'Generative drawing', '生成した図形');
+    document.querySelector('.filters').setAttribute('aria-label', say('Project filters', '作品の絞り込み'));
+    for (const btn of all('.close')) btn.setAttribute('aria-label', say('Close', '閉じる'));
+    // Keep the existing adapter's original elements, event handlers and consent semantics.
+    const panel = byId('measurement-consent');
+    if (panel) {
+      label('measurement-consent', 'Analytics consent', '計測の同意');
+      const translations = [
+        '許可するとAdobe Analyticsで閲覧や操作を計測し、Adobe Targetで表示をテストします。選択は180日間保存され、拒否してもサイトは利用できます。',
+        '計測を許可', '拒否', '詳細と設定'
+      ];
+      Array.from(panel.children).forEach((el, i) => {
+        if (!el.dataset.en) el.dataset.en = el.textContent;
+        el.textContent = say(el.dataset.en, translations[i] || el.dataset.en);
+      });
+    }
+    showCart();
+    classify();
+  }
+  byId('language').addEventListener('click', () => {
+    japanese = !japanese;
+    pref('language', japanese ? 'ja' : 'en');
+    localize();
+  });
+  // The measurement adapter adds the consent UI at DOMContentLoaded.
+  if (document.readyState === 'loading' || document.readyState === 'interactive') {
+    document.addEventListener('DOMContentLoaded', localize, { once: true });
+  } else localize();
+})();

@@ -1,0 +1,125 @@
+// Generative drawings are deterministic. No network, fonts or image assets required.
+(function (w) {
+  'use strict';
+  const { sin, cos, PI } = Math;
+  const forms = [
+    { name: 'Phase shift', twist: 3, tilt: 62, lines: 57, phase: .4, wave: .09 },
+    { name: 'Orbit', twist: 1, tilt: 68, lines: 42, phase: .79, wave: .18 },
+    { name: 'Interference', twist: 5, tilt: 43, lines: 36, phase: 1, wave: .24 }
+  ];
+
+  function scene(canvas, width, height) {
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    return ctx;
+  }
+
+  // A family of closed curves running along a twisted strip. Project the
+  // strip onto the viewing plane, then fit its actual bounds to the frame.
+  function draw(canvas, form, dark, angle = 0) {
+    const ctx = scene(canvas, 580, 464);
+    const { twist, tilt, lines, phase, wave } = form;
+    const ax = tilt * PI / 180;
+    const az = -.41 + angle;
+    const vertices = [];
+    const segments = twist % 2 ? 576 : 288;
+    for (let j = 0; j <= segments; j++) {
+      const t = j / 144 * PI;
+      const spin = t * twist / 2 + phase;
+      vertices.push([cos(t), sin(t), cos(spin), sin(spin), wave * sin(3 * t + .3)]);
+    }
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    const curves = [];
+    for (let i = 0; i < lines; i++) {
+      const u = twist % 2 ? i / (lines - 1) : 2 * i / (lines - 1) - 1;
+      const width = .59 * u, depth = .046 * sin(u * PI);
+      const points = new Float32Array(vertices.length * 2);
+      let next = 0;
+      for (const [cx, cy, p, q, h] of vertices) {
+        const radius = 1 + width * p - depth * q;
+        const x = radius * cx, y = radius * cy, z = width * q + depth * p + h;
+        const v = y * cos(ax) - z * sin(ax);
+        const k = 1 + .07 * (y * sin(ax) + z * cos(ax));
+        const X = k * (x * cos(az) - v * sin(az));
+        const Y = k * (x * sin(az) + v * cos(az));
+        points[next++] = X; points[next++] = Y;
+        x0 = Math.min(x0, X); x1 = Math.max(x1, X);
+        y0 = Math.min(y0, Y); y1 = Math.max(y1, Y);
+      }
+      curves.push(points);
+    }
+    const scale = Math.min(544 / (x1 - x0), 416 / (y1 - y0));
+    ctx.save();
+    ctx.translate(290, 232);
+    const ink = ctx.createLinearGradient(-205, 165, 100, -190);
+    ink.addColorStop(0, dark ? '#9179ff' : '#271296');
+    ink.addColorStop(.45, dark ? '#a18aff' : '#5130e6');
+    ink.addColorStop(1, dark ? '#cbbcff' : '#9473ff');
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.05;
+    ctx.globalAlpha = dark ? .83 : .87;
+    for (const path of curves) {
+      ctx.beginPath();
+      for (let j = 0; j < path.length; j += 2) {
+        ctx.lineTo((path[j] - (x0 + x1) / 2) * scale, (path[j + 1] - (y0 + y1) / 2) * scale);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function covers(doc) {
+    let seed = 928;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const plot = scene(doc.getElementById('clusters'), 420, 250);
+    plot.fillStyle = '#e7e3ff';
+    plot.fillRect(0, 0, 420, 250);
+    for (let y = 6; y < 250; y += 12) {
+      for (let x = 6; x < 420; x += 12) {
+        plot.fillStyle = '#afa6dc'; plot.fillRect(x, y, 1, 1);
+      }
+    }
+    // Three clouds with overlapping boundaries, and a selected neighborhood.
+    for (const [x, y, color] of [[132, 142, '#4820d4'], [284, 95, '#805dfe'], [243, 195, '#ad94fb']]) {
+      for (let i = 0; i < 455; i++) {
+        const t = rand() * 2 * PI, r = Math.sqrt(-2 * Math.log(rand()));
+        const px = x + r * 44 * cos(t), py = y + r * 25 * sin(t) - (px - x) * .55;
+        plot.fillStyle = color;
+        plot.beginPath(); plot.arc(px, py, .95 + rand() * 1.6, 0, 2 * PI); plot.fill();
+      }
+    }
+    plot.strokeStyle = '#25124d'; plot.lineWidth = 1;
+    plot.setLineDash([3, 3]); plot.beginPath(); plot.arc(204, 120, 45, 0, 2 * PI); plot.stroke();
+    plot.fillStyle = '#201737'; plot.beginPath(); plot.arc(204, 120, 5, 0, 2 * PI); plot.fill();
+    plot.strokeStyle = 'white'; plot.lineWidth = 2; plot.setLineDash([]); plot.stroke();
+
+    const raster = scene(doc.getElementById('streams'), 420, 250);
+    raster.fillStyle = '#101a1d'; raster.fillRect(0, 0, 420, 250);
+    const colors = ['#223336','#294a47','#36736a','#47ac95','#5bebbd','#b9ffdd'];
+    for (let y = 0; y < 26; y++) {
+      for (let x = 0; x < 43; x++) {
+        const dist = y - 12.5 - sin(x / 6) * 4 - cos(x / 4) * 1.4;
+        const strength = Math.exp(-Math.abs(dist) / (3 + 2.6 * sin(x / 4))) * (.58 + rand() * .85);
+        const index = Math.min(5, Math.floor(strength * 6 + rand() * .9));
+        raster.fillStyle = colors[index];
+        raster.fillRect(x * 10 + 1, y * 10 + 1, 7.5, 7.5);
+      }
+    }
+    const ridge = scene(doc.getElementById('terrain'), 420, 250);
+    ridge.fillStyle = '#ffead9'; ridge.fillRect(0, 0, 420, 250);
+    for (let i = 0; i < 55; i++) {
+      ridge.beginPath();
+      for (let x = -2; x < 425; x += 2) {
+        const h = 114 * Math.exp(-((x - 255 + i * 2.2) ** 2) / 6500);
+        const y = 148 + i * 3.3 - .09 * x - h * (.89 + .16 * sin(x / 30 + i / 16)) + 26 * cos(x / 47 + i / 9);
+        ridge.lineTo(x, y);
+      }
+      ridge.lineTo(426, 420); ridge.lineTo(-2, 420); ridge.closePath();
+      ridge.fillStyle = '#ffe6d1'; ridge.fill();
+      ridge.strokeStyle = '#dc531f'; ridge.lineWidth = 1.2; ridge.stroke();
+    }
+  }
+
+  w.Signals = { draw, forms, covers };
+})(window);
