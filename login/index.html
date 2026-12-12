@@ -2,8 +2,10 @@
 <html lang="ja">
 
 <head>
+    <meta name="robots" content="noindex,nofollow">
     <meta charset="UTF-8">
-    <title>ログインページ</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ログイン動作のデモ</title>
     <script src="/js/measurement.js?v=809467384310"></script>
     <style>
         body {
@@ -29,12 +31,13 @@
 </head>
 
 <body>
-    <h1>ログイン</h1>
-    <form id="loginForm">
+    <h1>ログイン動作のデモ</h1>
+    <p>テスト用のIDとパスワードはどちらも <code>test</code> です。実際のログイン情報は入力しないでください。</p>
+    <form id="loginForm" autocomplete="off">
         <label for="userid">ID：</label>
-        <input type="text" id="userid" name="userid" required>
+        <input type="text" id="userid" autocomplete="off" required>
         <label for="password">パスワード：</label>
-        <input type="password" id="password" name="password" required>
+        <input type="password" id="password" autocomplete="new-password" required>
         <button type="submit">ログイン</button>
     </form>
 

@@ -1,8 +1,8 @@
 # Takafumi Sakurai
 
-Personal portfolio and technology lab in Tokyo, Japan. The site explores web analytics, machine learning and generative design through interactive projects and notes from first-hand tests.
+Personal portfolio and technology lab in Tokyo, Japan. The site explores web analytics, machine learning and generative design through four interactive projects, eight labs and notes from first-hand tests.
 
-- [Projects](https://www.tsakurai.com/#projects)
-- [Analytics lab](https://www.tsakurai.com/#lab)
+- [Projects](https://www.tsakurai.com/#projects) — Trace Classifier, Event Inspector, Signal Studio and Target Feed Validator.
+- [Analytics lab](https://www.tsakurai.com/#lab) — Web SDK, Adobe Analytics, Adobe Target, PDF Embed, scroll and link tracking, cookie consent and a simulated checkout.
 - [Insights](https://www.tsakurai.com/#insights)
 - [About and contact](https://www.tsakurai.com/#about)

@@ -1,0 +1,56 @@
+.pdf-sample {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.pdf-cover {
+    display: grid;
+    place-items: end start;
+    width: 54px;
+    height: 70px;
+    padding: 8px;
+    border-radius: 5px;
+    background: linear-gradient(45deg, var(--accent) 50%, transparent 50%) top right / 17px 17px no-repeat, var(--tint);
+    clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 17px, 100% 100%, 0 100%);
+    color: var(--accent);
+    font: 600 14px/1 var(--mono);
+    letter-spacing: .05em;
+}
+
+.pdf-title { flex: 1 1 220px; }
+.pdf-title h2 { margin: 0; }
+.pdf-title .lab-note { margin: 5px 0 0; }
+.lab-panel .lab-actions { margin-top: 0; }
+.pdf-options { margin-top: 24px; border-top: 1px solid var(--line); }
+.pdf-options summary { padding-top: 18px; cursor: pointer; font-weight: 550; }
+.pdf-options summary::marker { color: var(--accent); }
+.pdf-options form { display: grid; gap: 20px; margin-top: 20px; }
+.pdf-options .lab-grid label { display: grid; min-width: 0; gap: 6px; }
+.pdf-options label { color: var(--soft); font-size: .93rem; }
+.pdf-options select, .pdf-options input:not([type=checkbox]) {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 1rem;
+}
+.pdf-toggles { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.pdf-toggles label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+.pdf-toggles input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
+#pdf-status { margin: 18px 0 0; color: var(--soft); font-size: .94rem; }
+#pdf-status:empty { margin: 0; }
+#adobe-dc-view { width: 100%; height: 78vh; height: 78dvh; margin-top: 16px; }
+#adobe-dc-view[hidden] { display: none; }
+#adobe-dc-view[data-mode=IN_LINE] { height: auto; }
+.pdf-events .lab-log { margin-top: 16px; max-height: 14rem; }
+.pdf-events .lab-log:empty { display: none; }
+
+@media (max-width: 480px) {
+    .pdf-sample { gap: 14px; }
+    .pdf-title { flex-basis: calc(100% - 68px); }
+}

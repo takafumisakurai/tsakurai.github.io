@@ -1,57 +1,33 @@
-<!DOCTYPE html>
-<html lang="ja">
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <title>PDF Embed API 最小サンプル</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bodea Brochure · PDF Embed · Takafumi Sakurai</title>
     <!-- Adobe Launch -->
     <script src="/js/measurement.js?v=809467384310"></script>
-    <style>
-        html,
-        body {
-            height: 100%;
-            margin: 0;
-        }
-
-        #adobe-dc-view {
-            height: 100vh;
-        }
-
-        /* SIZED_CONTAINER用 */
-    </style>
+    <link rel="stylesheet" href="/css/lab-shell.css">
+    <link rel="stylesheet" href="/pdf_embed/viewer.css">
+    <script defer src="/js/lab-shell.js"></script>
 </head>
-
-<body>
-    <button type="button" id="open-pdf">Open sample PDF with Adobe viewer</button><p id="pdf-status" role="status"></p><div id="adobe-dc-view"></div>
+<body class="lab-page">
+    <header data-lab-header></header>
+    <main class="lab-main">
+        <section class="lab-intro">
+            <p class="lab-kicker">Adobe PDF Embed API</p>
+            <h1>Bodea Brochure</h1>
+            <p data-ja="Adobeの7ページのサンプルPDFを、1ページずつ全体が見えるサイズで表示します。">Read Adobe’s seven-page sample with each page fitted to the viewer.</p>
+        </section>
+        <section class="lab-panel">
+            <div class="lab-actions">
+                <button type="button" id="open-pdf" class="lab-button" data-ja="サンプルPDFを開く">Open sample PDF</button>
+                <a class="lab-button secondary" href="/pdf_embed/index.html" data-ja="表示設定とイベントログへ">Viewer settings and event log</a>
+            </div>
+            <p role="status" id="pdf-status"></p>
+            <div id="adobe-dc-view" hidden></div>
+        </section>
+    </main>
     <script src="/js/pdf-measurement.js"></script>
-    <script>
-        document.getElementById("open-pdf").addEventListener("click", async function () {
-            try { await window.tsPDF.load(); } catch (_) { document.getElementById("pdf-status").textContent="PDF viewer unavailable"; return; }
-            const view = new AdobeDC.View({
-                clientId: "fec3f02aaf1c480e9efae98d74f8540c",
-                divId: "adobe-dc-view",
-                sendAutoPDFAnalytics: false
-            });
-            window.tsPDF.listen(view, "bodea-brochure");
-            view.previewFile(
-                {
-                    content: {
-                        location: {
-                            url: "https://acrobatservices.adobe.com/view-sdk-demo/PDFs/Bodea%20Brochure.pdf"
-                        }
-                    },
-                    metaData: { fileName: "Bodea-Brochure.pdf" }
-                },
-                {
-                    embedMode: "SIZED_CONTAINER",     // FULL_WINDOW / LIGHT_BOX も可
-                    defaultViewMode: "FIT_PAGE",
-                    showDownloadPDF: true,
-                    showPrintPDF: true
-                }
-            );
-        });
-    </script>
+    <script defer src="/pdf_embed/viewer.js"></script>
 </body>
-
 </html>

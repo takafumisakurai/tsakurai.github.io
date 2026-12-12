@@ -1,172 +1,179 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Scroll Signal Lab | カスタムリンクのスクロール検証サイト</title>
+    <title>Scroll Tracking Lab | Takafumi Sakurai</title>
 
     <!-- Adobe Launch -->
     <script src="/js/measurement.js?v=809467384310"></script>
     <!-- End Adobe Launch -->
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="/css/lab-shell.css">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <script defer src="/js/lab-shell.js"></script>
+    <script defer src="scroll-tracker.js?v=2"></script>
 </head>
 
-<body>
-    <div class="scroll-meter" aria-hidden="true">
-        <span id="scroll-progress"></span>
-    </div>
+<body class="lab-page" id="top">
+    <header data-lab-header></header>
 
-    <header class="site-header">
-        <a class="brand" href="../sitemap_with_titles.html">
-            <span class="brand-mark">S</span>
-            <span class="brand-copy">
-                <span class="brand-title">SignalScope Lab</span>
-                <span class="brand-subtitle">Scroll Custom Link Validation</span>
-            </span>
-        </a>
-        <nav class="page-nav" aria-label="関連ページ">
-            <a href="../4.html">4.html</a>
-            <a href="../5.html">5.html</a>
-            <a href="../sitemap_with_titles.html">Sitemap</a>
-        </nav>
-    </header>
+    <main class="lab-main">
+        <section class="lab-intro">
+            <p class="lab-kicker">Adobe Analytics / Custom links</p>
+            <h1>Scroll Tracking Lab</h1>
+            <p data-ja="5つの区間をスクロールして、各区間が画面に入ったときのページの深さを確かめてみてください。計測を許可しなくても、この画面で結果を確認できます。">Scroll through five sections to see how far down the page you are when each comes into view. The demo works even if you decline measurement.</p>
+            <div class="lab-actions">
+                <a class="lab-button" href="#checkpoint-1" data-ja="最初の区間へ ↓">Start scrolling ↓</a>
+                <a class="lab-button secondary" href="#mapping" data-ja="計測の仕組み">How it works</a>
+            </div>
+        </section>
 
-    <main>
-        <section class="hero" id="top">
-            <div class="hero-copy">
-                <p class="eyebrow">Customlink / Scroll AA Validation</p>
-                <h1>Scroll Signal Lab</h1>
-                <p class="lead">スクロール到達ごとに Adobe Analytics のカスタムリンクを送信する検証ページです。</p>
+        <noscript>Enable JavaScript to see live results. このデモには JavaScript が必要です。</noscript>
+        <div class="experiment">
+            <aside class="monitor lab-panel" aria-labelledby="depth-label">
+                <div class="depth">
+                    <h2 class="lab-kicker" id="depth-label" data-ja="現在の深さ">Page depth</h2>
+                    <div class="reading"><span id="depth-value">0</span><span>%</span></div>
+                </div>
+                <div class="scale" aria-hidden="true"><div id="scroll-progress"></div></div>
+                <div class="tally">
+                    <span data-ja="初回到達時の深さ">First view on this page</span>
+                    <span id="reached-count" role="status">0 / 5</span>
+                </div>
+                <ol class="steps">
+                    <li><a href="#checkpoint-1"><span>01</span><span data-ja="表示">Entry</span><span class="first-view">—</span></a></li>
+                    <li><a href="#checkpoint-2"><span>02</span><span data-ja="判定条件">Threshold</span><span class="first-view">—</span></a></li>
+                    <li><a href="#checkpoint-3"><span>03</span><span data-ja="再表示">Revisit</span><span class="first-view">—</span></a></li>
+                    <li><a href="#checkpoint-4"><span>04</span><span data-ja="画面サイズ">Resize</span><span class="first-view">—</span></a></li>
+                    <li><a href="#checkpoint-5"><span>05</span><span data-ja="最終区間">Last section</span><span class="first-view">—</span></a></li>
+                </ol>
+            </aside>
 
-                <dl class="signal-spec" aria-label="計測仕様">
+            <div class="checkpoints">
+                <section class="checkpoint scroll-trigger lab-panel" id="checkpoint-1" data-section="contents_1">
+                    <p class="lab-kicker">Checkpoint 01 <span>contents_1</span></p>
+                    <svg class="diagram" viewBox="0 0 400 148" aria-hidden="true">
+                        <path class="guide" d="M77 75V119M201 115V145M323 75V119M201 35V5"/>
+                        <path class="sheet" d="M77 99L201 59L323 99L201 139Z"/>
+                        <path class="sheet" d="M77 75L201 35L323 75L201 115Z"/>
+                        <path class="highlight" d="M77 51L201 11L323 51L201 91Z"/>
+                        <path d="M115 51L200 24M140 59L225 32M165 67L213 52"/>
+                        <path class="pointer" d="M346 30V89M336 79L346 89L356 79"/>
+                    </svg>
                     <div>
-                        <dt>linkType</dt>
-                        <dd>o</dd>
+                        <h2 data-ja="画面に入った瞬間を記録する">Catch the first view</h2>
+                        <p data-ja="ゆっくり下へ進むと、判定条件を満たした瞬間の深さが残ります。スクロールを続けても、最初の値は変わりません。">Scroll slowly. When enough of this section is visible, its first depth stays put as the live reading keeps moving.</p>
                     </div>
+                    <dl class="readings">
+                        <div><dt data-ja="初回の深さ">First depth</dt><dd class="local-depth">—</dd></div>
+                        <div><dt data-ja="計測時の結果">Analytics at capture</dt><dd class="sdk-result">—</dd></div>
+                    </dl>
+                </section>
+
+                <section class="checkpoint scroll-trigger lab-panel" id="checkpoint-2" data-section="contents_2">
+                    <p class="lab-kicker">Checkpoint 02 <span>contents_2</span></p>
+                    <svg class="diagram" viewBox="0 0 400 148" aria-hidden="true">
+                        <rect class="sheet" x="83" y="10" width="234" height="126" rx="7"/>
+                        <path d="M83 29H317M98 20H100M108 20H110M118 20H120"/>
+                        <path class="highlight" d="M116 60H284V113H116Z"/>
+                        <path class="guide" d="M116 113V143M284 113V143M52 113H348"/>
+                        <path d="M128 74H180M128 84H208M128 94H168"/>
+                        <path class="pointer" d="M331 60H343M337 60V113M331 113H343"/>
+                    </svg>
                     <div>
-                        <dt>event</dt>
-                        <dd>event120</dd>
+                        <h2 data-ja="どれだけ見えたら到達か">Find the threshold</h2>
+                        <p data-ja="判定に使うのは画面の上から82%までです。この範囲に入った部分の高さが、区間と画面の高さのうち小さい方の42%以上になると到達です。">Only the top 82% of the viewport counts. The visible part must cover at least 42% of the section or the viewport, whichever is shorter.</p>
                     </div>
+                    <dl class="readings">
+                        <div><dt data-ja="初回の深さ">First depth</dt><dd class="local-depth">—</dd></div>
+                        <div><dt data-ja="計測時の結果">Analytics at capture</dt><dd class="sdk-result">—</dd></div>
+                    </dl>
+                </section>
+
+                <section class="checkpoint scroll-trigger lab-panel" id="checkpoint-3" data-section="contents_3">
+                    <p class="lab-kicker">Checkpoint 03 <span>contents_3</span></p>
+                    <svg class="diagram" viewBox="0 0 400 148" aria-hidden="true">
+                        <path class="guide" d="M62 73H338"/>
+                        <path class="pointer" d="M68 73C68 7 164 7 164 73S260 139 260 73S332 20 332 73M323 66L332 75L341 66"/>
+                        <path d="M332 94C301 141 219 128 212 73S105 7 105 73M96 65L105 75L114 65"/>
+                        <circle class="highlight" cx="188" cy="73" r="25"/>
+                        <path class="pointer" d="M178 73L185 80L199 66"/>
+                    </svg>
                     <div>
-                        <dt>mode</dt>
-                        <dd>once per checkpoint</dd>
+                        <h2 data-ja="前の区間に戻ってみる">Scroll back up</h2>
+                        <p data-ja="ひとつ前の区間に戻って、もう一度ここまで進んでください。計測を許可した場合も、同じ区間のイベントはページを再読み込みするまで1回だけです。">Go back one section, then return here. If measurement is enabled, each section triggers at most one event until you reload the page.</p>
                     </div>
-                </dl>
+                    <dl class="readings">
+                        <div><dt data-ja="初回の深さ">First depth</dt><dd class="local-depth">—</dd></div>
+                        <div><dt data-ja="計測時の結果">Analytics at capture</dt><dd class="sdk-result">—</dd></div>
+                    </dl>
+                </section>
 
-                <a class="hero-button" href="#checkpoint-1">Start scroll test</a>
-            </div>
+                <section class="checkpoint scroll-trigger lab-panel" id="checkpoint-4" data-section="contents_4">
+                    <p class="lab-kicker">Checkpoint 04 <span>contents_4</span></p>
+                    <svg class="diagram" viewBox="0 0 400 148" aria-hidden="true">
+                        <rect class="sheet" x="57" y="20" width="208" height="109" rx="6"/>
+                        <rect class="sheet" x="291" y="6" width="58" height="123" rx="9"/>
+                        <path d="M57 38H265M69 29H71M79 29H81M89 29H91M310 15H330M310 120H330"/>
+                        <path class="highlight" d="M74 52H247V74H74ZM300 66H340V88H300Z"/>
+                        <path d="M74 91H168M74 101H181M74 111H124M300 31H337M300 41H340M300 51H329M300 102H329"/>
+                        <path class="pointer" d="M76 9H245M83 3L76 9L83 15M238 3L245 9L238 15"/>
+                    </svg>
+                    <div>
+                        <h2 data-ja="画面の大きさを変える">Resize the window</h2>
+                        <p data-ja="ウィンドウの幅を変えると、文章の折り返しでページの高さも変わります。現在の深さと初回の値を比べてみてください。">Change the window width. As text wraps, the page height can change. Compare the live reading with your first depth.</p>
+                    </div>
+                    <dl class="readings">
+                        <div><dt data-ja="初回の深さ">First depth</dt><dd class="local-depth">—</dd></div>
+                        <div><dt data-ja="計測時の結果">Analytics at capture</dt><dd class="sdk-result">—</dd></div>
+                    </dl>
+                </section>
 
-            <figure class="hero-visual">
-                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80" width="1400" height="933" alt="分析ダッシュボードを表示しているスクリーン">
-            </figure>
-        </section>
+                <section class="checkpoint scroll-trigger lab-panel" id="checkpoint-5" data-section="contents_5">
+                    <p class="lab-kicker">Checkpoint 05 <span>contents_5</span></p>
+                    <svg class="diagram" viewBox="0 0 400 148" aria-hidden="true">
+                        <path class="guide" d="M40 109H359M40 51H359"/>
+                        <path d="M55 108H324M324 108V21"/>
+                        <path class="highlight" d="M324 21L273 37L324 53Z"/>
+                        <circle class="sheet" cx="55" cy="108" r="7"/>
+                        <circle class="sheet" cx="122" cy="108" r="7"/>
+                        <circle class="sheet" cx="189" cy="108" r="7"/>
+                        <circle class="sheet" cx="256" cy="108" r="7"/>
+                        <circle class="highlight" cx="324" cy="108" r="13"/>
+                        <path class="pointer" d="M319 108L323 112L330 104"/>
+                    </svg>
+                    <div>
+                        <h2 data-ja="最後の区間とページの末尾">Look beyond the last section</h2>
+                        <p data-ja="この区間に到達した時点では、まだ下に計測の説明が続きます。ページの末尾まで進んで、現在の深さが100%になるのを確認してください。">There’s still a guide below this section. Keep scrolling to the bottom and watch the live depth reach 100%.</p>
+                    </div>
+                    <dl class="readings">
+                        <div><dt data-ja="初回の深さ">First depth</dt><dd class="local-depth">—</dd></div>
+                        <div><dt data-ja="計測時の結果">Analytics at capture</dt><dd class="sdk-result">—</dd></div>
+                    </dl>
+                </section>
 
-        <section class="console" aria-labelledby="console-title">
-            <div>
-                <p class="eyebrow">Live Console</p>
-                <h2 id="console-title">Adobe Analytics 送信ログ</h2>
-                <p>到達したチェックポイントの linkName と送信状態を表示します。</p>
+                <section class="mapping lab-panel" id="mapping">
+                    <h2 data-ja="計測の仕組み">How it works</h2>
+                    <p data-ja="現在の深さは、スクロールした距離をスクロール可能な全長で割り、百分率で四捨五入した値です。初回の深さはこのページ内だけに残ります。">Live depth is the distance scrolled divided by the total scrollable distance, rounded to the nearest percent. The demo keeps first views in memory for this page only.</p>
+                    <p data-ja="計測を許可すると、表示条件を満たした時点の値で Adobe Analytics のカスタムリンクを記録します。許可前の値は送りません。">With permission, Adobe Analytics uses the current depth when a section meets the visibility rule. Earlier readings are never replayed.</p>
+                    <dl class="variables">
+                        <div><dt>linkType</dt><dd>o</dd></div>
+                        <div><dt>linkName</dt><dd>ts:lab_scroll_checkpoint</dd></div>
+                        <div><dt>events</dt><dd>event160</dd></div>
+                        <div><dt>eVar152</dt><dd>lab_scroll_checkpoint</dd></div>
+                        <div><dt>eVar153</dt><dd>contents_1 … contents_5</dd></div>
+                        <div><dt>eVar156</dt><dd data-ja="計測時の深さ（整数 0〜100）">Depth at capture (integer 0–100)</dd></div>
+                    </dl>
+                    <p class="lab-note" data-ja="各区間には、計測を依頼した時点の結果を表示します。SDKの呼び出しだけでは、通信の成功やレポートへの反映は確認できません。">Each section shows the initial result of its tracking request. An SDK call does not confirm network delivery or reporting.</p>
+                    <div class="lab-actions">
+                        <a class="lab-button" href="#top" data-ja="先頭へ戻る ↑">Back to top ↑</a>
+                        <a class="lab-button secondary" href="/#lab" data-ja="ラボ一覧へ">All labs</a>
+                    </div>
+                </section>
             </div>
-            <div class="console-panel">
-                <p class="tracking-status" id="tracking-status">Ready for scroll custom link validation.</p>
-                <ol class="tracking-log" id="tracking-log"></ol>
-            </div>
-        </section>
-
-        <section class="checkpoint scroll-trigger" id="checkpoint-1" data-section="contents_1"
-            data-label="Hero Overview" data-depth="20" data-link-name="custom_scroll_contents_1">
-            <div class="checkpoint-meta">
-                <span>Checkpoint 01</span>
-                <strong>20%</strong>
-            </div>
-            <div class="checkpoint-copy">
-                <h2>Hero Overview</h2>
-                <p>最初の到達点です。ファーストビューを抜けた時点のスクロール接触をカスタムリンクとして送信します。</p>
-            </div>
-            <div class="signal-card" aria-label="送信する値">
-                <span>linkName</span>
-                <strong>custom_scroll_contents_1</strong>
-                <span>eVar120 / prop120</span>
-                <strong>Hero Overview / contents_1</strong>
-            </div>
-        </section>
-
-        <section class="checkpoint scroll-trigger" id="checkpoint-2" data-section="contents_2"
-            data-label="Spec Review" data-depth="40" data-link-name="custom_scroll_contents_2">
-            <div class="checkpoint-meta">
-                <span>Checkpoint 02</span>
-                <strong>40%</strong>
-            </div>
-            <div class="checkpoint-copy">
-                <h2>Spec Review</h2>
-                <p>計測仕様の理解ゾーンです。スクロールが進むたびに個別の linkName で到達を識別できます。</p>
-            </div>
-            <div class="signal-card" aria-label="送信する値">
-                <span>linkName</span>
-                <strong>custom_scroll_contents_2</strong>
-                <span>eVar121 / prop121</span>
-                <strong>40 / contents_2</strong>
-            </div>
-        </section>
-
-        <section class="checkpoint scroll-trigger" id="checkpoint-3" data-section="contents_3"
-            data-label="Signal Middle" data-depth="60" data-link-name="custom_scroll_contents_3">
-            <div class="checkpoint-meta">
-                <span>Checkpoint 03</span>
-                <strong>60%</strong>
-            </div>
-            <div class="checkpoint-copy">
-                <h2>Signal Middle</h2>
-                <p>中間地点の検証です。送信済みのチェックポイントは同一ページビュー内で重複送信しません。</p>
-            </div>
-            <div class="signal-card" aria-label="送信する値">
-                <span>linkName</span>
-                <strong>custom_scroll_contents_3</strong>
-                <span>event</span>
-                <strong>event120</strong>
-            </div>
-        </section>
-
-        <section class="checkpoint scroll-trigger" id="checkpoint-4" data-section="contents_4"
-            data-label="Deep Engagement" data-depth="80" data-link-name="custom_scroll_contents_4">
-            <div class="checkpoint-meta">
-                <span>Checkpoint 04</span>
-                <strong>80%</strong>
-            </div>
-            <div class="checkpoint-copy">
-                <h2>Deep Engagement</h2>
-                <p>深い閲覧到達の検証です。Adobe Analytics 側ではカスタムリンク名と depth 値で分類できます。</p>
-            </div>
-            <div class="signal-card" aria-label="送信する値">
-                <span>linkName</span>
-                <strong>custom_scroll_contents_4</strong>
-                <span>eVar122 / prop122</span>
-                <strong>customlink/custom_scroll.html / scroll-validation</strong>
-            </div>
-        </section>
-
-        <section class="checkpoint scroll-trigger final-checkpoint" id="checkpoint-5" data-section="contents_5"
-            data-label="Completion" data-depth="100" data-link-name="custom_scroll_contents_5">
-            <div class="checkpoint-meta">
-                <span>Checkpoint 05</span>
-                <strong>100%</strong>
-            </div>
-            <div class="checkpoint-copy">
-                <h2>Completion</h2>
-                <p>最後の到達点です。ページ最下部まで到達した閲覧を <code>custom_scroll_contents_5</code> で送信します。</p>
-            </div>
-            <div class="signal-card" aria-label="送信する値">
-                <span>linkName</span>
-                <strong>custom_scroll_contents_5</strong>
-                <span>completion</span>
-                <strong>100%</strong>
-            </div>
-        </section>
+        </div>
     </main>
-
-    <script src="scroll-tracker.js"></script>
 </body>
-
 </html>

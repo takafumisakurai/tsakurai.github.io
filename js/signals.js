@@ -119,6 +119,22 @@
       ridge.fillStyle = '#ffe6d1'; ridge.fill();
       ridge.strokeStyle = '#dc531f'; ridge.lineWidth = 1.2; ridge.stroke();
     }
+    // Each line is one record. The offsets align into a rolling wave.
+    const records = scene(doc.getElementById('records'), 420, 250);
+    records.fillStyle = '#0c2055'; records.fillRect(0, 0, 420, 250);
+    for (let row = -10; row < 36; row++) {
+      const y = row * 10;
+      const offset = 9 * sin(row * .25);
+      for (let col = -2; col < 23; col++) {
+        const x = col * 23 + offset;
+        const wave = 56 * sin(col * .3 + row * .08);
+        const d = Math.abs(y - 125 + wave * .33);
+        const intensity = Math.exp(-d * d / 4400);
+        const light = 32 + 50 * intensity + rand() * 12;
+        records.fillStyle = 'hsl(' + (223 - intensity * 25) + ', 95%, ' + light + '%)';
+        records.fillRect(x, y + wave - .11 * (x - 210), 4 + rand() * 16, 2 + intensity * 2);
+      }
+    }
   }
 
   w.Signals = { draw, forms, covers };

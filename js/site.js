@@ -220,6 +220,7 @@
     }
     showCart();
     classify();
+    document.dispatchEvent(new CustomEvent('portfolio:language'));
   }
   byId('language').addEventListener('click', () => {
     japanese = !japanese;
