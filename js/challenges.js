@@ -302,6 +302,8 @@
     el('retry').hidden = !record.checked;
     el('next').hidden = !solved(current) || count === cases.length;
     el('resolution').hidden = !solved(current);
+    el('practice').hidden = current > 1;
+    if (current <= 1) el('practice').href = '/lab/case-study.html#' + (current ? 'duplicate' : 'purchase');
     el('analyzer').hidden = current !== 0;
     el('steps').replaceChildren();
     if (record.checked) {

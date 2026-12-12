@@ -20,6 +20,14 @@ require('./segments.test.cjs');
 require('./identity.test.cjs');
 require('./xdm.test.cjs');
 require('./interactive-labs.test.cjs');
+require('./case-study.test.cjs');
+require('./har.test.cjs');
+require('./assistant.test.cjs');
+require('./flow.test.cjs');
+require('./evar.test.cjs');
+require('./classification.test.cjs');
+require('./attribution.test.cjs');
+require('./profile.test.cjs');
 const manifest = JSON.parse(fs.readFileSync('adobe/release-manifest.json','utf8'));
 let checks = 0;
 function check(name, run) { run(); checks++; console.log('PASS ' + name); }

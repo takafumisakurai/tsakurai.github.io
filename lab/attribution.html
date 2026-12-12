@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Attribution Playground | Takafumi Sakurai</title>
+  <meta name="description" content="Compare five ways of crediting a single order. Change the touchpoints, window and half-life to see what each channel earns.">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/attribution.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/attribution.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="Adobe Analytics · 貢献度の比較">Adobe Analytics · Channel credit</p>
+      <h1>Attribution Playground</h1>
+      <p data-ja="1人の顧客が複数のチャネルを経由して購入しました。注文金額をどのチャネルに割り当てるか、5つのモデルで比べてみましょう。">One shopper places one order after five interactions. Change their path and see how five models split the revenue.</p>
+    </section>
+    <section class="lab-panel" id="path-editor" aria-labelledby="path-label">
+      <div class="at-row">
+        <h2 id="path-label" data-ja="購入までの経路">Path to purchase</h2>
+        <div class="at-presets">
+          <button type="button" class="lab-button secondary" id="at-return" data-ja="メールから再訪する例">Repeat email visits</button>
+          <button type="button" class="lab-button secondary" id="at-reset" data-ja="リセット">Reset</button>
+        </div>
+      </div>
+      <div class="at-line" id="at-path"></div>
+      <div class="at-controls">
+        <label><span data-ja="注文金額（円）">Order value (JPY)</span><input id="at-revenue" type="number" min="1" max="1000000" step="1" inputmode="numeric" value="12000" aria-describedby="at-error"></label>
+        <label><span data-ja="ルックバック期間">Lookback window</span>
+          <select id="at-window">
+            <option value="720" data-ja="30日間">30 days</option>
+            <option value="168" data-ja="7日間">7 days</option>
+            <option value="24" data-ja="24時間">24 hours</option>
+            <option value="1" data-ja="1時間">1 hour</option>
+          </select>
+        </label>
+        <label><span data-ja="時間減衰の半減期">Time decay half-life</span>
+          <select id="at-half">
+            <option value="1" data-ja="1日">1 day</option>
+            <option value="3" data-ja="3日">3 days</option>
+            <option value="7" selected data-ja="7日">7 days</option>
+            <option value="14" data-ja="14日">14 days</option>
+          </select>
+        </label>
+      </div>
+      <p id="at-error" role="alert" hidden data-ja="注文金額は1〜1,000,000円の整数で入力してください。">Enter a whole number between 1 and 1,000,000 yen.</p>
+      <noscript>This simulator requires JavaScript. このシミュレーターにはJavaScriptが必要です。</noscript>
+    </section>
+    <section class="lab-panel" id="at-results" aria-labelledby="chart-label">
+      <div class="at-row">
+        <h2 id="chart-label" data-ja="チャネル別の配分">Revenue by channel</h2>
+        <p id="at-meta" class="lab-note" role="status"></p>
+      </div>
+      <div class="at-legend" id="at-legend"></div>
+      <div id="at-bars"></div>
+      <div id="at-focus">
+        <h3 id="at-active"></h3>
+        <p id="at-description" aria-live="polite"></p>
+        <dl id="at-credit"></dl>
+      </div>
+      <details>
+        <summary data-ja="5モデルの配分額を一覧で見る">Compare exact amounts across models</summary>
+        <div class="at-table" tabindex="0" role="region" aria-labelledby="chart-label">
+          <table id="at-table"></table>
+        </div>
+      </details>
+    </section>
+    <section class="at-method">
+      <h2 data-ja="この例の前提">Reading the comparison</h2>
+      <p data-ja="架空の訪問者1人の注文を対象に、購入までの経過時間で判定します。期間の境界を含め、対象の接点に配分した後でチャネルごとに合算します。接点がなければ全額が未割り当てになります。">The example uses one fictional visitor and includes touches at the exact window boundary. Each eligible interaction gets a weight before repeated channels are combined. If nothing qualifies, the full amount is unassigned.</p>
+      <p class="lab-note" data-ja="表示額は各チャネルの小数部分が大きい順に端数を配り、円単位で合計を合わせています。レポート時の配分を学ぶための簡易モデルです。">The display assigns leftover yen to the largest fractional remainders to preserve the order total. This is a simplified reporting example.</p>
+      <div class="lab-actions">
+        <a href="/lab/evar.html" data-ja="eVarの有効期限と配分も試す →">Explore eVar expiration and allocation →</a>
+        <a href="https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/models" rel="noreferrer" data-ja="Adobe公式資料 · アトリビューション">Adobe documentation on attribution</a>
+      </div>
+    </section>
+  </main>
+  <footer class="lab-footer">
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

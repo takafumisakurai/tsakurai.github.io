@@ -193,6 +193,86 @@
     line(0, '#211832', 6); line(0, '#ff795e', 2.8);
     pulse.beginPath(); pulse.arc(239, signal(239,0), 5, 0, 2 * PI);
     pulse.fillStyle = '#ff795e'; pulse.fill(); pulse.strokeStyle = '#211832'; pulse.lineWidth = 2; pulse.stroke();
+
+    // The same target with and without the distortion in the incident trace.
+    const incident = scene(doc.getElementById('incident'), 420, 250);
+    for (const side of [-1, 1]) {
+      incident.save();
+      incident.fillStyle = side < 0 ? '#ff6855' : '#ffe8da';
+      incident.beginPath();
+      incident.rect(side < 0 ? 0 : 210, 0, 210, 250);
+      incident.fill();
+      incident.clip();
+      incident.lineWidth = 6;
+      incident.strokeStyle = side < 0 ? '#451529' : '#ef473b';
+      for (let r = 19; r < 300; r += 13) {
+        incident.beginPath();
+        for (let i = 0; i <= 250; i++) {
+          const a = PI * (i / 250 - .5);
+          const shift = side < 0
+            ? (13 * sin(5 * a + .017 * r) + 6 * sin(9 * a - .019 * r)) * cos(a) * Math.min(1, r / 90)
+            : 0;
+          incident.lineTo(210 + side * (r + shift) * cos(a), 125 + (r + shift) * sin(a));
+        }
+        incident.stroke();
+      }
+      incident.restore();
+    }
+    incident.fillStyle = '#3c1426';
+    incident.fillRect(209,0,2,250);
+    incident.beginPath(); incident.arc(210, 125, 11, 0, 2 * PI); incident.fill();
+    incident.fillStyle = '#fff4df';
+    incident.beginPath(); incident.arc(210, 125, 4, 0, 2 * PI); incident.fill();
+
+    // A cascade of parallel requests. Each duration resolves into three phases.
+    const fall = scene(doc.getElementById('waterfall'), 420, 250);
+    fall.fillStyle = '#111525'; fall.fillRect(0,0,420,250);
+    for (let x = 8; x < 420; x += 24) {
+      fall.fillStyle = '#2d334a'; fall.fillRect(x,0,1,250);
+      fall.fillStyle = '#727a92'; fall.fillRect(x,0,1,6); fall.fillRect(x,244,1,6);
+    }
+    for (let i = 0; i < 20; i++) {
+      const x = 7 + 47 * Math.floor(i / 3) + (i % 3) * 5;
+      const y = 9 + i * 12;
+      const hue = 170 + i * 11;
+      const w = 24 + rand() * 102;
+      fall.fillStyle = '#2a3346'; fall.fillRect(0, y + 3, x, 1);
+      for (const offset of [-236, 236, 0]) {
+        fall.globalAlpha = offset ? .24 : 1;
+        const start = x + offset;
+        const wait = 9 + rand() * 27;
+        fall.fillStyle = 'hsl(' + hue + ', 92%, 78%)'; fall.fillRect(start, y, 5, 7);
+        fall.fillStyle = 'hsl(' + hue + ', 78%, 48%)'; fall.fillRect(start + 7, y, wait, 7);
+        fall.fillStyle = 'hsl(' + hue + ', 95%, 67%)'; fall.fillRect(start + wait + 9, y, w, 7);
+      }
+    }
+    fall.fillStyle = '#ffed82'; fall.fillRect(246,0,1.5,250);
+    fall.beginPath(); fall.arc(247, 132.5, 6, 0, 2 * PI); fall.fill();
+    fall.strokeStyle = '#111525'; fall.lineWidth = 2; fall.stroke();
+
+    // Overlapping voices alternate in front of one another at the two crossings.
+    const voices = scene(doc.getElementById('dialogue'), 420, 250);
+    voices.fillStyle = '#e0f6ef'; voices.fillRect(0,0,420,250);
+    function voice(side) {
+      voices.lineWidth = 1.65;
+      for (let i = 0; i < 24; i++) {
+        const f = i / 23;
+        voices.beginPath();
+        for (let j = 0; j <= 220; j++) {
+          const a = j * 2 * PI / 220;
+          const x = 210 + side * (71 + (101 + 25 * f) * cos(a) + 23 * sin(a));
+          const y = 124 + (98 - 64 * f) * sin(a) - 18 * cos(a + f * PI) - .145 * (x - 210);
+          voices.lineTo(x,y);
+        }
+        voices.strokeStyle = side < 0
+          ? 'hsl(' + (224 + 54 * f) + ', 85%, 50%)'
+          : 'hsl(' + (194 - 39 * f) + ', 100%, 31%)';
+        voices.stroke();
+      }
+    }
+    voice(-1); voice(1);
+    voices.save(); voices.beginPath(); voices.rect(135, 0, 150, 125); voices.clip();
+    voice(-1); voices.restore();
   }
 
   w.Signals = { draw, forms, covers };

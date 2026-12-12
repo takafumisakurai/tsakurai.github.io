@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const html = readFileSync('lab/challenges.html','utf8');
 const code = readFileSync('js/challenges.js','utf8');
 assert.deepEqual(Array.from(html.matchAll(/<script defer src="([^"]+)"/g),m=>m[1]),
-  ['/js/lab-shell.js','/js/challenges.js']);
+  ['/js/lab-shell.js','/js/challenges.js?v=2']);
 assert.doesNotMatch(code,/\b(?:fetch|XMLHttpRequest|sendBeacon|cookie|localStorage|sessionStorage|innerHTML|tsMeasurement)\b/);
 assert.doesNotMatch(html,/https?:|github\.com|measurement\.js/);
 
@@ -82,6 +82,8 @@ solutions.forEach((correct,i)=>{
   assert.equal(el('progress').value,i+1);
   assert.equal(el('feedback').dataset.correct,'true');
   assert.equal(el('analyzer').hidden,i!==0);
+  assert.equal(el('practice').hidden,i>1);
+  if (i < 2) assert.equal(el('practice').href, '/lab/case-study.html#'+(i ? 'duplicate':'purchase'));
   assert.equal(el('steps').children.length,3);
   language(true);
   assert.match(el('verdict').textContent,/正解/);

@@ -179,6 +179,10 @@ body #measurement-consent a {color: var(--accent) !important; padding: 6px 0; te
 #lab .entry svg {margin-top:4px}
 #lab .entry:nth-child(-n+2 of :not([hidden])) {padding-top:2px;border-top:0}
 #lab .entry:nth-last-child(-n+2 of :not([hidden])) {padding-bottom:0}
+@media (min-width: 631px) {
+  #lab .entry[data-lab="flow"] {grid-column:1/-1}
+  #lab .entry[data-lab="flow"]:not([hidden]) + .entry {padding-top:22px;border-top:1px solid var(--line)}
+}
 #lab .entry h3 {font-size:clamp(19px,1.5vw,22px)}
 #lab .entry p {font-size:15px}
 #feed-validator {width:min(730px,100% - 28px)}

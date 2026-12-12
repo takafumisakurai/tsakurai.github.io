@@ -4,7 +4,8 @@ const {readFileSync: read} = require('node:fs');
 const vm = require('node:vm');
 const index = read('index.html','utf8');
 const targets = [...index.matchAll(/data-lab="(.*?)" href="(.*?)"/g)].map(m=>m[2]);
-assert.deepEqual(targets, ['/lab/compare.html','/lab/xdm.html','/lab/identity.html','/lab/segments.html',
+assert.deepEqual(targets, ['/lab/flow.html','/lab/evar.html','/lab/classification.html','/lab/attribution.html',
+  '/lab/profile.html','/lab/compare.html','/lab/xdm.html','/lab/identity.html','/lab/segments.html',
   '/lab/web-sdk.html','/5.html#catalog','/lab/target/','/pdf_embed/index.html',
   '/customlink/custom_scroll.html','/3.html','/Cookie/index.html','/5.html#commerce']);
 for (const target of targets) {
