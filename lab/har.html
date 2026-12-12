@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Read a sanitized HAR in your browser. Inspect Adobe Analytics, Web SDK and Target requests, their timing, field names and possible repeat sends.">
+  <title>Network Request Analyzer | Takafumi Sakurai</title>
+  <link rel="canonical" href="https://www.tsakurai.com/lab/har.html">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/har.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/har.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header="projects"></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="HAR解析 · ブラウザ内で処理">HAR inspection · Runs locally</p>
+      <h1>Network Request Analyzer</h1>
+      <p data-ja="注文ボタンを押した直後に、どの通信が重なった？ 架空の購入ログや自分のHARを使い、Analytics、Web SDK、Targetの通信を時系列で調べます。">Which requests overlapped after checkout? Explore an example purchase or open your own HAR to trace Analytics, Web SDK and Target calls.</p>
+    </section>
+
+    <noscript>Enable JavaScript to inspect the sample. このツールにはJavaScriptが必要です。</noscript>
+    <section id="har-drop" class="lab-panel" aria-labelledby="har-input">
+      <div>
+        <h2 id="har-input" data-ja="ここに .har をドロップ">Drop a .har file here</h2>
+        <p id="har-guide" class="lab-note" data-ja="ご自身の検証用に機密情報を除いたHARを1つ選択してください。上限は8 MiB、10,000件です。ファイルは送信・保存されず、項目の値やURLは表示しません。">Use one sanitized capture from your own test, up to 8 MiB and 10,000 entries. Files stay in memory. URLs and field values stay hidden.</p>
+      </div>
+      <div class="lab-actions">
+        <input id="har-file" type="file" accept=".har" aria-labelledby="har-choose" aria-describedby="har-guide" hidden>
+        <button class="lab-button" type="button" id="har-choose" data-ja="ファイルを選択">Choose file</button>
+        <button class="lab-button secondary" type="button" id="har-demo" data-ja="サンプルを開く">Load sample</button>
+        <button class="lab-button secondary" type="button" id="har-clear" data-ja="クリア">Clear</button>
+      </div>
+    </section>
+    <p id="har-status" role="status"></p>
+    <p id="har-error" role="alert" hidden></p>
+    <section id="har-results" class="lab-panel" aria-labelledby="har-title" hidden>
+      <div class="har-overview">
+        <h2 id="har-title" data-ja="通信のタイムライン">Request timeline</h2>
+        <dl id="har-totals"></dl>
+      </div>
+      <div class="har-controls">
+        <div class="har-filters" role="group" aria-labelledby="har-title">
+          <button type="button" id="har-all" aria-pressed="true" data-ja="すべて">All</button>
+          <button type="button" id="har-aa" aria-pressed="false">Analytics</button>
+          <button type="button" id="har-edge" aria-pressed="false">Web SDK</button>
+          <button type="button" id="har-target" aria-pressed="false">Target</button>
+        </div>
+        <label><input id="har-flag" type="checkbox"><span data-ja="要確認のみ">Only flagged</span></label>
+      </div>
+      <div class="har-range">
+        <span id="har-count" role="status"></span>
+        <span data-ja="行を選ぶと、送信項目を確認できます。">Select a row to inspect the fields.</span>
+      </div>
+      <div class="har-head" aria-hidden="true">
+        <span>#</span><span data-ja="サービス">Service</span><span>HTTP</span><span id="har-axis"></span><span data-ja="所要時間">Duration</span><span data-ja="確認点">Review</span>
+      </div>
+      <div id="har-list"></div>
+      <div class="lab-actions har-pager" id="har-pages" hidden>
+        <button type="button" class="lab-button secondary" id="har-prev" data-ja="前のページ">Previous</button>
+        <span id="har-position"></span>
+        <button type="button" class="lab-button secondary" id="har-next" data-ja="次のページ">Next</button>
+      </div>
+    </section>
+
+    <details class="lab-panel har-method">
+      <summary data-ja="検出方法と制限">How detection works</summary>
+      <p data-ja="GETとPOSTのうち、Analyticsの /b/ss/、Web SDKの /ee/ 配下の interact と collect、Targetの /rest/v1/delivery に合う通信を候補として表示します。独自パスなどは対象外です。Web SDK経由のTarget配信はWeb SDKとして表示します。">This view recognizes GET and POST requests matching Analytics /b/ss/, Web SDK interact and collect under /ee/, and Target /rest/v1/delivery. Custom paths can be missed. Target calls through Web SDK appear under Web SDK.</p>
+      <p data-ja="行番号は元のHARの順番です。開始時刻の早い順に並べ、棒の位置と長さはページ内の最初の開始から最後の終了までの時間に対する比率で示します。開始時刻や所要時間が不明な場合は棒を省きます。">Row numbers refer to the original HAR. The list is sorted by start time. Each bar spans a request within the interval from the first start to the last finish on the current page. Missing times leave the bar blank.</p>
+      <p data-ja="同じ宛先・方式・送信内容の通信が1秒以内に続くと後の行に印を付けます。リクエストIDなど一部の差を無視するため、再試行や正当な連続操作を含む場合があります。HTTP 400以上、応答コード不明も確認対象です。2xxでも集計への反映は別途確認してください。">A second matching send within one second gets a repeat flag. Comparison uses destination, method and payload, ignoring some changing fields such as request IDs. Retries and legitimate actions can also match. HTTP 400 and above or missing status codes are flagged. Check reporting separately even for a 2xx response.</p>
+      <p data-ja="表示するのは許可した変数名やイベント名、XDMの既知の項目のみです。アーカイブ内のCookieやヘッダー、レスポンス本文は調査しません。大きな送信内容や未対応の形式は解析を省略します。">Only recognized variable names, event names and XDM fields are shown. The analyzer ignores cookies, headers and response bodies. Large or unsupported request payloads can be skipped.</p>
+      <div class="lab-actions">
+        <a href="https://experienceleague.adobe.com/en/docs/analytics/implementation/validate/debugging" rel="noreferrer">Adobe Analytics</a>
+        <a href="https://experienceleague.adobe.com/en/docs/experience-platform/collection/debugging/inspect-requests" rel="noreferrer">Web SDK</a>
+        <a href="https://experienceleague.adobe.com/en/docs/target-dev/developer/api/delivery-api/getting-started" rel="noreferrer">Adobe Target</a>
+      </div>
+    </details>
+  </main>
+  <footer class="lab-footer">
+    <a href="/lab/xdm.html" data-ja="XDM Mapperを開く →">Open XDM Mapper →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

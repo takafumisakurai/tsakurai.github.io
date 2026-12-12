@@ -1,10 +1,18 @@
 # Takafumi Sakurai
 
-Personal portfolio and technology lab in Tokyo, Japan. Six projects and twelve labs explore analytics, support engineering, machine learning and generative design. The exercises use synthetic data.
+Personal portfolio and technology lab in Tokyo, Japan. Nine projects and seventeen labs explore analytics, support engineering, machine learning and generative design. The exercises use synthetic data.
 
-- [Projects](https://www.tsakurai.com/#projects) — Debugging Challenge, AI Log Analyzer, Trace Classifier, Event Inspector, Signal Studio and Target Feed Validator.
+- [Projects](https://www.tsakurai.com/#projects) — Open Trace Classifier, Event Inspector, Signal Studio and Target Feed Validator directly on the home page.
+- [Interactive Case Study](https://www.tsakurai.com/lab/case-study.html) — Diagnose missing purchases or double-counted cart additions, test a rule change and draft a customer report.
+- [Network Request Analyzer](https://www.tsakurai.com/lab/har.html) — Inspect a sample or a sanitized local HAR file in the browser for Analytics, Web SDK and Target requests.
+- [AI Support Assistant](https://www.tsakurai.com/lab/assistant.html) — Review sample investigation plans and replies. Supported browsers can generate new drafts on the device.
 - [Debugging Challenge](https://www.tsakurai.com/lab/challenges.html) — Five fictional investigations with evidence and explanations.
 - [AI Log Analyzer](https://www.tsakurai.com/lab/analyzer.html) — Local event-count classification and bilingual response drafts.
 - [Analytics lab](https://www.tsakurai.com/#lab) — Analytics vs CJA, XDM Mapper, Identity Playground, Segment Visualizer, Web SDK, Adobe Analytics, Adobe Target, PDF Embed, scroll and link tracking, cookie consent and a simulated checkout.
+- [Data Flow Visualizer](https://www.tsakurai.com/lab/flow.html) — Follow an order from Web SDK through Edge and AEP to a CJA report.
+- [Analytics Simulator](https://www.tsakurai.com/lab/evar.html) — See how eVar settings assign sales to promotions.
+- [Classification Simulator](https://www.tsakurai.com/lab/classification.html) — See which past orders enter a segment when a rule changes.
+- [Attribution Playground](https://www.tsakurai.com/lab/attribution.html) — Compare how five models split revenue across channels.
+- [AEP Profile Simulator](https://www.tsakurai.com/lab/profile.html) — Resolve conflicting member records with two merge policies.
 - [Insights](https://www.tsakurai.com/insights.html) — Ten notes on debugging measurement and interpreting results.
 - [About and contact](https://www.tsakurai.com/#about)

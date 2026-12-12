@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Interactive Case Study | Takafumi Sakurai</title>
+  <meta name="description" content="Investigate two fictional analytics incidents. Edit a test rule, replay the evidence, check for regressions and draft a customer update in English or Japanese.">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/case-study.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/case-study.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header="projects"></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="技術サポート · 2つの演習">Support engineering · Two incidents</p>
+      <h1>Interactive Case Study</h1>
+      <p data-ja="お客様の問い合わせを受け、計測のずれを調査します。テスト用ルールを修正して検証し、確認できた範囲をお客様に報告しましょう。">Take a support case from the first customer question to a tested fix. Change a rule, replay the events and explain what you verified.</p>
+    </section>
+    <noscript>Enable JavaScript to run this exercise. この演習には JavaScript が必要です。</noscript>
+    <div id="study" hidden>
+      <div class="study-picks" role="group" aria-labelledby="study-which">
+        <span class="lab-kicker" id="study-which" data-ja="問い合わせ">Cases</span>
+        <button type="button" id="study-purchase" data-ja="01　消えた購入">01　Missing Purchase</button>
+        <button type="button" id="study-cart" data-ja="02　カート追加が2倍">02　Double Add</button>
+      </div>
+      <div class="study-layout">
+        <section class="lab-panel study-ticket" aria-labelledby="study-title">
+          <p class="lab-kicker" id="study-id"></p>
+          <h2 id="study-title"></h2>
+          <blockquote id="study-quote"></blockquote>
+          <div class="study-chart">
+            <div class="study-signal">
+              <span id="study-source"></span><strong id="study-expected"></strong>
+              <div aria-hidden="true"><i id="study-original-bar"></i></div>
+            </div>
+            <div class="study-signal">
+              <span data-ja="調査前のレポート">Original report</span><strong id="study-actual"></strong>
+              <div aria-hidden="true"><i id="study-issue-bar"></i></div>
+            </div>
+            <div class="study-signal" id="study-replay" hidden>
+              <span data-ja="再テストの集計">Test report</span><strong id="study-after"></strong>
+              <div aria-hidden="true"><i id="study-replay-bar"></i></div>
+            </div>
+          </div>
+          <section id="study-trace" hidden aria-labelledby="study-trace-title">
+            <h3 id="study-trace-title" data-ja="発生時の記録">Original evidence</h3>
+            <dl id="study-evidence"></dl>
+            <a id="study-investigate" href="/lab/challenges.html#case-1" data-ja="Debugging Challenge で資料を詳しく見る →">Inspect the full record in Debugging Challenge →</a>
+          </section>
+        </section>
+        <section class="lab-panel study-panel" id="study-work" aria-labelledby="study-heading">
+          <ol id="study-steps">
+            <li data-ja="受付">Intake</li>
+            <li data-ja="原因特定">Diagnose</li>
+            <li data-ja="修正">Fix</li>
+            <li data-ja="再検証">Verify</li>
+            <li data-ja="報告">Report</li>
+          </ol>
+          <p id="study-counter" class="lab-kicker"></p>
+          <h2 id="study-heading" tabindex="-1"></h2>
+          <p id="study-instructions"></p>
+          <div id="study-intake">
+            <h3 data-ja="検証で確認すること">Acceptance criteria</h3>
+            <ul id="study-goals"></ul>
+          </div>
+          <div id="study-diagnosis" hidden>
+            <div class="study-options" role="radiogroup" aria-labelledby="study-heading">
+              <label><input type="radio" id="study-a" name="diagnosis"><span id="study-a-text"></span></label>
+              <label><input type="radio" id="study-b" name="diagnosis"><span id="study-b-text"></span></label>
+              <label><input type="radio" id="study-c" name="diagnosis"><span id="study-c-text"></span></label>
+            </div>
+            <p class="study-result" id="study-reason" role="status" hidden></p>
+          </div>
+          <div id="study-rule" hidden>
+            <p id="study-root"></p>
+            <div class="study-options" role="group" aria-labelledby="study-heading">
+              <label><input id="study-first" type="checkbox"><span id="study-first-text"></span></label>
+              <label><input id="study-second" type="checkbox"><span id="study-second-text"></span></label>
+              <label><input id="study-once" type="checkbox"><span id="study-once-text"></span></label>
+            </div>
+            <p class="lab-note" data-ja="計測の同意がある場合に限り、テスト用ルールを実行します。この条件は固定です。">The test requires consent before any send. This check is fixed.</p>
+            <pre class="lab-log" id="study-preview"></pre>
+          </div>
+          <div id="study-tests" hidden>
+            <p id="study-config"></p>
+            <p class="study-result" id="study-verdict" role="status" hidden></p>
+            <ul id="study-results"></ul>
+          </div>
+          <div id="study-report" hidden>
+            <div class="study-picks" role="group" aria-labelledby="study-lang">
+              <span class="lab-kicker" id="study-lang" data-ja="文面">Draft</span>
+              <button id="study-en" type="button" lang="en">English</button>
+              <button id="study-ja" type="button" lang="ja">日本語</button>
+            </div>
+            <label for="study-draft" class="lab-note" data-ja="編集用の下書きです。架空の情報だけを使用してください。">Editable draft. Use fictional information only.</label>
+            <textarea id="study-draft" rows="11" maxlength="5000" autocomplete="off" spellcheck="false"></textarea>
+            <div class="lab-actions">
+              <button type="button" id="study-copy" class="lab-button secondary" data-ja="文面をコピー">Copy draft</button>
+              <span id="study-copied" class="lab-note" role="status"></span>
+            </div>
+            <a id="study-assistant" href="/lab/assistant.html#purchase" data-ja="同じ事例を AI Support Assistant で試す →">Try this case in AI Support Assistant →</a>
+          </div>
+          <div class="lab-actions">
+            <button class="lab-button" id="study-action" type="button"></button>
+            <button class="lab-button secondary" type="button" id="study-back" hidden data-ja="戻る">Back</button>
+            <button class="study-reset" type="button" id="study-reset" hidden data-ja="最初から">Start over</button>
+          </div>
+          <div class="lab-actions" id="study-confirm" hidden>
+            <span data-ja="この事例の進捗と下書きを消去しますか？">Clear this case and its drafts?</span>
+            <button type="button" id="study-cancel" class="lab-button secondary" data-ja="キャンセル">Cancel</button>
+            <button type="button" id="study-clear" class="lab-button" data-ja="消去する">Clear case</button>
+          </div>
+        </section>
+      </div>
+      <p class="lab-note study-disclaimer" data-ja="架空のデータを使った演習です。実際のタグやレポートには影響しません。進捗と文面はページ内だけに保持され、移動や再読み込みで消えます。">These exercises use simulated data. They leave real tags and reports untouched. Progress and drafts stay on this page and clear when you leave or reload.</p>
+    </div>
+  </main>
+  <footer class="lab-footer">
+    <a href="/insights.html#missing-orders" data-ja="検証ノートを読む →">Read the field note →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

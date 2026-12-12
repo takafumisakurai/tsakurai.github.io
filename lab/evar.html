@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Analytics Simulator | Takafumi Sakurai</title>
+  <meta name="description" content="Compare two Adobe Analytics eVar setups hit by hit. Change allocation and expiration to see which promotion receives each order.">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/evar.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/evar.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker">Adobe Analytics · eVar12</p>
+      <h1>Analytics Simulator</h1>
+      <p data-ja="1人の買い物客が2回訪問し、3回購入しました。サイト内のどのプロモーションに売上が付くか、eVarの配分と有効期限を変えて比較できます。">One shopper, two visits, three orders. Change eVar allocation and expiration to see which on-site promotion gets credit for the revenue.</p>
+    </section>
+    <noscript>Enable JavaScript for the simulation. このシミュレーションにはJavaScriptが必要です。</noscript>
+    <section class="lab-panel" aria-labelledby="ev-title">
+      <div class="ev-heading">
+        <h2 id="ev-title" data-ja="2つの設定で比較">Compare two setups</h2>
+        <button type="button" class="lab-button secondary" id="ev-reset" data-ja="リセット">Reset</button>
+      </div>
+      <div class="ev-pair">
+        <fieldset>
+          <legend><b>A</b> <span data-ja="基準の設定">Baseline</span></legend>
+          <div class="ev-options">
+            <label><span data-ja="配分">Allocation</span><select id="ev-a-allocation"></select></label>
+            <label><span data-ja="有効期限">Expire after</span><select id="ev-a-expiry"></select></label>
+          </div>
+          <p id="ev-a-note" class="lab-note"></p>
+        </fieldset>
+        <fieldset>
+          <legend><b>B</b> <span data-ja="比較する設定">Alternative</span></legend>
+          <div class="ev-options">
+            <label><span data-ja="配分">Allocation</span><select id="ev-b-allocation"></select></label>
+            <label><span data-ja="有効期限">Expire after</span><select id="ev-b-expiry"></select></label>
+          </div>
+          <p id="ev-b-note" class="lab-note"></p>
+        </fieldset>
+      </div>
+      <p id="ev-result" role="status" aria-atomic="true"></p>
+      <table class="ev-report">
+        <caption data-ja="eVar12別の注文数と売上（円）。棒の長さは総売上に占める割合です。">Orders and revenue by eVar12. Each bar shows the share of total revenue.</caption>
+        <thead>
+          <tr>
+            <th scope="col">eVar12</th>
+            <th scope="col" data-ja="A · 注文数と売上">A · Orders and revenue</th>
+            <th scope="col" data-ja="B · 注文数と売上">B · Orders and revenue</th>
+          </tr>
+        </thead>
+        <tbody id="ev-totals"></tbody>
+        <tfoot id="ev-sums"></tfoot>
+      </table>
+    </section>
+    <section class="lab-panel" aria-labelledby="ev-journey-title">
+      <h2 id="ev-journey-title" data-ja="ヒットごとに値を追う">Trace each hit</h2>
+      <p class="lab-note" data-ja="送信値が「—」でも、前の値が残っていれば注文に適用されます。行を開いて理由を確認できます。">A dash means this hit sent no eVar12. A prior value can still receive credit. Expand a row to see why.</p>
+      <div class="ev-journey-controls">
+        <label><span data-ja="2回目の訪問">Return visit</span>
+          <select id="ev-return">
+            <option value="same" data-ja="同日 10:25">Same day 10:25</option>
+            <option value="next" data-ja="翌日 10:25">Next day 10:25</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="ev-coupon"><span data-ja="最後の購入時に「Coupon」を送信">Send Coupon on the final purchase</span></label>
+      </div>
+      <div class="ev-guide ev-grid" aria-hidden="true">
+        <span data-ja="ヒット">Hit</span>
+        <span data-ja="送信値">Sent</span>
+        <span data-ja="A · 有効な値">A · Active</span>
+        <span data-ja="B · 有効な値">B · Active</span>
+      </div>
+      <div id="ev-timeline"></div>
+    </section>
+    <aside class="ev-notes">
+      <h3 data-ja="モデルの前提">About the model</h3>
+      <p class="lab-note" data-ja="架空のデータを設定ごとにブラウザ内で再計算します。訪問者IDは共通で、訪問の区切りは固定です。「None」は有効な値がなくても注文が記録されたことを示します。既存レポートへの設定変更の影響は再現しません。">The simulator processes fictional hits in your browser for each setup. Both visits share one visitor ID and have fixed boundaries. None retains orders without an active value. The model omits the effects of changing a live report suite on historical reporting.</p>
+      <p class="lab-note" data-ja="通常のテキストeVarを使用し、各値の送信は1回です。線形配分では、その訪問内で購入までに有効な値に均等配分します。この例では有効期限をヒットまたは訪問に限定し、複数の値を並べて表示します。マーチャンダイジングeVarは対象外です。">Each value of this standard text eVar is sent once. Linear shares credit equally across eligible values up to each order within the visit. This lab limits Linear to Hit and Visit and lists the contributing values together. Merchandising eVars are outside this example.</p>
+      <div class="lab-actions">
+        <a id="ev-settings" href="https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/conversion-var-admin" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · eVarの設定 ↗">Adobe · Conversion variables ↗</a>
+        <a id="ev-docs" href="https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · 値の持続と集計 ↗">Adobe · eVar persistence ↗</a>
+      </div>
+    </aside>
+  </main>
+  <footer class="lab-footer">
+    <a href="/lab/attribution.html" data-ja="Attribution Playgroundを試す →">Try Attribution Playground →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>AI Support Assistant | Takafumi Sakurai</title>
+  <meta name="description" content="Work through a fictional analytics ticket. Draft investigation plans and customer updates using evidence and a browser language model.">
+  <link rel="canonical" href="https://www.tsakurai.com/lab/assistant.html">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/assistant.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/assistant.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header="projects"></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="技術サポート · 架空の問い合わせ">Support engineering · Fictional cases</p>
+      <h1>AI Support Assistant</h1>
+      <p data-ja="調査が進むにつれ、お客様にどこまで伝えられるでしょうか。根拠を確認し、調査計画とお客様向けの回答を日英で作成できます。">What can you tell a customer at each stage of an investigation? Choose the evidence and draft a technical plan or customer update in English or Japanese.</p>
+    </section>
+    <div class="tickets" role="group" id="tickets" aria-label="Cases">
+      <button type="button" data-ticket="purchase" aria-pressed="true"><small>01 / Analytics</small><strong data-ja="注文が17件少ない">17 missing orders</strong></button>
+      <button type="button" data-ticket="duplicate" aria-pressed="false"><small>02 / Analytics</small><strong data-ja="カート追加が2倍">Double cart additions</strong></button>
+      <button type="button" data-ticket="person" aria-pressed="false"><small>03 / CJA</small><strong data-ja="取り込まれない行">Skipped records</strong></button>
+    </div>
+    <noscript>Enable JavaScript to try this demo. このデモにはJavaScriptが必要です。</noscript>
+    <div class="lab-grid desk">
+      <section class="lab-panel" aria-labelledby="ticket-title">
+        <p class="lab-kicker" id="ticket-no"></p>
+        <h2 id="ticket-title" data-ja="お問い合わせ">Customer question</h2>
+        <p id="question"></p>
+        <label for="phase" data-ja="調査の進捗">Investigation stage</label>
+        <select id="phase">
+          <option value="0" data-ja="1 · 受付時">1 · Initial report</option>
+          <option value="1" selected data-ja="2 · ログ確認後">2 · Trace reviewed</option>
+          <option value="2" data-ja="3 · 修正をテスト後">3 · Fix tested</option>
+        </select>
+        <h3 data-ja="現時点の根拠">Available evidence</h3>
+        <ol id="evidence"></ol>
+        <div class="refs">
+          <a id="verify" href="/lab/case-study.html"></a>
+          <a id="source" rel="noreferrer" href="https://experienceleague.adobe.com/en/docs/experience-platform/tags/ui/rules"></a>
+        </div>
+      </section>
+      <section class="lab-panel workspace" aria-labelledby="draft-title">
+        <p class="lab-kicker" data-ja="下書き · 自動送信なし">Drafts · No automatic sending</p>
+        <h2 id="draft-title" data-ja="下書きを作る">Compose</h2>
+        <div class="switch-row">
+          <div role="group" id="kind" aria-label="Type">
+            <button type="button" data-kind="plan" aria-pressed="true" data-ja="技術調査">Investigation</button>
+            <button type="button" data-kind="reply" aria-pressed="false" data-ja="顧客回答">Customer reply</button>
+          </div>
+          <div role="group" id="output-language" aria-label="Output language">
+            <button type="button" data-output="en" aria-pressed="true">EN</button>
+            <button type="button" data-output="ja" aria-pressed="false">日本語</button>
+          </div>
+        </div>
+        <div class="draft-row">
+          <label id="draft-origin" for="draft"></label>
+          <button type="button" class="link-button" id="restore" data-ja="回答例に戻す">Restore example</button>
+        </div>
+        <textarea id="draft" rows="9" spellcheck="false" autocomplete="off" aria-describedby="review"></textarea>
+        <p class="lab-note" id="review" data-ja="編集・コピーできます。数値や原因を根拠と照合し、テスト結果と本番の状況を区別してください。">Edit or copy the draft. Check every number and cause against the evidence. Keep test results separate from production.</p>
+        <div class="lab-actions">
+          <button type="button" id="copy-draft" class="lab-button secondary" data-ja="下書きをコピー">Copy draft</button>
+          <span id="copy-msg" role="status" class="lab-note"></span>
+        </div>
+        <div class="engine">
+          <h3 data-ja="端末内の生成AIで作成">Generate on this device</h3>
+          <p id="model-state" class="lab-note" role="status"></p>
+          <label for="request" data-ja="AIへの追加指示（任意・架空の情報のみ）">Extra instruction for the model (optional, fictional data only)</label>
+          <textarea id="request" rows="2" maxlength="300" autocomplete="off" spellcheck="false"></textarea>
+          <div class="lab-actions">
+            <button type="button" id="generate" class="lab-button" disabled data-ja="AIで生成">Generate with AI</button>
+            <button type="button" id="stop" class="lab-button secondary" hidden data-ja="停止">Stop</button>
+            <button type="button" id="clear" class="link-button" data-ja="編集と入力を消去">Clear edits and input</button>
+          </div>
+          <div id="download-box" hidden>
+            <p class="lab-note" data-ja="初回はブラウザが大容量のモデルを端末にダウンロードします。通信量と空き容量をご確認ください。">Your browser needs to download a large model to this device. Check your data allowance and available storage first.</p>
+            <button type="button" id="download-ai" class="lab-button" data-ja="モデルをダウンロードして生成">Download model and generate</button>
+          </div>
+          <details id="prompt-box">
+            <summary data-ja="AIに渡す指示と根拠を確認">Inspect the prompt and evidence</summary>
+            <textarea id="prompt" readonly rows="7" aria-label="Prompt"></textarea>
+            <button type="button" class="link-button" id="copy-prompt" data-ja="プロンプトをコピー">Copy prompt</button>
+            <span id="prompt-msg" class="lab-note" role="status"></span>
+          </details>
+        </div>
+      </section>
+    </div>
+    <section class="about-assistant">
+      <h2 data-ja="生成とデータの扱い">How generation works</h2>
+      <p data-ja="初期表示は事前に用意した回答例です。対応環境で「AIで生成」を選ぶと、ブラウザ内蔵の言語モデルが表示中の事例と指示から新しい文章を作成します。出力には誤りが含まれる可能性があります。資料の検索や外部への問い合わせは行いません。">Each scenario starts with a prepared example. On supported devices, Generate uses the browser’s built-in language model to write from the selected evidence and instructions. Generated text can contain errors. The assistant does not browse documentation or contact support.</p>
+      <p class="lab-note" data-ja="このページは入力をサーバーに送信しません。編集内容はページ内のメモリで保持します。実際の顧客情報やログは入力しないでください。">The page does not upload your input. Edits are held in page memory. Keep real customer data and logs out of this demo.</p>
+      <a href="https://developer.chrome.com/docs/ai/prompt-api" rel="noreferrer" data-ja="Chromeの対応条件を確認 ↗">Chrome Prompt API requirements ↗</a>
+    </section>
+  </main>
+  <footer class="lab-footer">
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

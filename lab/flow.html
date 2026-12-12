@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow one synthetic event from the Web SDK through Adobe Experience Platform Edge Network to a CJA report. Inspect the data at each step and try four failure scenarios.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Data Flow Visualizer | Takafumi Sakurai</title>
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/flow.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/flow.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="計測ラボ · 1件のイベントを追う">Analytics lab · Event tracing</p>
+      <h1>Data Flow Visualizer</h1>
+      <p data-ja="注文が完了してからレポートに反映されるまでを再生します。途中で条件を変え、データがどこで途切れるか調べてみましょう。">Trace an event from checkout to a report. Change one condition, then follow the event to see where it stops.</p>
+      <p class="lab-note" data-ja="架空のデータを使い、ブラウザ内だけで再生します。実際の処理時間は再現していません。">This browser simulation uses fictional data. Playback compresses the time between processing steps.</p>
+    </section>
+    <noscript>Enable JavaScript to play the simulation. 再生にはJavaScriptが必要です。</noscript>
+    <section class="lab-panel instrument" aria-labelledby="flow-title">
+      <div class="settings">
+        <h2 id="flow-title" data-ja="イベントの経路">Event path</h2>
+        <label>
+          <span data-ja="操作">Event</span>
+          <select id="flow-event">
+            <option value="purchase" data-ja="購入">Purchase</option>
+            <option value="cart" data-ja="カートに追加">Add to cart</option>
+            <option value="page" data-ja="ページ表示">Page view</option>
+          </select>
+        </label>
+        <label>
+          <span data-ja="シナリオ">Scenario</span>
+          <select id="flow-scenario">
+            <option value="normal" data-ja="正常に集計">Successful report</option>
+            <option value="network" data-ja="通信がブロックされた">Request blocked</option>
+            <option value="route" data-ja="AEPへの転送が無効">AEP routing off</option>
+            <option value="dataset" data-ja="テスト用データセットを指定">Wrong dataset</option>
+            <option value="person" data-ja="CJAの人物IDが欠落">Missing CJA Person ID</option>
+          </select>
+        </label>
+      </div>
+      <div class="track" id="flow-track">
+        <canvas id="flow-scene" aria-hidden="true"></canvas>
+        <div class="stations" role="group" aria-labelledby="flow-guide">
+          <button type="button" id="flow-0" aria-controls="flow-detail"><span>Web SDK</span><small></small></button>
+          <button type="button" id="flow-1" aria-controls="flow-detail"><span>Edge Network</span><small></small></button>
+          <button type="button" id="flow-2" aria-controls="flow-detail"><span>AEP</span><small></small></button>
+          <button type="button" id="flow-3" aria-controls="flow-detail"><span>CJA</span><small></small></button>
+        </div>
+      </div>
+      <div class="transport">
+        <button type="button" class="lab-button" id="flow-play" data-ja="再生">Play</button>
+        <button type="button" class="lab-button secondary" id="flow-step" data-ja="次へ">Step</button>
+        <button type="button" class="lab-button secondary" id="flow-reset" data-ja="先頭へ">Rewind</button>
+        <label class="speed">
+          <span data-ja="速度">Speed</span>
+          <select id="flow-speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+      </div>
+      <p class="lab-note" id="flow-guide" data-ja="図の各地点を選ぶと再生が止まり、その時点のデータを下に表示します。">Select a station to pause and inspect its data below.</p>
+    </section>
+    <section id="flow-detail" class="lab-grid" aria-labelledby="flow-stage">
+      <div class="lab-panel">
+        <p class="lab-kicker" id="flow-station"></p>
+        <div role="status" aria-atomic="true"><h2 id="flow-stage"></h2></div>
+        <p id="flow-summary"></p>
+        <div class="advice">
+          <h3 id="flow-hint"></h3>
+          <p id="flow-check"></p>
+        </div>
+        <p id="flow-assist" hidden><a href="/lab/assistant.html#person" data-ja="Person ID欠損の調査と回答を試す →">Investigate a missing Person ID in AI Support Assistant →</a></p>
+        <button type="button" id="flow-fix" class="lab-button" hidden data-ja="修正した条件で再テスト">Apply fix and replay</button>
+      </div>
+      <div class="lab-panel record">
+        <div class="record-head">
+          <h3 id="flow-view"></h3>
+          <span class="lab-note" data-ja="シミュレーション">Simulation</span>
+        </div>
+        <pre class="lab-log" id="flow-payload" tabindex="0" aria-labelledby="flow-view"></pre>
+      </div>
+    </section>
+    <section class="model">
+      <h2 data-ja="このシミュレーションの前提">How this simulation works</h2>
+      <p data-ja="Web SDKからAdobe Experience Platform（AEP）に送る1件を追います。Edge Networkはデータストリームの設定に従って転送します。テスト用と本番用のデータセットは同じスキーマを使い、Customer Journey Analytics（CJA）の接続には本番用だけを含めています。">The Web SDK sends one event to the Edge Network. The datastream determines how it reaches Adobe Experience Platform (AEP). Two datasets share one schema. Only the production dataset belongs to the Customer Journey Analytics (CJA) connection.</p>
+      <p data-ja="CJAの人物IDは架空の任意項目 _demo.memberId に固定し、IDの補完は行いません。データビューでは操作ごとに指定の数値項目を合計します。コード欄には各段階の抜粋や設定例を示しています。修正後の再テストは新たな試行です。">The CJA connection uses the optional sample field _demo.memberId as its sole Person ID, with no stitching. The data view sums a measure for each action. The inspector shows excerpts and illustrative settings. Each replay starts a separate trial.</p>
+      <details>
+        <summary data-ja="Adobe公式資料">Adobe documentation</summary>
+        <ul>
+          <li><a href="https://experienceleague.adobe.com/en/docs/experience-platform/collection/js/commands/sendevent/overview" rel="noreferrer">Web SDK · sendEvent</a></li>
+          <li><a href="https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure" rel="noreferrer">Edge Network · Configure datastreams</a></li>
+          <li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk" rel="noreferrer">CJA · Ingest data via the Web SDK</a></li>
+          <li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/manage-connections" rel="noreferrer">CJA · Manage connections and skipped records</a></li>
+        </ul>
+      </details>
+      <div class="lab-actions">
+        <a class="lab-button secondary" href="/lab/xdm.html">XDM Mapper →</a>
+        <a class="lab-button secondary" href="/lab/compare.html">Analytics vs CJA →</a>
+      </div>
+    </section>
+  </main>
+  <footer class="lab-footer">
+    <a href="/insights.html#edge" data-ja="関連する検証ノート →">Read the field note →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>
