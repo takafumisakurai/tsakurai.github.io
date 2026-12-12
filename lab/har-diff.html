@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Compare two sanitized HAR captures in your browser. Check Adobe request counts, HTTP responses, possible repeats and changes to recognized fields.">
+  <title>HAR Diff Analyzer | Takafumi Sakurai</title>
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/har-diff.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/har.js?v=diff-1"></script>
+  <script defer src="/js/har-diff.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main" id="har-diff">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="通信の比較 · ブラウザ内で処理">Request comparison · Runs locally</p>
+      <h1>HAR Diff Analyzer</h1>
+      <p data-ja="購入の二重送信を修正したとき、必要な変数まで消えていませんか？ 同じ操作を記録した2つのHARで確かめます。">Did fixing a repeated purchase request also remove an important variable? Compare two HAR captures of the same action.</p>
+    </section>
+    <noscript>Enable JavaScript to compare captures. 比較にはJavaScriptが必要です。</noscript>
+    <div class="lab-grid hd-pair">
+      <section id="hd-before" class="lab-panel hd-drop" aria-labelledby="hd-before-title">
+        <div>
+          <h2 id="hd-before-title"><span aria-hidden="true">A</span><span data-ja="修正前">Before</span></h2>
+          <p id="hd-before-state" class="lab-note" role="status"></p>
+        </div>
+        <input type="file" accept=".har" id="hd-before-file" hidden>
+        <button class="lab-button secondary" id="hd-before-choose" type="button" aria-describedby="hd-before-title hd-guide" data-ja="修正前を選択">Choose before</button>
+      </section>
+      <section id="hd-after" class="lab-panel hd-drop" aria-labelledby="hd-after-title">
+        <div>
+          <h2 id="hd-after-title"><span aria-hidden="true">B</span><span data-ja="修正後">After</span></h2>
+          <p id="hd-after-state" class="lab-note" role="status"></p>
+        </div>
+        <input type="file" accept=".har" id="hd-after-file" hidden>
+        <button class="lab-button secondary" id="hd-after-choose" type="button" aria-describedby="hd-after-title hd-guide" data-ja="修正後を選択">Choose after</button>
+      </section>
+    </div>
+    <div class="hd-help">
+      <p class="lab-note" id="hd-guide" data-ja="機密情報を除いた検証用の .har を各欄に1つずつドロップするか、選択してください。各8 MiB、10,000件まで。ファイルは送信・保存せず、URLや値は表示しません。">Drop or choose one sanitized test .har per side, up to 8 MiB and 10,000 entries each. Files stay in memory. URLs and values stay hidden.</p>
+      <div class="lab-actions">
+        <button type="button" class="lab-button secondary" id="hd-demo" data-ja="サンプルを開く">Load sample</button>
+        <button type="button" class="lab-button secondary" id="hd-clear" data-ja="クリア">Clear</button>
+      </div>
+    </div>
+    <p id="hd-status" role="status"></p>
+    <div id="hd-results" hidden>
+      <section class="lab-panel" aria-labelledby="hd-volume">
+        <h2 id="hd-volume" data-ja="サービス別の通信">Requests by service</h2>
+        <div class="hd-summary" id="hd-services"></div>
+        <p class="lab-note" data-ja="数値は修正前 → 修正後の順です。HTTPの正常応答だけでは、レポートへの反映は確認できません。">Numbers run from before to after. A successful HTTP response alone cannot confirm reporting.</p>
+      </section>
+      <section class="lab-panel" aria-labelledby="hd-fields">
+        <h2 id="hd-fields" data-ja="項目とイベント">Fields and events</h2>
+        <p class="lab-note" data-ja="項目名を検出した通信の件数です。1つの通信に同じ項目が複数あっても1件と数えます。">Counts show how many requests contain each recognized name. Multiple occurrences in one request count once.</p>
+        <div class="hd-controls">
+          <div role="group" aria-label="Filter fields and events by service" id="hd-filters">
+            <button type="button" id="hd-all" data-ja="すべて">All</button>
+            <button type="button" id="hd-aa">Analytics</button>
+            <button type="button" id="hd-edge">Web SDK</button>
+            <button type="button" id="hd-target">Target</button>
+          </div>
+          <label><input type="checkbox" id="hd-changed" checked><span data-ja="変化ありのみ">Changes only</span></label>
+        </div>
+        <p id="hd-count" class="lab-note" role="status"></p>
+        <div id="hd-list"></div>
+        <div class="lab-actions" id="hd-pager" hidden>
+          <button type="button" class="lab-button secondary" id="hd-prev" data-ja="前へ">Previous</button>
+          <span id="hd-position"></span>
+          <button type="button" class="lab-button secondary" id="hd-next" data-ja="次へ">Next</button>
+        </div>
+      </section>
+    </div>
+    <details class="lab-panel hd-notes">
+      <summary data-ja="比較の方法と制限">How to interpret the comparison</summary>
+      <p data-ja="同じ操作・同じ記録範囲で比較してください。Analyticsの /b/ss/、Web SDKの /ee/ 配下の interact と collect、Targetの /rest/v1/delivery のGET・POSTが対象です。独自パスや未対応の形式は検出できない場合があります。">Record the same action over comparable windows. This tool checks GET and POST requests to Analytics /b/ss/, Web SDK interact and collect under /ee/, and Target /rest/v1/delivery. Custom paths or unsupported formats can be missed.</p>
+      <p data-ja="同じ宛先、方式、送信内容の通信が1秒以内に続くと重複候補に数えます。一部の可変IDは除外します。再試行や正当な連続操作も含まれます。">Repeat candidates are matching requests within a second, based on destination, method and payload, ignoring some changing IDs. Retries and legitimate actions can also match.</p>
+      <p data-ja="比較はサービス単位の集計です。個別の通信どうしを対応付けません。既知の項目名だけを対象とし、値の違いや未対応の項目は判定しません。1件につき最大48項目で、大きな本文や読み取れないデータは解析を省略します。">Each service is compared in aggregate. Requests are not paired individually. Only recognized names are counted, up to 48 per request. Value changes and unrecognized fields are outside scope. Large or unreadable payloads may be skipped.</p>
+    </details>
+    <div class="lab-actions hd-links">
+      <a href="/lab/har.html" data-ja="通信を1件ずつ調べる →">Inspect individual requests →</a>
+      <a href="/lab/migration.html" data-ja="Web SDKへの移行を試す →">Try a Web SDK migration →</a>
+    </div>
+  </main>
+  <footer class="lab-footer">
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

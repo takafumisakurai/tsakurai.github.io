@@ -26,7 +26,7 @@ assert.deepEqual([...graph(scenarios.return, true).seen[1]], [0, 1]);
 
 const html = fs.readFileSync('lab/identity.html', 'utf8');
 const script = fs.readFileSync('js/identity.js', 'utf8');
-assert.deepEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m => m[1]), ['/js/lab-shell.js','/js/identity.js','/js/resource-links.js']);
+assert.deepEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m => m[1]), ['/js/lab-shell.js','/js/identity.js','/js/resource-links.js', '/js/discovery.js']);
 assert.doesNotMatch(script, /\b(localStorage|sessionStorage|indexedDB|fetch|XMLHttpRequest|sendBeacon|innerHTML)\b|document\.cookie/);
 
 class Element {

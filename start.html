@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start Here | Takafumi Sakurai</title>
+  <meta name="description" content="Choose a three, five or fifteen minute tour of the site, an analytics support case or five measurement labs.">
+  <link rel="canonical" href="https://www.tsakurai.com/start.html">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/guide.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/guide.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header="home"></header>
+  <main class="lab-main guide">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="目的別の体験コース">Guided tours</p>
+      <h1 data-ja="はじめに">Start Here</h1>
+      <p data-ja="使える時間に合わせて選べます。どのステップからでも始められ、すべてサンプルだけで試せます。">Choose a tour by the time you have. You can start at any step and use the sample data throughout.</p>
+    </section>
+    <noscript>Enable JavaScript to use the labs. ラボの操作にはJavaScriptが必要です。</noscript>
+    <div class="tour-choices" role="group" aria-label="Tours">
+      <button type="button" data-min="3" aria-controls="tour-3" aria-pressed="true"><span>3</span><small data-ja="分">min</small><strong data-ja="サイトの裏側">Behind the site</strong></button>
+      <button type="button" data-min="5" aria-controls="tour-5" aria-pressed="false"><span>5</span><small data-ja="分">min</small><strong data-ja="技術サポート体験">A support case</strong></button>
+      <button type="button" data-min="15" aria-controls="tour-15" aria-pressed="false"><span>15</span><small data-ja="分">min</small><strong data-ja="計測の実践演習">Hands-on analytics</strong></button>
+    </div>
+    <section class="course" id="tour-3">
+      <div>
+        <p class="lab-kicker" data-ja="3分  /  全2ステップ">3 MIN  /  2 STEPS</p>
+        <h2 data-ja="ページは開けるのに、計測ではなぜ404になるのか。">Why did a working page look like a 404 in Analytics?</h2>
+        <a href="/cases.html?tour=3" class="lab-button" data-ja="最初から試す →">Start the tour →</a>
+      </div>
+      <ol>
+        <li><a href="/cases.html?tour=3"><small>01</small><div><h3>Engineering Case Studies</h3><p data-ja="同じページを2通りのURLで開いたとき、計測上の名前がどこで変わったかを確認します。">Compare the same page under two URLs. Find the point where the page name changed.</p></div><span data-ja="2分">2 min</span></a></li>
+        <li><a href="/architecture.html?tour=3"><small>02</small><div><h3>How This Site Works</h3><p data-ja="ホームと検証ページを切り替え、イベントの送信先を見比べます。">Switch between the homepage and a demo. Follow the event to its destination.</p></div><span data-ja="1分">1 min</span></a></li>
+      </ol>
+    </section>
+    <section class="course" id="tour-5">
+      <div>
+        <p class="lab-kicker" data-ja="5分  /  全2ステップ">5 MIN  /  2 STEPS</p>
+        <h2 data-ja="注文は100件、集計は83件。お客様に何を伝えますか。">100 orders confirmed. Only 83 reported. What would you tell the customer?</h2>
+        <a href="/lab/case-study.html?tour=5" class="lab-button" data-ja="最初から試す →">Start the tour →</a>
+      </div>
+      <ol>
+        <li><a href="/lab/case-study.html?tour=5"><small>01</small><div><h3>Interactive Case Study</h3><p data-ja="「消えた購入」で計測されなかった注文を特定し、ルールを直して再検証します。">Open “Missing Purchase”. Find the skipped orders, edit the rule and retest.</p></div><span data-ja="3分">3 min</span></a></li>
+        <li><a href="/lab/evaluator.html?tour=5"><small>02</small><div><h3>AI Answer Evaluator</h3><p data-ja="同じ事例でAIの回答を想定した4文を読み、証拠が足りない説明を見抜きます。">Review four statements about the same incident. Flag claims that go beyond the evidence.</p></div><span data-ja="2分">2 min</span></a></li>
+      </ol>
+    </section>
+    <section class="course" id="tour-15">
+      <div>
+        <p class="lab-kicker" data-ja="15分  /  全5ステップ">15 MIN  /  5 STEPS</p>
+        <h2 data-ja="タグの設定からレポートまで、独立した5つの課題に取り組みます。">Try five independent experiments, from tag rules to the final report.</h2>
+        <a href="/lab/tags.html?tour=15" class="lab-button" data-ja="最初から試す →">Start the tour →</a>
+      </div>
+      <ol>
+        <li><a href="/lab/tags.html?tour=15"><small>01</small><div><h3>Adobe Tags Simulator</h3><p data-ja="簡易購入17件を除外する条件を修正し、二重送信も確認します。">Fix the rule that skips 17 express orders. Check the controls for duplicate sends.</p></div><span data-ja="3分">3 min</span></a></li>
+        <li><a href="/lab/har-diff.html?tour=15"><small>02</small><div><h3>HAR Diff Analyzer</h3><p data-ja="修正前後のサンプルを比較し、重複送信の解消とともに消えた変数を探します。">Compare the two sample captures. Find the variable that disappeared with the duplicate request.</p></div><span data-ja="3分">3 min</span></a></li>
+        <li><a href="/lab/migration.html?tour=15"><small>03</small><div><h3>Web SDK Migration Lab</h3><p data-ja="3枚のレシートを手がかりに、移行前後の注文数・金額・購入経路をそろえます。">Match the order count, line prices and checkout paths on three receipts.</p></div><span data-ja="3分">3 min</span></a></li>
+        <li><a href="/lab/reconcile.html?tour=15"><small>04</small><div><h3>Data Reconciliation</h3><p data-ja="合計件数では相殺されている欠損と重複を、注文IDから見つけます。">Find the missing and duplicate IDs that cancel out in the totals.</p></div><span data-ja="3分">3 min</span></a></li>
+        <li><a href="/lab/data-view.html?tour=15"><small>05</small><div><h3>CJA Data View Simulator</h3><p data-ja="セッションの設定だけでメール経由の売上が8,000円増える理由を突き止めます。">Explain why Email gained ¥8,000 when only the session timeout changed.</p></div><span data-ja="3分">3 min</span></a></li>
+      </ol>
+    </section>
+    <section class="shortcuts">
+      <h2 data-ja="困りごとから探す">Find a tool by symptom</h2>
+      <a href="/lab/har.html" data-ja="どんな通信が発生した？ →">Which requests did my browser send? →</a>
+      <a href="/lab/compare.html" data-ja="訪問数とセッション数が違うのはなぜ？ →">Why are visit and session counts different? →</a>
+      <a href="/lab/classification.html" data-ja="過去のセグメントがなぜ変わった？ →">Why did a past segment change? →</a>
+      <a href="/lab/assistant.html" data-ja="調査中の状況をどう伝える？ →">How do I explain an open issue? →</a>
+      <p class="lab-note" data-ja="ほかのテーマはヘッダーの虫眼鏡か ⌘K / Ctrl+K で検索できます。">Use the search icon or press ⌘K / Ctrl+K to find more topics.</p>
+    </section>
+  </main>
+  <footer class="lab-footer">
+    <a href="/start.html" data-ja="体験コース">Start Here</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

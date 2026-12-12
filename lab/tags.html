@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Adobe Tags Simulator | Takafumi Sakurai</title>
+  <meta name="description" content="Debug two fictional Adobe Tags rules. Change the event, condition, action and rule order, then test for missed or duplicate purchases.">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/tags.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/tags.js"></script>
+  <script defer src="/js/resource-links.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="Adobe Experience Platform · ルールの検証">Adobe Experience Platform · Rule testing</p>
+      <h1>Adobe Tags Simulator</h1>
+      <p data-ja="通常購入83件と簡易購入17件。2つのルールを調整し、注文が確定したときだけ、購入を1件ずつ計測してみましょう。">83 standard orders. 17 express orders. Tune two rules to record each purchase exactly once, only after checkout completes.</p>
+      <p class="lab-note" data-ja="架空の注文を使ったブラウザー内の演習です。実際のタグの実行、イベントの送信、同意設定の変更はありません。">This exercise uses fictional orders in your browser. It runs no real tags, sends no events and leaves consent settings untouched.</p>
+    </section>
+    <noscript>Enable JavaScript to test rules. ルールの検証には JavaScript が必要です。</noscript>
+    <div class="tag-cases" role="group" aria-labelledby="tag-scenarios">
+      <span id="tag-scenarios" data-ja="シナリオ">Scenario</span>
+      <button type="button" data-case="missing" aria-pressed="true" data-ja="消えた17件">17 missing</button>
+      <button type="button" data-case="early" aria-pressed="false" data-ja="早すぎる送信">Send too early</button>
+      <button type="button" data-case="twice" aria-pressed="false" data-ja="二重送信">Double send</button>
+    </div>
+    <div class="tag-lab">
+      <section class="lab-panel tag-editor" aria-labelledby="tag-editor-title">
+        <h2 id="tag-editor-title" data-ja="ルールを編集">Edit rules</h2>
+        <p class="lab-note" data-ja="どちらのルールも計測の同意が必要です。設定を変えるとすべての注文を再テストします。">Both rules require consent. Each change replays every order.</p>
+        <label class="tag-order"><span data-ja="ルールの実行順">Rule order</span>
+          <select id="tag-order">
+            <option value="AB" data-ja="A（10）→ B（50）">A (10) → B (50)</option>
+            <option value="BA" data-ja="B（10）→ A（50）">B (10) → A (50)</option>
+          </select>
+        </label>
+        <div class="tag-rules">
+          <fieldset>
+            <legend><span data-ja="ルール A">Rule A</span> <code id="tag-rank-A"></code></legend>
+            <label><span data-ja="イベント">Event</span><select id="tag-event-A"></select></label>
+            <label><span data-ja="条件">Condition</span><select id="tag-condition-A"></select></label>
+            <label><span data-ja="アクション">Action</span><select id="tag-action-A"></select></label>
+          </fieldset>
+          <fieldset>
+            <legend><span data-ja="ルール B">Rule B</span> <code id="tag-rank-B"></code></legend>
+            <label><span data-ja="イベント">Event</span><select id="tag-event-B"></select></label>
+            <label><span data-ja="条件">Condition</span><select id="tag-condition-B"></select></label>
+            <label><span data-ja="アクション">Action</span><select id="tag-action-B"></select></label>
+          </fieldset>
+        </div>
+        <a class="tag-jump" href="#tag-result-title" id="tag-jump"></a>
+        <div class="lab-actions">
+          <button class="lab-button" type="button" id="tag-fix" data-ja="修正例を適用">Apply example fix</button>
+          <button class="lab-button secondary" type="button" id="tag-reset" data-ja="シナリオをリセット">Reset scenario</button>
+        </div>
+      </section>
+      <section class="lab-panel tag-result" aria-labelledby="tag-result-title">
+        <h2 id="tag-result-title" data-ja="再テスト結果">Replay results</h2>
+        <div class="tag-summary" role="status" aria-atomic="true">
+          <div><strong id="tag-score"></strong><span data-ja="件 / 100件で1回だけ送信">of 100 orders sent once</span></div>
+          <p id="tag-stats"></p>
+          <p id="tag-controls"></p>
+        </div>
+        <div class="tag-meter" aria-hidden="true" id="tag-meter"></div>
+        <div class="tag-legend"><span data-ja="通常 83">Standard 83</span><span data-ja="簡易 17">Express 17</span></div>
+        <p id="tag-hint"></p>
+        <div class="tag-pick">
+          <h3 id="tag-trace-title" data-ja="実行の流れ">Rule trace</h3>
+          <select id="tag-example" aria-labelledby="tag-trace-title">
+            <option value="standard" data-ja="通常購入 · 確定">Standard · complete</option>
+            <option value="express" selected data-ja="簡易購入 · 確定">Express · complete</option>
+            <option value="startStandard" data-ja="通常購入 · 開始">Standard · start</option>
+            <option value="startExpress" data-ja="簡易購入 · 開始">Express · start</option>
+            <option value="denyStandard" data-ja="通常購入 · 同意なし">Standard · no consent</option>
+            <option value="denyExpress" data-ja="簡易購入 · 同意なし">Express · no consent</option>
+          </select>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <ol class="tag-trace" id="tag-trace" aria-labelledby="tag-trace-title"></ol>
+          <p id="tag-outcome"></p>
+        </div>
+      </section>
+    </div>
+    <section class="tag-method" aria-labelledby="tag-model">
+      <h2 id="tag-model" data-ja="このモデルの前提">How the replay works</h2>
+      <p data-ja="Adobe Tags では、イベントが発生すると条件を判定し、条件を満たしたルールのアクションを実行します。同じイベントを使うルールは順序の値が小さいものから開始します。非同期の処理では、開始順に完了するとは限りません。">In Adobe Tags, an event triggers the condition checks. Actions run when those checks pass. For rules sharing an event, the lower order number starts first. Asynchronous work can finish in a different order.</p>
+      <p data-ja="この演習では各イベントを独立して同期処理します。「データ作成」でその注文の購入データを用意し、「送信」はデータがある場合のみ送信回数を1回増やします。「作成＋送信」は両方を実行します。これは演習用に設定した動作です。実際のレポートへの反映や重複除外は扱いません。">Here, each event starts with an empty payload and runs synchronously. Prepare builds the purchase payload. Send adds one simulated request only if a payload exists. Prepare + send does both. These actions are specific to the exercise. Report processing and deduplication are outside the model.</p>
+      <p data-ja="確定した100件はすべて同意ありとします。別に、通常購入と簡易購入のそれぞれで「購入開始時」と「同意なしでの購入確定時」に送信がないか、合計4件を検証します。">All 100 completed orders have consent. Four separate checks test that neither checkout path sends at checkout start or at completion without consent.</p>
+      <div class="lab-actions">
+        <a href="/lab/case-study.html#purchase" data-ja="消えた購入を調査 →">Investigate missing purchases →</a>
+        <a href="/lab/migration.html" data-ja="Web SDK 移行を検証 →">Test a Web SDK migration →</a>
+        <a href="https://experienceleague.adobe.com/en/docs/experience-platform/tags/ui/rules" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · ルール ↗">Adobe · Rules ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="lab-footer">
+    <a href="/#lab" data-ja="ラボ一覧">All labs</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

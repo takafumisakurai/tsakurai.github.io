@@ -1,0 +1,63 @@
+.rc-head, .rc-options, .rc-key, .rc-key li, .rc-selector {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rc-head {justify-content:space-between;margin-bottom:14px}
+.rc-head h2 {margin:0}
+.rc-totals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 24px}
+.rc-totals div {padding-left:clamp(12px,3vw,40px);border-left:1px solid var(--line)}
+.rc-totals div:first-child {padding-left:0;border:0}
+.rc-totals dt,.rc-totals dd:last-child {font-size:14px;color:var(--soft)}
+.rc-totals dd {margin:0;font-variant-numeric:tabular-nums}
+.rc-totals dd:first-of-type {font-size:clamp(36px,5vw,60px);line-height:1.2;letter-spacing:-.05em;font-weight:500}
+#rc-reported, #rc-delta, .rc-extra {color:var(--accent)}
+.rc-ok {color:var(--soft)}
+.rc-missing {color:#94410b}
+html[data-theme="dark"] .rc-missing {color:#ffb97a}
+.rc-map {display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}
+.rc-map b,.rc-key b {display:grid;place-items:center;border-radius:5px;font:600 16px/1 var(--mono)}
+.rc-map b {height:clamp(17px,2.45vw,30px)}
+.rc-key b {width:20px;height:20px}
+:is(.rc-map,.rc-key) b {background:var(--wash)}
+:is(.rc-map .rc-extra,.rc-key .rc-extra b) {color:var(--paper);background:var(--accent)}
+:is(.rc-map .rc-missing,.rc-key .rc-missing b) {color:white;background:#a64b10}
+.rc-key {padding:0;margin:16px 0 20px;list-style:none;gap:10px 22px;font-size:14px}
+.rc-key li {gap:6px}
+.rc-key strong {color:var(--ink);font-variant-numeric:tabular-nums}
+#rc-verdict {background:var(--tint);border-radius:14px;padding:16px 20px}
+#rc-verdict p {margin-top:4px;font-size:15px}
+.rc-options {margin-top:18px}
+.rc-options label {display:flex;gap:10px;align-items:center;flex:1 1 215px;align-self:stretch;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px}
+.rc-options label:has(:checked) {background:var(--tint);border-color:var(--accent)}
+.rc-options label:hover {border-color:var(--accent)}
+.rc-options input {accent-color:var(--accent);width:18px;height:18px;margin:0;flex:none}
+.rc-selector {font-size:14px;color:var(--soft);gap:8px}
+.rc-selector select {background:var(--bg);color:var(--ink);padding:8px 12px;min-height:44px;max-width:100%;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.rc-line {display:grid;grid-template-columns:1.25fr repeat(3,minmax(0,1fr)) 1.5fr 18px;align-items:center;text-align:center;gap:8px;padding:14px 0;list-style:none;font-size:15px;font-variant-numeric:tabular-nums}
+.rc-line > :first-child {text-align:left}
+.rc-line::-webkit-details-marker {display:none}
+.rc-order {border-top:1px solid var(--line)}
+.rc-order summary::after {content:"+";font:18px/1 var(--mono);color:var(--muted)}
+.rc-order[open] summary::after {content:"−"}
+.rc-order summary:hover code,.rc-order[open] code {color:var(--accent)}
+.rc-order summary span:last-child {font-size:14px;font-weight:550}
+.rc-labels {color:var(--soft);font-size:13px;padding-bottom:10px}
+.rc-evidence {background:var(--wash);border-radius:12px;padding:16px 20px;margin-bottom:15px;font-size:15px}
+.rc-evidence ul {list-style:none;padding:0;margin:8px 0;font:14px/1.7 var(--mono);color:var(--soft)}
+.rc-method {margin-top:24px;font-size:14px}
+.rc-method .lab-actions {gap:10px 24px}
+#rc-rows > p {border-top:1px solid var(--line);padding:18px 0 0}
+@media(max-width:650px) {
+  .rc-map {grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+  .rc-map b {height:19px;font-size:14px}
+  .rc-totals dt,.rc-totals dd:last-child {font-size:13px}
+  .rc-line {font-size:13px;gap:3px;grid-template-columns:1.35fr .9fr .8fr 1fr 1.65fr 14px}
+  .rc-labels,.rc-order summary span:last-child {font-size:12px}
+  #rc-verdict,.rc-evidence {padding:14px}
+  .rc-key {font-size:13px;gap:8px 14px}
+}
+@media(max-width:420px) {
+  .rc-list {padding-inline:12px}
+  .rc-totals div {padding-left:7px}
+  .rc-totals dt,.rc-totals dd:last-child {font-size:12px}
+  .rc-line {gap:2px;font-size:12px}
+  .rc-labels,.rc-order summary span:last-child {font-size:11px}
+  .rc-evidence ul {font-size:12px}
+}

@@ -1,0 +1,244 @@
+// Local bilingual index. The query is never put in the address bar or saved.
+(() => {
+  'use strict';
+  const groups = [
+    ['Guide','ガイド'],['Project','作品'],['Lab','ラボ'],['Note','ノート'],['Site','サイト']
+  ];
+  // Group, path, title, Japanese title (if different), related terms in both languages.
+  const catalog = [
+    [0,'/start.html','Start Here','はじめに','guided tours introduction 3 5 15 min 初めて 体験コース 入門 時間'],
+    [0,'/cases.html','Engineering Case Studies','技術課題と解決事例','incident 404 not-found cookie page name alias launch release monitoring QA 障害 ページ名 計測漏れ 調査 修正 事例 公開'],
+    [0,'/architecture.html','How This Site Works','このサイトの仕組み','architecture data flow consent analytics target adobe launch privacy 入門 構成 設計 データフロー 同意 本番 仕組み'],
+    [1,'/lab/case-study.html','Interactive Case Study','','support 100 83 17 missing purchase duplicate add to cart 顧客対応 注文 購入 計測漏れ 欠損 二重 重複 カート 障害 調査'],
+    [2,'/lab/reconcile.html','Data Reconciliation','注文 ID の突合','100 order id match ledger missing duplicate transaction report 注文 照合 突合 欠落 重複 欠損 台帳 集計 購入'],
+    [2,'/lab/har-diff.html','HAR Diff Analyzer','HAR 差分解析','network request before after regression 修正前後 比較 差分 通信 変数 解析 重複 二重送信'],
+    [2,'/lab/evaluator.html','AI Answer Evaluator','AI 回答の評価','evidence verification support hallucination 矛盾 生成AI 回答 評価 根拠 事実 確認 顧客対応'],
+    [2,'/lab/tags.html','Adobe Tags Simulator','Adobe タグのシミュレーター','launch dtm rules order event condition action ルール 順序 発火 条件 イベント アクション タグ'],
+    [2,'/lab/migration.html','Web SDK Migration Lab','Web SDK 移行ラボ','appmeasurement xdm alloy purchase events products eVar 移行 比較 計測漏れ 欠損 購入 売上 データ'],
+    [2,'/lab/data-view.html','CJA Data View Simulator','CJA データビューのシミュレーター','customer journey analytics metric persistence dimension timeout データビュー 集計 指標 ディメンション セッション 永続性 売上'],
+    [1,'/lab/har.html','Network Request Analyzer','','har adobe analytics web sdk target local logs 通信 解析 ログ ネットワーク'],
+    [1,'/lab/assistant.html','AI Support Assistant','','customer response generative ai 生成AI 顧客 回答 調査 計画 サポート'],
+    [1,'/lab/challenges.html','Debugging Challenge','','100 83 missing purchases investigation quiz timezone 重複 注文 演習 問題 時差 原因 調査'],
+    [1,'/lab/analyzer.html','AI Log Analyzer','','csv counts machine learning 障害 ログ 分析 原因 診断 予測'],
+    [1,'/#trace-classifier','Trace Classifier','','ai ml machine learning 分類 機械学習 推定 データ'],
+    [1,'/#event-inspector','Event Inspector','','cart clicks payload クリック カート イベント 通信'],
+    [1,'/#signal-studio','Signal Studio','','generative art visuals save png アート 可視化 グラフィック 画像'],
+    [1,'/#target-feed-validator','Target Feed Validator','','csv recommendations products validation 商品 フィード 検証 重複'],
+    [2,'/lab/flow.html','Data Flow Visualizer','','web sdk edge aep cja order データフロー 流れ 可視化 注文'],
+    [2,'/lab/evar.html','Analytics Simulator','','evar allocation expiry persistence sales 配分 アトリビューション 売上 有効期限 永続性'],
+    [2,'/lab/classification.html','Classification Simulator','','segment past changes campaigns 分類 セグメント 遡及 過去 変更'],
+    [2,'/lab/attribution.html','Attribution Playground','','touch first last linear channel models 貢献度 モデル アトリビューション チャネル'],
+    [2,'/lab/profile.html','AEP Profile Simulator','','merge policy real time cdp 統合 プロファイル 結合 マージ ポリシー'],
+    [2,'/lab/compare.html','Analytics vs CJA','','visits sessions devices people person id 訪問者 人数 セッション 端末 比較'],
+    [2,'/lab/xdm.html','XDM Mapper','','appmeasurement web sdk mapping migration 移行 マッピング 変換 変数'],
+    [2,'/lab/identity.html','Identity Playground','','graph aep tablet 共有 端末 統合 グラフ ID'],
+    [2,'/lab/segments.html','Segment Visualizer','','hit visit visitor container 範囲 セグメント 訪問者 ヒット コンテナ'],
+    [2,'/lab/web-sdk.html','Web SDK','','live edge alloy xdm events 実装 イベント テスト送信'],
+    [2,'/5.html#catalog','Adobe Analytics','','appmeasurement event virtual pageview 実装 カタログ 仮想ページビュー カスタムイベント'],
+    [2,'/lab/target/','Adobe Target','','activities personalization 配信 パーソナライゼーション テスト'],
+    [2,'/pdf_embed/index.html','PDF Embed','','viewer events 文書 閲覧 計測'],
+    [2,'/customlink/custom_scroll.html','Scroll Tracking','','depth スクロール 到達率'],
+    [2,'/3.html','Link Tracking','','download exit custom link リンク 離脱 ダウンロード'],
+    [2,'/Cookie/index.html','Cookie & Consent','','storage privacy 同意 管理 クッキー 保存'],
+    [2,'/5.html#commerce','E-commerce Sandbox','','product checkout purchase order EC 注文 購入 カート 商品'],
+    [2,'/lab/target/ab-manual.html','A/B Test','','target manual split 手動 テスト'],
+    [2,'/lab/target/auto-allocate.html','Auto-Allocate','','target 自動配分 自動割り当て'],
+    [2,'/lab/target/auto-target.html','Auto-Target','','target 自動ターゲット'],
+    [2,'/lab/target/xt.html','Experience Targeting','','adobe target xt audience オーディエンス ターゲティング'],
+    [2,'/lab/target/mvt.html','Multivariate Test','','target mvt 多変量テスト'],
+    [2,'/lab/target/ap.html','Automated Personalization','','target ap 自動パーソナライゼーション'],
+    [2,'/lab/target/recommendations.html','Recommendations','','target products おすすめ レコメンド'],
+    [2,'/pdf_embed/1.html','PDF Embed · Minimal viewer','PDF Embed · 簡易版',''],
+    [2,'/1.html','Browser information','ブラウザ情報','analytics'],
+    [2,'/2.html','Time and clicks','時刻とクリック','analytics'],
+    [2,'/4.html','Page transitions','ページ遷移','analytics'],
+    [0,'/cases.html#alias','One page, two URLs','同じページに2つのURL','404 cookie not-found 修正前後 追跡'],
+    [0,'/cases.html#placement','Click placement','クリック位置の比較','CTA button sdk ボタン 位置 調査'],
+    [0,'/cases.html#traffic','Separating test traffic','本番と検証の切り分け','measurement analytics consent テスト 計測 同意 送信先'],
+    [0,'/cases.html#release','Release checks','公開時の検証','Adobe SHA-256 hash Launch CDN ライブラリ ハッシュ 公開'],
+    [3,'/insights.html#offsets','100 actions, 100 reported','操作100件、集計100件の落とし穴','duplicates missing counts 重複 欠落 突合'],
+    [3,'/insights.html#missing-orders','17 missing purchases','購入17件の差を調べる','orders 100 83 注文 欠損'],
+    [3,'/insights.html#date-window','One order, two dates','同じ注文に異なる日付','timezone 時差 タイムゾーン'],
+    [3,'/insights.html#people','Seven visits or three sessions?','7訪問と3セッションの違い','analytics cja'],
+    [3,'/insights.html#segments','A support page in a purchase segment','購入セグメントとサポートページ','hit visit visitor'],
+    [3,'/insights.html#tablet','Two accounts, one tablet','共有タブレットと2人のID','identity aep'],
+    [3,'/insights.html#xdm-events','Lost purchase on Web SDK migration','Web SDK移行と購入イベント','xdm mapping'],
+    [3,'/insights.html#page-id','HTTP 200, measured as a 404','開けるページが計測上は404に','cookie alias ページ名'],
+    [3,'/insights.html#placement','Three buttons, one click label','3つのボタンが同じクリックに','placement CTA 位置'],
+    [3,'/insights.html#edge','What does an Edge response prove?','送信成功で何がわかるか','web sdk HTTP 200'],
+    [4,'/','Home','ホーム','top トップ'],
+    [4,'/#projects','Selected projects','主な作品',''],
+    [4,'/#lab','Analytics lab','計測ラボ','一覧'],
+    [4,'/#insights','Featured notes','ホームの検証ノート','記事 事例'],
+    [4,'/insights.html','Insights','検証ノート','field notes 技術記事'],
+    [4,'/#about','About & contact','自己紹介・連絡先','linkedin Takafumi Sakurai'],
+    [4,'/privacy.html','Privacy & measurement','プライバシー・計測設定','consent 同意 変更 拒否 許可'],
+    [4,'/sitemap_with_titles.html','Site map','サイトマップ','一覧']
+  ];
+  const normalize = value => value.normalize('NFKC').toLowerCase()
+    .replace(/シミュレーター?/g,'simulator').replace(/アナリティクス/g,'analytics').replace(/アドビ/g,'adobe')
+    .replace(/([a-z0-9])([ぁ-ヿ一-鿿々])/g,'$1 $2').replace(/([ぁ-ヿ一-鿿々])([a-z0-9])/g,'$1 $2')
+    .replace(/[\s&_/·.-]+/g,' ').trim();
+  const entries = catalog.map(([group,path,en,ja,keywords]) => ({
+    group,path,en,ja:ja || en,title:normalize(en+' '+ja), terms:normalize([en,ja,...groups[group],keywords].join(' '))
+  }));
+  function find(value) {
+    const query = normalize(value);
+    if (!query) return entries.slice(0,10);
+    const words = query.split(' ');
+    return entries.filter(e=>words.every(word=>{
+      if (/^[a-z]{1,2}$/.test(word)) return e.terms.split(' ').some(term=>term.startsWith(word));
+      return e.terms.includes(word);
+    })).sort((a,b)=>score(b)-score(a));
+    function score(item) {
+      return (normalize(item.en)===query || normalize(item.ja)===query ? 20 : 0) +
+        (item.title.includes(query) ? 5 : 0) + words.filter(w=>item.title.includes(w)).length;
+    }
+  }
+  // Only local, unmeasured pages participate. No query text or visitor state travels with a tour.
+  const tours = {
+    '3':['/cases.html','/architecture.html'],
+    '5':['/lab/case-study.html','/lab/evaluator.html'],
+    '15':['/lab/tags.html','/lab/har-diff.html','/lab/migration.html','/lab/reconcile.html','/lab/data-view.html']
+  };
+  if (typeof document==='undefined') { module.exports={find,entries,tours}; return; }
+  const t = (en,ja)=>document.documentElement.lang==='ja' ? ja : en;
+  const node = (tag,cls,txt) => {
+    const el=document.createElement(tag);
+    if(cls) el.className=cls;
+    if(txt!==undefined) el.textContent=txt;
+    return el;
+  };
+  const route = new URLSearchParams(location.search).get('tour');
+  const tour = Object.hasOwn(tours,route) && tours[route];
+  const step = tour ? tour.indexOf(location.pathname) : -1;
+  function showTour() {
+    if (step<0) return;
+    const summary='/start.html#tour-'+route;
+    for(const [where, edge] of [['beforebegin','top'],['afterend','bottom']]){
+      const main=document.querySelector('main');
+      const bar=node('div','tour-strip tour-'+edge);
+      const course=node('a');
+      const next=node('a');
+      const title=node('span');
+      course.href=summary;
+      next.href=step+1<tour.length ? tour[step+1]+'?tour='+route : summary;
+      function label(){
+        course.textContent=t('← '+route+' min tour','← '+route+'分コース');
+        title.textContent=(step+1)+' / '+tour.length;
+        const item=entries.find(e=>e.path===tour[step+1]);
+        next.textContent=item ? t('Next · '+item.en,'次へ · '+item.ja)+' →' : t('End tour','コースを終える')+' →';
+      }
+      label();
+      document.addEventListener('lab:language',label);
+      bar.append(course,title,next);
+      main.insertAdjacentElement(where,bar);
+    }
+  }
+  function setup() {
+    const home=document.querySelector('.mast .tools');
+    const mount=home || document.querySelector('header[data-lab-header] .lab-nav');
+    if (!mount) return;
+    showTour();
+    const button=node('button','site-find');
+    button.type='button';
+    button.setAttribute('aria-keyshortcuts','Meta+K Control+K');
+    button.setAttribute('aria-haspopup','dialog');
+    const glass=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    glass.setAttribute('viewBox','0 0 24 24');
+    glass.setAttribute('aria-hidden','true');
+    const lens=document.createElementNS(glass.namespaceURI,'path');
+    lens.setAttribute('d','M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5');
+    glass.append(lens);
+    button.append(glass);
+    mount.insertBefore(button,home ? mount.firstChild : mount.querySelector('#lab-language'));
+    const dialog=node('dialog');
+    dialog.id='site-search';
+    const head=node('div','find-head');
+    const input=node('input');
+    input.type='search'; input.maxLength=90; input.autocomplete='off'; input.spellcheck=false;
+    const close=node('button','find-close','×');
+    close.type='button';
+    head.append(input,close);
+    const count=node('div','find-count');
+    count.setAttribute('role','status');
+    const results=node('div','find-results');
+    const foot=node('div','find-help');
+    dialog.append(head,count,results,foot);
+    document.body.append(dialog);
+    let selected=-1;
+    const mark=i=>{
+      const rows=results.children;
+      if (!rows.length) return;
+      if(rows[selected])rows[selected].classList.remove('is-current');
+      selected=(i+rows.length)%rows.length;
+      rows[selected].classList.add('is-current');
+    };
+    function draw(){
+      selected=-1;
+      const items=find(input.value);
+      const query=normalize(input.value);
+      count.textContent=query ? t(items.length+' results',items.length+'件の検索結果') : t('Suggested starting points','おすすめの入口');
+      results.replaceChildren();
+      for(const item of items){
+        const a=node('a','find-match');
+        a.href=item.path;
+        a.append(node('span',null,t(item.en,item.ja)),node('small',null,t(...groups[item.group])));
+        a.addEventListener('click',()=>dialog.close());
+        a.addEventListener('focus',()=>mark(Array.from(results.children).indexOf(a)));
+        results.append(a);
+      }
+      if(!items.length) results.append(node('p','find-empty', t('Try “HAR”, “CJA” or “purchase”.','「HAR」「CJA」「購入」などで検索できます。')));
+      else mark(0);
+      results.scrollTop=0;
+    }
+    function translate(){
+      const name=t('Search this site','サイト内検索');
+      button.title=name+' (⌘K / Ctrl+K)';
+      button.setAttribute('aria-label',name);
+      dialog.setAttribute('aria-label',name);
+      input.setAttribute('aria-label',name);
+      input.placeholder=t('Search projects, labs and notes','作品・ラボ・ノートを検索');
+      close.setAttribute('aria-label',t('Close search','検索を閉じる'));
+      foot.textContent=t('↑ ↓  Select     ↵  Open     Esc  Close','↑ ↓  選択     ↵  開く     Esc  閉じる');
+      if(dialog.open)draw();
+    }
+    function open(){
+      if (dialog.open) { input.focus();input.select();return; }
+      if(document.querySelector('dialog[open]'))return;
+      draw();dialog.showModal();input.focus();
+    }
+    button.addEventListener('click',open);
+    close.addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',e=>{
+      if(e.target!==dialog)return;
+      const r=dialog.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+    });
+    dialog.addEventListener('close',()=>{ input.value='';results.replaceChildren(); });
+    input.addEventListener('input',draw);
+    dialog.addEventListener('keydown',e=>{
+      if(e.isComposing || e.keyCode===229 || !results.querySelector('a'))return;
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+        e.preventDefault();
+        mark(selected+(e.key==='ArrowDown'?1:-1));
+        results.children[selected].focus({preventScroll:true});
+        results.children[selected].scrollIntoView({block:'nearest'});
+      }else if(e.target===input && e.key==='Enter' && selected>=0){
+        e.preventDefault();results.children[selected].click();
+      }else if(e.target.matches('a') && e.key.length===1 && !e.metaKey && !e.altKey && !e.ctrlKey){
+        input.focus();input.value+=e.key;draw();
+      }
+    });
+    document.addEventListener('keydown',e=>{
+      if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='k'&&!e.isComposing){
+        e.preventDefault();open();
+      }
+    });
+    document.addEventListener('lab:language',translate);
+    document.addEventListener('portfolio:language',translate);
+    translate();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});
+  else setup();
+})();

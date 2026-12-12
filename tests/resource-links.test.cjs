@@ -6,7 +6,7 @@ const read = name => readFileSync(name, 'utf8');
 const source = read('js/resource-links.js');
 assert.doesNotMatch(source, /fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|innerHTML|\.cookie|tsMeasurement/);
 
-const labs = ['assistant','attribution','classification','compare','evar','flow','har','identity','profile','segments','xdm'];
+const labs = ['assistant','attribution','classification','compare','evar','flow','har','identity','profile','segments','xdm','migration','data-view','tags'];
 let total = 0;
 for (const page of ['index.html','privacy.html','insights.html',...labs.map(id => 'lab/' + id + '.html')]) {
   const html = read(page);
@@ -46,5 +46,5 @@ for (const page of ['index.html','privacy.html','insights.html',...labs.map(id =
     }
   }
 }
-assert.equal(total,34);
-console.log('PASS All 34 external links · secure new tabs, Japanese and English destinations, accessible descriptions');
+assert.equal(total,41);
+console.log('PASS All 41 external links · secure new tabs, Japanese and English destinations, accessible descriptions');

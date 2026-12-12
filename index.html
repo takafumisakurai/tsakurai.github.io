@@ -41,6 +41,8 @@
 <script src="js/feed-ui.js?v=1" defer></script>
 <script src="js/site.js?v=lab-5" defer></script>
 <script defer src="/js/resource-links.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
@@ -56,8 +58,9 @@
 <a href="#content" class="skip" data-ja="本文へ">Skip to content</a>
 <header>
   <div class="wrap mast">
-    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Takafumi Sakurai</a>
+    <a class="brand" href="#top" aria-label="Takafumi Sakurai"><svg aria-hidden="true"><use href="#mark"/></svg>Takafumi Sakurai</a>
     <nav id="navigation" aria-label="Main">
+      <a href="/start.html" data-ja="はじめに">Start Here</a>
       <a href="#projects" data-ja="作品">Projects</a>
       <a href="#lab" data-ja="ラボ">Lab</a>
       <a href="#insights" data-ja="検証ノート">Insights</a>
@@ -173,13 +176,20 @@
       <h2 id="lab-title" data-ja="計測ラボ">Analytics lab</h2>
       <p data-ja="ブラウザだけで試せるデモと、Adobe製品の実装を検証するラボです。計測を許可すると、テストイベントは検証用の環境に送信されます。">Explore browser demos and real Adobe integrations. With your permission, test events go to a separate lab environment.</p>
       <div class="filters lab-filters" id="lab-filters" role="group" aria-label="Lab filters">
-        <button data-scope="all" aria-pressed="true" data-ja="すべて 17">All 17</button>
+        <button data-scope="all" aria-pressed="true" data-ja="すべて 23">All 23</button>
+        <button data-scope="practice" aria-pressed="false" data-ja="実践 6">Practice 6</button>
         <button data-scope="models" aria-pressed="false" data-ja="データ 9">Data 9</button>
         <button data-scope="implementation" aria-pressed="false" data-ja="実装 8">Implementation 8</button>
       </div>
       <a class="text-link" href="/sitemap_with_titles.html"><span data-ja="サイトマップ">Site map</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <div class="entries">
+      <a class="entry" data-group="practice" data-lab="reconcile" href="/lab/reconcile.html"><div><h3>Data Reconciliation</h3><p data-ja="合計件数が同じでも、注文IDごとに欠損と重複を特定。">Find missing and duplicate orders hidden by matching totals.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="entry" data-group="practice" data-lab="har-diff" href="/lab/har-diff.html"><div><h3>HAR Diff Analyzer</h3><p data-ja="修正前後の通信を比較し、重複や項目の差を確認。">Compare two captures for repeated sends and missing fields.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="entry" data-group="practice" data-lab="evaluator" href="/lab/evaluator.html"><div><h3>AI Answer Evaluator</h3><p data-ja="AIの回答を一文ずつ証拠と照合し、判断を採点。">Check each claim in an AI draft against the evidence.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="entry" data-group="practice" data-lab="tags" href="/lab/tags.html"><div><h3>Adobe Tags Simulator</h3><p data-ja="発火条件と実行順を変えて、抜けた17件の注文を検証。">Change rule order and conditions to recover 17 orders.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="entry" data-group="practice" data-lab="migration" href="/lab/migration.html"><div><h3>Web SDK Migration Lab</h3><p data-ja="移行前後の購入件数、金額、eVarの差を修正。">Fix purchase, price and eVar differences after migration.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="entry" data-group="practice" data-lab="data-view" href="/lab/data-view.html"><div><h3>CJA Data View Simulator</h3><p data-ja="セッションを延ばすとメール経由の売上が8,000円増える理由を追跡。">See why a longer session shifts ¥8,000 to Email.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <a class="entry" data-group="models" data-lab="flow" href="/lab/flow.html"><div><h3>Data Flow Visualizer</h3><p data-ja="Web SDKからEdge、AEPを経てCJAのレポートに注文が届くまでを再生。">Follow an order from Web SDK through Edge and AEP to a CJA report.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <a class="entry" data-group="models" data-lab="evar" href="/lab/evar.html"><div><h3>Analytics Simulator</h3><p data-ja="eVarの有効期限と配分を変え、施策ごとの売上を比較。">See how eVar settings assign sales to promotions.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <a class="entry" data-group="models" data-lab="classification" href="/lab/classification.html"><div><h3>Classification Simulator</h3><p data-ja="分類ルールを変えると、過去のどの注文がセグメントに入るかを確認。">See which past orders enter a segment when a rule changes.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -204,6 +214,8 @@
     <div class="section-info">
       <h2 id="notes-title" data-ja="検証ノート">Insights</h2>
       <p data-ja="このサイトの調査記録と、架空のデータで試せる検証例です。">Field notes from this site and walkthroughs you can try with sample data.</p>
+      <a class="text-link" href="/cases.html"><span data-ja="技術課題と解決事例">Engineering Case Studies</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="text-link" href="/architecture.html"><span data-ja="このサイトの仕組み">How This Site Works</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <a class="text-link" href="/insights.html"><span data-ja="検証ノートを全10本読む">Browse all 10 notes</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <div class="entries">
@@ -212,7 +224,7 @@
         <div class="prose">
           <p data-ja="2026年9月の検証では、/Cookie/ を開くとサーバーは HTTP 200 を返しました。一方、当時の計測コードをモックで実行すると、ページ名は not-found になりました。">In September 2026, a request for /Cookie/ returned HTTP 200. When I ran the measurement code with a mock tracker, it assigned the page name not-found.</p>
           <p data-ja="サーバーは /Cookie/ と /Cookie/index.html で同じページを表示します。計測側の許可リストには、ファイル名まで含む後者だけが登録されていました。">The server served the same document at /Cookie/ and /Cookie/index.html. The tracking code recognized only the second path.</p>
-          <p data-ja="修正するなら、既知のディレクトリだけを対応するファイル名に変換します。未知のパスは個人情報を含む可能性があるため、固定値のままにします。この検証だけでは、本番レポートへの影響件数は分かりません。">I would map known directory aliases to their file names and keep unknown paths anonymous. A raw path might contain personal data. The test did not establish how many visits were affected in reporting.</p>
+          <p data-ja="12月12日の修正で、既知の4つのURLを計測前に正規化しました。模擬テストでは正式なURLと同じページ名になりました。過去のレポートへの影響件数は未確認です。">On December 12, I normalized four directory URLs before measurement. The mock tracker then assigned the same page names as the full URLs. The impact on historical reports is still unknown.</p>
         </div>
       </details>
       <details>

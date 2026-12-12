@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How This Site Works | Takafumi Sakurai</title>
+  <meta name="description" content="Trace the routing of a page view, a test order and a local analysis through this GitHub Pages portfolio.">
+  <link rel="canonical" href="https://www.tsakurai.com/architecture.html">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/guide.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/guide.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header="home"></header>
+  <main class="lab-main guide">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="サイト構成と計測設計">Architecture  /  Measurement</p>
+      <h1 data-ja="このサイトの仕組み">How This Site Works</h1>
+      <p data-ja="操作したデータはどこに届くのか。ページと同意の条件を切り替えて、経路を追えます。図の操作で実際の同意設定は変わりません。">Where does a click go? Change the page and consent setting to trace the route. This diagram runs locally and leaves your actual preferences untouched.</p>
+    </section>
+    <section class="lab-panel routing">
+      <div class="route-controls">
+        <label><span data-ja="表示するページ">Page</span>
+          <select id="source-route">
+            <option value="home" data-ja="ホーム（通常）">Homepage</option>
+            <option value="qa" data-ja="ホーム（QA）">Homepage · QA</option>
+            <option value="checkout" data-ja="EC購入デモ">Demo checkout</option>
+            <option value="sdk">Web SDK Lab</option>
+            <option value="target">Adobe Target · A/B</option>
+            <option value="local">HAR Diff Analyzer</option>
+          </select>
+        </label>
+        <label><span data-ja="計測の選択（シミュレーション）">Simulated consent</span>
+          <select id="choice-route">
+            <option value="granted" data-ja="許可">Allowed</option>
+            <option value="pending" data-ja="未選択">Pending</option>
+            <option value="denied" data-ja="拒否">Declined</option>
+          </select>
+        </label>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <ol class="pipe">
+          <li><small data-ja="01　ブラウザ">01　Browser</small><strong id="stage-action"></strong></li>
+          <li><small data-ja="02　同意の判定">02　Consent</small><strong id="stage-check"></strong></li>
+          <li><small data-ja="03　処理">03　Processing</small><strong id="stage-handler"></strong></li>
+          <li><small data-ja="04　送信先">04　Destination</small><strong id="stage-result"></strong></li>
+        </ol>
+        <p id="route-explanation"></p>
+      </div>
+      <noscript>Enable JavaScript to explore the routes. 経路の切り替えにはJavaScriptが必要です。</noscript>
+    </section>
+    <article class="story">
+      <div>
+        <p class="lab-kicker" data-ja="配信と処理">Delivery &amp; execution</p>
+        <h2 data-ja="静的ページで動くラボ">A lab built from static files</h2>
+        <p data-ja="GitHub PagesからHTML、CSS、JavaScriptを配信します。各演習の計算はブラウザが担当します。">GitHub Pages serves the HTML, CSS and JavaScript. Your browser runs the experiments.</p>
+      </div>
+      <div>
+        <h3 data-ja="ブラウザ内で完結する処理">What stays on the device</h3>
+        <p data-ja="サイト内検索は日英の索引を端末内で照合します。検索語はURLに含めません。HAR比較では、読み込んだファイルを送信せず、認識した項目名と件数を表示します。">Search matches your words against a bilingual index on this device. The query stays out of the URL. HAR comparison reads both files in memory and displays recognized names and counts.</p>
+        <h3 data-ja="同意がある場合の外部連携">What can leave the browser</h3>
+        <p data-ja="ホームはAdobe Launchを介して閲覧や操作を計測します。検証用のWeb SDKとTargetのページは個別の実装を使います。Targetの実験ではオファーと表示・成果の通知を扱います。上の図では選んだ操作の主な経路を示しています。">The homepage uses Adobe Launch to measure views and interactions. The Web SDK and Target labs use separate integrations. Target experiments handle offers, display notifications and conversions. The diagram traces the main route for the selected action.</p>
+        <a href="/privacy.html" data-ja="実際のプライバシー・計測設定 →">Review your actual privacy settings →</a>
+      </div>
+    </article>
+    <article class="story">
+      <div>
+        <p class="lab-kicker" data-ja="品質管理">Verification</p>
+        <h2 data-ja="どこまで確認できたか">What counts as evidence?</h2>
+      </div>
+      <div>
+        <dl class="evidence">
+          <dt data-ja="実装テスト">Implementation test</dt><dd data-ja="想定した値と送信先">Values and destination</dd>
+          <dt data-ja="ブラウザの通信記録">Network trace</dt><dd data-ja="実際のリクエストと応答">Request and response</dd>
+          <dt data-ja="レポート照合">Report check</dt><dd data-ja="集計後の件数と金額">Processed counts and totals</dd>
+        </dl>
+        <p data-ja="送信時のデータ、通信の応答、レポートへの反映はそれぞれ別の確認項目です。注文の検証では、同じ期間の台帳と注文ID単位で照合します。">Each step answers a different question. For a purchase investigation I line up the reporting window with the order ledger and reconcile individual IDs.</p>
+        <a href="/lab/reconcile.html" data-ja="架空の台帳で注文を突合する →">Reconcile a sample ledger →</a>
+      </div>
+    </article>
+  </main>
+  <footer class="lab-footer">
+    <a href="/start.html" data-ja="体験コース">Start Here</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

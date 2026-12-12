@@ -1,0 +1,252 @@
+(() => {
+  'use strict';
+  const testing = typeof module !== 'undefined' && module.exports;
+  const {analyze, sample, maxFile} = testing ? require('./har.js') : window.HarCapture;
+  const products = {aa:'Analytics', edge:'Web SDK', target:'Target'};
+  const kinds = Object.keys(products);
+  const slots = ['before','after'];
+  const pageSize = 10;
+
+  // Retain only bounded, allow-listed counters after reading each file.
+  function summarize(archive) {
+    const {rows,total} = analyze(archive);
+    const services = {};
+    for (const kind of kinds) {
+      services[kind] = {volume:0, repeats:0, partial:0, codes:{}, fields:{}};
+    }
+    for (const row of rows) {
+      const service = services[row.kind];
+      service.volume++;
+      if (row.repeat) service.repeats++;
+      if (row.partial) service.partial++;
+      const code = row.code ?? 'unknown';
+      service.codes[code] = (service.codes[code] || 0) + 1;
+      for (const field of row.fields) service.fields[field] = (service.fields[field] || 0) + 1;
+    }
+    return {services,total,matches:rows.length};
+  }
+
+  function samples() {
+    const after = sample();
+    // Replay the same checkout with one Analytics purchase send and no eVar4.
+    const entries = after.log.entries;
+    entries.splice(5,1);
+    for (const {request,response} of entries) {
+      if (request.url.includes('/b/ss/')) {
+        request.url = request.url.replace('&v4=standard','');
+        if (request.postData) request.postData.text = request.postData.text.replace('&v4=standard','&v9=express');
+      }
+      if (response.status === 503) response.status = 200;
+    }
+    return [summarize(sample()),summarize(after)];
+  }
+
+  function diff(before, after) {
+    const keys = new Set([...Object.keys(before),...Object.keys(after)]);
+    return Array.from(keys, name => {
+      const a = before[name] || 0, b = after[name] || 0;
+      const state = !b ? 'missing' : !a ? 'new' : a === b ? 'same' : 'changed';
+      return {name,a,b,state};
+    });
+  }
+  function compare(before, after) {
+    const services = [], fields = [];
+    const order = {missing:0,new:1,changed:2,same:3};
+    for (const kind of kinds) {
+      const a = before.services[kind], b = after.services[kind];
+      const codes = diff(a.codes,b.codes).sort((l,r)=>l.name.localeCompare(r.name));
+      services.push({kind,a,b,codes});
+      for (const item of diff(a.fields,b.fields)) fields.push({...item,kind});
+    }
+    fields.sort((l,r) => order[l.state]-order[r.state] ||
+      l.kind.localeCompare(r.kind) || l.name.localeCompare(r.name,'en',{numeric:true}));
+    return {services,fields};
+  }
+  if (testing) {
+    module.exports = {summarize,samples,compare};
+    return;
+  }
+  const get = key => document.getElementById('hd-'+key);
+  const t = (en,ja) => window.LabUI.text(en,ja);
+  const node = (tag,content,css) => {
+    const element = document.createElement(tag);
+    if (css) element.className = css;
+    if (content !== undefined) element.textContent = content;
+    return element;
+  };
+  const pair = (a,b) => a+' → '+b;
+  const issues = {
+    file:['Choose one .har file.','拡張子が .har のファイルを1つ選択してください。'],
+    size:['Maximum file size is 8 MiB.','8 MiB以内のファイルを選択してください。'],
+    rows:['Limit the capture to 10,000 entries.','通信が10,000件以内のファイルを選択してください。'],
+    invalid:['Expected HAR JSON with a log.entries array.','log.entries 配列を含むHAR形式のJSONを指定してください。']
+  };
+  const captures = {};
+  let result = null, filter = 'all', page = 0;
+  function drawServices() {
+    const max = Math.max(1,...result.services.flatMap(s=>[s.a.volume,s.b.volume]));
+    for (const {kind,a,b,codes} of result.services) {
+      const item = node('div');
+      item.append(node('h3',products[kind]));
+      function bar(label,n,phase) {
+        const row = node('div',undefined,'hd-bar');
+        const track = node('span'), fill = node('span',undefined,phase);
+        fill.style.width = (100*n/max)+'%';
+        track.append(fill);
+        row.append(node('span',label),track,node('strong',String(n)));
+        item.append(row);
+      }
+      bar(t('Before','修正前'),a.volume,'hd-a');
+      bar(t('After','修正後'),b.volume,'hd-b');
+      if (!a.volume && !b.volume) {
+        item.append(node('p',t('No requests matched.','該当する通信なし。'),'lab-note'));
+      } else {
+        const metrics = node('dl');
+        function metric(label,counts) {
+          const line = node('div');
+          line.append(node('dt',label),node('dd',counts));
+          metrics.append(line);
+        }
+        metric(t('Possible repeats','重複候補'),pair(a.repeats,b.repeats));
+        for (const code of codes) metric(code.name === 'unknown' ? t('No status','応答不明') : 'HTTP '+code.name,pair(code.a,code.b));
+        if (a.partial || b.partial) metric(t('Partial reads','一部未解析'),pair(a.partial,b.partial));
+        item.append(metrics);
+      }
+      get('services').append(item);
+    }
+  }
+
+  function drawList() {
+    const labels = {
+      missing:t('Before only','修正前のみ検出'), new:t('After only','修正後のみ検出'),
+      same:t('Same count','同数'), changed:t('Count changed','件数変化')
+    };
+    get('filters').setAttribute('aria-label',t('Filter fields and events by service','項目とイベントをサービス別に絞り込む'));
+    for (const key of ['all',...kinds]) get(key).setAttribute('aria-pressed',String(key===filter));
+    const fields = result.fields.filter(f => (filter === 'all' || f.kind===filter) &&
+      (!get('changed').checked || f.state!=='same'));
+    const start = page*pageSize;
+    const range = fields.slice(start,start+pageSize);
+    get('count').textContent = fields.length
+      ? (start+1)+'–'+(start+range.length)+' / '+fields.length+t(' names','項目')
+      : t('No names match this filter. Try showing all fields.','該当する項目はありません。表示条件を変更してみてください。');
+    get('list').replaceChildren();
+    for (const {kind,name,a,b,state} of range) {
+      const line = node('div',undefined,'hd-field');
+      line.append(node('span',products[kind]),node('code',name),node('span',labels[state],'hd-'+state),node('strong',pair(a,b)));
+      get('list').append(line);
+    }
+    get('pager').hidden = fields.length <= pageSize;
+    get('position').textContent = fields.length ? page+1+' / '+Math.ceil(fields.length/pageSize) : '';
+    get('prev').disabled = page===0;
+    get('next').disabled = start+range.length>=fields.length;
+  }
+
+  function render() {
+    for (const side of slots) {
+      const {data,error,source} = captures[side];
+      const label = get(side+'-state');
+      label.className = error ? 'hd-error' : 'lab-note';
+      label.textContent = error ? t(...issues[error]) :
+        data ? (source==='sample' ? t('Sample','サンプル') : t('Local HAR','ローカルHAR')) +
+          ' · '+t(data.matches+' of '+data.total+' matched',data.total+'件中'+data.matches+'件が対象') :
+          source==='loading' ? t('Reading locally…','読み込み中…') : t('Drop a .har here','ここに .har をドロップ');
+    }
+    get('services').replaceChildren();
+    get('list').replaceChildren();
+    get('count').textContent = '';
+    get('position').textContent = '';
+    get('results').hidden = !result;
+    let message = '';
+    if (result) {
+      const missing = result.fields.filter(f=>f.state==='missing').length;
+      const added = result.fields.filter(f=>f.state==='new').length;
+      const partial = result.services.some(s=>s.a.partial || s.b.partial);
+      if (captures.before.source==='sample') {
+        message = t('Sample checkout · One fewer repeat candidate. We detected eVar4 only before the fix and eVar9 only after. Was that switch intentional?',
+          '購入サンプル · 重複候補は1件減りました。eVar4は修正前のみ、eVar9は修正後のみ検出しました。意図した変更か確認しましょう。');
+      } else {
+        message = t('Recognized field and event names by service · Before only '+missing+' · After only '+added+'.',
+          'サービス別に項目名とイベント名を比較しました。修正前のみ検出したものは'+missing+'件、修正後のみ検出したものは'+added+'件です。');
+        if (!captures.before.data.matches || !captures.after.data.matches) {
+          message = t('At least one capture has no matching requests. Verify the recorded steps and supported paths.',
+            '片方または両方に対象通信がありません。記録した操作と対応パスを確認してください。');
+        }
+        if (partial) message += t(' Some payloads were read only in part. Unread fields can appear on just one side even when sent in both.',
+          ' 一部の送信内容を解析できませんでした。両方で送信した項目でも片方だけに表示される場合があります。');
+      }
+      drawServices();
+      drawList();
+    } else if (captures.before.data || captures.after.data) {
+      message = t('Choose the other capture to compare.','もう一方のファイルを選択してください。');
+    }
+    get('status').textContent = message;
+  }
+
+  function update() {
+    const {before,after} = captures;
+    result = before.data && after.data ? compare(before.data,after.data) : null;
+    page = 0;
+    filter = 'all';
+    get('changed').checked = true;
+    render();
+  }
+  function reset(pair = []) {
+    slots.forEach((side,i)=>{
+      captures[side] = pair[i] ? {source:'sample',data:pair[i]} : {};
+      get(side+'-file').value = '';
+    });
+    update();
+  }
+  async function load(side,files) {
+    // Avoid accidentally comparing one real capture against the built-in example.
+    const file = files?.[0], count = files?.length;
+    if (captures.before.source==='sample') reset();
+    const task = {source:'loading'};
+    captures[side] = task;
+    get(side+'-file').value = '';
+    if (count !== 1 || !/\.har$/i.test(file?.name)) task.error = 'file';
+    else if (file.size > maxFile) task.error = 'size';
+    update();
+    if (task.error) return;
+    try {
+      const raw = await file.text();
+      if (captures[side]!==task) return;
+      task.data = summarize(JSON.parse(raw.replace(/^\uFEFF/,'')));
+      task.source = 'local';
+    } catch (error) {
+      if (captures[side]!==task) return;
+      task.error = error?.message==='rows' ? 'rows' : 'invalid';
+    }
+    update();
+  }
+  for (const side of slots) {
+    const input = get(side+'-file'), drop = get(side);
+    get(side+'-choose').addEventListener('click',()=>input.click());
+    input.addEventListener('change',()=>{ if (input.files.length) return load(side,input.files); });
+    drop.addEventListener('dragover',e=>{ e.preventDefault(); drop.dataset.drag = 'true'; });
+    drop.addEventListener('dragleave',()=>{ drop.dataset.drag = 'false'; });
+    drop.addEventListener('drop',e=>{
+      e.preventDefault();
+      drop.dataset.drag = 'false';
+      return load(side,e.dataTransfer.files);
+    });
+  }
+  for (const type of ['drop','dragover']) document.addEventListener(type,e=>e.preventDefault());
+  for (const key of ['all',...kinds]) get(key).addEventListener('click',()=>{
+    filter = key;
+    page = 0;
+    drawList();
+  });
+  for (const delta of [-1,1]) get(delta===1?'next':'prev').addEventListener('click',()=>{
+    page += delta;
+    drawList();
+    get('fields').scrollIntoView({block:'start'});
+  });
+  get('changed').addEventListener('change',()=>{ page=0; drawList(); });
+  get('demo').addEventListener('click',()=>reset(samples()));
+  get('clear').addEventListener('click',()=>reset());
+  document.addEventListener('lab:language',render);
+  window.addEventListener('pagehide',()=>{ if (captures.before.source!=='sample') reset(); });
+  reset(samples());
+})();

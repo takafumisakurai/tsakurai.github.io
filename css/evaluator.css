@@ -1,0 +1,58 @@
+.review-picker {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:22px}
+.review-picker button {border:1px solid var(--line); padding:16px 20px; background:var(--paper); border-radius:15px; text-align:left}
+.review-picker button:hover {border-color:var(--accent)}
+.review-picker [aria-pressed="true"] {color:var(--accent); background:var(--tint); border-color:var(--accent)}
+.review-picker small {display:block; font:13px/1.6 var(--mono); margin-bottom:6px}
+.review-picker strong {display:block; font-size:clamp(16px,1.6vw,21px); font-weight:550; line-height:1.35; letter-spacing:-.02em}
+.review-desk {grid-template-columns:minmax(0, .86fr) minmax(0,1.14fr); align-items:start}
+#review-question {line-height:1.35; margin-bottom:28px}
+#review-files {font-size:18px}
+#review-evidence {list-style:none; padding:0; margin:0}
+#review-evidence li {border-top:1px solid var(--line); padding:16px 0; color:var(--soft)}
+#review-evidence li:last-child {padding-bottom:0}
+#review-evidence strong {display:block; margin-bottom:4px; color:var(--ink); font-size:15px; font-weight:550}
+#review-evidence span, .review-index {color:var(--accent); margin-right:10px; font:500 13px/1.4 var(--mono)}
+.review-heading {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px}
+#review-title {margin:0}
+#review-count {color:var(--accent); font:500 13px/1.4 var(--mono)}
+#review-help {margin-bottom:18px}
+#review-score {margin-bottom:20px; border-radius:12px; background:var(--tint); padding:14px 16px; font-size:15px}
+#review-score strong {display:block; color:var(--accent); font-weight:600; margin-bottom:3px}
+.review-item {border-top:1px solid var(--line); padding:18px 0}
+.review-item:last-child {padding-bottom:4px}
+.review-item fieldset {min-width:0; margin:0; padding:0; border:0}
+.review-item legend {display:block; max-width:100%; line-height:1.5; padding:0; margin-bottom:12px; font-weight:500}
+.review-choices {display:flex; flex-wrap:wrap; gap:6px}
+.review-choices label {position:relative; cursor:pointer}
+.review-choices input {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
+.review-choices span {display:flex; align-items:center; min-height:40px; border-radius:28px; padding:6px 13px; border:1px solid var(--line); color:var(--soft); font-size:14px}
+.review-choices label:hover span {border-color:var(--accent)}
+.review-choices input:focus-visible + span {outline:3px solid var(--accent); outline-offset:2px}
+.review-choices input:checked + span {color:var(--bg); border-color:var(--ink); background:var(--ink)}
+.review-reason {border-left:2px solid var(--accent); padding-left:12px; margin-top:14px; color:var(--soft); font-size:14px}
+.review-reason strong {display:block; color:var(--accent); margin-bottom:4px; font-weight:600}
+.review-reason[data-match="false"] {border-color:var(--review-warning)}
+.review-reason[data-match="false"] strong {color:var(--review-warning)}
+.review-desk {--review-warning:#a04416}
+html[data-theme="dark"] .review-desk {--review-warning:#ffba8c}
+#review-missing:not(:empty) {margin-top:12px; color:var(--review-warning)}
+#review-revision {max-width:72ch; font-size:clamp(16px,1.5vw,18px); line-height:1.8}
+.review-method {margin-top:30px}
+.review-method p {max-width:76ch}
+.review-method a {font-size:15px; margin-right:12px}
+@media (min-width:981px) and (min-height:850px) {
+  .review-desk > section:first-child {position:sticky; top:22px}
+}
+@media (max-width:920px) {
+  .review-desk {grid-template-columns:minmax(0,1fr)}
+  .review-picker button {padding:14px}
+}
+@media (max-width:690px) {
+  .review-picker {grid-template-columns:minmax(0,1fr); gap:7px}
+  .review-picker button {display:flex; align-items:baseline; gap:10px; padding:12px}
+  .review-picker small {flex:0 0 108px; margin:0}
+  .review-choices span {min-height:44px; padding-inline:11px}
+}
+@media (forced-colors:active) {
+  .review-choices input:checked + span {outline:2px solid Highlight; outline-offset:-4px}
+}

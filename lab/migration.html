@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Replay three checkouts before and after a Web SDK migration. Find an event override, a revenue discrepancy and an incorrect eVar, then test your fixes.">
+  <title>Web SDK Migration Lab | Takafumi Sakurai</title>
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/migration.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/migration.js"></script>
+  <script defer src="/js/resource-links.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main migration">
+    <section class="lab-intro">
+      <p class="lab-kicker">AppMeasurement → Web SDK</p>
+      <h1>Web SDK Migration Lab</h1>
+      <p data-ja="注文は同じ3件なのに、Web SDKへの移行後は売上が少なく集計されました。購入イベント、金額、購入方法の設定を見直し、移行前の結果を再現しましょう。">Reported revenue fell after migration, even though the same three orders went through. Check the purchase event, price and checkout method, then replay the orders to match the original results.</p>
+      <p class="lab-note" data-ja="架空の注文をブラウザー内で計算します。Adobeへの送信や設定変更はありません。">This simulation uses fictional orders in your browser. It sends no hits and changes no Adobe settings.</p>
+    </section>
+    <noscript>Enable JavaScript to replay the orders. 再検証にはJavaScriptが必要です。</noscript>
+    <section class="lab-panel" aria-labelledby="mig-heading">
+      <div class="mig-top">
+        <h2 id="mig-heading" data-ja="移行前後の比較">Migration results</h2>
+        <div class="mig-legend"><span>AppMeasurement</span><span>Web SDK</span></div>
+      </div>
+      <div id="mig-metrics"></div>
+      <p id="mig-status" role="status" aria-atomic="true"></p>
+      <div class="mig-settings">
+        <label><span data-ja="簡易購入のイベント">Express events</span>
+          <select id="mig-events">
+            <option value="partial" data-ja="dataでevent7のみ指定">data · event7 only</option>
+            <option value="full" data-ja="dataでpurchaseとevent7を指定">data · purchase + event7</option>
+            <option value="xdm" data-ja="XDMだけを使用">Use XDM alone</option>
+          </select>
+        </label>
+        <label><span data-ja="商品金額 · priceTotal">Item amount · priceTotal</span>
+          <select id="mig-price">
+            <option value="unit" data-ja="単価">Unit price</option>
+            <option value="line" data-ja="行合計（単価 × 数量）">Line total (price × units)</option>
+          </select>
+        </label>
+        <label><span data-ja="購入方法 · eVar5">Checkout method · eVar5</span>
+          <select id="mig-route">
+            <option value="fixed" data-ja="dataでstandardに固定">data · always standard</option>
+            <option value="actual" data-ja="XDMの購入方法を使用">XDM · actual method</option>
+            <option value="omit" data-ja="指定しない">Omit eVar5</option>
+          </select>
+        </label>
+      </div>
+      <div class="lab-actions">
+        <button class="lab-button" type="button" id="mig-run" data-ja="3件を再検証">Replay 3 orders</button>
+        <button class="lab-button secondary" type="button" id="mig-reset" data-ja="初期状態に戻す">Start over</button>
+        <a href="#mig-trace" data-ja="注文ごとの内訳を見る ↓">Inspect an order ↓</a>
+      </div>
+    </section>
+    <section class="lab-panel" id="mig-trace" aria-labelledby="mig-trace-heading">
+      <h2 id="mig-trace-heading" data-ja="注文を選んで原因を調べる">Trace an order</h2>
+      <p class="lab-note" data-ja="左が移行前のAppMeasurement、右が再検証時のWeb SDKの値です。">Read each pair from left to right, from the original AppMeasurement hit to the latest Web SDK replay.</p>
+      <div class="mig-orders" role="group" aria-labelledby="mig-trace-heading">
+        <button type="button" aria-pressed="false" id="mig-order-0"></button>
+        <button type="button" aria-pressed="true" id="mig-order-1"></button>
+        <button type="button" aria-pressed="false" id="mig-order-2"></button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <h3 id="mig-receipt"></h3>
+        <dl id="mig-fields"></dl>
+        <ul id="mig-notes"></ul>
+      </div>
+      <details>
+        <summary data-ja="比較に使用した送信データの抜粋">Inspect the simulated inputs</summary>
+        <div class="lab-grid">
+          <div><h3>AppMeasurement</h3><pre class="lab-log" id="mig-source"></pre></div>
+          <div><h3>Web SDK</h3><pre class="lab-log" id="mig-candidate"></pre></div>
+        </div>
+      </details>
+    </section>
+    <section class="mig-method" aria-labelledby="mig-model">
+      <h2 id="mig-model" data-ja="計算方法と制限">How the replay works</h2>
+      <p data-ja="1注文は1ヒットで、購入完了画面の表示をevent7で記録します。purchaseを含む場合に限り、注文1件、商品の数量、行合計を加算します。eVar5はヒットごとに移行前と同じ値かを調べます。">Each order has one hit. The store uses event7 for receipt views. Only hits with purchase contribute an order, units and line revenue. The eVar5 check compares values on the same hit across implementations.</p>
+      <p data-ja="この例では、data.__adobe.analytics に events があればXDM由来のイベント一式を置き換え、eVar5 があれば同じ変数を上書きします。金額はすべて円です。変数の永続化、処理ルール、重複排除は扱いません。実環境では送信先とレポートも照合してください。">Under data.__adobe.analytics, the events field replaces the full XDM event list and eVar5 overrides the corresponding dimension. All prices are in JPY. Persistence, processing rules and deduplication are outside the replay. Verify the destination and reports separately in a real migration.</p>
+      <div class="mig-links">
+        <strong>Adobe Experience League</strong>
+        <a href="https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/xdm-var-mapping" target="_blank" rel="noopener noreferrer" data-ja="XDMの対応表 ↗">XDM mapping ↗</a>
+        <a href="https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping" target="_blank" rel="noopener noreferrer" data-ja="dataの対応表 ↗">Data mapping ↗</a>
+        <a href="https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/products" target="_blank" rel="noopener noreferrer" data-ja="商品の金額と数量 ↗">Products ↗</a>
+      </div>
+      <div class="mig-links">
+        <a href="/lab/xdm.html">XDM Mapper →</a>
+        <a href="/lab/har-diff.html">HAR Diff Analyzer →</a>
+        <a href="/insights.html#xdm-events" data-ja="購入イベントが消えた理由 →">Why the purchase disappeared →</a>
+      </div>
+    </section>
+  </main>
+  <footer class="lab-footer">
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

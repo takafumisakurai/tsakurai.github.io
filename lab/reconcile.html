@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Data Reconciliation | Takafumi Sakurai</title>
+  <meta name="description" content="Match 100 fictional orders to purchase requests and report rows. Inspect missing and duplicate orders, then test a fix and check revenue.">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/reconcile.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/reconcile.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="データ品質 · 注文IDの照合">Data quality · Order IDs</p>
+      <h1>Data Reconciliation</h1>
+      <p data-ja="注文台帳は100件、レポートも100件。それでも売上が合わない理由を、注文IDごとに追ってみましょう。">The store has 100 orders. The report has 100 purchases. Why is revenue different? Follow each order ID from checkout to the report.</p>
+    </section>
+
+    <noscript>Enable JavaScript to match the orders. 照合にはJavaScriptが必要です。</noscript>
+    <section class="lab-panel rc-overview" aria-labelledby="rc-title">
+      <div class="rc-head">
+        <h2 id="rc-title" data-ja="集計結果">Batch totals</h2>
+        <span class="lab-note" data-ja="架空の注文 · 日本円">Fictional orders · JPY</span>
+      </div>
+      <dl class="rc-totals">
+        <div><dt data-ja="注文台帳">Orders</dt><dd id="rc-ledger"></dd><dd id="rc-book"></dd></div>
+        <div><dt data-ja="購入送信">Requests</dt><dd id="rc-sends"></dd><dd id="rc-sources"></dd></div>
+        <div><dt data-ja="購入集計">Reported</dt><dd id="rc-reported"></dd><dd id="rc-sales"></dd></div>
+      </dl>
+      <div class="rc-map" id="rc-map" aria-hidden="true"></div>
+      <ul class="rc-key">
+        <li class="rc-ok"><b aria-hidden="true">·</b><span data-ja="一致">Matched</span> <strong id="rc-ok"></strong></li>
+        <li class="rc-missing"><b aria-hidden="true">−</b><span data-ja="欠損">Missing</span> <strong id="rc-missing"></strong></li>
+        <li class="rc-extra"><b aria-hidden="true">+</b><span data-ja="重複">Duplicate</span> <strong id="rc-extra"></strong></li>
+      </ul>
+      <div id="rc-verdict" role="status" aria-atomic="true">
+        <strong id="rc-delta"></strong>
+        <p id="rc-summary"></p>
+      </div>
+    </section>
+
+    <section class="lab-panel" aria-labelledby="rc-replay">
+      <div class="rc-head">
+        <h2 id="rc-replay" data-ja="修正を試す">Test a fix</h2>
+        <button type="button" class="lab-button secondary" id="rc-reset" data-ja="元に戻す">Reset</button>
+      </div>
+      <p class="lab-note" data-ja="変更するたびに同じ100件を最初から再現します。下の注文を開くと、どの変更が必要か確認できます。">Each change replays the same 100 orders from scratch. Open an order below to see which change it needs.</p>
+      <div class="rc-options">
+        <label><input type="checkbox" id="rc-express"><span data-ja="簡易購入も送信する">Track express checkout</span></label>
+        <label><input type="checkbox" id="rc-route"><span data-ja="送信先をShopに統一">Route every order to Shop</span></label>
+        <label><input type="checkbox" id="rc-legacy"><span data-ja="旧タグを停止する">Disable the legacy tag</span></label>
+      </div>
+    </section>
+
+    <section class="lab-panel rc-list" aria-labelledby="rc-inspect">
+      <h2 id="rc-inspect" data-ja="注文ごとの記録">Order traces</h2>
+      <div class="rc-head">
+        <label class="rc-selector"><span data-ja="表示">Show</span>
+          <select id="rc-filter">
+            <option value="issues" data-ja="不一致のみ">All discrepancies</option>
+            <option value="missing" data-ja="欠損のみ">Missing only</option>
+            <option value="extra" data-ja="重複のみ">Duplicates only</option>
+            <option value="all" data-ja="全注文">All orders</option>
+          </select>
+        </label>
+        <span id="rc-count" class="lab-note" role="status"></span>
+      </div>
+      <div class="rc-line rc-labels" aria-hidden="true">
+        <span data-ja="注文ID">Order ID</span><span data-ja="台帳">Store</span><span data-ja="送信">Sent</span><span data-ja="集計">Report</span><span data-ja="判定">Result</span>
+      </div>
+      <div id="rc-rows"></div>
+      <div id="rc-pages" class="lab-actions" hidden>
+        <button type="button" class="lab-button secondary" id="rc-prev" data-ja="← 前へ">← Previous</button>
+        <button type="button" class="lab-button secondary" id="rc-next" data-ja="次へ →">Next →</button>
+      </div>
+    </section>
+    <aside class="rc-method">
+      <p class="lab-note" data-ja="架空の送信ログと集計明細をブラウザ内で照合します。全注文は計測に同意済みで、注文ごとに1件の購入を想定しています。この演習ではShop宛の全送信を重複排除せずに集計します。実際の製品や過去のレポートには影響しません。">All records are fictional and stay in this browser. Every order has consent and should count once. This exercise counts every request routed to Shop without deduplication. It changes no live settings or historical reports.</p>
+      <div class="lab-actions">
+        <a href="/lab/analyzer.html#mixed" data-ja="件数だけで分析する →">Analyze counts alone →</a>
+        <a href="/lab/har-diff.html" data-ja="修正前後の通信を比べる →">Compare two captures →</a>
+      </div>
+    </aside>
+  </main>
+  <footer class="lab-footer">
+    <a href="/insights.html#offsets" data-ja="関連する検証ノート →">Read the field note →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

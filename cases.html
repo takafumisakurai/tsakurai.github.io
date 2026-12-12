@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Case Studies | Takafumi Sakurai</title>
+  <meta name="description" content="Four engineering decisions from this site, with reproduced findings, tests and limits of the evidence.">
+  <link rel="canonical" href="https://www.tsakurai.com/cases.html">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/guide.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/guide.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header="home"></header>
+  <main class="lab-main guide">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="このサイトの開発記録">Engineering notes  /  This site</p>
+      <h1 data-ja="技術課題と解決事例">Engineering Case Studies</h1>
+      <p data-ja="このサイトで実際に調べた計測のずれと、再発を防ぐために実装した仕組みを紹介します。">Four investigations and design decisions from this site. Follow the evidence from a misleading page name to the checks I run before a release.</p>
+    </section>
+    <div class="guide-links">
+      <a href="#alias" data-ja="01　ページ名">01　Page names</a>
+      <a href="#placement" data-ja="02　クリック位置">02　Click placement</a>
+      <a href="#traffic" data-ja="03　送信先">03　Destinations</a>
+      <a href="#release" data-ja="04　公開時の検証">04　Release checks</a>
+    </div>
+    <article class="story" id="alias">
+      <div>
+        <p class="lab-kicker" data-ja="01　修正済み · 2026年12月12日">01　Fixed · 12 Dec 2026</p>
+        <h2 data-ja="ページは開くのに、計測では404">A page that looked like a 404</h2>
+        <p data-ja="9月の調査で、/Cookie/ は HTTP 200 を返したのに、計測コードのテストではページ名が not-found になりました。">In September, /Cookie/ returned HTTP 200. In a test of the tracker, the page name came back as not-found.</p>
+        <a href="/insights.html#page-id" data-ja="当時の検証ノート →">Original field note →</a>
+      </div>
+      <div>
+        <h3 data-ja="同じ文書に、2つのURL">Two paths to the same document</h3>
+        <p data-ja="サーバーはディレクトリ名でもページを返します。計測コードが認識するのは、ファイル名まで一致するURLでした。そこで計測が始まる前に、確認済みの4つのパスだけに index.html を補いました。">The server accepted the directory URL. The tracker recognized only the full filename. I now add index.html to four known paths before measurement starts.</p>
+        <section class="lab-panel path-proof">
+          <label for="example-path" data-ja="計測コードのテストを再現">Replay a tracker test</label>
+          <select id="example-path">
+            <option>/Cookie/</option><option>/docs/</option><option>/login/</option><option>/pdf_embed/</option>
+            <option>/Cookie/index.html</option><option>/unknown/</option>
+          </select>
+          <dl aria-live="polite">
+            <dt data-ja="修正前のページ名">Previous name</dt><dd id="old-id">tsakurai:not-found</dd>
+            <dt data-ja="修正後のページ名">Current name</dt><dd id="current-id">tsakurai:Cookie/index.html</dd>
+          </dl>
+          <p class="lab-note" id="path-note" data-ja="選択した例をブラウザ内で再現します。通信は発生しません。">This replay uses fixed examples in your browser.</p>
+        </section>
+        <h3 data-ja="修正後に確認したこと">What the test established</h3>
+        <p data-ja="4つのパスでページ名が正式なURLと一致し、クエリとページ内リンクも維持されました。未知のURLは個人情報を含む可能性があるため、固定の not-found を使います。過去のレポートへの影響件数は未確認です。">For all four aliases the mock tracker used the expected page name. Query strings and fragments survived. Unknown paths keep a fixed label to avoid disclosing personal details. The historical impact on reports is still unknown.</p>
+      </div>
+    </article>
+    <article class="story" id="placement">
+      <div>
+        <p class="lab-kicker" data-ja="02　調査記録 · 2026年9月">02　Investigation · Sep 2026</p>
+        <h2 data-ja="同じ文言のボタンを区別できるか">Can we tell three identical buttons apart?</h2>
+        <p data-ja="上部、商品欄、下部で「詳しく見る」を押しました。画面のログでは区別できても、SDKへの入力は3つとも同じでした。">I clicked “Learn more” at the top, in a product section and in the footer. The page log could distinguish the three clicks. The SDK input looked identical.</p>
+        <a href="/insights.html#placement" data-ja="クリックの検証ノート →">Read the click investigation →</a>
+      </div>
+      <div>
+        <h3 data-ja="画面のログと送信用の値を比べる">Compare the log with the payload</h3>
+        <p data-ja="ボタンの位置は画面用の詳細欄にありました。送信用の処理ではシナリオ名を選び、位置は含めていませんでした。">Each button kept its position in the detail string used for the page log. The adapter selected the scenario name for the outgoing event and left out the position.</p>
+        <section class="lab-panel path-proof">
+          <label for="example-zone" data-ja="配置を切り替えて入力を比較">Replay a click by placement</label>
+          <select id="example-zone"><option value="hero" data-ja="上部">Top</option><option value="product" data-ja="商品欄">Product</option><option value="footer" data-ja="下部">Footer</option></select>
+          <dl aria-live="polite">
+            <dt data-ja="画面の詳細欄">On-page detail</dt><dd id="zone-detail">zone=hero</dd>
+            <dt data-ja="送信用のシナリオ">SDK scenario</dt><dd>activity_map_duplicate_cta</dd>
+            <dt data-ja="改善案">Proposed field</dt><dd id="zone-field">placement=hero</dd>
+          </dl>
+        </section>
+        <p data-ja="改善案は、位置だけを3つの固定値から選んで渡す方法です。ここでは変更案を再現しています。このボタンの本番計測には未適用です。">I would send a placement field limited to three known values. The example previews that proposal. The live button still uses the original mapping.</p>
+      </div>
+    </article>
+    <article class="story" id="traffic">
+      <div>
+        <p class="lab-kicker" data-ja="03　計測設計">03　Measurement design</p>
+        <h2 data-ja="テスト注文を本番の成果に混ぜない">Keeping test orders out of the portfolio report</h2>
+        <p data-ja="トップページの閲覧と、デモで購入を繰り返す操作。どちらもこのドメインで発生します。">A homepage visit and a dozen test purchases can come from the same browser on this domain.</p>
+        <a href="/architecture.html" data-ja="送信先を切り替えてみる →">Explore the routing →</a>
+      </div>
+      <div>
+        <h3 data-ja="ページと実行条件で送信先を決める">Route by page and context</h3>
+        <p data-ja="AppMeasurementでは、同意がある通常の本番ホームだけをポートフォリオ用に集計します。計測デモとQAは検証用に分け、注文の再送は同じページ内で購入IDを照合して防ぎます。">For AppMeasurement, only a consented visit to the regular production homepage belongs in the portfolio suite. Instrumented demos and QA use a lab suite. On the checkout page, repeated purchase IDs are checked before another event can be sent.</p>
+        <dl class="evidence">
+          <dt data-ja="通常のホーム">Regular homepage</dt><dd>Portfolio</dd>
+          <dt data-ja="検証用の購入">Test purchase</dt><dd>Lab</dd>
+          <dt data-ja="同意のない操作">No consent</dt><dd data-ja="送信なし">No send</dd>
+        </dl>
+        <h3 data-ja="テストの境界">Where the test stops</h3>
+        <p data-ja="模擬SDKで送信先を照合し、同意前と拒否時はイベントが0件になることを検証しました。実際の集計件数を確認するには、送信時刻と集計期間をそろえたレポートが必要です。">The SDK tests check the selected suite and verify zero hits while consent is pending or declined. Confirming processed counts requires matching the test time with the reporting window.</p>
+      </div>
+    </article>
+    <article class="story" id="release">
+      <div>
+        <p class="lab-kicker" data-ja="04　公開時の検証">04　Release checks</p>
+        <h2 data-ja="サイトとタグ、どちらが変わった？">Did the site change, or did the tag library change?</h2>
+        <p data-ja="サイトのソースと、外部から読み込むAdobe Launchのライブラリは別々に更新できます。">The site and its Adobe Launch libraries can change independently.</p>
+      </div>
+      <div>
+        <h3 data-ja="公開時の組み合わせを記録">Record the pair that shipped</h3>
+        <p data-ja="GitHub Actionsで計測コードと、開発・ステージング・本番の各ライブラリのSHA-256を確認し、サイトの変更履歴と対応づけます。差が出た場合はタグの変更内容を調べてから基準値を見直します。">GitHub Actions checks the measurement files and the SHA-256 fingerprints of the development, staging and production libraries. It records the pairing with the site revision. A mismatch calls for reviewing the library change before accepting a new fingerprint.</p>
+        <dl class="evidence">
+          <dt data-ja="計測ファイル">Pinned source files</dt><dd>04</dd>
+          <dt data-ja="Launchの環境">Launch environments</dt><dd>03</dd>
+          <dt data-ja="12月12日のデザイン統一版">12 Dec design release</dt><dd data-ja="照合一致">Matched</dd>
+        </dl>
+        <p data-ja="照合でわかるのは、確認時点のファイルが基準と一致したことです。ブラウザでの通信とレポートへの反映は、別々に検証します。">A matching fingerprint establishes which bytes were served at the time of the check. Browser delivery and processed reporting need their own evidence.</p>
+        <a href="/insights.html#edge" data-ja="送信成功でわかる範囲 →">What a successful response proves →</a>
+      </div>
+    </article>
+  </main>
+  <footer class="lab-footer">
+    <a href="/start.html" data-ja="体験コース">Start Here</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>
