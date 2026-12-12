@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const {calculate, compare, events} = require('../js/data-view.js');
+const {calculate, compare, events, segment} = require('../js/data-view.js');
 const original = JSON.stringify(events);
 const settings = {minimum:0, timeout:60, allocation:'recent', metric:'revenue'};
 const demo = compare(settings);
@@ -15,6 +15,26 @@ assert.equal(demo.before.rows[8].source,null);
 assert.equal(demo.after.rows[8].source.id,1);
 assert.equal(demo.after.rows[8].gap,36);
 assert.equal(demo.after.rows[13].source,null);
+const email = {match:'email',scope:'session',model:'linear'};
+const beforeEmail = segment(demo.before,email);
+const afterEmail = segment(demo.after,email);
+assert.deepEqual([beforeEmail.people,beforeEmail.sessions,beforeEmail.events,beforeEmail.total],[2,2,4,12000]);
+assert.deepEqual([afterEmail.people,afterEmail.sessions,afterEmail.events,afterEmail.total],[2,2,9,26000]);
+assert.deepEqual(afterEmail.orders.map(e=>e.id),[7,9,11,13]);
+assert.deepEqual(afterEmail.earlier.map(e=>e.id),[7]);
+assert.deepEqual(afterEmail.view,{email:20000,search:2000,social:4000,missing:0});
+// #07 in shopper C's session predates the email. It belongs to the segment,
+// but its only touch before purchase is Search.
+assert.deepEqual(afterEmail.credits,{email:16000,search:8000,social:2000,missing:0});
+assert.deepEqual(segment(demo.after,{...email,model:'first'}).credits,
+  {email:12000,search:14000,social:0,missing:0});
+assert.equal(segment(demo.after,{...email,scope:'event'}).total,0);
+assert.equal(segment(demo.before,{...email,scope:'person'}).sessions,4);
+const rawSearch = segment(demo.after,{...email,match:'search',scope:'event'});
+assert.equal(rawSearch.total,4000);
+assert.ok(Math.abs(rawSearch.credits.search - 4000*2/3)<1e-7);
+assert.ok(Math.abs(rawSearch.credits.social - 4000/3)<1e-7);
+
 const first = compare({...settings,allocation:'original'}).after;
 assert.equal(first.rows[4].source.id,2);
 assert.equal(first.rows[10].source.id,6);
@@ -40,6 +60,26 @@ for (const allocation of ['recent','original','off']) {
         assert.equal(before.total,metric === 'orders' ? 7 : 44000);
         assert.equal(Object.values(after.totals).reduce((a,b)=>a+b),after.total);
         assert.equal(excluded.length + after.rows.filter(row=>row.included).length,7);
+        for (const match of ['all','search','email','social']) {
+          for (const model of ['first','last','linear']) {
+            let priorEvents = 0;
+            for (const scope of ['event','session','person']) {
+              const data = segment(after,{match,model,scope});
+              assert.ok(data.events >= priorEvents);
+              priorEvents = data.events;
+              assert.equal(Object.values(data.view).reduce((a,b)=>a+b),data.total);
+              assert.ok(Math.abs(Object.values(data.credits).reduce((a,b)=>a+b) - data.total) < 1e-7);
+              if (match === 'all') {
+                assert.deepEqual(data.view,after.totals);
+                assert.equal(data.sessions,after.sessions);
+                assert.equal(data.people,3);
+              }
+              if ((allocation==='recent' && model==='last') || (allocation==='original' && model==='first')) {
+                assert.deepEqual(data.credits,data.view);
+              }
+            }
+          }
+        }
         assert.ok(moved.every(row=>row.included && row.credit !== before.rows[row.event.id-1].credit));
         for (const row of after.rows) {
           if (!row.source) continue;
@@ -55,6 +95,7 @@ for (const allocation of ['recent','original','off']) {
 assert.equal(JSON.stringify(events),original);
 
 const html = fs.readFileSync('lab/data-view.html','utf8');
+for (const name of ['compare','segments','attribution']) assert.ok(html.includes('/lab/'+name+'.html'));
 const source = fs.readFileSync('js/data-view.js','utf8');
 assert.deepEqual([...html.matchAll(/<script defer src="([^"]+)"/g)].map(m=>m[1]),
   ['/js/lab-shell.js','/js/data-view.js','/js/resource-links.js', '/js/discovery.js']);
@@ -87,7 +128,19 @@ assert.equal(node('bars').children.length,4);
 assert.match(node('credit-b').textContent,/Email · ¥8,000/);
 assert.match(node('why-b').textContent,/#01/);
 assert.match(node('impact').textContent,/#09/);
+const afterCell = (id,row) => node(id).children[row].children[2].textContent;
+assert.equal(afterCell('sizes',3),'¥26,000');
+assert.equal(afterCell('split',0),'¥16,000');
+select('model','last');
+assert.equal(afterCell('split',0),'¥20,000');
+select('scope','event');
+assert.match(node('orders').textContent,/No orders/);
+select('match','search');
+assert.match(node('orders').textContent,/#08/);
+select('scope','person');
+assert.equal(afterCell('sizes',1),3);
 select('timeout','30');
+assert.equal(afterCell('sizes',1),4);
 assert.match(node('impact').textContent,/totals match/);
 select('allocation','off');
 select('metric','orders');
@@ -106,4 +159,9 @@ assert.equal(node('total-b').textContent,'¥44,000');
 assert.equal(node('order').value,'9');
 assert.match(node('credit-b').textContent,/メール/);
 assert.match(node('gap').textContent,/36分/);
-console.log('PASS CJA Data View · 54 configurations, channel credit, timeouts, order filters, trace, language and reset');
+assert.equal(node('match').value,'email');
+assert.equal(node('scope').value,'session');
+assert.equal(node('model').value,'linear');
+assert.equal(node('model-title').textContent,'均等');
+assert.match(node('orders').textContent,/集計対象注文.*#07.*#09.*#11.*#13.*#07.*購入後/);
+console.log('PASS CJA Data View · 54 view configurations, 1944 segment/attribution combinations, channel credit, timeouts, order filters, trace, language and reset');

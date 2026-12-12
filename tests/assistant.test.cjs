@@ -27,6 +27,7 @@ function boot({hash='',api,ja=false}={}) {
   });
   const window=Object.assign(new Element(),{LanguageModel:api,LabUI:{text:(a,b)=>ja?b:a}});
   const location={hash};
+  vm.runInNewContext(fs.readFileSync('js/assistant-cases.js','utf8'),{window});
   vm.runInNewContext(source,{document,window,location,navigator:{},AbortController});
   const click=name=>(nodes[name]||fields.find(f=>Object.values(f.dataset).includes(name))).fire('click');
   return {nodes,click,location,window,phase:n=>{nodes.phase.value=String(n);nodes.phase.fire('change');},translate:()=>{ja=!ja;document.fire('lab:language');}};
@@ -116,4 +117,17 @@ test('Assistant · aborted and failed model calls cannot replace drafts',async()
   const original=n.draft.value;
   fail=true;await click('generate');await settle();
   assert.equal(n.draft.value,original);assert.match(n['model-state'].textContent,/failed/);
+});
+
+test('Assistant · carry just the case and evidence stage, never the draft or prompt',()=>{
+  for(const id of ['purchase','duplicate','person']) for(const step of [1,2,3]) {
+    const {nodes:n,phase}=boot({hash:'#'+id+'-'+step});
+    assert.equal(n.evidence.children.length,step);
+    n.draft.value='Private draft';n.draft.fire('input');
+    n.request.value='Private request';n.request.fire('input');
+    assert.equal(n.evaluate.href,'/lab/evaluator.html#'+id+(step===3?'':'-'+step));
+    phase(2);
+    assert.equal(n.evaluate.href,'/lab/evaluator.html#'+id);
+    assert.doesNotMatch(n.counts.href,/Private/);
+  }
 });

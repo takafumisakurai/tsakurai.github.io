@@ -4,6 +4,18 @@ const { readFileSync } = require('node:fs');
 const vm = require('node:vm');
 const read = file => readFileSync(file, 'utf8');
 const resourceScripts = id => ['case-study', 'challenges', 'analyzer'].includes(id) ? [] : ['/js/resource-links.js'];
+const scriptsFor = id => {
+  const shared = {
+    'case-study':['order-sample'],
+    assistant:['assistant-cases'],
+    analyzer:['trace-model','order-sample','reconcile-model'],
+    identity:['identity-journey'],
+    profile:['identity-journey'],
+    xdm:['receipt-sample']
+  };
+  return ['/js/lab-shell.js', ...(shared[id] || []).map(file=>'/js/'+file+'.js'), '/js/'+id+'.js',
+    ...(id==='har' ? ['/js/order-sample.js','/js/har-diff.js'] : []), ...resourceScripts(id), '/js/discovery.js'];
+};
 const home = read('index.html');
 const notebook = read('insights.html');
 const map = read('sitemap_with_titles.html');
@@ -17,7 +29,7 @@ assert.match(home, /id="analyze-trace"[^>]+href="\/lab\/analyzer.html"/);
 assert.doesNotMatch(home + notebook, /href="https?:\/\/(?:www\.)?github\.com/i);
 
 assert.deepEqual([...home.matchAll(/class="project" data-project="([^"]+)" href="([^"]+)"/g)].map(m=>m.slice(1)),
-  ['case-study','har','assistant','challenges','analyzer'].map(id=>[id,'/lab/'+id+'.html']));
+  ['incident','har','assistant','challenges','analyzer'].map(id=>[id,'/lab/'+id+'.html']));
 for (const [group, label, total] of [['all','All',23],['practice','Practice',6],['models','Data',9],['implementation','Implementation',8]]) {
   assert.match(home, new RegExp('data-scope="' + group + '"[^>]+ ' + total + '">'+ label + ' ' + total + '</button>'));
 }
@@ -32,7 +44,7 @@ for (const id of ['case-study','har','assistant','flow','evar','classification',
   assert.doesNotMatch(markup, /github\.com|measurement\.js|https?:\/\/assets\.adobedtm\.com/i);
   assert.equal(markup.includes('data-lab-header="projects"'), ['case-study','har','assistant'].includes(id));
   const sources = [...markup.matchAll(/<script\b[^>]*src="([^"?]+)/g)].map(m=>m[1]);
-  assert.deepEqual(sources, ['/js/lab-shell.js', '/js/' + id + '.js', ...resourceScripts(id), '/js/discovery.js']);
+  assert.deepEqual(sources, scriptsFor(id));
   assert.doesNotMatch(read('js/' + id + '.js'), /\b(?:fetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon\s*\(|tsMeasurement|localStorage|sessionStorage)/);
   assert.equal(xml.includes('https://www.tsakurai.com' + route), ['case-study','har','assistant'].includes(id));
 }
@@ -47,7 +59,7 @@ for (const id of [...projects, 'compare', 'xdm', 'identity', 'segments']) {
   assert.equal(page.includes('data-lab-header="projects"'), projects.includes(id));
   assert.doesNotMatch(page, /href="https?:\/\/(?:www\.)?github\.com/i);
   const scripts = [...page.matchAll(/<script\b[^>]*src="([^"?]+)/g)].map(m => m[1]);
-  assert.deepEqual(scripts, ['/js/lab-shell.js', ...(id === 'analyzer' ? ['/js/trace-model.js'] : []), '/js/' + id + '.js', ...resourceScripts(id), '/js/discovery.js']);
+  assert.deepEqual(scripts, scriptsFor(id));
   for (const script of scripts) {
     assert.doesNotMatch(read(script.slice(1)), /\b(?:fetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon\s*\()/);
   }

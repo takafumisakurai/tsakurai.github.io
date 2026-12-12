@@ -103,6 +103,9 @@
     const originals = new WeakMap();
     function translate() {
       panel.lang = ja ? 'ja' : 'en';
+      if (panel.id === 'lab-measurement-status') {
+        panel.setAttribute('aria-label', text('Lab measurement status', 'ラボの計測状況'));
+      }
       const cells = panel.id === 'status' ? [panel] : panel.querySelectorAll('p,summary,dt,dd,a');
       for (const el of cells) {
         const value = el.textContent;
@@ -126,12 +129,136 @@
   const sdkStatus = document.querySelector('#live-measurement #status');
   if (sdkStatus) localizeDiagnostics(sdkStatus);
   const main = document.querySelector('.lab-main');
+
+  // The monitor reads the existing adapters. It never starts an SDK, changes
+  // consent, or inspects user input, request bodies or Target offers.
+  function mountMonitor() {
+    if (!['', 'projects'].includes(header.dataset.labHeader)) return;
+    const target = !!main.dataset.scenario && !!document.getElementById('target-primary');
+    const provider = window.tsWebSDKLabStatus || window.tsMeasurement;
+    const local = !target && !provider && !sdkStatus &&
+      !document.querySelector('script[src*="/js/measurement.js"]');
+
+    const panel = document.createElement('details');
+    panel.id = 'lab-monitor';
+    const element = (tag, parent, className) => {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      parent.appendChild(el);
+      return el;
+    };
+    const summary = element('summary', panel);
+    const mode = element('span', summary, 'monitor-mode');
+    const current = element('span', summary, 'monitor-current');
+    const more = element('span', summary, 'monitor-more');
+    const steps = element('dl', panel, 'monitor-steps');
+    const note = element('p', panel, 'monitor-note');
+    function step() {
+      const item = element('div', steps);
+      return [element('dt', item), element('dd', item)];
+    }
+    const [choice, consent] = step(), [tool, sdk] = step(),
+      [signal, transport] = step(), [report, processing] = step();
+    main.prepend(panel);
+
+    // Target has its own adapter. Its translation layer passes only a known
+    // state and result, never the text of an offer or the activity QA URL.
+    let activity = {};
+    if (target) window.LabUI.targetStatus = (permission, result) => {
+      // A previously started conversion may finish after withdrawal.
+      if (!permission && activity.consent !== 'granted') return;
+      activity = {consent:permission || activity.consent, result};
+      render();
+    };
+    function render() {
+      more.textContent = text('Measurement', '計測状況');
+      choice.textContent = text('Consent', '同意');
+      tool.textContent = 'SDK';
+      signal.textContent = text('Delivery', '通信状況');
+      report.textContent = text('Report', 'レポート');
+      if (local) {
+        panel.dataset.state = 'local';
+        mode.textContent = text('In this browser', 'ブラウザ内');
+        current.textContent = text('No Adobe events', 'Adobe への送信なし');
+        consent.textContent = text('Not required', '不要');
+        sdk.textContent = text('No tracking SDK', '計測 SDK なし');
+        transport.textContent = text('No requests to Adobe', '計測リクエストなし');
+        processing.textContent = text('No live report', '実集計なし');
+        note.textContent = text('This page runs locally even if you allow measurement on other pages.',
+          '他のページで計測を許可していても、このページから計測データを送信することはありません。');
+        return;
+      }
+
+      const s = target ? activity : provider?.getStatus() || {};
+      const granted = s.consent === 'granted';
+      const wrongSuite = s.rsid && s.rsid !== s.expectedRSID;
+      const result = root.dataset.measurementStatus === 'unavailable' ? 'sdk-start-error' : s.result;
+      const responses = {
+        'no-events': text('No events yet', 'イベントなし'),
+        queued: text('Waiting for SDK', 'SDK 待ち'),
+        'sdk-called': text('SDK called', 'SDK 呼び出し済み'),
+        'sdk-error': text('SDK call failed', 'SDK 呼び出し失敗'),
+        'sdk-start-error': text('SDK unavailable', 'SDK 起動失敗'),
+        'consent-error': text('Consent check failed', '同意確認に失敗'),
+        'consent-blocked': text('Measurement off', '計測停止中'),
+        'edge-response-success': text('Edge responded', 'Edge 応答あり'),
+        'edge-response-error': text('Edge request failed', 'Edge 通信失敗'),
+        loading: text('Loading SDK', 'SDK 読み込み中'),
+        requesting: text('Requesting offer', '配信リクエスト中'),
+        displayed: text('Experience displayed', '体験を表示済み'),
+        unmatched: text('No matching offer', '該当する配信なし'),
+        'delivery-error': text('Delivery or display failed', '配信・表示通知に失敗'),
+        conversion: text('Edge responded to conversion', '成果送信の Edge 応答あり'),
+        'conversion-error': text('Conversion failed', '成果送信に失敗')
+      };
+      const unknown = text('Unverified', '未確認');
+      const off = s.consent === 'pending' ? text('Awaiting consent', '同意待ち') :
+        ['denied','off'].includes(s.consent) ? text('Measurement off', '計測停止中') : unknown;
+      const state = granted || result === 'consent-error' ? responses[result] || unknown : off;
+      panel.dataset.state = wrongSuite || result === 'consent-error' || (granted && /-error$/.test(result)) ?
+        'error' : granted ? 'allowed' : 'paused';
+      mode.textContent = target ? 'Adobe Target' : wrongSuite ?
+        text('Check destination', '計測先を要確認') : text('Analytics · Lab', 'Analytics · 検証環境');
+      current.textContent = state;
+      consent.textContent = ({pending:text('Pending', '未選択'), denied:text('Declined', '拒否'),
+        granted:text('Allowed', '許可'), off:text('Off', '停止中')})[s.consent] || unknown;
+      sdk.textContent = target ? 'Web SDK' : s.sdk || unknown;
+      transport.textContent = granted && result === 'sdk-called' ?
+        text('HTTP response unverified', 'HTTP 応答は未確認') : state;
+      processing.textContent = unknown;
+      note.textContent = target ?
+        text('Check the activity report in Target to confirm conversions.',
+          '成果が集計されたかどうかは Target のアクティビティレポートで確認してください。') :
+        text('Confirm the event and time range in the intended Analytics report suite.',
+          '集計結果は、対象のレポートスイートでイベントと期間を指定して確認してください。');
+    }
+    render();
+    document.addEventListener('lab:language', render);
+    if (provider) {
+      panel.addEventListener('toggle', render);
+      for (const event of ['ts:measurement-status','ts:consent-changed','ts:measurement-ready']) {
+        document.addEventListener(event, render);
+      }
+      new MutationObserver(render).observe(root, {attributes:true,attributeFilter:['data-measurement-status']});
+      // The Web SDK updates its status and response log asynchronously.
+      if (sdkStatus) {
+        const observer = new MutationObserver(render);
+        observer.observe(sdkStatus, {childList:true});
+        observer.observe(document.getElementById('results'), {childList:true});
+      }
+    }
+    return panel;
+  }
+  const monitor = mountMonitor();
   const statusObserver = new MutationObserver(findStatus);
   function findStatus() {
     const panel = document.getElementById('lab-measurement-status');
     if (!panel) return;
     statusObserver.disconnect();
     localizeDiagnostics(panel);
+    // Preserve the original diagnostics (including its reload link and live
+    // values) inside the same disclosure when the pinned script arrives.
+    if (monitor) monitor.appendChild(panel);
   }
   statusObserver.observe(main, {childList:true});
   findStatus();

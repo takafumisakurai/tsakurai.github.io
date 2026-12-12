@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/identity.css">
   <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/identity-journey.js"></script>
   <script defer src="/js/identity.js"></script>
   <script defer src="/js/resource-links.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
@@ -24,6 +25,7 @@
       <h1>Identity Playground</h1>
       <p data-ja="2人が同じタブレットでログインすると、IDはどうつながるでしょうか。ログイン履歴を変えずに、2種類のルールを切り替えてみましょう。">Two members sign in on the same tablet. What connects their accounts? Switch the linking rule and watch the same sign-ins produce a different graph.</p>
       <p class="lab-note" data-ja="架空の会員とブラウザーを使ったシミュレーションです。実際のIDは取得せず、ログイン履歴を保存・送信しません。">This simulation uses fictional accounts and browsers. It reads no real IDs and never saves or sends the sign-ins.</p>
+      <a href="#journey" data-ja="再訪時のCookieとプロファイルを試す ↓">Try a return visit and merge policies ↓</a>
     </section>
     <div class="identity-examples" role="group" aria-labelledby="examples-heading">
       <span id="examples-heading" data-ja="シナリオ">Scenarios</span>
@@ -100,6 +102,62 @@
         </div>
       </aside>
     </div>
+    <section id="journey" class="lab-panel journey" aria-labelledby="journey-title">
+      <div class="journey-heading">
+        <div>
+          <p class="lab-kicker">Customer Identity · Merge Policy</p>
+          <h2 id="journey-title" data-ja="再訪時にゴールド会員向けの案内を出せる？">Who sees the Gold offer on a return visit?</h2>
+        </div>
+        <button type="button" id="journey-reset" class="lab-button secondary" data-ja="最初から">Start over</button>
+      </div>
+      <p class="journey-intro" data-ja="同じタブレットで再訪し、今回はログインしません。上の履歴から会員を1人に絞り込めたときだけ「東京のゴールド会員」かを判定します。">The tablet returns without a new sign-in. Check for a Tokyo Gold offer only when the graph above points to a single member.</p>
+      <div class="journey-track">
+        <div>
+          <label for="journey-visit"><span>01</span><b data-ja="再訪時のCookie">Return visit</b></label>
+          <select id="journey-visit">
+            <option value="keep" data-ja="許可・両方を保持">Allow · Keep both IDs</option>
+            <option value="restore" data-ja="許可・FPIDのみ保持">Allow · Only FPID remains</option>
+            <option value="renew" data-ja="許可・FPIDが期限切れ">Allow · FPID expired</option>
+            <option value="clear" data-ja="許可・両方が期限切れ">Allow · Both expired</option>
+            <option value="deny" data-ja="再訪時の計測を拒否">Decline measurement</option>
+          </select>
+          <strong id="journey-device"></strong>
+          <p id="journey-reason"></p>
+        </div>
+        <div>
+          <label for="journey-rule"><span>02</span><b data-ja="ログインのリンク">Sign-in links</b></label>
+          <select id="journey-rule">
+            <option value="all" data-ja="すべてのリンク">All links</option>
+            <option value="latest" data-ja="ECIDごとに直近のみ">Latest per ECID</option>
+          </select>
+          <strong id="journey-owner"></strong>
+          <p id="journey-link"></p>
+        </div>
+        <div>
+          <label for="journey-method"><span>03</span><b data-ja="結合ポリシー">Merge policy</b></label>
+          <select id="journey-method">
+            <option value="time" data-ja="取り込み時刻順">Timestamp ordered</option>
+            <option value="priority" data-ja="データセット優先順">Dataset precedence</option>
+          </select>
+          <strong id="journey-profile"></strong>
+          <p id="journey-source"></p>
+        </div>
+      </div>
+      <div class="journey-outcome">
+        <div role="status" aria-atomic="true">
+          <strong id="journey-outcome"></strong>
+          <p id="journey-tip"></p>
+        </div>
+        <a class="lab-button" id="journey-open" href="/lab/profile.html" data-ja="プロファイルを調べる →">Inspect profile →</a>
+      </div>
+      <p class="lab-note" data-ja="FPIDはサイト側で発行する端末IDです。この例では、最初のECIDを同じFPIDから復元できると仮定します。操作はこの演習内だけで、実際のCookieや同意設定には影響しません。">The site assigns a first-party device ID (FPID). Here we assume the original ECID can be recovered from the same FPID. These controls change only this example. Your cookies and consent settings stay untouched.</p>
+      <div class="lab-actions">
+        <a href="#examples-heading" data-ja="ログイン履歴を変更 ↑">Edit the sign-ins ↑</a>
+        <a href="/Cookie/index.html" data-ja="Cookieと同意のラボ →">Cookie &amp; Consent →</a>
+        <a href="/lab/web-sdk.html#fpid-title" data-ja="Web SDKでFPIDを試す →">Explore FPID in Web SDK →</a>
+      </div>
+      <p class="lab-note" data-ja="プロファイル画面との間で引き継ぐのは演習の選択肢とリンク状態です。自分で追加した履歴は、戻ったときに同じリンクを作れる最小限の例に置き換わります。">The profile link carries the exercise settings and graph state. On return, custom sign-ins are condensed to the pairs needed to recreate the links.</p>
+    </section>
     <section class="identity-notes" aria-labelledby="model-title">
       <h2 id="model-title" data-ja="このモデルの読み方">How to read the model</h2>
       <p data-ja="ここでは、端末ごとにブラウザーを1つだけ使います。ECIDはブラウザー、CRMIDは会員アカウントを表します。ログイン時に観測したIDの組を履歴に残し、選択したルールで有効な組だけを実線で結びます。">Each sample device has one browser. The ECID represents that browser and the CRMID represents a member account. Sign-ins record observed pairs. The selected rule determines which pairs stay connected.</p>

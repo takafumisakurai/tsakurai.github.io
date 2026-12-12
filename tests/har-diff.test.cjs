@@ -2,12 +2,28 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const {summarize,samples,compare} = require('../js/har-diff.js');
+const {summarize,samples,compare,expressExample} = require('../js/har-diff.js');
 const html = fs.readFileSync('lab/har-diff.html','utf8');
 const script = fs.readFileSync('js/har-diff.js','utf8');
 assert.match(html,/connect-src 'none'/);
 assert.doesNotMatch(html,/measurement\.js|<form|<script[^>]+src="https?:/);
 assert.doesNotMatch(script,/\bfetch\(|localStorage|sessionStorage|sendBeacon|XMLHttpRequest|WebSocket|innerHTML|\.cookie\b|\.headers\b|\.response\.content|console\./);
+const orderSample = require('../js/order-sample.js');
+const express = expressExample(orderSample).map(summarize);
+assert.deepEqual(express.map(e=>e.matches),[83,100]);
+assert.deepEqual(express.map(e=>e.services.aa.repeats),[0,0]);
+assert.deepEqual(compare(...express).fields.find(f=>f.name==='purchase'),
+  {name:'purchase',a:83,b:100,state:'changed',kind:'aa'});
+assert.doesNotMatch(JSON.stringify(express),/P-0|P-100|demo.example/);
+// The two public entry points must share every control and stylesheet.
+const single=fs.readFileSync('lab/har.html','utf8');
+const workbench = page=>page.slice(page.indexOf('<noscript>'));
+assert.equal(workbench(html),workbench(single));
+for (const page of [html,single]) {
+  for (const path of ['/js/har.js','/js/har-diff.js','/js/order-sample.js','/css/har.css','/css/har-diff.css']) assert.ok(page.includes(path));
+  const ids=[...page.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(ids.length,new Set(ids).size);
+}
 const [before,after] = samples();
 const sample = compare(before,after);
 assert.deepEqual([before.matches,after.matches],[6,5]);
@@ -61,19 +77,56 @@ class Element {
   setAttribute(name,value) {this[name]=value;}
   fire(type='click',event={}) {return this.listeners[type](event);}
   scrollIntoView() {}
-  get text() {return [this.textContent,...this.children.map(e=>e.text)].join(' ');}
+  focus() {this.focused=true;}
+  get text() {return [this.textContent,...this.children.map(e=>e.text)].filter(Boolean).join(' ');}
 }
 const nodes = Object.fromEntries([...html.matchAll(/ id="([^"]+)"/g)].map(m=>[m[1],new Element()]));
 const get = id => nodes['hd-'+id];
 const document = Object.assign(new Element(),{getElementById:key=>nodes[key],createElement:()=>new Element()});
 let japanese = false;
 const window = Object.assign(new Element(),{LabUI:{text:(en,ja)=>japanese?ja:en}});
-const scope = vm.createContext({document,window,URL,URLSearchParams});
+const scope = vm.createContext({document,window,URL,URLSearchParams,location:{hash:'#express'}});
+vm.runInContext(fs.readFileSync('js/order-sample.js','utf8'),scope);
 vm.runInContext(fs.readFileSync('js/har.js','utf8'),scope);
 vm.runInContext(script,scope);
+assert.equal(get('case').hidden,false);
+assert.equal(get('compare')['aria-pressed'],'true');
+assert.match(get('list').text,/purchase Count changed 83 → 100/);
+const field = name => get('list').children.find(line=>line.children[1].text===name);
+const drill = (name,side)=>field(name).children[3].children[side==='before'?0:2].fire();
+drill('purchase','before');
+assert.match(nodes['har-status'].text,/83 of 83/);
+assert.equal(get('inspect-before').focused,true);
+assert.equal(nodes['har-field'].hidden,false);
+assert.match(nodes['har-field'].text,/purchase/);
+nodes['har-next'].fire();
+assert.equal(nodes['har-position'].text,'2 / 11');
+get('inspect-after').fire();
+assert.match(nodes['har-status'].text,/100 of 100/);
+assert.equal(nodes['har-field'].hidden,true);
+get('inspect-before').fire();
+assert.equal(nodes['har-position'].text,'2 / 11');
+assert.equal(nodes['har-field'].hidden,false);
+nodes['har-field'].fire();
+assert.equal(nodes['har-field'].hidden,true);
+get('compare').fire();
+assert.equal(nodes['har-timeline'].hidden,true);
+assert.equal(get('comparison').hidden,false);
+get('demo').fire();
+assert.equal(get('case').hidden,true);
 assert.match(get('status').text,/eVar4/);
 assert.match(get('services').text,/HTTP 503 1 → 0/);
 assert.match(get('list').text,/eVar9 After only 0 → 1/);
+drill('eVar9','after');
+assert.equal(nodes['har-count'].text,'1–1 / 1 requests');
+assert.match(nodes['har-list'].text,/eVar9/);
+assert.doesNotMatch(nodes['har-list'].text,/eVar4/);
+get('compare').fire();
+drill('eVar4','before');
+assert.equal(nodes['har-count'].text,'1–3 / 3 requests');
+assert.match(nodes['har-list'].text,/eVar4/);
+assert.doesNotMatch(nodes['har-list'].text,/eVar9/);
+get('compare').fire();
 assert.match(get('filters')['aria-label'],/fields and events by service/);
 get('edge').fire();
 assert.equal(get('list').children.length,0);
@@ -143,5 +196,20 @@ const drop = (side,...files)=>get(side).fire('drop',{preventDefault(){},dataTran
   assert.equal(get('list').children.length,0);
   get('demo').fire();
   assert.match(get('status').text,/重複候補/);
-  console.log('PASS HAR Diff counts, service isolation, field changes, response codes, file selection, drag and drop, masking, filters, races and cleanup');
+  get('express').fire();
+  assert.match(get('status').text,/83件から100件/);
+  await drop('before',fake);
+  assert.equal(get('case').hidden,true);
+  assert.equal(get('inspect-after').disabled,true);
+  assert.equal(get('inspect-before')['aria-pressed'],'true');
+  const late = drop('after',{...fake,text:()=>new Promise(resolve=>{finish=resolve;})});
+  window.fire('pagehide');
+  finish(JSON.stringify(capture));
+  await late;
+  assert.equal(get('list').children.length,0);
+  assert.equal(nodes['har-list'].children.length,0);
+  assert.equal(nodes['har-field'].text,'');
+  assert.equal(get('inspect-after').disabled,true);
+  assert.equal(get('inspect-before').disabled,true);
+  console.log('PASS unified inspector, drilldown on A/B, filter restoration, incident replay, HAR Diff counts, service isolation, field changes, response codes, file selection, drag and drop, masking, filters, races and cleanup');
 })().catch(error=>{console.error(error);process.exitCode=1;});

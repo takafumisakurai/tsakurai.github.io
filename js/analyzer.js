@@ -196,7 +196,74 @@
     for (const code of ['en','ja']) byId('reply-' + code).setAttribute('aria-pressed',String(lang === code));
   }
 
+  // These cases have no receipt acknowledgments. Keep that field unknown,
+  // rather than inventing an input for the four-stage classifier.
+  let sample = null;
+  function renderCase() {
+    const counts = [];
+    const back = byId('case-trace');
+    const assist = byId('case-assist');
+    let name, finding, limit;
+    assist.hidden = false;
+    if (sample === 'cart' || sample === 'person') {
+      const cart = sample === 'cart';
+      const [before,after] = cart ? [24,48] : [80,72];
+      name = cart ? t('Cart additions','カート追加') : t('CJA connection','CJAへの取り込み');
+      counts.push([cart ? t('Cart updates','更新回数') : t('Source rows','元の行数'),before],
+        [cart ? t('Reported adds','追加の集計') : t('Rows added','追加した行数'),after],
+        [t('Difference','差分'), (after > before ? '+' : '') + (after-before)]);
+      finding = cart
+        ? t('Two additions were reported per update on average. Check whether two senders handled the same click ID.',
+          '更新1回あたり、平均2件が集計されています。同じクリックIDを複数の処理が送っていないか確認します。')
+        : t('Eight rows are missing from this connection. Compare the skipped rows with the configured Person ID field.',
+          '接続への追加が8行少なくなっています。スキップされた行を、Person IDに選んだ項目と照合します。');
+      limit = t('The two totals alone cannot establish the cause. Follow this sample into the investigation.',
+        '2つの件数だけでは原因を確定できません。同じ架空の事例で調査を続けます。');
+      back.href = cart ? '/lab/case-study.html#duplicate' : '/lab/flow.html#person';
+      back.textContent = cart ? t('Inspect the senders','送信元を調べる') : t('Trace the data flow','データの流れを追う');
+      assist.href = '/lab/assistant.html#' + (cart ? 'duplicate' : 'person') + '-1';
+    } else {
+      const {ledger, requests, report} = window.Reconciliation.records(sample);
+      const hash = window.Reconciliation.encode(sample);
+      const sent = requests.length, orders = ledger.length, reported = report.length;
+      name = sample.sample === 'express' ? t('Express checkout','簡易購入の計測') : t('Order audit','注文の照合');
+      counts.push([t('Orders','注文台帳'),orders], [t('Requests','購入送信'),sent],
+        [t('Accepted','受理'),'—'], [t('Reported','購入集計'),reported]);
+      const gaps = [];
+      if (sent > orders) gaps.push(t('Requests exceed orders by ' + (sent-orders) + '.', '注文より送信が' + (sent-orders) + '件多くなっています。'));
+      if (sent < orders) gaps.push(t('There are ' + (orders-sent) + ' fewer requests than orders.', '注文より送信が' + (orders-sent) + '件少なくなっています。'));
+      if (sent > reported) gaps.push(t('The report counts ' + (sent-reported) + ' fewer purchases than requests.', '送信より集計が' + (sent-reported) + '件少なくなっています。'));
+      if (reported === orders) gaps.push(t('Matching totals can hide duplicates and missing purchases. Check each order ID.', '合計が一致しても欠損と重複が相殺されることがあります。注文IDごとに確認してください。'));
+      finding = gaps.join(t(' ',''));
+      limit = t('The sample has no receipt log, so the accepted count is unknown. Only observed totals are compared. The four-stage model is off.',
+        '受理の記録がないため、受理数は不明です。4段階のモデルは使わず、記録のある件数だけを比較しています。');
+      byId('reconcile-link').href = back.href = '/lab/reconcile.html' + hash;
+      back.textContent = t('Compare the same order IDs','同じ注文IDで突合する');
+      assist.hidden = sample.sample !== 'express';
+      assist.href = '/lab/assistant.html#purchase-' + (sample.express ? '3' : '1');
+    }
+    byId('case-label').textContent = name;
+    byId('case-finding').textContent = finding;
+    byId('case-limit').textContent = limit;
+    const cells = byId('case-values');
+    cells.replaceChildren();
+    for (const [label,value] of counts) {
+      const cell = node('div');
+      cell.append(node('dt',label),node('dd',String(value)));
+      cells.append(cell);
+    }
+  }
+
   function render() {
+    byId('case-counts').hidden = !sample;
+    byId('csv-mode').hidden = byId('csv-method').hidden = !!sample;
+    byId('log-next').hidden = !!sample || preset.value !== 'purchase';
+    byId('reconcile-link').href = '/lab/reconcile.html' + (!sample && preset.value === 'purchase' ? '#express' : '');
+    if (sample) {
+      byId('findings').hidden = true;
+      renderCase();
+      return;
+    }
     const error = byId('log-error');
     error.hidden = !issue;
     error.textContent = issue ? t(...issue) : '';
@@ -229,12 +296,27 @@
     render();
   }
   function loadFragment() {
+    sample = window.Reconciliation.decode(location.hash);
+    if (['#person', '#cart'].includes(location.hash)) sample = location.hash.slice(1);
+    if (sample) {
+      result = issue = null;
+      input.value = reply.value = '';
+      render();
+      return;
+    }
     const trace = /^#trace=(\d{1,3},\d{1,3},\d{1,3},\d{1,3})$/.exec(location.hash);
     if (trace) load('custom',trace[1]);
     else load(location.hash === '#mixed' ? 'mixed' : 'purchase');
   }
 
-  preset.addEventListener('change',() => load(preset.value));
+  preset.addEventListener('change',() => {
+    if (Object.hasOwn(samples, preset.value)) load(preset.value);
+    else {
+      location.hash = '#' + preset.value;
+      loadFragment();
+      byId('case-trace').focus();
+    }
+  });
   byId('analyze').addEventListener('click',analyze);
   byId('clear-log').addEventListener('click',() => {
     input.value = '';

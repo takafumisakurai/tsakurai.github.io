@@ -7,7 +7,7 @@ const test = require('node:test');
 const page = readFileSync('lab/xdm.html', 'utf8');
 const js = readFileSync('js/xdm.js', 'utf8');
 
-function setup(allowCopy = false) {
+function setup(allowCopy = false, hash = "") {
   class Element {
     dataset = {};
     attrs = {};
@@ -45,6 +45,7 @@ function setup(allowCopy = false) {
     if (!allowCopy) throw Error('copy blocked');
     copied.push(value);
   } } };
+  vm.runInNewContext(readFileSync('js/receipt-sample.js','utf8'),{window,location:{hash}});
   vm.runInNewContext(js, { window, document, URL, TextEncoder, navigator });
   return {
     get, copied, window, sample: key => presets.find(el => el.dataset.preset === key).fire('click'),
@@ -143,4 +144,23 @@ test('XDM mapper allows explicit copy with a manual fallback and language switch
   await fallback.get('copy').fire('click');
   assert.equal(fallback.get('output').selected,true);
   assert.equal(fallback.get('output').focused,true);
+});
+
+test('migration receipts map to the same corrected payload and never carry edits in links', () => {
+  for (const id of ['M101','M102','M103']) {
+    const app=setup(false,'#'+id);
+    const sample=app.window.ReceiptSample;
+    const plain=obj=>JSON.parse(JSON.stringify(obj));
+    assert.deepEqual(JSON.parse(app.get('source').value),plain(sample.legacy(sample.initial)));
+    assert.deepEqual(app.output().xdm,plain(sample.expected(sample.initial)));
+    assert.equal(app.get('receipt').hidden,false);
+    app.edit({pageName:'private-entry'});
+    assert.equal(app.get('migration').href,'/lab/migration.html#'+id);
+    assert.equal(app.get('web').href,'/lab/web-sdk.html#'+id);
+    app.sample('page');
+    assert.equal(app.get('receipt').hidden,true);
+    app.sample('M103');
+    assert.equal(app.output().xdm.productListItems[0].priceTotal,4800);
+  }
+  assert.equal(setup(false,'#M101?bad').get('receipt').hidden,true);
 });

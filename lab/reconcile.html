@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/reconcile.css">
   <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/order-sample.js"></script>
+  <script defer src="/js/reconcile-model.js"></script>
   <script defer src="/js/reconcile.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
   <script defer src="/js/discovery.js"></script>
@@ -22,7 +24,13 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="データ品質 · 注文IDの照合">Data quality · Order IDs</p>
       <h1>Data Reconciliation</h1>
-      <p data-ja="注文台帳は100件、レポートも100件。それでも売上が合わない理由を、注文IDごとに追ってみましょう。">The store has 100 orders. The report has 100 purchases. Why is revenue different? Follow each order ID from checkout to the report.</p>
+      <p data-ja="同じ100件の注文を台帳、送信記録、レポートの順に追い、件数や売上が食い違う理由を調べます。">Follow 100 orders from the store to the report. Which purchases account for the difference in revenue?</p>
+      <label class="rc-selector rc-sample"><span data-ja="調査する事例">Case</span>
+        <select id="rc-sample">
+          <option value="audit" data-ja="注文100件、集計も100件">100 orders, 100 reported</option>
+          <option value="express" data-ja="簡易購入17件の欠損">17 missing express orders</option>
+        </select>
+      </label>
     </section>
 
     <noscript>Enable JavaScript to match the orders. 照合にはJavaScriptが必要です。</noscript>
@@ -46,6 +54,9 @@
         <strong id="rc-delta"></strong>
         <p id="rc-summary"></p>
       </div>
+      <div class="lab-actions">
+        <a id="rc-counts" href="/lab/analyzer.html#audit-000" data-ja="件数だけで分析する →">Analyze counts alone →</a>
+      </div>
     </section>
 
     <section class="lab-panel" aria-labelledby="rc-replay">
@@ -56,8 +67,8 @@
       <p class="lab-note" data-ja="変更するたびに同じ100件を最初から再現します。下の注文を開くと、どの変更が必要か確認できます。">Each change replays the same 100 orders from scratch. Open an order below to see which change it needs.</p>
       <div class="rc-options">
         <label><input type="checkbox" id="rc-express"><span data-ja="簡易購入も送信する">Track express checkout</span></label>
-        <label><input type="checkbox" id="rc-route"><span data-ja="送信先をShopに統一">Route every order to Shop</span></label>
-        <label><input type="checkbox" id="rc-legacy"><span data-ja="旧タグを停止する">Disable the legacy tag</span></label>
+        <label id="rc-route-option"><input type="checkbox" id="rc-route"><span data-ja="送信先をShopに統一">Route every order to Shop</span></label>
+        <label id="rc-legacy-option"><input type="checkbox" id="rc-legacy"><span data-ja="旧タグを停止する">Disable the legacy tag</span></label>
       </div>
     </section>
 
@@ -86,8 +97,8 @@
     <aside class="rc-method">
       <p class="lab-note" data-ja="架空の送信ログと集計明細をブラウザ内で照合します。全注文は計測に同意済みで、注文ごとに1件の購入を想定しています。この演習ではShop宛の全送信を重複排除せずに集計します。実際の製品や過去のレポートには影響しません。">All records are fictional and stay in this browser. Every order has consent and should count once. This exercise counts every request routed to Shop without deduplication. It changes no live settings or historical reports.</p>
       <div class="lab-actions">
-        <a href="/lab/analyzer.html#mixed" data-ja="件数だけで分析する →">Analyze counts alone →</a>
-        <a href="/lab/har-diff.html" data-ja="修正前後の通信を比べる →">Compare two captures →</a>
+        <a id="rc-incident" href="/lab/incident.html" hidden data-ja="17件の欠損を最初から調査する →">Investigate the missing 17 from the start →</a>
+        <a id="rc-har" href="/lab/har-diff.html"></a>
       </div>
     </aside>
   </main>

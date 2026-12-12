@@ -7,11 +7,12 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>AI Answer Evaluator | Takafumi Sakurai</title>
-  <meta name="description" content="Check a sample AI reply against the evidence in three fictional support cases. Find unsupported claims and compare a revised customer update.">
+  <meta name="description" content="Check a sample AI reply against the evidence in four fictional support cases. Find unsupported claims and compare a revised customer update.">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/evaluator.css">
   <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/assistant-cases.js"></script>
   <script defer src="/js/evaluator.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
   <script defer src="/js/discovery.js"></script>
@@ -27,9 +28,17 @@
     <noscript>Enable JavaScript for this exercise. この演習にはJavaScriptが必要です。</noscript>
     <div class="review-picker" id="review-picker" role="group">
       <button type="button" data-review="purchase" aria-pressed="true"><small>01 / Analytics</small><strong data-ja="本番に反映済み？">Is the fix live?</strong></button>
-      <button type="button" data-review="edge" aria-pressed="false"><small>02 / Web SDK</small><strong data-ja="HTTP 200なら計測済み？">What does 200 prove?</strong></button>
+      <button type="button" data-review="duplicate" aria-pressed="false"><small>02 / Analytics</small><strong data-ja="カート追加が2倍？">Double cart additions?</strong></button>
       <button type="button" data-review="person" aria-pressed="false"><small>03 / CJA</small><strong data-ja="過去の8件も復元済み？">Did we recover 8 rows?</strong></button>
+      <button type="button" data-review="edge" aria-pressed="false"><small>04 / Web SDK</small><strong data-ja="HTTP 200なら計測済み？">What does 200 prove?</strong></button>
     </div>
+    <label id="review-stage-control"><span data-ja="調査の進捗">Investigation stage</span>
+      <select id="review-stage">
+        <option value="1" data-ja="1 · 受付時">1 · Initial report</option>
+        <option value="2" data-ja="2 · ログ確認後">2 · Trace reviewed</option>
+        <option value="3" selected data-ja="3 · 修正をテスト後">3 · Fix tested</option>
+      </select>
+    </label>
     <div class="lab-grid review-desk">
       <section class="lab-panel" aria-labelledby="review-question">
         <p class="lab-kicker" data-ja="お客様からの質問">Customer question</p>
@@ -63,10 +72,10 @@
       </div>
     </section>
     <aside class="review-method">
-      <p class="lab-note" data-ja="3つの事例と下書きは架空です。正解は事例ごとに設定してあり、ブラウザ内で採点します。AIによる自動判定や外部への送信は行いません。ページを再読み込みすると進捗は消えます。">The three cases and drafts are fictional. Your browser checks your choices against a fixed answer key. This exercise uses no AI model, sends no answers and clears progress on reload.</p>
+      <p class="lab-note" data-ja="4つの事例と下書きは架空です。正解は事例ごとに設定してあり、ブラウザ内で採点します。AIによる自動判定や外部への送信は行いません。ページを再読み込みすると進捗は消えます。">The four cases and drafts are fictional. Your browser checks your choices against a fixed answer key. This exercise uses no AI model, sends no answers and clears progress on reload.</p>
       <div class="lab-actions">
-        <a href="/lab/assistant.html" data-ja="AIで回答を作る →">AI Support Assistant →</a>
-        <a href="/lab/case-study.html" data-ja="修正を検証する →">Interactive Case Study →</a>
+        <a id="review-assistant" href="/lab/assistant.html" data-ja="AIで回答を作る →">AI Support Assistant →</a>
+        <a id="review-study" href="/lab/case-study.html"></a>
         <a href="/insights.html#edge" data-ja="検証ノート · 送信成功の意味 →">Field note · What does success prove? →</a>
       </div>
     </aside>

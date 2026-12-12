@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Media Analytics Lab | Takafumi Sakurai</title>
+  <meta name="description" content="Play an original 24-second track, skip ahead and test a buffer stall. Compare the playhead with listening time and inspect a local Adobe Analytics example for each event.">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/media.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/media.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="Adobe Analytics · 音声の計測">Adobe Analytics · Audio</p>
+      <h1>Media Analytics Lab</h1>
+      <p data-ja="最後まで再生したら、曲のすべてを聴いたことになるでしょうか。再生後すぐに8秒進めて、再生位置と実際の再生時間を比べてみましょう。">Does reaching the end mean you heard the whole track? Press play, skip ahead eight seconds and compare the playhead with playback time.</p>
+    </section>
+    <noscript>Enable JavaScript to play the track. 再生には JavaScript が必要です。</noscript>
+    <section class="lab-panel ma-player" aria-labelledby="ma-song">
+      <div class="ma-track">
+        <svg class="ma-sleeve" aria-hidden="true" viewBox="0 0 72 72">
+          <rect fill="#241853" width="72" height="72"/>
+          <circle cx="40" cy="29" r="19" fill="#bbaafa"/>
+          <path d="M0 39 Q15 57 37 41 T75 29 V72 H0" fill="#6742d5"/>
+          <path d="M0 37 Q15 55 37 39 T75 27 M0 41 Q15 59 37 43 T75 31 M0 45 Q15 63 37 47 T75 35 M0 49 Q15 67 37 51 T75 39 M0 53 Q15 71 37 55 T75 43 M0 57 Q15 75 37 59 T75 47 M0 61 Q15 79 37 63 T75 51" fill="none" stroke="#ede7ff" stroke-width=".85"/>
+        </svg>
+        <div>
+          <h2 id="ma-song">Low Tide</h2>
+          <p class="lab-note" data-ja="オリジナル音源 · 80 BPM · 0:24">Original synth · 80 BPM · 0:24</p>
+        </div>
+        <span role="status" id="ma-status"></span>
+      </div>
+      <div class="ma-wave">
+        <svg viewBox="0 0 800 94" preserveAspectRatio="none" aria-hidden="true">
+          <defs><path id="ma-bars"/><clipPath id="ma-clip"><rect id="ma-fill" width="0" height="94"/></clipPath></defs>
+          <use href="#ma-bars" class="ma-quiet"/>
+          <use href="#ma-bars" clip-path="url(#ma-clip)" class="ma-active"/>
+          <path d="M200 0V94 M400 0V94 M600 0V94" stroke="var(--muted)" stroke-dasharray="2 4"/>
+        </svg>
+        <span id="ma-cursor"></span>
+        <label for="ma-seek" class="ma-sr" data-ja="再生位置を変更">Seek in track</label>
+        <input type="range" id="ma-seek" min="0" max="24" step="0.1" value="0">
+      </div>
+      <div class="ma-axis" aria-hidden="true"><span>0:00</span><span>0:06</span><span>0:12</span><span>0:18</span><span>0:24</span></div>
+      <div class="lab-actions ma-controls">
+        <button type="button" id="ma-play" class="lab-button">
+          <svg viewBox="0 0 18 18" width="16" height="16" fill="currentColor" aria-hidden="true"><path id="ma-icon" d="M3 2L16 9L3 16Z"/></svg>
+          <span id="ma-label" data-ja="再生">Play</span>
+        </button>
+        <button type="button" id="ma-skip" class="lab-button secondary" data-ja="8秒進む">Skip 8s</button>
+        <button type="button" id="ma-stall" class="lab-button secondary" disabled data-ja="読み込み待ちを再現（2秒）">Simulate buffering (2s)</button>
+        <button type="button" id="ma-reset" class="lab-button secondary" data-ja="リセット">Reset</button>
+        <label class="ma-volume"><span data-ja="音量">Volume</span><input type="range" id="ma-volume" min="0" max="100" value="40"></label>
+      </div>
+      <p class="lab-note" id="ma-silent" hidden data-ja="ここでは音声を出力できないため、無音で再生を再現します。">Audio is unavailable here. Playback is simulated silently.</p>
+      <dl class="ma-stats">
+        <div><dt data-ja="再生位置">Position</dt><dd id="ma-position">0.0s</dd></div>
+        <div><dt data-ja="実再生時間">Played</dt><dd id="ma-played">0.0s</dd></div>
+        <div><dt data-ja="読み込み待ち">Buffering</dt><dd id="ma-buffered">0.0s</dd></div>
+        <div><dt data-ja="記録した通過点">Milestones</dt><dd id="ma-count">0 / 4</dd></div>
+      </dl>
+      <ol id="ma-marks"></ol>
+      <p class="lab-note" data-ja="各通過点は再生中に通ると1回だけ記録します。早送りで飛ばした位置は、巻き戻して再生すると記録できます。実再生時間は繰り返し再生した部分も含み、一時停止と読み込み待ちは除きます。">A milestone counts once when playback crosses it. Rewind to play through a skipped mark. Played time includes repeats and excludes pauses and buffering.</p>
+    </section>
+    <div class="lab-grid">
+      <section class="lab-panel" aria-labelledby="ma-log-title">
+        <h2 id="ma-log-title" data-ja="イベントログ">Event log</h2>
+        <p class="lab-note" data-ja="直近の40件を新しい順に表示します。イベントを選ぶと、その時点の計測値を確認できます。">Select an event to inspect its values. The latest 40 appear here, newest first.</p>
+        <p id="ma-empty" data-ja="再生またはシークで記録を開始します。">Play or seek to record the first event.</p>
+        <ol id="ma-log"></ol>
+      </section>
+      <section class="lab-panel" aria-labelledby="ma-preview-title">
+        <h2 id="ma-preview-title" data-ja="Adobe Analytics 送信例">Adobe Analytics preview</h2>
+        <p class="lab-note" data-ja="この演習用のカスタムリンク変数です。eVar21は曲名、22は再生位置、23は実再生時間、24は読み込み待ちの累計秒数です。">Example custom link variables for this exercise. eVar21 holds the track title. eVars 22–24 hold position, played time and total buffering in seconds.</p>
+        <pre id="ma-preview" class="lab-log" tabindex="0" aria-labelledby="ma-preview-title"></pre>
+        <button type="button" class="lab-button secondary" id="ma-follow" hidden data-ja="最新のイベントに戻る">Follow latest event</button>
+      </section>
+    </div>
+    <p class="lab-note ma-local" data-ja="音声の生成とイベントの記録はこのページ内で完結します。Adobe への送信やログの保存はありません。リセットすると記録が消えます。">This page synthesizes audio and records events locally. Nothing is sent to Adobe or saved. Reset clears the log.</p>
+    <div class="lab-actions">
+      <a href="/5.html#media" data-ja="ボタンでメディア計測を試す →">Try the media event buttons →</a>
+      <a href="/lab/xdm.html" data-ja="計測変数を XDM に変換 →">Map Analytics variables to XDM →</a>
+    </div>
+  </main>
+  <footer class="lab-footer">
+    <a href="/#lab" data-ja="ラボ一覧">All labs</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

@@ -1,51 +1,6 @@
 (() => {
   'use strict';
 
-  // The three faults affect disjoint orders, so each repair has an observable effect.
-  function replay({express = false, route = false, legacy = false} = {}) {
-    const ledger = [], requests = [], report = [];
-    for (let n = 1; n <= 100; n++) {
-      const id = 'P-' + String(n).padStart(3, '0');
-      const fast = n === 7 || n === 66;
-      const destination = !route && (n === 21 || n === 87) ? 'Test' : 'Shop';
-      const oldTag = !legacy && [13, 44, 72, 98].includes(n);
-      const amount = 1200 + ((n * 19) % 53) * 100;
-      ledger.push({id, amount, fast});
-      if (fast && !express) continue;
-      for (const source of oldTag ? ['Tags', 'Legacy'] : ['Tags']) {
-        const request = 'R-' + String(requests.length + 1).padStart(3, '0');
-        requests.push({id, request, destination, source});
-        if (destination === 'Shop') report.push({id, request, amount});
-      }
-    }
-    return {ledger, requests, report};
-  }
-
-  // Join the independent request and report records to the authoritative list of order IDs.
-  function byID(records) {
-    const index = new Map();
-    for (const r of records) {
-      if (!index.has(r.id)) index.set(r.id, []);
-      index.get(r.id).push(r);
-    }
-    return index;
-  }
-
-  function reconcile({ledger, requests, report}) {
-    const sends = byID(requests), sales = byID(report);
-    const counts = {ok:0, missing:0, extra:0};
-    const rows = ledger.map(order => {
-      const hits = sends.get(order.id) || [];
-      const entries = sales.get(order.id) || [];
-      const status = entries.length === 0 ? 'missing' : entries.length > 1 ? 'extra' : 'ok';
-      counts[status]++;
-      return {...order, hits, entries, status};
-    });
-    const total = records => records.reduce((n, row) => n + row.amount, 0);
-    return {rows, counts, orders:ledger.length, sent:requests.length, reported:report.length,
-      book:total(ledger), sales:total(report)};
-  }
-
   function pageRows(rows, filter, page) {
     const filtered = rows.filter(row => filter === 'all' ||
       (filter === 'issues' ? row.status !== 'ok' : row.status === filter));
@@ -54,10 +9,11 @@
   }
 
   if (typeof document === 'undefined') {
-    module.exports = {replay, reconcile, pageRows};
+    module.exports = {...require('./reconcile-model.js'), pageRows};
     return;
   }
 
+  const {reconcile, decode, encode, records} = window.Reconciliation;
   const t = window.LabUI.text;
   const get = id => document.getElementById('rc-' + id);
   const yen = n => '¥' + n.toLocaleString('en-US');
@@ -152,22 +108,56 @@
     get('next').disabled = end >= total;
   }
 
+  function selection() {
+    const fixes = Object.fromEntries(controls.map(key => [key, get(key).checked]));
+    return {sample:get('sample').value, ...fixes};
+  }
+
   function refresh() {
-    batch = reconcile(replay(Object.fromEntries(controls.map(key => [key, get(key).checked]))));
+    const state = selection();
+    const simple = state.sample === 'express';
+    get('route-option').hidden = get('legacy-option').hidden = simple;
+    get('incident').hidden = !simple;
+    const hash = encode(state);
+    get('counts').href = '/lab/analyzer.html' + hash;
+    get('har').href = '/lab/har-diff.html' + (simple ? '#express' : '');
+    get('har').textContent = simple
+      ? t('Compare the two checkout captures →','簡易購入の修正前後を通信で比較する →')
+      : t('Try another case in HAR Diff →','別の事例でHAR差分を調べる →');
+    batch = reconcile(records(state));
     showTotals();
     showList();
   }
-  for (const key of controls) get(key).addEventListener('change', () => {
-    page = 0;
-    refresh();
-  });
-  get('reset').addEventListener('click', () => {
-    for (const key of controls) get(key).checked = false;
+
+  function remember() {
+    try { history.replaceState(history.state,'',encode(selection())); } catch { /* Explicit links still carry the repairs. */ }
+  }
+
+  function apply(state) {
+    get('sample').value = state.sample;
+    for (const key of controls) get(key).checked = Boolean(state[key]);
     get('filter').value = 'issues';
     page = 0;
     expanded.clear();
     refresh();
+  }
+
+  function restore() {
+    apply(decode(location.hash) || {sample:'audit'});
+  }
+
+  for (const key of controls) get(key).addEventListener('change', () => {
+    page = 0;
+    refresh();
+    remember();
   });
+  function restart() {
+    apply({sample:get('sample').value});
+    remember();
+  }
+  get('sample').addEventListener('change', restart);
+  get('reset').addEventListener('click', restart);
+  window.addEventListener('hashchange', restore);
   get('filter').addEventListener('change', () => { page = 0; showList(); });
   for (const [id, direction] of [['prev', -1], ['next', 1]]) {
     get(id).addEventListener('click', () => {
@@ -178,5 +168,5 @@
     });
   }
   document.addEventListener('lab:language', refresh);
-  refresh();
+  restore();
 })();

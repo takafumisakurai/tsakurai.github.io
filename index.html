@@ -34,11 +34,11 @@
 }
 </script>
 <script src="/js/measurement.js?v=809467384310"></script>
-<link rel="stylesheet" href="css/style.css?v=lab-4">
+<link rel="stylesheet" href="css/style.css?v=lab-5">
 <script src="js/trace-model.js?v=1" defer></script>
 <script src="js/signals.js?v=4" defer></script>
-<script src="js/feed-validator.js?v=1" defer></script>
-<script src="js/feed-ui.js?v=1" defer></script>
+<script src="js/feed-validator.js?v=2" defer></script>
+<script src="js/feed-ui.js?v=2" defer></script>
 <script src="js/site.js?v=lab-5" defer></script>
 <script defer src="/js/resource-links.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
@@ -106,18 +106,18 @@
     </div>
     <div class="project-grid">
       <article data-category="analytics">
-        <a class="project" data-project="case-study" href="/lab/case-study.html">
+        <a class="project" data-project="incident" href="/lab/incident.html">
           <span class="cover"><canvas id="incident" width="840" height="500" aria-hidden="true"></canvas></span>
-          <span class="project-title">Interactive Case Study<svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+          <span class="project-title">Technical Support Lab<svg aria-hidden="true"><use href="#diagonal"/></svg></span>
         </a>
-        <p data-ja="注文の計測漏れやカート追加の重複を調査し、修正後の再検証からお客様への報告までを体験します。">Investigate missing orders or double counts, test a fix and write to the customer.</p>
+        <p><span data-ja="消えた17件の注文を追い、修正の検証から顧客報告までを体験。">Trace 17 missing orders, test a fix and review a customer reply.</span> <a class="case-link" href="/lab/case-study.html" data-ja="別の演習へ →">More cases →</a></p>
       </article>
       <article data-category="analytics">
         <a class="project" data-project="har" href="/lab/har.html">
           <span class="cover"><canvas id="waterfall" width="840" height="500" aria-hidden="true"></canvas></span>
           <span class="project-title">Network Request Analyzer<svg aria-hidden="true"><use href="#diagonal"/></svg></span>
         </a>
-        <p data-ja="匿名化したHARをブラウザ内で解析し、Analytics、Web SDK、Targetの通信を時系列で確認します。">Open a sanitized HAR file in your browser and trace Analytics, Web SDK and Target requests.</p>
+        <p data-ja="匿名化したHARを開き、個別の通信と修正前後の差分を同じ画面で調べます。">Inspect requests in a sanitized HAR, then add a second capture to compare the changes.</p>
       </article>
       <article data-category="ai">
         <a class="project" data-project="assistant" href="/lab/assistant.html">
@@ -328,6 +328,7 @@
     <h2 id="feed-title">Target Feed Validator</h2>
     <p data-ja="Adobe Target Recommendations用のCSVをこのブラウザ内で検証します。入力内容は送信・保存しません。機密データは使わないでください。">Check a Recommendations feed in this browser. The tool never uploads or saves the CSV. Use non-sensitive test data.</p>
     <div class="feed-tools">
+      <button id="feed-shop" data-ja="模擬ショップの4商品">Shop sample · 4 items</button>
       <button id="feed-good" data-ja="正常サンプル">Valid sample</button>
       <button id="feed-broken" data-ja="エラー入りサンプル">Sample with errors</button>
       <button id="feed-choose" data-ja="ファイルを選択">Choose CSV</button>
@@ -347,6 +348,17 @@
       <p id="feed-counts"></p>
     </div>
     <ol id="feed-issues"></ol>
+    <div id="feed-next" hidden>
+      <p class="footnote" data-ja="模擬ショップと配信テストは同じ4つの商品IDを使います。リンク先にはCSVを渡しません。計測を許可済みの場合、配信テストを開くとTargetにリクエストを送ります。">The shop and delivery test use the same four product IDs. Neither link passes your CSV. With measurement enabled, opening the delivery test requests an offer from Target.</p>
+      <div class="log-title">
+        <label for="feed-product" data-ja="次に検証する商品">Product to inspect</label>
+        <select id="feed-product"></select>
+      </div>
+      <div class="log-title">
+        <a class="text-link" id="feed-preview" href="/lab/shop.html" data-ja="模擬ショップで表示 →">View in sample shop →</a>
+        <a class="text-link" id="feed-delivery" href="/lab/target/recommendations.html" data-ja="Targetの配信テストへ →">Test Target delivery →</a>
+      </div>
+    </div>
     <p class="footnote" data-ja="検証は最大256列までです。実際の取り込み結果はAdobe Targetで確認してください。">Checks cover up to 256 columns. Confirm the final import in Adobe Target.</p>
     <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://experienceleague.adobe.com/en/docs/target/using/recommendations/entities/feeds/feeds"><span data-ja="Adobeのフィード仕様">Adobe feed requirements</span><svg aria-hidden="true"><use href="#diagonal"/></svg></a>
   </div>

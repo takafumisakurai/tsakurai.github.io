@@ -82,3 +82,5 @@ function exercise(blocked) {
 exercise(false);
 exercise(true);
 console.log('PASS lab header, theme, language, consent labels and delayed diagnostics with or without storage');
+
+require('./lab-monitor.test.cjs');

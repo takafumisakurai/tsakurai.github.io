@@ -1,36 +1,8 @@
 (() => {
   'use strict';
 
-  // One fragment per dataset for a single CRMID. HH:MM values share a day and time zone.
-  const datasets = {
-    crm:   { updated:'09:05', ingested:'09:10', values:{tier:'Gold', city:'Tokyo', joined:'2021'} },
-    store: { updated:'09:30', ingested:'09:32', values:{tier:'Silver', city:'Osaka', interest:'Hiking'} },
-    app:   { updated:'09:40', ingested:'09:41', values:{city:'Tokyo', interest:'Books'} }
-  };
-  const keys = ['tier', 'city', 'interest', 'joined'];
-  const initial = Object.keys(datasets);
-
-  function merge(order, delayed) {
-    const records = order.map(id => ({
-      ...datasets[id], id, ingested:delayed && id === 'crm' ? '10:00' : datasets[id].ingested
-    }));
-    function resolve(ranked) {
-      const fields = {};
-      for (const key of keys) {
-        const candidates = ranked.filter(r => Object.hasOwn(r.values, key));
-        const source = candidates[0];
-        fields[key] = {value:source.values[key], source:source.id, candidates};
-      }
-      const matches = fields.tier.value === 'Gold' && fields.city.value === 'Tokyo';
-      return {fields, matches, ranked};
-    }
-    const recent = [...records].sort((a,b) => b.ingested.localeCompare(a.ingested));
-    const time = resolve(recent);
-    const priority = resolve(records);
-    const changes = keys.filter(key => time.fields[key].value !== priority.fields[key].value);
-    return {time, priority, changes};
-  }
-
+  const modelAPI = typeof document === 'undefined' ? require('./identity-journey.js') : window.IdentityJourney;
+  const {merge, datasets, keys, initial} = modelAPI;
   if (typeof module !== 'undefined' && module.exports && typeof document === 'undefined') {
     module.exports = {merge, datasets, keys};
     return;
@@ -44,7 +16,7 @@
     joined:t('Joined','入会年')
   })[key];
   const valueName = value => t(value, {
-    Gold:'ゴールド', Silver:'シルバー', Tokyo:'東京', Osaka:'大阪', Hiking:'登山', Books:'読書'
+    Gold:'ゴールド', Silver:'シルバー', Tokyo:'東京', Osaka:'大阪', Hiking:'登山', Books:'読書', Music:'音楽', Travel:'旅行'
   }[value] || value);
   const methodName = id => id === 'time' ? t('Timestamp ordered','取り込み時刻順') : t('Dataset precedence','データセット優先順');
   const node = (tag, cls, content) => {
@@ -54,7 +26,49 @@
     return el;
   };
   const methodIds = ['time', 'priority'];
-  let order = [...initial];
+  const journey = modelAPI.decode(location.hash);
+  const visit = journey && modelAPI.evaluate(journey);
+  const member = visit?.member ?? 0;
+  let order = journey?.order || [...initial];
+  if (journey) {
+    get('time').checked = journey.method === 'time';
+    get('priority').checked = journey.method === 'priority';
+    get('delay').checked = journey.delayed;
+    get('journey').hidden = false;
+  }
+
+  function showVisit(result, method) {
+    // A standalone profile uses Aki. The separate-devices example is the
+    // equivalent unambiguous tablet visit when the user opens Identity.
+    const settings = journey || {scenario:'separate', visit:'keep', latest:false};
+    const replay = {...settings, order, method, delayed:get('delay').checked};
+    const link = '/lab/identity.html' + modelAPI.encode(replay);
+    get('explore').href = link;
+    if (!journey) return;
+    get('return').href = link;
+    if (visit.status !== 'linked') {
+      get('origin').textContent = t('No profile selected for this visit','再訪者のプロファイルは未選択');
+      get('context').textContent = t(
+        'The tablet did not resolve to one member. Use Aki’s separate record below to practice merging fields.',
+        'タブレットから会員を1人に絞り込めませんでした。ここでは独立したAkiの例で属性の結合を試せます。');
+      get('replay').textContent = t('The offer stays on hold.', '再訪時の案内は保留のままです。');
+      return;
+    }
+    if (member === 1) {
+      get('intro').textContent = t(
+        'CRM says Silver. The store says Gold. Compare the two policies to see which one includes Ren in Tokyo Gold.',
+        'CRMではシルバー、店舗ではゴールド。Renが「東京のゴールド会員」に入るか、2つの結合ポリシーで比べましょう。');
+      get('id').textContent = 'CRMID M02';
+    }
+    const who = member === 1 ? 'Ren · M02' : 'Aki · M01';
+    get('origin').textContent = visit.fpid + ' → ' + visit.ecid + ' → ' + who;
+    get('context').textContent = t(
+      'Change the ranking, policy or arrival time below. Replay the same visit to see how your choice affects the offer.',
+      '下の優先順位・結合ポリシー・取り込み時刻を変え、同じ再訪で案内の対象が変わるか確認しましょう。');
+    get('replay').textContent = methodName(method) + ' · ' + (result.matches
+      ? t('Qualifies for Tokyo Gold','東京のゴールド会員に該当')
+      : t('Outside Tokyo Gold','東京のゴールド会員の対象外'));
+  }
   let selected = 'tier';
 
   // Keep controls mounted so row and policy changes retain keyboard focus.
@@ -133,9 +147,10 @@
   }
 
   function render() {
-    const model = merge(order,get('delay').checked);
+    const model = merge(order,get('delay').checked,member);
     const method = get('time').checked ? 'time' : 'priority';
     const result = model[method];
+    showVisit(result,method);
     const current = result.fields[selected];
     get('table').dataset.method = method;
     model.priority.ranked.forEach((record, i) => updateCard(record, i, current));

@@ -42,3 +42,6 @@
   .tickets small {margin:0;flex:0 0 110px}
   .switch-row button {padding:8px 10px}
 }
+
+.audit-draft {margin-top:18px;padding:16px 18px;border-radius:12px;background:var(--tint)}
+.audit-draft a {display:inline-block;font-size:15px;margin-bottom:5px}

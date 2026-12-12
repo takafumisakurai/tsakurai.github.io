@@ -96,8 +96,9 @@ function page(path,query,home=false){
   doc.documentElement={lang:'en'};doc.body=new El('body');
   doc.createElement=tag=>new El(tag);doc.createElementNS=(ns,tag)=>new El(tag);
   doc.querySelector=sel=>({'header[data-lab-header] .lab-nav':mount,'.mast .tools':home?mount:null,main})[sel];
-  vm.runInNewContext(read('js/discovery.js'),{location:{search:query,pathname:path},document:doc,URLSearchParams});
-  return {doc,main,mount};
+  const win=new El(),location={search:query,pathname:path};
+  vm.runInNewContext(read('js/discovery.js'),{window:win,location,document:doc,URLSearchParams});
+  return {doc,main,mount,win,location};
 }
 for(const [minutes,steps] of Object.entries(tours)){
   steps.forEach((path,i)=>{
@@ -112,6 +113,13 @@ for(const [minutes,steps] of Object.entries(tours)){
   });
 }
 assert.equal(page('/cases.html','?tour=constructor').main.beforebegin,undefined);
+const cart=page('/lab/case-study.html','?tour=5');
+for (const hash of ['#duplicate','#purchase','#unknown']) {
+  cart.location.hash=hash;cart.win.fire('hashchange');
+  for(const el of [cart.main.beforebegin,cart.main.afterend]) {
+    assert.equal(el.children[2].href,'/lab/evaluator.html?tour=5'+(hash==='#duplicate'?hash:''));
+  }
+}
 for(const home of [true,false]){
   const {doc,mount}=page('/','',home);
   const modal=doc.body.children[0],button=mount.children[0];

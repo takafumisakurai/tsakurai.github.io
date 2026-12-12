@@ -34,6 +34,7 @@ function start(hash = '') {
   });
   const window = Object.assign(new Element(), {LabUI: {text: (en, jp) => ja ? jp : en}});
   const location = new URL('https://example.test/lab/evaluator.html' + hash);
+  vm.runInNewContext(fs.readFileSync('js/assistant-cases.js','utf8'),{window});
   vm.runInNewContext(source, {document, window, location});
   const options = index => items.claims.children[index].children[0].children[1].children.map(label => label.children[0]);
   function choose(index, key) {
@@ -43,11 +44,12 @@ function start(hash = '') {
   }
   return {items, buttons, window, location, options, choose, translate() { ja = !ja; document.fire('lab:language'); }};
 }
-test('Evaluator · three answer keys with cited evidence, bilingual progress, live corrections and revision', () => {
+test('Evaluator · four answer keys with cited evidence, bilingual progress, live corrections and revision', () => {
   const keys = {
     purchase: ['supported', 'contradicted', 'supported', 'unverified'],
-    edge: ['contradicted', 'supported', 'unverified', 'unverified'],
-    person: ['unverified', 'supported', 'supported', 'contradicted']
+    duplicate: ['contradicted', 'supported', 'unverified', 'supported'],
+    person: ['unverified', 'supported', 'supported', 'contradicted'],
+    edge: ['contradicted', 'supported', 'unverified', 'unverified']
   };
   const {items, buttons, choose, translate, options, location} = start();
   for (const id of Object.keys(keys)) {
@@ -84,7 +86,7 @@ test('Evaluator · three answer keys with cited evidence, bilingual progress, li
   items.reset.fire();
   assert.equal(items.score.hidden, true);
   assert.ok(options(0).every(r => !r.checked));
-  buttons[1].fire();
+  buttons.find(button=>button.dataset.review==='edge').fire();
   assert.equal(location.hash, '#edge');
   assert.match(items.score.children[0].textContent, /4 \/ 4/);
 });
@@ -102,4 +104,27 @@ test('Evaluator · direct links, back navigation, sanitized fallback and per-cas
   location.hash = 'constructor';
   window.fire('hashchange');
   assert.match(items.question.textContent, /production/);
+});
+
+test('Evaluator · evidence, verdicts and progress are scoped to each step',()=>{
+  for(const id of ['purchase','duplicate','person']) {
+    const {items,choose,options}=start('#'+id+'-1');
+    assert.equal(items.evidence.children.length,1);
+    assert.equal(items.assistant.href,'/lab/assistant.html#'+id+'-1');
+    for (const step of [1,2]) {
+      items.stage.value=String(step);
+      items.stage.fire('change');
+      assert.equal(items.evidence.children.length,step);
+      assert.ok(options(0).every(input=>!input.checked));
+      [step===1?'unverified':'supported','contradicted','supported','unverified'].forEach((key,i)=>choose(i,key));
+      items.check.fire();
+      assert.match(items.score.children[0].textContent,/4 \/ 4/);
+    }
+    items.stage.value='3';
+    items.stage.fire('change');
+    assert.equal(items.evidence.children.length,3);
+    assert.equal(items.assistant.href,'/lab/assistant.html#'+id+'-3');
+    assert.equal(start('#'+id+'-3').items.assistant.href,items.assistant.href);
+    assert.ok(options(0).every(input=>!input.checked));
+  }
 });

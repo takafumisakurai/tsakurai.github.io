@@ -5,6 +5,12 @@
   const el = id => document.getElementById('sdk-' + id);
   const text = (en, ja) => window.LabUI.text(en, ja);
   const modes = document.querySelectorAll('input[name="sdk-mode"]');
+  const {orders,initial,expected}=window.ReceiptSample;
+  if (initial) {
+    el('order').value=initial.id;
+    modes.forEach(input=>{input.checked=input.value==='receipt';});
+  }
+  el('order').addEventListener('change',renderEvent);
   let scrollEvent;
 
   function preview(xdm, message) {
@@ -38,6 +44,13 @@
       }, text('One sample custom event.', 'カスタムイベント 1 件分の例です。'));
     }
 
+    if (mode==='receipt') {
+      const order=orders.find(order=>order.id===el('order').value) || orders[1];
+      el('mapper').href='/lab/xdm.html#'+order.id;
+      el('migration').href='/lab/migration.html#'+order.id;
+      el('line').textContent=order.id+' · '+order.sku+' × '+order.qty+' · ¥'+(order.qty*order.unit).toLocaleString('en-US');
+      return preview(expected(order),text('Corrected receipt · '+order.id+' · Preview only',order.id+' の修正例 · プレビューのみ'));
+    }
     const depth = Number(el('depth').value);
     el('position').textContent = depth + '%';
     if (depth >= 50 && !scrollEvent) {

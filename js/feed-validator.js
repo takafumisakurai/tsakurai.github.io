@@ -13,6 +13,20 @@
   const brokenSample = sample.replace('12.50', '"12,50"').replace('PN-02', 'NB-01')
     .replace('/pen,8,', '/pen,1.5,').replace('IN-03', '');
 
+  // This fixed catalog mirrors the four entity IDs in the Target adapter.
+  // User-supplied CSV never supplies products, URL fragments or event data.
+  const products = Object.freeze(['Notebook','Mug','Bag','Pen'].map(label => Object.freeze({
+    id: 'ts-lab-' + label.toLowerCase(), name: 'Lab ' + label, price: 100, stock: 100
+  })));
+  const shopSample = [
+    sample.split('\n')[0],
+    ...products.map(({id, name, price, stock}) => [
+      id, name, 'tsakurai-target-lab', 'Validation item', '', price,
+      'https://www.tsakurai.com/lab/target/recommendations.html', stock, '', 'csv',
+      '', 'in stock', '', '', '', '', '', '', ''
+    ].join(','))
+  ].join('\n');
+
   const MAX_ISSUES = 100;
   const MAX_COLUMNS = 256; // Local memory guard for very wide or malformed input.
   const standard = new Set([
@@ -270,5 +284,5 @@
     return result;
   }
 
-  w.FeedValidator = Object.freeze({ validate, sample, brokenSample });
+  w.FeedValidator = Object.freeze({ validate, sample, brokenSample, products, shopSample });
 })(window);

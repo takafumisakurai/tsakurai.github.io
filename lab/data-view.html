@@ -112,10 +112,58 @@
         </div>
       </details>
     </section>
+    <section class="lab-panel" id="analysis" aria-labelledby="dv-analysis-title">
+      <h2 id="dv-analysis-title" data-ja="同じ14イベントで対象範囲と配分を比較">Segment and attribute the same 14 events</h2>
+      <p class="lab-note" data-ja="記録された流入元を条件に、一致したイベントだけ、またはそのセッションや顧客の全イベントを抽出します。上の設定を変えると両方の表が更新されます。">Match a recorded channel, then include just those events, their sessions or each shopper’s entire day. Both tables use the settings above.</p>
+      <div class="dv-breakdown">
+        <label><span data-ja="記録された流入元">Raw channel</span>
+          <select id="dv-match">
+            <option value="email" data-ja="メール">Email</option>
+            <option value="search" data-ja="検索">Search</option>
+            <option value="social" data-ja="SNS">Social</option>
+            <option value="all" data-ja="条件なし（全イベント）">All events</option>
+          </select>
+        </label>
+        <label><span data-ja="セグメントの範囲">Segment scope</span>
+          <select id="dv-scope">
+            <option value="event" data-ja="イベント">Event</option>
+            <option value="session" selected data-ja="セッション">Session</option>
+            <option value="person" data-ja="顧客">Person</option>
+          </select>
+        </label>
+        <label><span data-ja="比較用の配分モデル">Attribution model</span>
+          <select id="dv-model">
+            <option value="first" data-ja="最初の接点">First touch</option>
+            <option value="last" data-ja="最後の接点">Last touch</option>
+            <option value="linear" selected data-ja="接点に均等配分">Linear</option>
+          </select>
+        </label>
+      </div>
+      <div class="dv-pair">
+        <table class="dv-chart">
+          <caption data-ja="セグメント内の集計">Segment totals</caption>
+          <thead><tr><th scope="col" data-ja="指標">Metric</th><th scope="col" data-ja="変更前">Before</th><th scope="col" data-ja="変更後">After</th></tr></thead>
+          <tbody id="dv-sizes"></tbody>
+        </table>
+        <table class="dv-chart">
+          <caption id="dv-split-title"></caption>
+          <thead><tr><th scope="col" data-ja="流入元">Channel</th><th scope="col" data-ja="永続性設定">View</th><th scope="col" id="dv-model-title"></th></tr></thead>
+          <tbody id="dv-split"></tbody>
+        </table>
+      </div>
+      <p id="dv-orders" role="status" aria-atomic="true"></p>
+      <p class="lab-note" data-ja="金額条件は購入指標だけに適用します。流入元別の表では、変更後の集計対象に対して永続性設定と別の配分モデルを比較します。接点は購入時点までの同一セッションに記録された流入元です。均等配分では同じ流入元の再登場も1接点とし、小数は表示時に丸めます。">The amount filter affects the purchase metric only. For orders in the edited segment, compare the view’s persistence rule with a separate attribution model. Each recorded channel up to and including the purchase in the same session counts as one touch, including repeat channels. Linear splits credit equally. Figures are rounded for display.</p>
+      <nav class="lab-actions" aria-labelledby="dv-lessons">
+        <span class="lab-note" id="dv-lessons" data-ja="別の例で試す">Explore other samples</span>
+        <a href="/lab/compare.html">Analytics vs CJA →</a>
+        <a href="/lab/segments.html">Segment Visualizer →</a>
+        <a href="/lab/attribution.html">Attribution Playground →</a>
+      </nav>
+    </section>
     <section class="dv-method">
       <h2 data-ja="モデルの前提">How the model works</h2>
       <p data-ja="顧客ごとに、前回の操作からの間隔が指定時間を超えると新しいセッションを開始します。流入元の永続性をオンにすると、同じセッションの購入時点までに記録された最新または最初の流入元に注文を割り当てます。オフでは購入イベント自体に記録された値だけを使います。">Each shopper starts a new session when the gap since their last event exceeds the timeout. With persistence, a purchase uses the most recent or first channel recorded so far in that session. With persistence off, only a channel on the purchase itself qualifies.</p>
-      <p data-ja="金額条件を満たす購入の金額を合計するか、該当する購入を1件ずつ数えます。条件を満たさない行もセッションの判定には使います。各購入は1イベントで、IDの統合や指標側のアトリビューション変更は扱いません。">Sum qualifying purchase amounts or count one order per qualifying purchase. The value filter affects the metric only, so all events still contribute to sessions. Each purchase has one event. This example omits ID stitching and metric attribution overrides.</p>
+      <p data-ja="金額条件を満たす購入の金額を合計するか、該当する購入を1件ずつ数えます。条件を満たさない行もセッションの判定には使います。各購入は1イベントで、IDの統合は行いません。配分モデルの比較は上部の設定や集計に影響しません。">Sum qualifying purchase amounts or count one order per qualifying purchase. The value filter affects the metric only, so all events still contribute to sessions. Each purchase has one event. There is no ID stitching. The segment and attribution comparison leaves the original view totals unchanged.</p>
       <details>
         <summary data-ja="Adobe公式資料">Adobe documentation</summary>
         <ul>
@@ -125,7 +173,6 @@
         </ul>
       </details>
       <div class="lab-actions">
-        <a class="lab-button secondary" href="/lab/compare.html">Analytics vs CJA →</a>
         <a class="lab-button secondary" href="/lab/flow.html">Data Flow Visualizer →</a>
       </div>
     </section>

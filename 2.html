@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/css/lab-shell.css">
     <link rel="stylesheet" href="/css/lab-bench.css">
     <link rel="stylesheet" href="/css/validation.css">
+    <link rel="stylesheet" href="/css/timezone.css">
 
     <!-- Adobe Launch -->
     <script src="/js/measurement.js?v=809467384310"></script>
@@ -69,6 +70,32 @@
             <ol class="tracking-log" id="tracking-log"></ol>
         </section>
 
+        <section class="lab-panel" id="timezone" aria-labelledby="tz-heading">
+            <div class="bench-heading">
+                <div>
+                    <p class="lab-kicker">Time Zone Simulator · Case 05</p>
+                    <h2 id="tz-heading" data-ja="注文12件のうち、3件はどこへ？">Where did three of the 12 orders go?</h2>
+                </div>
+                <div id="tz-zones" role="group" aria-labelledby="tz-heading">
+                    <button type="button" id="tz-utc" aria-pressed="false" data-ja="ストア · UTC">Store · UTC</button>
+                    <button type="button" id="tz-jst" aria-pressed="true" data-ja="レポート · JST">Report · JST</button>
+                </div>
+            </div>
+            <p class="lab-note" data-ja="6月10日（UTC）の架空の注文を、集計する地域を変えて見比べます。注文を選ぶと同じ時刻を両方の地域で確認できます。">Regroup a fictional June 10 UTC export by local date. Select an order to compare both timestamps.</p>
+            <div class="tz-summary" id="tz-summary" role="status" aria-atomic="true">
+                <div><span data-ja="6月10日">June 10</span><strong id="tz-today"></strong></div>
+                <div><span data-ja="6月11日">June 11</span><strong id="tz-tomorrow"></strong></div>
+                <div><span data-ja="注文IDの合計">Unique orders</span><strong id="tz-total"></strong></div>
+            </div>
+            <div id="tz-orders"></div>
+            <p id="tz-detail" role="status" aria-atomic="true"></p>
+            <p class="lab-note" id="tz-boundary" data-ja="UTCの6月10日15:00は東京の6月11日0:00です。この時刻以降の3件は、東京では翌日に入ります。注文を再送する必要はありません。">June 10 at 15:00 UTC is midnight on June 11 in Tokyo. The three orders at or after this cutoff belong to the next Tokyo day. No resend is needed.</p>
+            <div class="lab-actions">
+                <a href="/insights.html#date-window" data-ja="集計期間のそろえ方 →">Align the date windows →</a>
+                <a href="/lab/challenges.html#case-5" data-ja="日付の境界を調査する →">Investigate the midnight split →</a>
+            </div>
+        </section>
+
         <section class="lab-panel bench-heading">
             <div>
                 <h2 data-ja="次のテスト">Next test</h2>
@@ -81,6 +108,7 @@
 
     <script src="js/validation-tracking.js"></script>
     <script defer src="/js/lab-shell.js"></script>
+    <script defer src="/js/timezone.js"></script>
     <script>
         function updateClocks() {
             const now = new Date();

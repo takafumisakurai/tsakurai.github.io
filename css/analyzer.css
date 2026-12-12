@@ -56,3 +56,13 @@
   #predictions code {font-size:11px}
   .analysis-grid .lab-panel {padding:18px 14px}
 }
+
+#log-next {margin-top:24px}
+#case-values {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:12px;margin:24px 0}
+#case-values div {padding:14px;background:var(--wash);border-radius:12px}
+#case-values dt {font-size:14px;color:var(--soft)}
+#case-values dd {margin:2px 0 0;font:500 clamp(26px,4vw,46px)/1.35 var(--mono);letter-spacing:-.04em}
+#case-values div:last-child dd {color:var(--accent)}
+#case-finding {margin-bottom:12px}
+:is(#case-counts,#log-next) .lab-actions {gap:16px 24px;font-size:15px}
+@media(max-width:540px) {#case-values {grid-template-columns:repeat(2,minmax(0,1fr))}}

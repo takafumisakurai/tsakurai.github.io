@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/tags.css">
   <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/order-sample.js"></script>
   <script defer src="/js/tags.js"></script>
   <script defer src="/js/resource-links.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
@@ -73,6 +74,7 @@
         <div class="tag-meter" aria-hidden="true" id="tag-meter"></div>
         <div class="tag-legend"><span data-ja="通常 83">Standard 83</span><span data-ja="簡易 17">Express 17</span></div>
         <p id="tag-hint"></p>
+        <a id="tag-match" href="/lab/reconcile.html#express" data-ja="同じ注文をIDで照合する →">Match these orders by ID →</a>
         <div class="tag-pick">
           <h3 id="tag-trace-title" data-ja="実行の流れ">Rule trace</h3>
           <select id="tag-example" aria-labelledby="tag-trace-title">
@@ -97,6 +99,7 @@
       <p data-ja="確定した100件はすべて同意ありとします。別に、通常購入と簡易購入のそれぞれで「購入開始時」と「同意なしでの購入確定時」に送信がないか、合計4件を検証します。">All 100 completed orders have consent. Four separate checks test that neither checkout path sends at checkout start or at completion without consent.</p>
       <div class="lab-actions">
         <a href="/lab/case-study.html#purchase" data-ja="消えた購入を調査 →">Investigate missing purchases →</a>
+        <a href="/lab/incident.html" data-ja="欠損17件の調査と報告 →">Investigate and report the 17 missing orders →</a>
         <a href="/lab/migration.html" data-ja="Web SDK 移行を検証 →">Test a Web SDK migration →</a>
         <a href="https://experienceleague.adobe.com/en/docs/experience-platform/tags/ui/rules" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · ルール ↗">Adobe · Rules ↗</a>
       </div>

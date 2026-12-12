@@ -1,28 +1,8 @@
 (() => {
   'use strict';
 
-  // Each row is one observed [member, browser] pair in sign-in order.
-  // In this two-member example, a shared active browser is the only way
-  // for the two accounts to end up in the same connected component.
-  const separate = [[0, 0], [1, 2], [0, 1]];
-  const shared = [...separate, [1, 1]];
-  const scenarios = {separate, shared, return: [...shared, [0, 1]]};
-
-  function graph(events, latest) {
-    const seen = [new Set(), new Set(), new Set()];
-    const active = [new Set(), new Set(), new Set()];
-    for (const [member, browser] of events) {
-      seen[browser].add(member);
-      if (latest) active[browser].clear();
-      active[browser].add(member);
-    }
-    const sharedBrowsers = [0, 1, 2].filter(i => seen[i].size === 2);
-    const connected = active.some(members => members.size === 2);
-    const memberCount = new Set(active.flatMap(members => [...members])).size;
-    const links = active.reduce((sum, members) => sum + members.size, 0);
-    return {seen, active, sharedBrowsers, connected, links, groups: connected ? 1 : memberCount};
-  }
-
+  const modelAPI = typeof document === 'undefined' ? require('./identity-journey.js') : window.IdentityJourney;
+  const {scenarios, graph} = modelAPI;
   if (typeof module !== 'undefined' && module.exports && typeof document === 'undefined') {
     module.exports = {scenarios, graph};
     return;
@@ -38,6 +18,72 @@
   const history = get('history');
   const events = [];
   const names = members => [...members].map(i => people[i]).join(' + ');
+
+  const field = key => get('journey-' + key);
+  const initialState = modelAPI.decode(location.hash);
+  let order = initialState?.order || modelAPI.initial;
+  let delayed = initialState?.delayed || false;
+
+  function renderJourney(latest) {
+    const visit = field('visit').value;
+    const method = field('method').value;
+    const state = {scenario:modelAPI.preset(events), visit, method, latest, order, delayed};
+    const {status, ecid, fpid, member, result} = modelAPI.evaluate(state);
+    const paired = status === 'linked';
+    const conflict = status === 'conflict';
+    const set = (key,en,ja) => { field(key).textContent = text(en,ja); };
+    field('rule').value = latest ? 'latest' : 'all';
+    field('device').textContent = ecid ? fpid + ' · ' + ecid : text('No ID read','IDの読み取りなし');
+    set('reason', ...{
+      keep:['Both cookies survived the last visit.', '前回のFPIDとECIDを引き継ぎます。'],
+      restore:['The original FPID restores E02 in this example.', 'この例では残ったFPIDからE02を復元します。'],
+      renew:['A new FPID is issued. The ECID cookie still holds E02.', 'FPIDは再発行し、残ったECIDのE02を使います。'],
+      clear:['Both IDs are new. Earlier links stay with E02.', 'どちらも新規発行します。以前のリンクはE02に残ります。'],
+      deny:['The simulated visit stops before reading or issuing IDs.', 'この訪問ではIDを読み取らず、発行もしません。']
+    }[visit]);
+    field('open').href = '/lab/profile.html' + modelAPI.encode(state);
+    field('method').disabled = !paired;
+    if (!paired) {
+      set('owner', ...{
+        blocked:['No lookup','照合なし'], new:['New browser ID','新しいブラウザーID'],
+        anonymous:['No account','会員とのリンクなし'], conflict:['Aki + Ren','Aki + Ren']
+      }[status]);
+      set('link', ...{
+        blocked:['Prior links remain in the graph.', '過去のリンクはグラフに残ります。'],
+        new:['E04 has no sign-in history.', 'E04にはまだログイン履歴がありません。'],
+        anonymous:['E02 has no sign-ins yet.', 'E02にはまだログイン履歴がありません。'],
+        conflict:['Two accounts belong to this group.', 'このグループには2人の会員がいます。']
+      }[status]);
+      set('profile','Not evaluated','未判定');
+      set('source','Merge policies resolve fields within one account here.', 'ここでは、1人の会員の属性に結合ポリシーを適用します。');
+      set('outcome','Offer withheld','案内を保留');
+      set('tip', ...{
+        blocked:['Try allowing measurement in step 01.', '手順01で計測を許可した場合と比べましょう。'],
+        new:['Keep just the FPID in step 01 to recover E02.', '手順01でFPIDだけを残すとE02に戻ります。'],
+        anonymous:['Add a tablet sign-in above.', '上のグラフでタブレットのログインを追加しましょう。'],
+        conflict:['Try “Latest per ECID” in step 02 to keep one account per browser.', '手順02で「ECIDごとに直近のみ」を選んで、各ブラウザーに1人だけを残しましょう。']
+      }[status]);
+      set('open','Inspect a separate example →','別の会員例で結合を試す →');
+      return;
+    }
+
+    field('owner').textContent = people[member] + ' · M0' + (member + 1);
+    if (latest) set('link','The most recent tablet sign-in wins.', 'タブレットの直近のログインを採用します。');
+    else set('link','Only one account is linked to E02.', 'E02につながる会員は1人だけです。');
+    const {tier,city} = result.fields;
+    const label = value => text(value, {Gold:'ゴールド', Silver:'シルバー', Tokyo:'東京', Osaka:'大阪'}[value]);
+    const source = key => ({crm:'CRM', store:text('Store','店舗'), app:text('App','アプリ')})[key];
+    field('profile').textContent = label(city.value) + ' · ' + label(tier.value);
+    set('source','City from ' + source(city.source) + ', tier from ' + source(tier.source) + '.',
+      '都市は' + source(city.source) + '、ランクは' + source(tier.source) + 'の値です。');
+    const who = people[member];
+    if (result.matches) set('outcome',who + ' qualifies for Tokyo Gold',who + 'は東京のゴールド会員に該当');
+    else set('outcome',who + ' falls outside Tokyo Gold',who + 'は東京のゴールド会員の対象外');
+    const ranking = order.map(source).join(' → ');
+    set('tip','Priority order · ' + ranking + '. CRM arrived at ' + (delayed ? '10:00' : '09:10') + '.',
+      '優先順は' + ranking + '。CRMの取り込み時刻は' + (delayed ? '10:00' : '09:10') + 'です。');
+    set('open','Inspect ' + who + '’s profile →',who + 'のプロファイルを見る →');
+  }
 
   function render() {
     const latest = rules.find(input => input.checked).value === 'latest';
@@ -120,11 +166,12 @@
     get('history-title').textContent = text('Sign-in history', 'ログイン履歴') +
       (start ? text(' · latest 8 of ' + events.length, ' · 最新8件 / 全' + events.length + '件') : '');
     get('undo').disabled = events.length === 0;
+    renderJourney(latest);
   }
 
   function choose(name) {
     events.length = 0;
-    events.push(...scenarios[name]);
+    events.push(...modelAPI.signIns(name));
     member.value = name === 'shared' ? '0' : '1';
     browser.value = '1';
     render();
@@ -136,10 +183,31 @@
     render();
   });
   get('undo').addEventListener('click', () => { events.pop(); render(); });
-  get('reset').addEventListener('click', () => {
-    rules.find(input => input.value === 'all').checked = true;
+  function rule(value) {
+    for (const radio of rules) radio.checked = radio.value === value;
+  }
+  const reset = () => {
+    order = modelAPI.initial;
+    delayed = false;
+    rule('all');
+    field('visit').value = 'keep';
+    field('method').value = 'time';
     choose('shared');
+  };
+  get('reset').addEventListener('click', reset);
+  field('reset').addEventListener('click', reset);
+  field('rule').addEventListener('change', () => {
+    rule(field('rule').value);
+    render();
   });
+  field('visit').addEventListener('change', render);
+  field('method').addEventListener('change', render);
   document.addEventListener('lab:language', render);
-  choose('shared');
+  if (initialState) {
+    rule(initialState.latest ? 'latest' : 'all');
+    field('visit').value = initialState.visit;
+    field('method').value = initialState.method;
+    choose(initialState.scenario);
+    get('journey').scrollIntoView({behavior:'instant'});
+  } else reset();
 })();

@@ -42,7 +42,7 @@ for (const A of rules) for (const B of rules) for (const order of ['AB','BA']) {
 const html = fs.readFileSync('lab/tags.html', 'utf8');
 const js = fs.readFileSync('js/tags.js','utf8');
 assert.match(html,/connect-src 'none'/);
-assert.deepEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]), ['/js/lab-shell.js','/js/tags.js','/js/resource-links.js', '/js/discovery.js']);
+assert.deepEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]), ['/js/lab-shell.js','/js/order-sample.js','/js/tags.js','/js/resource-links.js', '/js/discovery.js']);
 assert.doesNotMatch(js, /\b(fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|innerHTML|eval|tsMeasurement)\b|document\.cookie/);
 
 class Element {
@@ -72,12 +72,16 @@ const document = Object.assign(new Element(), {
 const get = id=>fields['tag-'+id];
 const change = (id,value)=>{ get(id).value=value; get(id).fire('change'); };
 let japanese=false;
-vm.runInNewContext(js,{document,window:{LabUI:{text:(en,ja)=>japanese?ja:en}}});
+const window=Object.assign(new Element(),{OrderSample:require('../js/order-sample.js'),LabUI:{text:(en,ja)=>japanese?ja:en}});
+const location={hash:''};
+vm.runInNewContext(js,{document,window,location});
 assert.equal(get('score').textContent,83);
+assert.equal(get('match').href,'/lab/reconcile.html#express');
 assert.equal(get('meter').children.filter(m=>m.dataset.sends==='0').length,17);
 change('condition-A','both');
 assert.equal(get('score').textContent,100);
 assert.equal(get('hint').dataset.pass,'true');
+assert.equal(get('match').href,'/lab/reconcile.html#express-fixed');
 presets[1].fire();
 assert.equal(get('rank-B').textContent,'10');
 assert.equal(get('trace').children[0].children[0].textContent,'Rule B');
@@ -102,4 +106,14 @@ assert.equal(get('example').value,'denyExpress');
 get('reset').fire();
 assert.equal(get('example').value,'express');
 assert.equal(get('outcome').dataset.pass,'false');
+location.hash='#express-fixed';
+window.fire('hashchange');
+assert.equal(get('score').textContent,100);
+assert.equal(get('meter').children[83].title,'P-084');
+location.hash='#tag-result-title';
+window.fire('hashchange');
+assert.equal(get('score').textContent,100);
+location.hash='#express';
+window.fire('hashchange');
+assert.equal(get('score').textContent,83);
 console.log('PASS Tags Simulator · 648 rule combinations, trace, corrections, consent, controls and both languages');

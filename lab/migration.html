@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/migration.css">
   <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/receipt-sample.js"></script>
   <script defer src="/js/migration.js"></script>
   <script defer src="/js/resource-links.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
@@ -81,6 +82,11 @@
           <div><h3>Web SDK</h3><pre class="lab-log" id="mig-candidate"></pre></div>
         </div>
       </details>
+      <div class="lab-actions">
+        <a class="lab-button secondary" id="mig-legacy" href="/lab/xdm.html">XDM Mapper →</a>
+        <a id="mig-web" href="/lab/web-sdk.html">Web SDK →</a>
+      </div>
+      <p class="lab-note" data-ja="選択中の架空の注文IDだけを引き継ぎます。Web SDK では修正後の例を表示します。注文情報の送信はありません。計測を許可済みの場合は、Web SDK ページの表示を Lab に送信します。">Only the selected sample ID carries over. Web SDK shows the corrected example. No order data is sent. With consent, opening the Web SDK page sends a page view to Lab.</p>
     </section>
     <section class="mig-method" aria-labelledby="mig-model">
       <h2 id="mig-model" data-ja="計算方法と制限">How the replay works</h2>
@@ -93,7 +99,7 @@
         <a href="https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/products" target="_blank" rel="noopener noreferrer" data-ja="商品の金額と数量 ↗">Products ↗</a>
       </div>
       <div class="mig-links">
-        <a href="/lab/xdm.html">XDM Mapper →</a>
+        <a id="mig-map" href="/lab/xdm.html">XDM Mapper →</a>
         <a href="/lab/har-diff.html">HAR Diff Analyzer →</a>
         <a href="/insights.html#xdm-events" data-ja="購入イベントが消えた理由 →">Why the purchase disappeared →</a>
       </div>

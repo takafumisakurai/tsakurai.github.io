@@ -1,0 +1,63 @@
+.incident {--gap-color:#b44912;--gap-paper:#fff0dd}
+[data-theme=dark] .incident {--gap-color:#ffb27f;--gap-paper:#472d20}
+.incident .lab-intro {padding-block:clamp(24px,3.5vw,44px)}
+.incident .lab-intro p:not(.lab-kicker) {max-width:76ch}
+.ic-progress,.ic-caption,.ic-count,.ic-choice,.ic-metric {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ic-progress {margin-bottom:18px;gap:26px}
+.ic-progress ol {list-style:none;margin:0;padding:0;display:flex;gap:8px;flex:1}
+.ic-progress li {flex:1;border-top:3px solid var(--line);color:var(--muted);padding-top:9px;font-size:14px;line-height:1.3}
+.ic-progress li[aria-current],.ic-progress .done {border-color:var(--accent);color:var(--accent)}
+.ic-progress li[aria-current] {font-weight:650}
+.ic-progress button {border:0;background:none;color:var(--soft);font-size:14px;padding:6px 0;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.ic-grid,.ic-tools {display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:22px}
+.ic-grid .lab-panel {padding:clamp(20px,2.6vw,32px)}
+.ic-caption h2 {font-size:18px;margin:0}
+#ic-mode {font:12px var(--mono);color:var(--soft)}
+.ic-count {justify-content:flex-start;align-items:baseline;gap:8px;margin:14px 0 18px;color:var(--soft);line-height:1}
+.ic-count b {font-size:clamp(44px,4.2vw,60px);letter-spacing:-.055em;line-height:1.12;color:var(--ink);font-weight:550}
+#ic-map {display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-bottom:12px}
+#ic-map i {height:clamp(16px,2.2vw,28px);border-radius:3px;background:var(--accent);cursor:pointer}
+#ic-map i.missing {background:var(--gap-paper);border:1px dashed var(--gap-color)}
+#ic-map i.extra {background:repeating-linear-gradient(135deg,var(--gap-color) 0 3px,var(--gap-paper) 3px 5px)}
+#ic-map i.selected {outline:2px solid var(--ink);outline-offset:1px}
+#ic-key {display:flex;flex-wrap:wrap;gap:5px 16px;font-size:13px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);color:var(--accent)}
+#ic-key span:not(:first-child) {color:var(--gap-color)}
+#ic-id {font:600 16px var(--mono)}
+.ic-grid input {accent-color:var(--accent)}
+#ic-order {width:100%;margin:6px 0;height:24px;cursor:ew-resize}
+#ic-detail {font-variant-numeric:tabular-nums}
+.ic-task {display:flex;flex-direction:column}
+.ic-task .lab-actions {margin-top:auto;padding-top:18px}
+#ic-title:focus {outline:none}
+#ic-work>p {color:var(--soft);margin-bottom:16px}
+.ic-choice,.ic-metric {border-top:1px solid var(--line);padding:12px 0;line-height:1.45}
+.ic-choice {cursor:pointer;justify-content:flex-start}
+.ic-choice input {margin:0;flex:none;width:18px;height:18px}
+.ic-choice:has(:checked) {color:var(--accent)}
+.ic-metric b {font:500 14px/1.6 var(--mono);text-align:right}
+.ic-metric b small {display:block;color:var(--soft);font-size:12px}
+.ic-evidence,#ic-feedback:not(:empty) {background:var(--tint);color:var(--accent);border-radius:12px;padding:14px 18px;line-height:1.65;font-size:15px}
+#ic-feedback:not(:empty) {margin-top:14px}
+#ic-feedback.warn {background:var(--gap-paper);color:var(--gap-color)}
+.ic-tools {border-top:1px solid var(--line);margin-top:36px;padding-top:26px}
+.ic-tools h2 {font-size:20px}
+#ic-links {display:grid;grid-template-columns:1fr 1fr;column-gap:22px;align-content:start}
+#ic-links a {display:flex;gap:8px;justify-content:space-between;text-decoration:none;line-height:1.4;font-size:15px;padding:10px 0;border-bottom:1px solid var(--line)}
+#ic-links a::after {content:"→"}
+#ic-links a:hover {text-decoration:underline}
+@media(max-width:840px){
+  .ic-grid,.ic-tools {grid-template-columns:1fr;gap:16px}
+  .ic-progress {gap:12px;align-items:baseline;flex-wrap:wrap}
+  .ic-progress li,.ic-progress button {font-size:12px}
+  .ic-progress ol {gap:4px}
+  #ic-map {gap:3px}
+  #ic-map i {height:12px}
+  .ic-count {margin:4px 0 10px}
+  .ic-count b {font-size:36px}
+  #ic-key {margin-bottom:12px;padding-bottom:10px}
+  #ic-order {margin:2px 0}
+  #ic-links {grid-template-columns:1fr}
+  .ic-metric {font-size:14px}
+  .ic-task .lab-actions {gap:8px}
+}
+@media(max-width:400px){.ic-progress ol {flex:0 0 100%}.ic-progress {gap:2px}.ic-progress button {margin-left:auto}}
