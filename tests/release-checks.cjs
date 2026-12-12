@@ -3,6 +3,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { setup } = require('./measurement.test.cjs');
+require('./portfolio-tags.test.cjs');
+require('./trace-model.test.cjs');
 const manifest = JSON.parse(fs.readFileSync('adobe/release-manifest.json','utf8'));
 let checks = 0;
 function check(name, run) { run(); checks++; console.log('PASS ' + name); }
