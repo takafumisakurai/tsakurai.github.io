@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const sampleOrders = (typeof module === 'object' && module.exports
+    ? require('./order-sample.js') : window.OrderSample).express(false).ledger;
 
   const choices = {
     event: {
@@ -63,10 +65,7 @@
   function runBatch(config) {
     const results = Object.fromEntries(Object.entries(samples).map(([id, sample]) => [id, replay(config, sample)]));
     // All orders in a checkout path have identical attributes in this model.
-    const orders = [
-      ...Array(83).fill(results.standard.sends),
-      ...Array(17).fill(results.express.sends)
-    ];
+    const orders = sampleOrders.map(row => (row.fast ? results.express : results.standard).sends);
     const count = n => orders.filter(v => v === n).length;
     const controls = Object.values(results).filter(run => run.expected === 0);
     const blocked = controls.filter(run => run.sends === 0).length;
@@ -99,8 +98,9 @@
       inputs.push({id, field, input, values});
     }
   }
-  const marks = Array.from({length:100}, () => {
+  const marks = sampleOrders.map(({id}) => {
     const mark = document.createElement('i');
+    mark.title=id;
     get('meter').append(mark);
     return mark;
   });
@@ -157,6 +157,10 @@
     get('rank-' + config.order[1]).textContent = '50';
 
     const batch = runBatch(config);
+    // Cross-link only two configurations represented by the shared fixture.
+    get('match').hidden = !(batch.pass || (batch.results.standard.sends === 1 &&
+      batch.results.express.sends === 0 && batch.blocked === batch.checks));
+    get('match').href = '/lab/reconcile.html' + (batch.pass ? '#express-fixed' : '#express');
     get('score').textContent = batch.once;
     get('jump').textContent = t('Sent once · ' + batch.once + ' / 100 · View trace ↓', '1回だけ送信 ' + batch.once + ' / 100件 · 結果を見る ↓');
     get('stats').textContent = t(
@@ -197,6 +201,15 @@
   get('fix').addEventListener('click', () => apply(fixed));
   get('reset').addEventListener('click', reset);
   document.addEventListener('lab:language', () => { localize(); render(); });
+  function openSample() {
+    scenario = 'missing';
+    example.value = 'express';
+    apply(location.hash === '#express-fixed' ? fixed : scenarios.missing);
+  }
   localize();
-  reset();
+  openSample();
+  window.addEventListener('hashchange', () => {
+    // The mobile 'view trace' anchor is navigation only.
+    if (location.hash === '#express' || location.hash === '#express-fixed') openSample();
+  });
 })();

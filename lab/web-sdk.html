@@ -12,6 +12,7 @@
   <script src="/js/web-sdk-lab.js?v=6fc9e078117c" defer></script>
   <script src="/js/lab-status.js?v=20260913-1" defer></script>
   <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/receipt-sample.js"></script>
   <script defer src="/js/web-sdk-experiments.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
   <script defer src="/js/discovery.js"></script>
@@ -38,6 +39,7 @@
               <label><input type="radio" name="sdk-mode" value="page" checked><span data-ja="ページ表示">Page view</span></label>
               <label><input type="radio" name="sdk-mode" value="custom"><span data-ja="カスタム">Custom</span></label>
               <label><input type="radio" name="sdk-mode" value="scroll"><span data-ja="スクロール">Scroll</span></label>
+              <label><input type="radio" name="sdk-mode" value="receipt"><span data-ja="購入">Receipt</span></label>
             </div>
           </fieldset>
           <div id="sdk-page">
@@ -51,6 +53,22 @@
             <label for="sdk-event-value" data-ja="数値（1 〜 999）">Value (1–999)</label>
             <input id="sdk-event-value" type="number" min="1" max="999" step="1" value="1" autocomplete="off">
             <p class="lab-note" data-ja="この例ではイベント名を eventType に、数値を Analytics の event1 に設定します。">This example puts the name in eventType and the numeric value in Analytics event1.</p>
+          </div>
+          <div id="sdk-receipt" hidden>
+            <label for="sdk-order" data-ja="移行ラボの注文">Migration lab receipt</label>
+            <select id="sdk-order" class="lab-button secondary">
+              <option value="M101">M101</option>
+              <option value="M102" selected>M102</option>
+              <option value="M103">M103</option>
+            </select>
+            <div class="sdk-sample">
+              <strong id="sdk-line"></strong>
+              <span data-ja="購入方法を eVar5 に、数量を掛けた金額を priceTotal に設定した修正例です。注文情報は送信しません。">The corrected example uses the checkout method for eVar5 and the full line amount for priceTotal. No order data is sent.</span>
+            </div>
+            <div class="lab-actions">
+              <a id="sdk-mapper" href="/lab/xdm.html" data-ja="移行前の変数を見る →">Map the original hit →</a>
+              <a id="sdk-migration" href="/lab/migration.html" data-ja="移行前後を比較 →">Compare both builds →</a>
+            </div>
           </div>
           <div id="sdk-scroll" hidden>
             <label for="sdk-depth"><span data-ja="スクロール位置のシミュレーション">Simulated scroll depth</span> <output id="sdk-position" for="sdk-depth">0%</output></label>
@@ -82,6 +100,7 @@
           <button type="button" class="lab-button secondary" id="sdk-expire" data-ja="期限切れにする">Expire ID</button>
         </div>
         <p class="lab-note" data-ja="架空の番号だけを使います。この実験では Cookie を読み書きしません。">The numbers are fictional. This simulation never reads or writes cookies.</p>
+        <a href="/lab/identity.html#journey" data-ja="共有端末での再訪とID統合を試す →">Try identity resolution on a shared device →</a>
       </section>
       <section class="lab-panel" aria-labelledby="offer-title">
         <p class="lab-kicker" data-ja="ローカル実験 03 · 送信なし">Local experiment 03 · No transmission</p>

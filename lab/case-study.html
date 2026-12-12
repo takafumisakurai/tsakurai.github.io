@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/case-study.css">
   <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/order-sample.js"></script>
   <script defer src="/js/case-study.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
   <script defer src="/js/discovery.js"></script>
@@ -104,7 +105,10 @@
               <button type="button" id="study-copy" class="lab-button secondary" data-ja="文面をコピー">Copy draft</button>
               <span id="study-copied" class="lab-note" role="status"></span>
             </div>
-            <a id="study-assistant" href="/lab/assistant.html#purchase" data-ja="同じ事例を AI Support Assistant で試す →">Try this case in AI Support Assistant →</a>
+            <div class="lab-actions">
+              <a id="study-match" href="/lab/reconcile.html#express-fixed" data-ja="検証後の100件を照合 →">Match all 100 test orders →</a>
+              <a id="study-assistant" href="/lab/assistant.html#purchase" data-ja="同じ事例を AI Support Assistant で試す →">Try this case in AI Support Assistant →</a>
+            </div>
           </div>
           <div class="lab-actions">
             <button class="lab-button" id="study-action" type="button"></button>
@@ -122,6 +126,7 @@
     </div>
   </main>
   <footer class="lab-footer">
+    <a href="/lab/incident.html" data-ja="17件の欠損を通しで検証 →">Full investigation · 17 missing orders →</a>
     <a href="/lab/tags.html">Adobe Tags Simulator →</a>
     <a href="/insights.html#missing-orders" data-ja="検証ノートを読む →">Read the field note →</a>
     <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>

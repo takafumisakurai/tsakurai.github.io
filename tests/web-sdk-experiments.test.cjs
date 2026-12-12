@@ -8,7 +8,7 @@ const experiments = fs.readFileSync('js/web-sdk-experiments.js', 'utf8');
 const adapter = fs.readFileSync('js/web-sdk-lab.js', 'utf8');
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
-function setup() {
+function setup(hash="") {
   const events = () => ({ addEventListener(type, fn) { this[type] = fn; } });
   const fields = {};
   for (const [tag, id] of html.matchAll(/<[^>]*\sid="([^"]+)"[^>]*>/g)) {
@@ -48,9 +48,10 @@ function setup() {
       getItem() { return writes.at(-1); },
       setItem(key, value) { writes.push(value); }
     },
-    location: { origin: 'https://www.tsakurai.com', search: '?secret=do-not-copy' }
+    location: { hash, origin: 'https://www.tsakurai.com', search: '?secret=do-not-copy' }
   });
   vm.runInContext(adapter, context);
+  vm.runInContext(fs.readFileSync('js/receipt-sample.js','utf8'),context);
   vm.runInContext(experiments, context);
   const field = name => fields['sdk-' + name];
   const change = (name, value) => {
@@ -68,7 +69,7 @@ test('the dedicated adapter and diagnostics stay isolated and precede the previe
   const scripts = Array.from(html.matchAll(/<script [^>]*src="([^"]+)"/g), m => m[1]);
   assert.deepEqual(scripts, [
     '/js/web-sdk-lab.js?v=6fc9e078117c', '/js/lab-status.js?v=20260913-1',
-    '/js/lab-shell.js', '/js/web-sdk-experiments.js', '/js/discovery.js'
+    '/js/lab-shell.js', '/js/receipt-sample.js', '/js/web-sdk-experiments.js', '/js/discovery.js'
   ]);
   assert.doesNotMatch(experiments, /\b(?:alloy|fetch|XMLHttpRequest|sendBeacon|cookie|localStorage|sessionStorage|innerHTML|location)\b/);
   assert.match(html, /href="\/lab\/target\/"/);
@@ -164,4 +165,26 @@ test('consenting sends only the existing fixed page view and explicit test click
   assert.doesNotMatch(JSON.stringify(calls), /private-|DEMO-|do-not-copy|scroll50/);
   assert.equal(writes.length, 1);
   assert.equal(scripts.length, 1);
+});
+
+test('Web SDK receipt preview reads only fixed migration samples without sending orders', async () => {
+  const {field,fields,preview,select,translate,calls,scripts,writes}=setup('#M103');
+  assert.equal(preview().commerce.order.purchaseID,'M103');
+  assert.equal(preview().productListItems[0].priceTotal,4800);
+  assert.equal(preview()._experience.analytics.customDimensions.eVars.eVar5,'express');
+  field('order').value='M101';
+  field('order').change();
+  assert.equal(preview().commerce.order.purchaseID,'M101');
+  assert.equal(field('mapper').href,'/lab/xdm.html#M101');
+  assert.equal(field('migration').href,'/lab/migration.html#M101');
+  translate();
+  assert.match(field('feedback').textContent,/修正例/);
+  assert.deepEqual([calls,scripts,writes],[[],[],[]]);
+  fields.allow.click();
+  await tick();
+  select('page');
+  select('receipt');
+  assert.equal(calls.filter(c=>c.cmd==='sendEvent').length,1);
+  assert.doesNotMatch(JSON.stringify(calls),/M10[1-3]|NB01|PN07|purchaseID/);
+  assert.ok(setup('#M101extra').preview().web);
 });

@@ -37,6 +37,9 @@ const get = key => nodes['mig-' + key];
 let japanese = false;
 const document = Object.assign(new Element(),{getElementById:id=>nodes[id], createElement:()=>new Element()});
 const window = {LabUI:{text:(en,ja) => japanese ? ja : en}};
+const receipts = readFileSync('js/receipt-sample.js','utf8');
+assert.doesNotMatch(receipts,/fetch\(|innerHTML|sendBeacon|localStorage|XMLHttpRequest|sessionStorage|\beval\(/);
+vm.runInNewContext(receipts,{window,location:{hash:'#M101'}});
 vm.runInNewContext(source,{window,document});
 const select = (key,value) => {
   assert.ok(get(key).options.includes(value));
@@ -50,6 +53,9 @@ const input = side => JSON.parse(get(side).textContent);
 assert.deepEqual(figures(1), ['3','5','¥8,180','3']);
 assert.deepEqual(figures(2), ['1','2','¥1,200','1']);
 assert.match(get('status').textContent,/¥6,980/);
+assert.equal(input('source').purchaseID,'M101');
+assert.equal(get('legacy').href,'/lab/xdm.html#M101');
+click('reset');
 assert.equal(input('source').purchaseID,'M102');
 assert.equal(input('candidate').data.__adobe.analytics.events,'event7');
 assert.equal(input('candidate').data.__adobe.analytics.eVar5,'standard');
@@ -91,6 +97,8 @@ for (const events of ['partial','full','xdm']) {
       for (let i=0;i<3;i++) {
         click('order-' + i);
         const payload = input('candidate');
+        assert.equal(get('map').href,'/lab/xdm.html#M10'+(i+1));
+        assert.equal(get('web').href,'/lab/web-sdk.html#M10'+(i+1));
         const data = payload.data?.__adobe.analytics;
         assert.equal(payload.xdm.commerce.order.purchaseID,'M10' + (i+1));
         assert.equal(data?.events,i===0 || events==='xdm' ? undefined : lost ? 'event7':'purchase,event7');

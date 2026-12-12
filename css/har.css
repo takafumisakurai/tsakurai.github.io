@@ -1,15 +1,9 @@
-#har-drop,.har-overview,.har-controls,.har-range {display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-#har-drop {border:1.5px dashed var(--accent);background:linear-gradient(110deg,var(--tint),var(--paper));padding-block:24px}
-#har-drop[data-drag="true"] {box-shadow:0 0 0 4px var(--accent);background:var(--tint)}
-#har-drop h2,.har-overview h2 {font-size:clamp(20px,2.4vw,27px);margin:0}
-#har-drop > div:first-child {flex:1 1 350px}
-#har-drop .lab-actions {margin:0}
-#har-input + p {margin-top:6px;max-width:64ch}
-#har-status,#har-error {font-size:14px;color:var(--muted);margin:16px 0}
-#har-error {font-weight:550}
+.har-overview,.har-controls,.har-range {display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.har-overview h2 {font-size:clamp(20px,2.4vw,27px);margin:0}
+#har-status {font-size:14px;color:var(--muted);margin:16px 0}
 .lab-main {--har-bad:#ab3620;--har-ok:#0b7162;--har-mid:#845313}
 [data-theme="dark"] .lab-main {--har-bad:#ffad97;--har-ok:#79dbc2;--har-mid:#ffcd86}
-#har-error,.har-row .fault {color:var(--har-bad)}
+.har-row .fault {color:var(--har-bad)}
 #har-status:empty {display:none}
 #har-totals {margin:0;display:flex;gap:clamp(16px,3vw,38px);flex-wrap:wrap}
 #har-totals div {display:flex;flex-direction:column-reverse}
@@ -69,10 +63,8 @@
   .har-detail {grid-template-columns:1fr;gap:14px}
 }
 @media(max-width:710px) {
-  #har-drop,#har-results {padding:16px}
+  #har-results {padding:16px}
   .har-filters button {font-size:13px;padding:6px 10px}
-  #har-drop .lab-actions {gap:8px}
-  #har-drop .lab-button {font-size:14px;padding:7px 12px}
   .har-head {display:none}
   .har-range {margin-bottom:12px}
   .lab-page .har-row {grid-template-columns:4ch minmax(0,1fr) 4ch auto 12px;gap:8px 5px;padding:12px 6px}
@@ -87,3 +79,6 @@
   #har-totals dd {font-size:22px}
   .har-detail {padding:12px}
 }
+#har-field {display:block;margin:-8px 0 18px;max-width:100%;overflow-wrap:anywhere;
+  padding:8px 14px;background:var(--tint);color:var(--accent);border:0;border-radius:16px;font:13px/1.5 var(--mono)}
+#har-field:hover {text-decoration:underline;text-underline-offset:3px}

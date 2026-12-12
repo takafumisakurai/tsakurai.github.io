@@ -111,6 +111,8 @@ figcaption svg {width: 16px; height: 16px}
 .cover canvas {transition: transform .45s cubic-bezier(.2,.6,.2,1)}
 .project:hover canvas {transform: scale(1.055)}
 .project-title {display: flex; justify-content: space-between; align-items: center; margin: 20px 0 8px}
+.project-grid .case-link {color:var(--accent);white-space:nowrap;text-underline-offset:4px}
+.project-grid .case-link:hover {text-decoration:underline}
 .project-title svg {margin-right: 2px}
 .project-grid p, .entry p, .section-info p, .dialog-body p {max-width: 52ch; color: var(--soft); font-size: 16px; line-height: 1.65; letter-spacing: -.008em}
 .project-grid p:lang(ja), .entry p:lang(ja), .section-info p:lang(ja), .dialog-body p:lang(ja) {font-size: 15px; line-height: 1.85}
@@ -188,6 +190,9 @@ body #measurement-consent a {color: var(--accent) !important; padding: 6px 0; te
 #feed-validator {width:min(730px,100% - 28px)}
 #feed-validator p {max-width:none}
 #feed-validator .log-title {margin-top:16px}
+#feed-next .log-title {flex-wrap:wrap;gap:10px}
+#feed-validator #feed-next .text-link {margin:0;min-height:36px;color:var(--accent)}
+#feed-product {min-width:0}
 .feed-tools, .feed-run {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
 .feed-tools button {padding:9px 13px;border:1px solid var(--line);border-radius:24px;font-size:14px}
 .feed-tools button:hover {background:var(--wash)}

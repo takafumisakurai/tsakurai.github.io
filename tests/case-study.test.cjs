@@ -54,7 +54,7 @@ function setup(hash='',clipboard) {
   el('steps').children = Array.from({length:5},()=>new Element());
   const document = Object.assign(new Element(),{getElementById:id=>nodes.get(id),createElement:()=>new Element()});
   let japanese=false;
-  const window = Object.assign(new Element(),{LabUI:{text:(en,ja)=>japanese?ja:en}});
+  const window = Object.assign(new Element(),{OrderSample:require('../js/order-sample.js'),LabUI:{text:(en,ja)=>japanese?ja:en}});
   const location = {hash};
   vm.runInNewContext(source,{document,window,location,navigator:{clipboard}});
   return {

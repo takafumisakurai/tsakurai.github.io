@@ -3,6 +3,11 @@
 Personal portfolio and technology lab in Tokyo, Japan. Nine projects and twenty-three labs explore analytics, support engineering, machine learning and generative design. The exercises use synthetic data.
 
 - [Start Here](https://www.tsakurai.com/start.html) — Choose a three, five or fifteen minute tour.
+- [Technical Support Lab](https://www.tsakurai.com/lab/incident.html) — Follow the same 100 orders from a missing purchase request to a verified reply.
+- [Sample shop](https://www.tsakurai.com/lab/shop.html) — Compare sample merchandise, checkout events and a receipt without paying.
+- [Media Analytics Lab](https://www.tsakurai.com/lab/media.html) — Compare playback position and listening time with an original audio sample.
+- [Customer identity](https://www.tsakurai.com/lab/identity.html#journey) — Explore repeat visits, shared devices and merge policies.
+- [Implementation catalog](https://www.tsakurai.com/5.html#catalog) — Browse simulated form, search, account, media and data layer events.
 - [Engineering Case Studies](https://www.tsakurai.com/cases.html) — Read the evidence behind the page name fix, traffic separation and release checks.
 - [How This Site Works](https://www.tsakurai.com/architecture.html) — Explore the routes for local tools and consented measurement.
 - [Data Reconciliation](https://www.tsakurai.com/lab/reconcile.html) — Find missing and duplicate orders hidden by matching totals.

@@ -16,6 +16,7 @@
   let generation = 0, state = 'empty', result;
   function render() {
     list.replaceChildren();
+    get('next').hidden = !result || csv.value !== api.shopSample;
     const status = get('status'), counts = get('counts');
     counts.hidden = !result;
     counts.textContent = '';
@@ -60,6 +61,21 @@
     csv.scrollLeft = csv.scrollTop = 0;
     check();
   }
+  const product = get('product');
+  for (const item of api.products) {
+    const option = document.createElement('option');
+    option.value = item.id;
+    option.textContent = item.name + ' · ' + item.id;
+    product.appendChild(option);
+  }
+  function chooseProduct() {
+    const chosen = api.products.find(item => item.id === product.value) || api.products[0];
+    get('preview').href = '/lab/shop.html#' + chosen.id;
+    get('delivery').href = '/lab/target/recommendations.html#' + chosen.id;
+  }
+  chooseProduct();
+  product.addEventListener('change',chooseProduct);
+  get('shop').addEventListener('click',() => fill(api.shopSample));
   get('good').addEventListener('click',() => fill(api.sample));
   get('broken').addEventListener('click',() => fill(api.brokenSample));
   get('run').addEventListener('click',check);
@@ -90,5 +106,7 @@
   get('validator').addEventListener('close',reset);
   window.addEventListener('pagehide',reset);
   document.addEventListener('portfolio:language',render);
-  reset();
+  // Start with the four fixed products. The original format example remains
+  // available independently, including on reset after the dialog closes.
+  fill(api.shopSample);
 })();

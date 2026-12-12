@@ -2,25 +2,14 @@
   'use strict';
 
   // One receipt hit per order, one product line per hit. The same ledger drives both builds.
-  const orders = [
-    {id:'M101', method:'standard', sku:'NB01', qty:2, unit:1200},
-    {id:'M102', method:'express',  sku:'IN03', qty:1, unit:980},
-    {id:'M103', method:'express',  sku:'PN07', qty:2, unit:2400}
-  ];
+  const {orders,initial,legacy:original,expected}=window.ReceiptSample;
 
   function compare(order, settings) {
-    const {id, method, sku, qty, unit} = order;
-    const legacy = {
-      purchaseID:id, currencyCode:'JPY',
-      events:'purchase,event7', products:['',sku,qty,unit * qty].join(';'), eVar5:method
-    };
-    const analytics = {event1to100:{event7:{value:1}}};
-    if (settings.route !== 'omit') analytics.customDimensions = {eVars:{eVar5:method}};
-    const xdm = {
-      commerce:{purchases:{value:1},order:{purchaseID:id,currencyCode:'JPY'}},
-      productListItems:[{SKU:sku,quantity:qty,priceTotal:settings.price === 'line' ? unit * qty : unit}],
-      _experience:{analytics}
-    };
+    const {method, unit}=order;
+    const legacy=original(order), xdm=expected(order);
+    const analytics=xdm._experience.analytics;
+    if(settings.route==='omit') delete analytics.customDimensions;
+    if(settings.price!=='line') xdm.productListItems[0].priceTotal=unit;
 
     // A second rule runs only on the express receipt. Analytics data takes
     // precedence for each mapped variable, including the complete events list.
@@ -63,7 +52,7 @@
   };
   const options = ['events','price','route'];
   const settings = () => Object.fromEntries(options.map(key => [key, get(key).value]));
-  let applied, rows, selected = 1;
+  let applied, rows, selected = initial ? orders.indexOf(initial) : 1;
 
   function renderResults() {
     const metrics = get('metrics');
@@ -123,6 +112,10 @@
       button.replaceChildren(node('strong',order.id), node('span',method(order.method) + ' · ' + result));
     });
     const {order, before, after, legacy, candidate, differences} = rows[selected];
+    get('legacy').href = get('map').href = '/lab/xdm.html#' + order.id;
+    get('web').href = '/lab/web-sdk.html#' + order.id;
+    get('legacy').textContent = text('Map ' + order.id + ' in XDM Mapper →',order.id + ' を XDM Mapper で変換 →');
+    get('web').textContent = text('Preview ' + order.id + ' in Web SDK →',order.id + ' を Web SDK で確認 →');
     get('receipt').textContent = order.id + ' · ' + order.sku + ' · ' + money(order.unit) + ' × ' + order.qty + ' = ' + money(before.amount);
     const fields = get('fields');
     fields.replaceChildren();

@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="/css/analyzer.css">
   <script defer src="/js/lab-shell.js"></script>
   <script defer src="/js/trace-model.js?v=1"></script>
+  <script defer src="/js/order-sample.js"></script>
+  <script defer src="/js/reconcile-model.js"></script>
   <script defer src="/js/analyzer.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
   <script defer src="/js/discovery.js"></script>
@@ -21,10 +23,23 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="機械学習 · ブラウザ内で実行">Machine learning · Runs locally</p>
       <h1>AI Log Analyzer</h1>
-      <p data-ja="100件の注文のうち、レポートに載ったのは83件。どこで差が生じたのか、架空の集計ログを使って調べ、お客様への回答を組み立てます。">Only 83 of 100 orders appear in a report. Trace the difference through a synthetic event log, then turn the evidence into a customer update.</p>
+      <p data-ja="架空のログを使って件数が変わる区間を探し、次に確認することを整理します。">Use fictional counts to locate a gap and choose the next check.</p>
     </section>
 
-    <div class="lab-grid analysis-grid">
+    <section id="case-counts" class="lab-panel" aria-labelledby="case-label" hidden>
+      <p class="lab-kicker" data-ja="検証事例 · 件数のみ">Investigation · Counts only</p>
+      <h2 id="case-label"></h2>
+      <dl id="case-values"></dl>
+      <p id="case-finding" role="status"></p>
+      <p class="lab-note" id="case-limit"></p>
+      <div class="lab-actions">
+        <a class="lab-button" id="case-trace" href="/lab/reconcile.html"></a>
+        <a id="case-assist" href="/lab/assistant.html" data-ja="同じ事例で回答を作る →">Draft a reply for this case →</a>
+        <a href="/lab/analyzer.html" data-ja="別のCSVを分析する →">Analyze a different CSV →</a>
+      </div>
+    </section>
+
+    <div id="csv-mode" class="lab-grid analysis-grid">
       <section class="lab-panel editor" aria-labelledby="log-title">
         <h2 id="log-title" data-ja="集計ログ">Batch log</h2>
         <label for="preset" data-ja="シナリオ">Scenario</label>
@@ -35,6 +50,10 @@
           <option value="duplicate" data-ja="送信の重複">Repeated sends</option>
           <option value="reporting" data-ja="レポート反映時の減少">Reporting gap</option>
           <option value="mixed" data-ja="複数の差異 · 合計は一致">Mixed gaps · matching totals</option>
+          <option value="express" data-ja="注文ID突合 · 簡易購入17件の欠損">Order IDs · 17 missing purchases</option>
+          <option value="audit-000" data-ja="注文ID突合 · 注文も集計も100件">Order IDs · 100 orders, 100 reported</option>
+          <option value="cart" data-ja="カート追加 · 24回 → 48件">Cart · 24 updates, 48 additions</option>
+          <option value="person" data-ja="CJA · 80行 → 72行">CJA · 80 rows, 72 added</option>
           <option value="custom" disabled data-ja="カスタム入力">Custom input</option>
         </select>
         <label for="batch-log" data-ja="架空のCSV · 最大24行のデータ">Synthetic CSV · Up to 24 data rows</label>
@@ -99,7 +118,15 @@
       </section>
     </div>
 
-    <details class="lab-panel method">
+    <aside id="log-next" class="lab-panel">
+      <h2 data-ja="この事例をさらに調べる">Continue this investigation</h2>
+      <p class="lab-note" data-ja="次の画面では同じ架空の注文を使います。入力したCSVや下書きは引き継ぎません。">Continue with the same sample orders. The CSV and your draft stay on this page.</p>
+      <div class="lab-actions">
+        <a href="/lab/reconcile.html#express" data-ja="注文IDを照合する →">Match the order IDs →</a>
+        <a href="/lab/assistant.html#purchase-1" data-ja="最初の回答案を作る →">Draft a first response →</a>
+      </div>
+    </aside>
+    <details id="csv-method" class="lab-panel method">
       <summary data-ja="判定方法と前提">How the analysis works</summary>
       <p data-ja="完了済みの各バッチで、操作1回につきイベント1件を想定しています。受理数は送信試行数以下、レポート件数は受理数以下です。送信が操作数を上回る場合も扱えます。">Each row is a closed batch with one expected event per action. Accepted counts cannot exceed attempts, and reported counts cannot exceed accepted counts. Repeated attempts are allowed.</p>
       <p data-ja="Trace Classifierと同じモデルが3区間の相対差を学習例と比較します。学習例は正常か、1区間だけに差がある架空のデータです。複数の差がある場合もモデルは代表ラベルを1つだけ選ぶため、すべての区間の実測差を別途表示します。">The Trace Classifier model compares the three relative changes with synthetic examples that either match or contain one type of gap. It picks one label even for a mixed batch. The investigation list separately includes every observed gap.</p>
@@ -107,7 +134,7 @@
     </details>
   </main>
   <footer class="lab-footer">
-    <a href="/lab/reconcile.html">Data Reconciliation →</a>
+    <a id="reconcile-link" href="/lab/reconcile.html">Data Reconciliation →</a>
     <a href="/insights.html#offsets" data-ja="関連する検証ノート →">Read the field note →</a>
     <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
     <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>

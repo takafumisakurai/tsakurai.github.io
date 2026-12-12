@@ -217,11 +217,12 @@
     module.exports = {analyze,sample,maxFile:MAX_FILE};
     return;
   }
-  // Share the bounded, redacting parser with the comparison page only.
-  if (document.getElementById('har-diff')) {
+  // The guided investigation consumes just the parser with a synthetic HAR.
+  if (!document.getElementById('har-flag')) {
     window.HarCapture = Object.freeze({analyze,sample,maxFile:MAX_FILE});
     return;
   }
+  // Timeline and comparison share a single pair of redacted analyses.
   const el = id => document.getElementById('har-' + id);
   const text = (en,ja) => window.LabUI.text(en,ja);
   const node = (tag,value,cls) => {
@@ -230,19 +231,16 @@
     if (cls) item.className = cls;
     return item;
   };
-  const errors = {
-    file:['Select a single .har file.','拡張子が .har のファイルを1つ選んでください。'],
-    size:['Choose a smaller capture, up to 8 MiB.','8 MiB以内のファイルを選んでください。'],
-    rows:['Choose a capture with 10,000 or fewer entries.','通信が10,000件以内のファイルを選んでください。'],
-    invalid:['Could not read HAR data. Check that the file is JSON with a log.entries array.','HARを読み込めませんでした。JSON形式で log.entries 配列を含むことを確認してください。']
-  };
   const number = n => String(n).padStart(2,'0');
   function ms(n) {
     return n === null ? '—' : n < 1000 ? n+' ms' : n < 60000 ? (n/1000).toFixed(2)+' s' :
       n < 3600000 ? Math.round(n/60000)+' min' : n < 86400000 ? Math.round(n/3600000)+' h' : Math.round(n/86400000)+' d';
   }
   const filters = ['all',...Object.keys(products)];
-  let revision = 0, state = 'empty', result = null, issue, active = 'all', page = 0, opened;
+  // Keep position and filters separately for A and B. Discarding a capture
+  // also drops its view state. The map never contains a raw archive.
+  const views = new WeakMap();
+  let result = null, active = 'all', field = null, page = 0, opened;
   function detail(row) {
     const panel = node('div',undefined,'har-detail');
     panel.id = 'har-details-'+row.id;
@@ -309,7 +307,10 @@
   function drawList(selectFirst) {
     const flaggedOnly = el('flag').checked;
     for (const product of filters) el(product).setAttribute('aria-pressed',String(active === product));
-    const filtered = result.rows.filter(row=>(active === 'all' || row.kind === active) && (!flaggedOnly || row.flagged));
+    el('field').hidden = !field;
+    el('field').textContent = field ? text('Clear filter','絞り込みを解除')+' · '+field+' ×' : '';
+    const filtered = result.rows.filter(row=>(active === 'all' || row.kind === active) &&
+      (!field || row.fields.includes(field)) && (!flaggedOnly || row.flagged));
     const from = page*PAGE_SIZE;
     const rows = filtered.slice(from,from+PAGE_SIZE);
     if (selectFirst) opened = (rows.find(row=>row.flagged) || rows[0])?.id ?? null;
@@ -326,17 +327,27 @@
     el('prev').disabled = !page;
     el('next').disabled = from+rows.length >= filtered.length;
   }
-  function render(reset = false) {
-    el('error').hidden = !issue;
-    el('error').textContent = issue ? text(...errors[issue]) : '';
+  function timeline(side, capture, selection) {
+    if (result) views.set(result,{active,field,page,opened,flag:el('flag').checked});
+    result = capture?.analysis ?? null;
+    const saved = !selection && result && views.get(result);
+    active = selection?.kind ?? saved?.active ?? 'all';
+    field = selection?.name ?? saved?.field ?? null;
+    page = saved?.page ?? 0;
+    opened = saved?.opened ?? null;
+    el('flag').checked = saved?.flag ?? false;
+    el('field').hidden = true;
+    el('field').textContent = '';
+    el('timeline').hidden = !side;
     el('results').hidden = !result?.rows.length;
-    el('status').textContent = state === 'loading' ? text('Reading locally…','ブラウザ内で読み込み中…')
-      : state === 'empty' && !issue ? text('Cleared. Load the sample or select a file.','クリアしました。サンプルまたはファイルを選んでください。') : '';
-    el('totals').replaceChildren();
-    el('list').replaceChildren();
+    for (const id of ['totals','list','axis']) el(id).replaceChildren();
+    for (const id of ['status','count','position']) el(id).textContent = '';
+    el('pages').hidden = true;
     if (!result) return;
     const {rows,total} = result;
-    el('status').textContent = (state === 'sample' ? text('Sample checkout','サンプル購入') : text('Local file','ローカルファイル')) + ' · ' +
+    const phase = side==='before' ? text('Before','修正前') : text('After','修正後');
+    const source = capture.source==='local' ? text('Local file','ローカルファイル') : text('Sample','サンプル');
+    el('status').textContent = phase+' · '+source+' · '+
       text(rows.length+' of '+total+' entries matched Adobe request patterns.',total+'件のうち'+rows.length+'件がAdobeの通信パターンに一致しました。');
     if (!rows.length) return;
     function totalItem(label,count) {
@@ -348,42 +359,19 @@
     totalItem(text('Repeats?','重複候補'),rows.filter(r=>r.repeat).length);
     totalItem(text('HTTP errors','HTTPエラー'),rows.filter(r=>r.code >= 400).length);
     totalItem(text('No status','応答不明'),rows.filter(r=>r.code === null).length);
-    drawList(reset);
+    drawList(!saved);
   }
-  function replace(next,analysis = null,error = null) {
-    revision++;
-    state = next;
-    result = analysis;
-    issue = error;
-    el('file').value = '';
-    el('flag').checked = false;
-    active = 'all';
+  el('field').addEventListener('click',()=>{
+    if (!result) return;
+    field = null;
     page = 0;
-    opened = null;
-    render(true);
-  }
-  async function load(files) {
-    const file = files?.[0];
-    if (files?.length !== 1 || !/\.har$/i.test(file?.name)) return replace('empty',null,'file');
-    if (file.size > MAX_FILE) return replace('empty',null,'size');
-    replace('loading');
-    const token = revision;
-    try {
-      const contents = await file.text();
-      if (revision !== token) return;
-      const parsed = analyze(JSON.parse(contents.replace(/^\uFEFF/,'')));
-      replace('local',parsed);
-    } catch (error) {
-      if (revision === token) replace('empty',null,error?.message === 'rows' ? 'rows' : 'invalid');
-    }
-  }
-  el('choose').addEventListener('click',()=>el('file').click());
-  el('file').addEventListener('change',()=>{ if (el('file').files.length) return load(el('file').files); });
-  el('demo').addEventListener('click',()=>replace('sample',analyze(sample())));
-  el('clear').addEventListener('click',()=>replace('empty'));
+    drawList(true);
+    el(active).focus();
+  });
   for (const kind of filters) el(kind).addEventListener('click',()=>{
     if (!result) return;
     active = kind;
+    field = null;
     page = 0;
     drawList(true);
   });
@@ -394,17 +382,5 @@
     drawList(true);
     el('results').scrollIntoView({block:'start'});
   });
-  // Keep accidental file drops outside the panel from replacing this page.
-  for (const type of ['dragover','drop']) document.addEventListener(type,e=>e.preventDefault());
-  const drop = el('drop');
-  drop.addEventListener('dragover',e=>{ e.preventDefault(); drop.dataset.drag = 'true'; });
-  drop.addEventListener('dragleave',()=>{ drop.dataset.drag = 'false'; });
-  drop.addEventListener('drop',e=>{
-    e.preventDefault();
-    drop.dataset.drag = 'false';
-    return load(e.dataTransfer.files);
-  });
-  document.addEventListener('lab:language',()=>render());
-  window.addEventListener('pagehide',()=>{ if (state==='local' || state==='loading') replace('empty'); });
-  replace('sample',analyze(sample()));
+  window.HarCapture = Object.freeze({analyze,sample,maxFile:MAX_FILE,timeline});
 })();

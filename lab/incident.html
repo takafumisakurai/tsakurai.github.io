@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Technical Support Lab | Takafumi Sakurai</title>
+  <meta name="description" content="Investigate 17 missing purchases, test an Adobe Tags rule, reconcile the same 100 synthetic orders and review a customer reply.">
+  <link rel="canonical" href="https://www.tsakurai.com/lab/incident.html">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/incident.css">
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/order-sample.js"></script>
+  <script defer src="/js/reconcile-model.js"></script>
+  <script defer src="/js/har.js?v=integrated-1"></script>
+  <script defer src="/js/incident.js"></script>
+  <script defer src="/js/discovery.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header="projects"></header>
+  <main class="lab-main incident">
+    <section class="lab-intro">
+      <p class="lab-kicker">Technical Support Lab &nbsp; / &nbsp; Case 01</p>
+      <h1 data-ja="消えた17件の注文">17 missing orders</h1>
+      <p data-ja="「注文は100件成立したのに、レポートには83件しかありません。残りの注文はどうなりましたか？」">“We confirmed 100 orders, but only 83 appear in our report. What happened to the other 17?”</p>
+    </section>
+    <noscript>Enable JavaScript to investigate. JavaScriptを有効にしてください。</noscript>
+    <div class="ic-progress">
+      <ol id="ic-steps"></ol>
+      <button id="ic-reset" data-ja="最初から">Start over</button>
+    </div>
+    <div class="ic-grid">
+      <section class="lab-panel ic-ledger" aria-labelledby="ic-heading">
+        <div class="ic-caption">
+          <h2 id="ic-heading" data-ja="注文別の集計">Orders by ID</h2>
+          <span id="ic-mode"></span>
+        </div>
+        <div class="ic-count" id="ic-count"></div>
+        <div id="ic-map" aria-hidden="true"></div>
+        <div id="ic-key"></div>
+        <label for="ic-order" class="ic-caption">
+          <span data-ja="注文を調べる">Inspect order</span>
+          <strong id="ic-id"></strong>
+        </label>
+        <input id="ic-order" type="range" min="1" max="100" value="84">
+        <p class="lab-note" id="ic-detail"></p>
+      </section>
+      <section class="lab-panel ic-task" aria-labelledby="ic-title">
+        <p id="ic-kicker" class="lab-kicker"></p>
+        <h2 id="ic-title" tabindex="-1"></h2>
+        <div id="ic-work"></div>
+        <p id="ic-feedback" role="status"></p>
+        <div class="lab-actions">
+          <button class="lab-button" id="ic-next"></button>
+          <button class="lab-button secondary" id="ic-back" data-ja="戻る">Back</button>
+        </div>
+      </section>
+    </div>
+    <aside class="ic-tools">
+      <div>
+        <h2 data-ja="同じ事例を別のツールで調べる">Explore the same case</h2>
+        <p class="lab-note" data-ja="すべて架空のデータです。各ツールでは、この事例の修正前または修正後のサンプルを再現します。">These tools recreate the original or corrected sample. Every order is fictional.</p>
+      </div>
+      <div id="ic-links"></div>
+    </aside>
+  </main>
+  <footer class="lab-footer">
+    <a href="/lab/case-study.html#duplicate" data-ja="次の事例 · カート追加の重複 →">Next case · Double cart additions →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

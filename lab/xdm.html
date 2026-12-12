@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/xdm.css">
   <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/receipt-sample.js"></script>
   <script defer src="/js/xdm.js"></script>
   <script defer src="/js/resource-links.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
@@ -33,8 +34,12 @@
           <button type="button" data-preset="page" aria-pressed="true" data-ja="ページ表示">Page view</button>
           <button type="button" data-preset="link" aria-pressed="false" data-ja="リンク">Link click</button>
           <button type="button" data-preset="purchase" aria-pressed="false" data-ja="購入">Purchase</button>
+          <button type="button" data-preset="M101" aria-pressed="false">M101</button>
+          <button type="button" data-preset="M102" aria-pressed="false">M102</button>
+          <button type="button" data-preset="M103" aria-pressed="false">M103</button>
         </div>
       </div>
+      <p class="lab-note" data-ja="M101〜M103 は Web SDK 移行ラボの注文です。購入完了時の変数だけを抜き出しています。">M101–M103 are receipts from the migration lab. Each sample contains only the purchase fields.</p>
       <div class="lab-grid">
         <div>
           <div class="map-label">
@@ -61,6 +66,13 @@
       </div>
       <p id="map-summary" role="status"></p>
       <ul id="map-notices" hidden></ul>
+      <div id="map-receipt" hidden>
+        <div class="lab-actions">
+          <a id="map-migration" class="lab-button secondary" href="/lab/migration.html">Web SDK Migration Lab →</a>
+          <a id="map-web" href="/lab/web-sdk.html">Web SDK →</a>
+        </div>
+        <p class="lab-note" data-ja="元の注文IDだけを引き継ぎます。編集した内容は渡しません。計測を許可済みの場合は、Web SDK ページの表示を Lab に送信します。">Only the original sample ID carries over. Edits stay here. With consent, opening the Web SDK page sends a page view to Lab.</p>
+      </div>
     </section>
 
     <section class="lab-panel" aria-labelledby="map-fields-title">
@@ -85,7 +97,7 @@
     </aside>
   </main>
   <footer class="lab-footer">
-    <a href="/lab/migration.html">Web SDK Migration Lab →</a>
+    <a id="map-footer" href="/lab/migration.html">Web SDK Migration Lab →</a>
     <a href="/insights.html#xdm-events" data-ja="関連する検証ノート →">Read the field note →</a>
     <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
     <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>

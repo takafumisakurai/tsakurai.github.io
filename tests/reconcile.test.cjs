@@ -67,7 +67,15 @@ const document = Object.assign(new Element(), {
 });
 let ja = false;
 get('filter').value = 'issues';
-vm.runInNewContext(source, {document,window:{LabUI:{text:(en,jp)=>ja ? jp : en}}});
+const location = {hash:''};
+const window = Object.assign(new Element(),{LabUI:{text:(en,jp)=>ja ? jp : en}});
+const history={replaceState(_state,_title,hash){location.hash=hash;}};
+const context=vm.createContext({document,window,location,history});
+for(const src of ['order-sample','reconcile-model','reconcile']) {
+  assert.ok(html.includes('src="/js/'+src+'.js"'));
+  vm.runInContext(fs.readFileSync('js/'+src+'.js','utf8'),context);
+}
+assert.equal(get('counts').href,'/lab/analyzer.html#audit-000');
 assert.equal(get('map').children.length,100);
 assert.equal(get('rows').children.length,8);
 assert.match(get('delta').textContent,/\+¥2,600/);
@@ -83,6 +91,7 @@ for (const fix of ['route','legacy','express']) {
   get(fix).events.change();
 }
 assert.match(get('summary').textContent,/一致しました/);
+assert.equal(location.hash,'#audit-111');
 assert.equal(get('count').textContent,'0');
 assert.equal(get('pages').hidden,true);
 get('filter').value = 'all';
@@ -98,4 +107,29 @@ assert.equal(get('filter').value,'issues');
 assert.equal(get('rows').children.length,8);
 assert.equal(get('rows').children[0].open,false);
 assert.equal(get('legacy').checked,false);
+for (const hash of ['#express','#express-fixed']) {
+  location.hash=hash;
+  window.events.hashchange();
+  const fixed=hash==='#express-fixed';
+  assert.equal(get('sends').textContent,fixed ? 100 : 83);
+  assert.equal(get('route-option').hidden,true);
+  assert.equal(get('har').href,'/lab/har-diff.html#express');
+  assert.equal(get('missing').textContent,fixed ? 0 : 17);
+  assert.equal(get('counts').href,'/lab/analyzer.html'+hash);
+  if(!fixed) assert.equal(get('rows').children[0].children[0].children[0].textContent,'P-084');
+}
+get('reset').events.click();
+assert.equal(get('counts').href,'/lab/analyzer.html#express');
+get('sample').value='audit';
+get('sample').events.change();
+assert.equal(get('sends').textContent,102);
+assert.equal(get('route-option').hidden,false);
+for(let i=0; i<8; i++){
+  location.hash='#audit-'+i.toString(2).padStart(3,'0');
+  window.events.hashchange();
+  const model=window.Reconciliation;
+  assert.equal(get('counts').href,'/lab/analyzer.html'+location.hash);
+  assert.equal(get('sends').textContent,model.records(model.decode(location.hash)).requests.length);
+}
+assert.equal(window.Reconciliation.decode('#express-fixed/extra'),null);
 console.log('PASS Data Reconciliation · order ID joins, revenue, eight repair combinations, evidence, filters, paging and language');

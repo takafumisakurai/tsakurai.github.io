@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/assistant.css">
   <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/assistant-cases.js"></script>
   <script defer src="/js/assistant.js"></script>
   <script defer src="/js/resource-links.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
@@ -46,6 +47,7 @@
         <ol id="evidence"></ol>
         <div class="refs">
           <a id="verify" href="/lab/case-study.html"></a>
+          <a id="counts" href="/lab/analyzer.html"></a>
           <a id="source" href="https://experienceleague.adobe.com/en/docs/experience-platform/tags/ui/rules" target="_blank" rel="noopener noreferrer">Adobe · Tags · Rules ↗</a>
         </div>
       </section>
@@ -71,6 +73,10 @@
         <div class="lab-actions">
           <button type="button" id="copy-draft" class="lab-button secondary" data-ja="下書きをコピー">Copy draft</button>
           <span id="copy-msg" role="status" class="lab-note"></span>
+        </div>
+        <div class="audit-draft">
+          <a id="evaluate" href="/lab/evaluator.html" data-ja="同じ事例の回答例を評価する →">Evaluate a sample reply for this case →</a>
+          <p class="lab-note" data-ja="事例と調査段階だけを引き継ぎます。編集内容やAIの出力は転送しません。">Only the case and stage carry over. Your edits and generated text stay here.</p>
         </div>
         <div class="engine">
           <h3 data-ja="端末内の生成AIで作成">Generate on this device</h3>
@@ -103,7 +109,6 @@
     </section>
   </main>
   <footer class="lab-footer">
-    <a href="/lab/evaluator.html">AI Answer Evaluator →</a>
     <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
     <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
   </footer>

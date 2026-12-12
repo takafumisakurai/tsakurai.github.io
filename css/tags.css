@@ -70,6 +70,7 @@
 .tag-meter i[data-sends="2"] {background:linear-gradient(var(--warn) 45%,transparent 45% 55%,var(--warn) 55%)}
 .tag-legend {padding-top:6px;color:var(--soft);font:13px/1.6 var(--mono)}
 #tag-hint {margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--tint);font-size:15px}
+#tag-match {display:inline-block;margin-top:10px;font-size:15px}
 .tag-pick {margin-top:24px}
 .tag-pick h3 {margin:0}
 .tag-trace {list-style:none;padding:0;margin:10px 0}

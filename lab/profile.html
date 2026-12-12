@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/profile.css">
   <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/identity-journey.js"></script>
   <script defer src="/js/profile.js"></script>
   <script defer src="/js/resource-links.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
@@ -22,9 +23,18 @@
     <section class="lab-intro">
       <p class="lab-kicker">Adobe Experience Platform · Real-Time Customer Profile</p>
       <h1>AEP Profile Simulator</h1>
-      <p data-ja="CRMではゴールド、店舗ではシルバー。同じ会員が「東京のゴールド会員」に入るかどうか、結合ポリシーごとに比べてみましょう。">CRM says Gold. The store says Silver. Does this customer belong in the Tokyo Gold audience? Try two merge policies on the same records.</p>
-      <p class="lab-note" data-ja="架空の会員 M01 のデータのみを使います。処理はブラウザー内で完結します。">This demo runs in your browser with fictional data for member M01.</p>
+      <p id="pf-intro" data-ja="CRMではゴールド、店舗ではシルバー。同じ会員が「東京のゴールド会員」に入るかどうか、結合ポリシーごとに比べてみましょう。">CRM says Gold. The store says Silver. Does this customer belong in the Tokyo Gold audience? Try two merge policies on the same records.</p>
+      <p class="lab-note" data-ja="架空の会員データのみを使います。処理はブラウザー内で完結します。">This demo runs in your browser with fictional member records.</p>
     </section>
+    <aside class="pf-journey" id="pf-journey" aria-labelledby="pf-origin" hidden>
+      <div>
+        <p class="lab-kicker">Customer Identity</p>
+        <h2 id="pf-origin"></h2>
+        <p id="pf-context"></p>
+        <p id="pf-replay" role="status"></p>
+      </div>
+      <a class="lab-button" id="pf-return" href="/lab/identity.html#journey" data-ja="この設定で再訪を試す →">Replay visit with these settings →</a>
+    </aside>
     <noscript>Enable JavaScript to merge profiles. このデモには JavaScript が必要です。</noscript>
     <div class="lab-grid pf-layout">
       <section class="lab-panel pf-sources" aria-labelledby="pf-sources-title">
@@ -45,7 +55,7 @@
       <section class="lab-panel pf-results" id="pf-results" aria-labelledby="pf-title">
         <div class="pf-heading">
           <h2 id="pf-title" data-ja="結合後のプロファイル">Merged profiles</h2>
-          <code>CRMID M01</code>
+          <code id="pf-id">CRMID M01</code>
         </div>
         <p class="lab-note" id="pf-instructions" data-ja="列と項目名を選ぶと、採用された値の根拠を下に表示します。各値の下にデータの出所を示しています。">Select a column and a field to see why a value won. The source appears under each value.</p>
         <table id="pf-table" aria-labelledby="pf-title" aria-describedby="pf-instructions">
@@ -79,7 +89,7 @@
       <p data-ja="Dataset precedence は、指定したデータセットの順で優先します。この例では3つすべてを対象にし、上位のデータにない項目は、値を持つ次のデータセットから補います。">Dataset precedence follows a chosen ranking. Here, all three datasets participate. If a field is absent, the next dataset with a value supplies it.</p>
       <p data-ja="これは同じCRMIDを持つ3件のレコードを、同日・同一タイムゾーンで比較する簡易モデルです。IDの連結、同時刻の取り込み、配列、明示的な空値、イベントは扱いません。オーディエンス判定はこの画面だけの試算です。">This model uses three records with one CRMID on the same day in one time zone. It omits identity stitching, ties, arrays, explicit nulls and events. The audience result is a local illustration.</p>
       <div class="lab-actions">
-        <a href="/lab/identity.html" data-ja="Identity PlaygroundでIDのつながりを見る →">Explore links in Identity Playground →</a>
+        <a id="pf-explore" href="/lab/identity.html" data-ja="この設定でタブレットの再訪を試す →">Try these settings on a tablet visit →</a>
         <a href="https://experienceleague.adobe.com/en/docs/experience-platform/profile/merge-policies/overview" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · 結合ポリシーの概要 ↗">Adobe · Merge policies overview ↗</a>
         <a href="https://experienceleague.adobe.com/en/docs/experience-platform/profile/merge-policies/ui-guide" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · 結合ポリシーの設定 ↗">Adobe · Merge policies UI guide ↗</a>
       </div>

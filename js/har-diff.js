@@ -1,15 +1,14 @@
 (() => {
   'use strict';
   const testing = typeof module !== 'undefined' && module.exports;
-  const {analyze, sample, maxFile} = testing ? require('./har.js') : window.HarCapture;
+  const {analyze, sample, maxFile, timeline} = testing ? require('./har.js') : window.HarCapture;
   const products = {aa:'Analytics', edge:'Web SDK', target:'Target'};
   const kinds = Object.keys(products);
   const slots = ['before','after'];
   const pageSize = 10;
 
-  // Retain only bounded, allow-listed counters after reading each file.
-  function summarize(archive) {
-    const {rows,total} = analyze(archive);
+  // Compute totals from the same redacted timeline, without rereading the file.
+  function totals({rows,total}) {
     const services = {};
     for (const kind of kinds) {
       services[kind] = {volume:0, repeats:0, partial:0, codes:{}, fields:{}};
@@ -26,7 +25,11 @@
     return {services,total,matches:rows.length};
   }
 
-  function samples() {
+  function summarize(archive) {
+    return totals(analyze(archive));
+  }
+
+  function repeatExample() {
     const after = sample();
     // Replay the same checkout with one Analytics purchase send and no eVar4.
     const entries = after.log.entries;
@@ -38,7 +41,11 @@
       }
       if (response.status === 503) response.status = 200;
     }
-    return [summarize(sample()),summarize(after)];
+    return [sample(),after];
+  }
+
+  function expressExample(orders) {
+    return [false,true].map(fixed => orders.capture(orders.express(fixed).requests));
   }
 
   function diff(before, after) {
@@ -63,7 +70,7 @@
     return {services,fields};
   }
   if (testing) {
-    module.exports = {summarize,samples,compare};
+    module.exports = {summarize,samples:()=>repeatExample().map(summarize),compare,expressExample};
     return;
   }
   const get = key => document.getElementById('hd-'+key);
@@ -82,6 +89,8 @@
     invalid:['Expected HAR JSON with a log.entries array.','log.entries 配列を含むHAR形式のJSONを指定してください。']
   };
   const captures = {};
+  const homeView = document.getElementById('har-single') ? 'before' : 'compare';
+  let view = homeView;
   let result = null, filter = 'all', page = 0;
   function drawServices() {
     const max = Math.max(1,...result.services.flatMap(s=>[s.a.volume,s.b.volume]));
@@ -133,7 +142,24 @@
     get('list').replaceChildren();
     for (const {kind,name,a,b,state} of range) {
       const line = node('div',undefined,'hd-field');
-      line.append(node('span',products[kind]),node('code',name),node('span',labels[state],'hd-'+state),node('strong',pair(a,b)));
+      const counts = node('strong');
+      function count(side,n) {
+        if (!n) return node('span','0');
+        const button = node('button',String(n));
+        button.type = 'button';
+        const phase = side==='before' ? t('Before','修正前') : t('After','修正後');
+        button.setAttribute('aria-label',phase+' · '+products[kind]+' · '+name+' · '+
+          t('Inspect '+n+(n===1?' request':' requests'),n+'件の通信を調べる'));
+        button.addEventListener('click',()=>{
+          view = side;
+          drawView({kind,name});
+          get('inspect-'+side).focus({preventScroll:true});
+          get('views').scrollIntoView({block:'start'});
+        });
+        return button;
+      }
+      counts.append(count('before',a),node('span','→'),count('after',b));
+      line.append(node('span',products[kind]),node('code',name),node('span',labels[state],'hd-'+state),counts);
       get('list').append(line);
     }
     get('pager').hidden = fields.length <= pageSize;
@@ -142,13 +168,31 @@
     get('next').disabled = start+range.length>=fields.length;
   }
 
+  function drawView(selection) {
+    const comparing = view==='compare';
+    get('views').setAttribute('aria-label',t('Capture view','表示する通信'));
+    get('comparison').hidden = !comparing;
+    get('compare').setAttribute('aria-pressed',String(comparing));
+    for (const side of slots) {
+      const button = get('inspect-'+side);
+      button.setAttribute('aria-pressed',String(view===side));
+      button.disabled = !captures[side].data;
+    }
+    timeline(comparing ? null : view,captures[view],selection);
+  }
   function render() {
+    drawView();
+    const example = captures.before.source === 'sample' || captures.before.source === 'express';
+    const express = captures.before.source === 'express';
+    get('demo').setAttribute('aria-pressed',String(example && !express));
+    get('express').setAttribute('aria-pressed',String(express));
+    get('case').hidden = !express;
     for (const side of slots) {
       const {data,error,source} = captures[side];
       const label = get(side+'-state');
       label.className = error ? 'hd-error' : 'lab-note';
       label.textContent = error ? t(...issues[error]) :
-        data ? (source==='sample' ? t('Sample','サンプル') : t('Local HAR','ローカルHAR')) +
+        data ? (example ? t('Sample','サンプル') : t('Local HAR','ローカルHAR')) +
           ' · '+t(data.matches+' of '+data.total+' matched',data.total+'件中'+data.matches+'件が対象') :
           source==='loading' ? t('Reading locally…','読み込み中…') : t('Drop a .har here','ここに .har をドロップ');
     }
@@ -162,7 +206,10 @@
       const missing = result.fields.filter(f=>f.state==='missing').length;
       const added = result.fields.filter(f=>f.state==='new').length;
       const partial = result.services.some(s=>s.a.partial || s.b.partial);
-      if (captures.before.source==='sample') {
+      if (express) {
+        message = t('Purchase sends rose from 83 to 100. Does each order appear exactly once? The counts alone cannot tell.',
+          '購入の送信は83件から100件に増えました。全注文を1回ずつ計測できたかは件数だけでは判断できません。');
+      } else if (example) {
         message = t('Sample checkout · One fewer repeat candidate. We detected eVar4 only before the fix and eVar9 only after. Was that switch intentional?',
           '購入サンプル · 重複候補は1件減りました。eVar4は修正前のみ、eVar9は修正後のみ検出しました。意図した変更か確認しましょう。');
       } else {
@@ -178,7 +225,9 @@
       drawServices();
       drawList();
     } else if (captures.before.data || captures.after.data) {
-      message = t('Choose the other capture to compare.','もう一方のファイルを選択してください。');
+      message = captures.before.data
+        ? t('A is ready. Choose the after capture in B to compare.', '修正前のAを読み込みました。Bに修正後のHARを追加してください。')
+        : t('B is ready. Choose the before capture in A to compare.', '修正後のBを読み込みました。Aに修正前のHARを追加してください。');
     }
     get('status').textContent = message;
   }
@@ -191,17 +240,25 @@
     get('changed').checked = true;
     render();
   }
-  function reset(pair = []) {
+  function fromHAR(archive,source) {
+    const analysis = analyze(archive);
+    return {analysis,source,data:totals(analysis)};
+  }
+  function reset(source) {
+    const pair = source==='express' ? expressExample(window.OrderSample)
+      : source==='sample' ? repeatExample() : [];
     slots.forEach((side,i)=>{
-      captures[side] = pair[i] ? {source:'sample',data:pair[i]} : {};
+      captures[side] = pair[i] ? fromHAR(pair[i],source) : {};
       get(side+'-file').value = '';
     });
+    view = source ? homeView : 'compare';
     update();
   }
   async function load(side,files) {
-    // Avoid accidentally comparing one real capture against the built-in example.
+    // Switching to a local capture invalidates both sides of a built-in example.
     const file = files?.[0], count = files?.length;
-    if (captures.before.source==='sample') reset();
+    if (['sample','express'].includes(captures.before.source)) reset();
+    view = 'compare';
     const task = {source:'loading'};
     captures[side] = task;
     get(side+'-file').value = '';
@@ -212,8 +269,9 @@
     try {
       const raw = await file.text();
       if (captures[side]!==task) return;
-      task.data = summarize(JSON.parse(raw.replace(/^\uFEFF/,'')));
-      task.source = 'local';
+      captures[side] = fromHAR(JSON.parse(raw.replace(/^\uFEFF/,'')),'local');
+      // Detect the first capture, then switch to comparison once both are present.
+      view = captures.before.data && captures.after.data ? 'compare' : side;
     } catch (error) {
       if (captures[side]!==task) return;
       task.error = error?.message==='rows' ? 'rows' : 'invalid';
@@ -221,6 +279,9 @@
     update();
   }
   for (const side of slots) {
+    get('inspect-'+side).addEventListener('click',()=>{
+      if (captures[side].data) { view = side; drawView(); }
+    });
     const input = get(side+'-file'), drop = get(side);
     get(side+'-choose').addEventListener('click',()=>input.click());
     input.addEventListener('change',()=>{ if (input.files.length) return load(side,input.files); });
@@ -234,19 +295,23 @@
   }
   for (const type of ['drop','dragover']) document.addEventListener(type,e=>e.preventDefault());
   for (const key of ['all',...kinds]) get(key).addEventListener('click',()=>{
+    if (!result) return;
     filter = key;
     page = 0;
     drawList();
   });
   for (const delta of [-1,1]) get(delta===1?'next':'prev').addEventListener('click',()=>{
+    if (!result) return;
     page += delta;
     drawList();
     get('fields').scrollIntoView({block:'start'});
   });
-  get('changed').addEventListener('change',()=>{ page=0; drawList(); });
-  get('demo').addEventListener('click',()=>reset(samples()));
+  get('changed').addEventListener('change',()=>{ if (result) { page=0; drawList(); } });
+  get('compare').addEventListener('click',()=>{view='compare';drawView();});
+  get('demo').addEventListener('click',()=>reset('sample'));
+  get('express').addEventListener('click',()=>reset('express'));
   get('clear').addEventListener('click',()=>reset());
   document.addEventListener('lab:language',render);
-  window.addEventListener('pagehide',()=>{ if (captures.before.source!=='sample') reset(); });
-  reset(samples());
+  window.addEventListener('pagehide',()=>reset());
+  reset(location.hash==='#express' ? 'express' : 'sample');
 })();

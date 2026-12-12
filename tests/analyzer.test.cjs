@@ -32,6 +32,8 @@ const window = Object.assign(new Element(),{LabUI:{text:(en,jp)=>ja?jp:en}});
 const navigator = {};
 const ctx = vm.createContext({document,window,location,navigator});
 vm.runInContext(read('js/trace-model.js'),ctx);
+vm.runInContext(read('js/order-sample.js'),ctx);
+vm.runInContext(read('js/reconcile-model.js'),ctx);
 vm.runInContext(source,ctx);
 
 const input=byId('batch-log'), draft=byId('reply'), ranking=byId('ranking');
@@ -71,7 +73,25 @@ assert.match(input.value,/50,50,50,31/);
 assert.match(draft.value,/31 reported events/);
 fragment('#mixed');
 assert.equal(ranking.children.length,3);
+for(let i=0; i<8; i++){
+  const bit = i.toString(2).padStart(3,'0');
+  fragment('#audit-'+bit);
+  const totals=byId('case-values').children.map(row=>row.children[1].textContent);
+  const sends = 100 - (i&4 ? 0 : 2) + (i&1 ? 0 : 4);
+  assert.deepEqual(totals,['100',String(sends),'—',String(sends-(i&2 ? 0 : 2))]);
+  assert.equal(byId('case-trace').href,'/lab/reconcile.html#audit-'+bit);
+  assert.ok(byId('csv-mode').hidden && byId('case-assist').hidden);
+  assert.equal(draft.value,'');
+}
+for (const [hash,tag] of [['#express','purchase-1'],['#express-fixed','purchase-3'],['#cart','duplicate-1'],['#person','person-1']]) {
+  fragment(hash);
+  assert.equal(byId('case-assist').href,'/lab/assistant.html#'+tag);
+  assert.ok(!byId('case-assist').hidden);
+  assert.ok(!byId('case-counts').hidden);
+  assert.equal(byId('findings').hidden,true);
+}
 fragment('#trace=private%40example.org');
+assert.ok(!byId('csv-mode').hidden);
 assert.doesNotMatch(input.value,/private/);
 edit('20,10,5,5');
 assert.match(byId('predictions').text,/Missing sends · 3\/5/);

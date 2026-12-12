@@ -28,6 +28,9 @@
   };
 
   // Only fixed paths and bounded, validated indices can become output keys.
+  const {orders,initial,legacy}=window.ReceiptSample;
+  for (const order of orders) samples[order.id]=legacy(order);
+
   const fields = {
     pageName: 'web.webPageDetails.name', pageURL: 'web.webPageDetails.URL',
     channel: 'web.webPageDetails.siteSection', server: 'web.webPageDetails.server',
@@ -82,7 +85,7 @@
     if (link && (!Object.hasOwn(linkTypes, input.linkType) || !(input.linkName || input.linkURL))) {
       reject('Add linkType (o, d, e) and linkName or linkURL.', 'linkType（o、d、e）と、linkName または linkURL を指定してください。');
     }
-    if (!link && !(input.pageName || input.pageURL)) {
+    if (!link && !(input.pageName || input.pageURL || (input.purchaseID && input.products))) {
       reject('Add pageName or pageURL for a page view.', 'ページ表示には pageName または pageURL を追加してください。');
     }
 
@@ -178,7 +181,7 @@
       if (dataOnly || list) write('s.' + name, dataPrefix + name, value);
       else write('s.' + name, 'xdm.' + path, name === 'linkType' ? linkTypes[value] : value);
     }
-    return {payload, rows, notes, link};
+    return {payload, rows, notes, link, receipt:!link && !input.pageName && !input.pageURL};
   }
 
   const el = id => document.getElementById('map-' + id);
@@ -190,6 +193,15 @@
 
   function render() {
     revision++;
+    const order=orders.find(order=>order.id===preset);
+    el('receipt').hidden=!order;
+    el('footer').href='/lab/migration.html'+(order ? '#'+order.id : '');
+    if (order) {
+      el('migration').href=el('footer').href;
+      el('web').href='/lab/web-sdk.html#'+order.id;
+      el('migration').textContent=text('Compare '+order.id+' in Migration Lab →',order.id+' を移行ラボで比較 →');
+      el('web').textContent=text('Preview '+order.id+' in Web SDK →',order.id+' を Web SDK で確認 →');
+    }
     el('copy-status').textContent = '';
     fieldsList.replaceChildren();
     notices.replaceChildren();
@@ -210,7 +222,7 @@
     source.setAttribute('aria-invalid', 'false');
     summary.dataset.error = 'false';
     const {payload, rows, notes, link} = result;
-    const kind = link ? text('Link hit', 'リンクヒット') : text('Page view', 'ページ表示');
+    const kind = result.receipt ? text('Receipt', '購入明細') : link ? text('Link hit', 'リンクヒット') : text('Page view', 'ページ表示');
     summary.textContent = kind + ' · ' + rows.length + text(rows.length === 1 ? ' mapped field' : ' mapped fields', '項目を変換');
     output.value = JSON.stringify(payload, null, 2);
     output.scrollTop = 0;
@@ -256,6 +268,6 @@
     }
   });
   document.addEventListener('lab:language', render);
-  window.addEventListener('pagehide', () => load('page'));
-  load('page');
+  window.addEventListener('pagehide', () => load(preset));
+  load(initial?.id || 'page');
 })();

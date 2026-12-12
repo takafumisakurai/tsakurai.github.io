@@ -38,6 +38,10 @@ require('./tags.test.cjs');
 require('./migration.test.cjs');
 require('./data-view.test.cjs');
 require('./discovery.test.cjs');
+require('./incident.test.cjs');
+require('./media.test.cjs');
+require('./shop.test.cjs');
+require('./timezone.test.cjs');
 const manifest = JSON.parse(fs.readFileSync('adobe/release-manifest.json','utf8'));
 let checks = 0;
 function check(name, run) { run(); checks++; console.log('PASS ' + name); }

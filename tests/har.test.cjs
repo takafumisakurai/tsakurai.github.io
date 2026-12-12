@@ -97,15 +97,25 @@ class Element {
   scrollIntoView() {}
   get text() {return [this.textContent,...this.children.map(e=>e.text)].join(' ');}
 }
-const elements = Object.fromEntries(Array.from(html.matchAll(/\sid="(har-[^"]+)"/g),m=>[m[1],new Element()]));
+const elements = Object.fromEntries(Array.from(html.matchAll(/\sid="([^"]+)"/g),m=>[m[1],new Element()]));
 const get = id => elements['har-'+id];
+const hd = id => elements['hd-'+id];
 const document = Object.assign(new Element(),{
   getElementById:id=>elements[id] || get('list').children.find(child=>child.id===id),
   createElement:()=>new Element()
 });
 let ja = false;
 const window = Object.assign(new Element(),{LabUI:{text:(en,jp)=>ja?jp:en}});
-vm.runInNewContext(source,{document,window,URL,URLSearchParams});
+const scope = vm.createContext({document,window,URL,URLSearchParams,location:{hash:''}});
+const incident = {window:{},document:{getElementById:()=>null},URL,URLSearchParams};
+vm.runInNewContext(source,incident);
+assert.equal(incident.window.HarCapture.analyze(sample()).rows.length,6);
+vm.runInContext(source,scope);
+vm.runInContext(fs.readFileSync('js/order-sample.js','utf8'),scope);
+vm.runInContext(fs.readFileSync('js/har-diff.js','utf8'),scope);
+assert.equal(hd('inspect-before')['aria-pressed'],'true');
+assert.equal(hd('comparison').hidden,true);
+assert.equal(get('timeline').hidden,false);
 const detail = () => get('list').children.filter(el=>el.className==='har-detail' && !el.hidden);
 assert.match(get('status').text,/6 of 7/);
 assert.ok(!get('results').hidden);
@@ -122,13 +132,13 @@ get('edge').fire();
 assert.match(get('list').text,/503/);
 get('target').fire();
 assert.match(get('list').text,/No matches/);
-get('demo').fire();
+hd('demo').fire();
 assert.equal(get('flag').checked,false);
 ja = true;
 document.fire('lab:language');
 assert.match(get('status').text,/7件のうち6件/);
 const fake = {name:secret+'.HAR',size:500,text:async()=>'\uFEFF'+JSON.stringify(envelope(capture))};
-const drop = (...files)=>get('drop').fire('drop',{preventDefault(){},dataTransfer:{files}});
+const drop = (...files)=>hd('before').fire('drop',{preventDefault(){},dataTransfer:{files}});
 (async()=>{
   await drop(fake);
   assert.ok(!get('pages').hidden);
@@ -138,23 +148,43 @@ const drop = (...files)=>get('drop').fire('drop',{preventDefault(){},dataTransfe
   assert.equal(get('list').children.length,10);
   get('prev').fire();
   assert.equal(get('position').text,'1 / 2');
-  get('clear').fire();
+  assert.equal(hd('inspect-after').disabled,true);
+  hd('compare').fire();
+  assert.equal(get('timeline').hidden,true);
+  assert.match(hd('status').text,/Bに修正後/);
+  await hd('after').fire('drop',{preventDefault(){},dataTransfer:{files:[{...fake,
+    text:async()=>JSON.stringify(envelope([capture[0]]))}]}});
+  assert.equal(hd('comparison').hidden,false);
+  assert.match(hd('before-state').text,/13件が対象/);
+  assert.match(hd('after-state').text,/1件が対象/);
+  hd('inspect-after').fire();
+  assert.equal(get('timeline').hidden,false);
+  assert.match(get('status').text,/修正後.*1件のうち1件/);
+  assert.match(get('list').text,/eVar250/);
+  hd('inspect-before').fire();
+  assert.match(get('status').text,/修正前.*13件/);
+  assert.doesNotMatch(Object.values(elements).map(el=>el.text).join(' '),forbidden);
+  hd('clear').fire();
   assert.ok(get('results').hidden);
   assert.equal(get('list').children.length,0);
+  assert.equal(hd('list').children.length,0);
+  assert.equal(hd('services').children.length,0);
+  assert.equal(hd('inspect-before').disabled,true);
+  assert.equal(hd('inspect-after').disabled,true);
   for (const files of [[fake,fake],[{...fake,name:'test.json'}],[{...fake,size:8388609}],
     [{...fake,text:async()=>'<html>'+secret}],[{...fake,text:async()=>{throw Error(secret);}}]]) {
     await drop(...files);
-    assert.ok(get('results').hidden && !get('error').hidden);
-    assert.doesNotMatch(get('error').text,forbidden);
+    assert.ok(get('results').hidden && hd('before-state').className==='hd-error');
+    assert.doesNotMatch(hd('before-state').text,forbidden);
   }
   let finish;
   const pending=drop({...fake,text:()=>new Promise(resolve=>{finish=resolve;})});
-  get('demo').fire();
+  hd('demo').fire();
   finish('bad');
   await pending;
   assert.match(get('status').text,/7件のうち6件/);
-  get('file').files=[fake];
-  await get('file').fire('change');
+  hd('before-file').files=[fake];
+  await hd('before-file').fire('change');
   assert.match(get('status').text,/ローカル/);
   window.fire('pagehide');
   assert.ok(get('results').hidden);

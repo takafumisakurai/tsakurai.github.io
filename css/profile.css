@@ -81,3 +81,9 @@
   .pf-trace {font-size:14px}
   #pf-sources dl {gap:4px 16px}
 }
+.pf-journey {padding:20px clamp(16px,2.5vw,28px);background:var(--tint);border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.pf-journey > div {flex:1 1 370px}
+.pf-journey h2 {font-size:21px;margin-bottom:6px}
+.pf-journey .lab-kicker {margin-bottom:5px}
+.pf-journey p:not(.lab-kicker) {font-size:15px;color:var(--soft)}
+#pf-replay {font-weight:600;color:var(--accent)}

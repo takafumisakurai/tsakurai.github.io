@@ -9,6 +9,25 @@
     [0,'/start.html','Start Here','はじめに','guided tours introduction 3 5 15 min 初めて 体験コース 入門 時間'],
     [0,'/cases.html','Engineering Case Studies','技術課題と解決事例','incident 404 not-found cookie page name alias launch release monitoring QA 障害 ページ名 計測漏れ 調査 修正 事例 公開'],
     [0,'/architecture.html','How This Site Works','このサイトの仕組み','architecture data flow consent analytics target adobe launch privacy 入門 構成 設計 データフロー 同意 本番 仕組み'],
+    [1,'/lab/incident.html','Technical Support Lab','消えた17件の注文','end to end technical support incident investigation 100 83 order 17 case お客様 調査 事例 17件 テクニカルサポート 注文 顧客報告 障害 通信'],
+    [2,'/lab/shop.html','Sample Shop','模擬ショップ','ec ecommerce store products cart checkout target recommendations 商品 カート 買い物 購入 注文 商品ID'],
+    [2,'/lab/media.html','Media Analytics Lab','メディア計測ラボ','audio music seek waveform streaming listener media analytics 再生 シーク 波形 音楽 音声 バッファリング'],
+    [2,'/lab/identity.html#journey','Customer Identity','再訪とプロファイル統合','cookie identity consent merge policy shared device 共有端末 同意 クッキー ID 統合 再訪'],
+    [2,'/lab/data-view.html#analysis','CJA Analysis','同じデータで集計を比較','scope attribution people visits セグメント 範囲 配分 アトリビューション'],
+    [2,'/lab/web-sdk.html#fpid-title','FPID on a return visit','FPID と再訪','first party device id web sdk 再訪 デバイスID 端末ID'],
+    [2,'/lab/web-sdk.html#offer-title','Compare two offers','オファーの表示を比べる','personalization offer プレビュー'],
+    [2,'/2.html#timezone','Order time zones','タイムゾーンと注文日','UTC JST time zone day 時差 タイムゾーン 日付 東京'],
+    [2,'/5.html#impl','Implementation labels','SDK ラベル','sdk 実装方式'],
+    [2,'/5.html#campaign','Campaign Landing','キャンペーン流入','campaign code source 流入元 計測'],
+    [2,'/5.html#internal-search','Internal Search','サイト内検索の計測','internal search zero 検索結果 0件'],
+    [2,'/5.html#spa','SPA / Component Events','SPA とコンポーネント','spa single page application route virtual pageview ルート 仮想ページビュー モーダル'],
+    [2,'/5.html#consent','Site-wide measurement','同意とAPIエラー','consent api error サイト全体 計測設定 同意 エラー'],
+    [2,'/5.html#form','Form Funnel','フォーム','form start error submit 入力エラー フォーム送信'],
+    [2,'/5.html#account','Account Lifecycle','アカウント','login sign up logout ログイン ログアウト 登録'],
+    [2,'/5.html#media','Media Progress','メディアの再生','video player progress 動画 再生 進捗 メディア計測'],
+    [2,'/5.html#placement','Repeated button labels','同じ文言のボタン','hero product footer cta placement ボタン 位置 比較'],
+    [2,'/5.html#data-layer','Data Layer Snapshot','データレイヤーの例','digitalData data layer データレイヤー'],
+    [2,'/5.html#catalog-log','Catalog event log','カタログの操作ログ','appmeasurement log 操作ログ'],
     [1,'/lab/case-study.html','Interactive Case Study','','support 100 83 17 missing purchase duplicate add to cart 顧客対応 注文 購入 計測漏れ 欠損 二重 重複 カート 障害 調査'],
     [2,'/lab/reconcile.html','Data Reconciliation','注文 ID の突合','100 order id match ledger missing duplicate transaction report 注文 照合 突合 欠落 重複 欠損 台帳 集計 購入'],
     [2,'/lab/har-diff.html','HAR Diff Analyzer','HAR 差分解析','network request before after regression 修正前後 比較 差分 通信 変数 解析 重複 二重送信'],
@@ -87,7 +106,7 @@
     if (!query) return entries.slice(0,10);
     const words = query.split(' ');
     return entries.filter(e=>words.every(word=>{
-      if (/^[a-z]{1,2}$/.test(word)) return e.terms.split(' ').some(term=>term.startsWith(word));
+      if (/^[a-z]{1,3}$/.test(word)) return e.terms.split(' ').some(term=>term.startsWith(word));
       return e.terms.includes(word);
     })).sort((a,b)=>score(b)-score(a));
     function score(item) {
@@ -122,7 +141,12 @@
       const next=node('a');
       const title=node('span');
       course.href=summary;
-      next.href=step+1<tour.length ? tour[step+1]+'?tour='+route : summary;
+      function destination() {
+        const cart = route==='5' && step===0 && location.hash==='#duplicate';
+        next.href=step+1<tour.length ? tour[step+1]+'?tour='+route+(cart?'#duplicate':'') : summary;
+      }
+      destination();
+      if (route==='5' && step===0) window.addEventListener('hashchange',destination);
       function label(){
         course.textContent=t('← '+route+' min tour','← '+route+'分コース');
         title.textContent=(step+1)+' / '+tour.length;

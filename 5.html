@@ -26,6 +26,7 @@
         <section id="commerce" aria-labelledby="commerceTitle">
             <div class="commerce-links">
                 <span class="lab-kicker">Adobe Analytics · AppMeasurement</span>
+                <a href="/lab/shop.html" data-ja="4商品の模擬ショップで買い物する →">Browse the four-item shop →</a>
                 <a href="#catalog" data-ja="実装カタログ ↓">Implementation catalog ↓</a>
             </div>
             <h1 id="commerceTitle">E-commerce Sandbox</h1>
@@ -154,6 +155,18 @@
                 <a href="5.html#catalog" aria-current="page" data-ja="05 · カタログ">05 · Catalog</a>
                 <a href="/lab/target/">Target Lab</a>
             </nav>
+            <nav class="catalog-jump" aria-labelledby="catalogTitle">
+                <a href="#impl" data-ja="SDK ラベル">Implementation labels</a>
+                <a href="#campaign" data-ja="キャンペーン流入">Campaign Landing</a>
+                <a href="#internal-search" data-ja="サイト内検索の計測">Internal Search</a>
+                <a href="#spa" data-ja="SPA とコンポーネント">SPA / Component Events</a>
+                <a href="#consent" data-ja="同意とAPIエラー">Site-wide measurement</a>
+                <a href="#form" data-ja="フォーム">Form Funnel</a>
+                <a href="#account" data-ja="アカウント">Account Lifecycle</a>
+                <a href="#media" data-ja="メディアの再生">Media Progress</a>
+                <a href="#placement" data-ja="同じ文言のボタン">Repeated button labels</a>
+                <a href="#data-layer" data-ja="データレイヤーの例">Data Layer Snapshot</a>
+            </nav>
             <div class="catalog-shortcuts">
                 <details id="transitionParams">
                     <summary data-ja="ページ遷移パラメーター">Navigation parameters</summary>
@@ -170,7 +183,7 @@
             </div>
 
             <div class="grid lab-grid">
-                <article class="panel lab-panel">
+                <article id="impl" tabindex="-1" class="panel lab-panel">
                     <h3 id="implementationTitle" data-ja="実装方式のラベル">Implementation labels</h3>
                     <p data-ja="このページの SDK は AppMeasurement です。ボタンは検証用のラベルだけを変更します。実際の Web SDK は別ページで検証できます。">Both buttons log a sample label. This page always uses AppMeasurement. Try the separate lab to test the Web SDK.</p>
                     <a href="/lab/web-sdk.html" data-ja="Web SDK ラボへ →">Web SDK Lab →</a>
@@ -180,7 +193,7 @@
                     </div>
                 </article>
 
-                <article class="panel lab-panel">
+                <article id="campaign" tabindex="-1" class="panel lab-panel">
                     <h3 data-ja="キャンペーン流入">Campaign Landing</h3>
                     <p data-ja="キャンペーンコードと流入元を画面下のログで確認します。">Preview the campaign code and source in the log below.</p>
                     <form class="mini-form" id="campaignForm">
@@ -192,7 +205,7 @@
                     </form>
                 </article>
 
-                <article class="panel lab-panel">
+                <article id="internal-search" tabindex="-1" class="panel lab-panel">
                     <h3 data-ja="サイト内検索">Internal Search</h3>
                     <p data-ja="検索結果が 0 件のときと、それ以外のイベントを試せます。">Compare the events for searches with and without results.</p>
                     <form class="mini-form" id="searchForm">
@@ -209,7 +222,7 @@
                     </form>
                 </article>
 
-                <article class="panel lab-panel">
+                <article id="spa" tabindex="-1" class="panel lab-panel">
                     <h3 data-ja="SPA とコンポーネント">SPA / Component Events</h3>
                     <p data-ja="仮想ページビューとモーダルのイベントを模擬します。">Simulate a virtual page view or a modal event.</p>
                     <div class="tracking-actions lab-actions">
@@ -220,7 +233,7 @@
                     <p class="route-state" role="status"><span data-ja="現在のルート">Current route</span> <code id="routeState">/lab/home</code></p>
                 </article>
 
-                <article class="panel lab-panel">
+                <article id="consent" tabindex="-1" class="panel lab-panel">
                     <h3 data-ja="サイト全体の計測設定">Site-wide measurement</h3>
                     <div class="site-consent">
                         <p id="siteConsentNotice" data-ja="以下のボタンで、このブラウザでのサイト全体の Adobe Analytics と Adobe Target の設定が実際に変わります。選択は 180 日間保存され、許可を取り消すとページが再読み込みされる場合があります。">These buttons change your actual Adobe Analytics and Adobe Target preferences across this site in this browser for 180 days. Withdrawing consent may reload the page.</p>
@@ -234,7 +247,7 @@
                     <button class="button button-secondary lab-button secondary" id="apiErrorButton" data-ja="API エラーを模擬">Simulate API error</button>
                 </article>
 
-                <article class="panel lab-panel">
+                <article id="form" tabindex="-1" class="panel lab-panel">
                     <h3 data-ja="フォーム">Form Funnel</h3>
                     <p data-ja="フォーム開始、入力エラー、送信成功を模擬します。メールアドレスの入力は不要です。">Simulate form start, validation error and success. No personal email needed.</p>
                     <div class="scenario-stack">
@@ -248,7 +261,7 @@
                     </div>
                 </article>
 
-                <article class="panel lab-panel">
+                <article id="account" tabindex="-1" class="panel lab-panel">
                     <h3 data-ja="アカウント">Account Lifecycle</h3>
                     <p data-ja="登録、ログイン、ログアウトのイベントを模擬します。">Simulate account creation, login and logout.</p>
                     <div class="tracking-actions lab-actions">
@@ -258,9 +271,10 @@
                     </div>
                 </article>
 
-                <article class="panel lab-panel">
+                <article id="media" tabindex="-1" class="panel lab-panel">
                     <h3 data-ja="メディアの再生">Media Progress</h3>
                     <p data-ja="再生開始から完了までのイベントを模擬します。">Simulate playback milestones from start to finish.</p>
+                    <a href="/lab/media.html" data-ja="音源を再生して計測を試す →">Measure playback with the audio player →</a>
                     <div class="media-card">
                         <strong data-ja="サンプル動画">Demo clip</strong>
                         <div class="meter" aria-hidden="true"><span id="mediaMeter"></span></div>
@@ -273,7 +287,7 @@
                     </div>
                 </article>
 
-                <article class="panel lab-panel">
+                <article id="placement" tabindex="-1" class="panel lab-panel">
                     <h3 data-ja="同じ文言のボタン">Repeated button labels</h3>
                     <p data-ja="同名のボタンを押すと、配置の違いを画面下のログで確認できます。">Compare three identical labels by placement in the on-page log.</p>
                     <div class="zone-row">
@@ -283,7 +297,7 @@
                     </div>
                 </article>
 
-                <article class="panel panel-wide lab-panel">
+                <article id="data-layer" tabindex="-1" class="panel panel-wide lab-panel">
                     <h3 data-ja="データレイヤーの例">Data Layer Snapshot</h3>
                     <p data-ja="digitalData のサンプルを表示します。Analytics へ送るデータとは異なります。">Generate a sample digitalData object for local inspection. The JSON stays on this page.</p>
                     <button class="button lab-button" id="dataLayerButton" data-ja="サンプルを生成">Generate sample</button>

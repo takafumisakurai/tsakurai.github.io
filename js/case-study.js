@@ -2,6 +2,8 @@
 // starts from a clean test session and never changes the original report.
 (() => {
   'use strict';
+  const sampleOrders = (typeof module === 'object' && module.exports
+    ? require('./order-sample.js') : window.OrderSample).express(false).ledger;
   const cases = [
     {
       title: ['Missing Purchase', '消えた購入'],
@@ -86,13 +88,13 @@
   // Repeat protection belongs to each individual sender. Two senders can
   // both count the same click once and still produce a duplicate.
   function replay(cart, [first, second, once]) {
-    const total = cart ? 24 : 100;
+    const total = cart ? 24 : sampleOrders.length;
     const seen = new Set();
     function send(id, consent) {
       if (!consent) return [];
-      const enabled = cart ? [first,second] : [id <= 83 ? first : second];
+      const enabled = cart ? [first,second] : [sampleOrders[id-1].fast ? second : first];
       return enabled.flatMap((on, sender) => {
-        const key = sender + '/' + id;
+        const key = sender + '/' + (cart ? id : sampleOrders[id-1].id);
         if (!on || (once && seen.has(key))) return [];
         seen.add(key);
         return [sender];
@@ -113,9 +115,11 @@
       check(['Sent by legacy code','既存処理からの送信'],sent.filter(sender=>sender === 0).length,0,
         ['Leave the cart handler in place and disable its tracking call.', 'カート更新を残し、既存の計測処理だけを無効にします。']);
     } else {
-      check(['Standard orders','通常購入'],rows.slice(0,83).flat().length,83,
+      const standard = rows.filter((_,i)=>!sampleOrders[i].fast);
+      const express = rows.filter((_,i)=>sampleOrders[i].fast);
+      check(['Standard orders','通常購入'],standard.flat().length,standard.length,
         ['Include standard checkout.', '通常購入を対象に加えます。']);
-      check(['Express orders','簡易購入'],rows.slice(83).flat().length,17,
+      check(['Express orders','簡易購入'],express.flat().length,express.length,
         ['Include express checkout.', '簡易購入を対象に加えます。']);
     }
     // Guard cases run outside the main report batch. The extra record is
@@ -225,6 +229,7 @@
     get('en').setAttribute('aria-pressed',String(lang === 0));
     get('ja').setAttribute('aria-pressed',String(lang === 1));
     get('copy').disabled = !draft.value.trim();
+    get('match').hidden = !!current;
     get('assistant').href = '/lab/assistant.html#' + (current ? 'duplicate' : 'purchase');
     invalidateCopy();
   }

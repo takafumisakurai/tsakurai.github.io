@@ -145,3 +145,8 @@ html { background: var(--bg); }
   .commerce-links { font-size: 13px; }
   .commerce-intro { font-size: 15px; margin: 12px 0 20px; }
 }
+
+.catalog-jump {display:flex;flex-wrap:wrap;gap:6px 17px;margin:16px 0;font:14px/1.65 var(--font)}
+.catalog-jump a {padding:4px 0;text-decoration:none}
+.catalog-jump a:hover {text-decoration:underline}
+#catalog article:target {outline:2px solid var(--accent);outline-offset:2px}

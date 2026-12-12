@@ -1,0 +1,53 @@
+.shop-art {position:absolute;pointer-events:none}
+.shop-grid {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(325px,1fr);align-items:start;gap:clamp(24px,4vw,56px);margin-bottom:32px}
+.shop-heading,.shop-row,.shop-total,.shop-price,.shop-log-row {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+.shop-heading a,.shop-next a,#shop-detail a {font-size:14px}
+.shop-items {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+.shop-items button,#shop-close,.shop-edit button {border:0;background:none;padding:0}
+.shop-open {width:100%;text-align:start;display:grid;gap:10px;font-size:17px;font-weight:550}
+.shop-open svg,#shop-preview svg {display:block;width:100%;aspect-ratio:240/156;border-radius:15px}
+.shop-open:is(:hover,:focus-visible) {color:var(--accent)}
+.shop-price {font-size:15px}
+.shop-price button,.shop-edit button:last-child {text-decoration:underline;text-underline-offset:4px;color:var(--accent);min-height:38px}
+#shop-cart {position:sticky;top:15px;max-height:calc(100dvh - 30px);overflow:auto}
+.shop-row,.shop-total {padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.shop-total {font-size:20px;font-weight:550;margin-top:6px}
+.shop-edit {flex-basis:100%;display:flex;align-items:center;gap:12px;margin-top:4px;font-variant-numeric:tabular-nums}
+.shop-edit button {width:36px;height:36px;background:var(--wash);font-size:19px;border-radius:50%;line-height:1.1}
+.shop-edit button:last-child {margin-left:auto;background:none;width:auto;font-size:14px}
+.shop-grid button:disabled {cursor:not-allowed;opacity:.5}
+#shop-order>.lab-button {margin-top:10px;width:100%}
+#shop-order fieldset {border:0;padding:12px 0 16px;margin:0;min-width:0}
+#shop-order legend {font-weight:550}
+#shop-order label {display:block;cursor:pointer;padding:5px 0;font-size:15px}
+#shop-order input {accent-color:var(--accent);margin-right:9px}
+#shop-status {font-size:14px;color:var(--accent)}
+#shop-status:not(:empty) {margin-top:14px}
+#shop-log {margin-top:20px}
+#shop-log details {padding:13px 0;border-top:1px solid var(--line)}
+#shop-log summary {font:14px/1.6 var(--mono);color:var(--accent)}
+.shop-log-row {display:inline-flex;width:calc(100% - 25px);vertical-align:top}
+.shop-log-row span:last-child {color:var(--soft);font:14px/1.6 var(--font)}
+#shop-log pre {margin-top:12px}
+.shop-next {margin-top:36px}
+.shop-next .lab-actions {gap:12px 25px}
+#shop-detail {width:min(430px,100% - 28px);padding:0;max-height:90dvh;overflow:auto;background:var(--paper);color:var(--ink);border:0;border-radius:20px}
+#shop-detail::backdrop {background:#10101bb0}
+#shop-preview svg {border-radius:0}
+.shop-meta {padding:clamp(18px,3vw,30px)}
+.shop-meta .lab-note {margin-top:16px}
+#shop-close {position:absolute;top:12px;right:12px;padding:8px 14px;font-size:14px;color:var(--ink);background:var(--paper);border-radius:22px}
+@media(max-width:890px){
+  .shop-grid {grid-template-columns:minmax(0,1fr)}
+  .shop-heading {position:sticky;top:0;z-index:1;background:var(--bg);padding-top:8px}
+  #shop-cart {scroll-margin-top:52px}
+}
+@media(max-width:890px),(max-height:480px){
+  #shop-cart {position:static;max-height:none}
+}
+@media(max-width:500px){
+  .shop-items {gap:15px 12px}
+  .shop-open {font-size:15px}
+  .shop-price {font-size:14px}
+  .shop-price button {text-align:start}
+}
