@@ -1,0 +1,8 @@
+.project-intro {display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+.project-intro .lab-intro {margin:0;min-width:0}
+.project-intro h1 {font-size:clamp(36px,5vw,64px);text-wrap:balance}
+.project-intro img {width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.project-intro a {margin-top:24px}
+.project-intro + .lab-panel {margin:clamp(32px,5vw,72px) 0 22px}
+.project-intro + .lab-panel p {max-width:74ch}
+@media(max-width:760px){.project-intro{grid-template-columns:1fr;gap:30px}}

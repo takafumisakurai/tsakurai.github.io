@@ -93,11 +93,12 @@ class El {
 }
 function page(path,query,home=false){
   const doc=new El('document'), mount=new El(), main=new El();
+  doc.dispatchEvent=e=>{ doc.lastEvent=e; };
   doc.documentElement={lang:'en'};doc.body=new El('body');
   doc.createElement=tag=>new El(tag);doc.createElementNS=(ns,tag)=>new El(tag);
   doc.querySelector=sel=>({'header[data-lab-header] .lab-nav':mount,'.mast .tools':home?mount:null,main})[sel];
   const win=new El(),location={search:query,pathname:path};
-  vm.runInNewContext(read('js/discovery.js'),{window:win,location,document:doc,URLSearchParams});
+  vm.runInNewContext(read('js/discovery.js'),{window:win,location,document:doc,URLSearchParams,CustomEvent: class {constructor(type,init){this.type=type;this.detail=init.detail;}}});
   return {doc,main,mount,win,location};
 }
 for(const [minutes,steps] of Object.entries(tours)){
@@ -133,6 +134,8 @@ for(const home of [true,false]){
   const other=results.children[1];
   modal.fire('keydown',{key:'Enter',target:input});
   assert.ok(other.clicked && !modal.open);
+  assert.equal(doc.lastEvent?.detail,home ? other.href : undefined);
+  assert.equal(doc.lastEvent?.type,home ? 'portfolio:result' : undefined);
   doc.documentElement.lang='ja';doc.fire(home?'portfolio:language':'lab:language');
   doc.fire('keydown',{key:'k',metaKey:true});
   assert.equal(input.value,'');
@@ -140,6 +143,12 @@ for(const home of [true,false]){
   assert.ok(modal.open);
   input.value='no-hits-here';input.fire('input');
   assert.equal(count.textContent,'0件の検索結果');
+  modal.fire('keydown',{key:'Escape',target:input,isComposing:true});
+  assert.ok(modal.open);
+  modal.fire('keydown',{key:'Escape',target:input});
+  assert.ok(!modal.open);
+  assert.equal(input.value,'');
+  button.click();
   head.children[1].click();
   doc.fire('keydown',{key:'K',ctrlKey:true});
   assert.ok(modal.open);

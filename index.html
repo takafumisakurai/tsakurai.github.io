@@ -29,20 +29,25 @@
     "jobTitle": "Technical Support Engineer",
     "url": "https://www.tsakurai.com/",
     "sameAs": ["https://www.linkedin.com/in/stakafumi"],
-    "knowsAbout": ["Web analytics", "Support engineering", "Machine learning"]
+    "knowsAbout": ["Adobe Analytics", "Adobe Experience Platform", "Customer Journey Analytics", "Support engineering", "Machine learning"]
   }
 }
 </script>
 <script src="/js/measurement.js?v=809467384310"></script>
-<link rel="stylesheet" href="css/style.css?v=lab-5">
+<link rel="stylesheet" href="css/style.css?v=lab-6">
 <script src="js/trace-model.js?v=1" defer></script>
 <script src="js/signals.js?v=4" defer></script>
 <script src="js/feed-validator.js?v=2" defer></script>
 <script src="js/feed-ui.js?v=2" defer></script>
-<script src="js/site.js?v=lab-5" defer></script>
+<script src="js/site.js?v=lab-6" defer></script>
 <script defer src="/js/resource-links.js"></script>
   <link rel="stylesheet" href="/css/discovery.css">
   <script defer src="/js/discovery.js"></script>
+  <!-- public catalog -->
+  <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/">
+  <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/">
+  <!-- end catalog -->
 </head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
@@ -60,7 +65,7 @@
   <div class="wrap mast">
     <a class="brand" href="#top" aria-label="Takafumi Sakurai"><svg aria-hidden="true"><use href="#mark"/></svg>Takafumi Sakurai</a>
     <nav id="navigation" aria-label="Main">
-      <a href="/start.html" data-ja="はじめに">Start Here</a>
+      <a href="/start.html" data-entry="header" data-to="start" data-ja="はじめに">Start Here</a>
       <a href="#projects" data-ja="作品">Projects</a>
       <a href="#lab" data-ja="ラボ">Lab</a>
       <a href="#insights" data-ja="検証ノート">Insights</a>
@@ -80,7 +85,7 @@
       <h1 id="headline" lang="en">Engineering,<br>Analytics &amp; <em>AI.</em></h1>
       <p class="summary" data-ja="クリックからレポートまでデータの流れを追い、どこで数字がずれるのかを自作のツールで検証しています。">I build tools to trace a click all the way to a report and find where the numbers go wrong.</p>
       <div class="actions" id="portfolio-hero-actions">
-        <a class="primary" href="#lab"><span data-ja="ラボを開く">Explore the lab</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="primary" href="/lab/incident.html" data-entry="hero" data-to="incident"><span data-ja="消えた17件を調査する">Trace 17 missing orders</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="text-link" href="https://www.linkedin.com/in/stakafumi" target="_blank" rel="noopener noreferrer">LinkedIn<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
       </div>
     </div>
@@ -110,7 +115,7 @@
           <span class="cover"><canvas id="incident" width="840" height="500" aria-hidden="true"></canvas></span>
           <span class="project-title">Technical Support Lab<svg aria-hidden="true"><use href="#diagonal"/></svg></span>
         </a>
-        <p><span data-ja="消えた17件の注文を追い、修正の検証から顧客報告までを体験。">Trace 17 missing orders, test a fix and review a customer reply.</span> <a class="case-link" href="/lab/case-study.html" data-ja="別の演習へ →">More cases →</a></p>
+        <p><span data-ja="消えた17件の注文を追い、修正の検証から顧客報告までを体験。">Trace 17 missing orders, test a fix and review a customer reply.</span> <a class="case-link" href="/lab/case-study.html" data-entry="projects" data-to="case-study" data-ja="別の演習へ →">More cases →</a></p>
       </article>
       <article data-category="analytics">
         <a class="project" data-project="har" href="/lab/har.html">
@@ -181,7 +186,12 @@
         <button data-scope="models" aria-pressed="false" data-ja="データ 9">Data 9</button>
         <button data-scope="implementation" aria-pressed="false" data-ja="実装 8">Implementation 8</button>
       </div>
-      <a class="text-link" href="/sitemap_with_titles.html"><span data-ja="サイトマップ">Site map</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="lab-guides">
+        <a class="text-link" href="/health.html" data-entry="lab" data-to="health"><span data-ja="計測の検証状況">Measurement health</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="text-link" href="/lab/troubleshoot.html" data-entry="lab" data-to="troubleshoot"><span data-ja="計測トラブルの切り分け">Troubleshooting guide</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="text-link" href="/lab/qa.html" data-entry="lab" data-to="qa"><span data-ja="実装チェックリスト">Implementation checklist</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <a class="text-link" href="/sitemap_with_titles.html" data-entry="lab" data-to="sitemap"><span data-ja="サイトマップ">Site map</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <div class="entries">
       <a class="entry" data-group="practice" data-lab="reconcile" href="/lab/reconcile.html"><div><h3>Data Reconciliation</h3><p data-ja="合計件数が同じでも、注文IDごとに欠損と重複を特定。">Find missing and duplicate orders hidden by matching totals.</p></div><svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -214,9 +224,11 @@
     <div class="section-info">
       <h2 id="notes-title" data-ja="検証ノート">Insights</h2>
       <p data-ja="このサイトの調査記録と、架空のデータで試せる検証例です。">Field notes from this site and walkthroughs you can try with sample data.</p>
-      <a class="text-link" href="/cases.html"><span data-ja="技術課題と解決事例">Engineering Case Studies</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <a class="text-link" href="/architecture.html"><span data-ja="このサイトの仕組み">How This Site Works</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <a class="text-link" href="/insights.html"><span data-ja="検証ノートを全10本読む">Browse all 10 notes</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="text-link" href="/cases.html" data-entry="insights" data-to="cases"><span data-ja="技術課題と解決事例">Engineering Case Studies</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="text-link" href="/architecture.html" data-entry="insights" data-to="architecture"><span data-ja="このサイトの仕組み">How This Site Works</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="text-link" href="/reference.html" data-entry="insights" data-to="reference"><span data-ja="計測設計リファレンス">Measurement reference</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="text-link" href="/traffic.html" data-entry="insights" data-to="traffic"><span data-ja="ホームのクリック分析">Portfolio clicks</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="text-link" href="/insights.html" data-entry="insights" data-to="insights"><span data-ja="検証ノートを全10本読む">Browse all 10 notes</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <div class="entries">
       <details>
@@ -254,7 +266,7 @@
     </div>
   </section>
 </main>
-<footer class="wrap"><span>© <span id="current-year">2026</span> Takafumi Sakurai</span><a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a><a class="text-link" href="#top"><span data-ja="ページ上部へ">Back to top</span><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+<footer class="wrap"><span>© <span id="current-year">2026</span> Takafumi Sakurai</span><a href="/ja/" lang="ja" data-entry="content" data-to="ja">日本語版</a><a href="/changelog.html" data-ja="更新履歴" data-entry="content" data-to="changelog">Changelog</a><a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a><a class="text-link" href="#top"><span data-ja="ページ上部へ">Back to top</span><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
 
 <dialog id="classifier" aria-labelledby="model-title">
   <div class="dialog-body">
@@ -286,6 +298,7 @@
     <details class="method"><summary><span data-ja="モデルと制約">How the model works</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
       <p data-ja="ブラウザ内で105件の合成データと各段階の件数差の比率を比べ、最も近い5件の多数決で分類します。得票数は確率を示しません。複数の段階で差がある場合も、表示する候補は1つです。応答数と集計数は、直前の段階の件数を上限とします。">The model compares relative gaps between adjacent stages with 105 synthetic examples in your browser. The five nearest examples vote. Votes indicate agreement, not a probability. Mixed faults produce one lead. Accepted and reported counts are capped at the previous stage.</p>
     </details>
+    <a class="project-share" href="/projects/trace-classifier.html" target="_blank" rel="noopener noreferrer" data-ja="共有用の紹介ページを開く ↗">Open the project page to share ↗</a>
   </div>
 </dialog>
 <dialog id="inspector" aria-labelledby="inspector-title">
@@ -302,6 +315,7 @@
     <div class="log-title"><label for="event-list" data-ja="イベントを選択">Inspect event</label><select id="event-list"></select></div>
     <pre id="event-preview"></pre>
     <p class="footnote" data-ja="上段は操作の情報、下段は変換後の例です。商品名の代わりに固定の識別子を使います。直近10件を表示します。">Each entry pairs the action with a sample payload. A fixed ID represents the product. The log keeps the last ten entries.</p>
+    <a class="project-share" href="/projects/event-inspector.html" target="_blank" rel="noopener noreferrer" data-ja="共有用の紹介ページを開く ↗">Open the project page to share ↗</a>
   </div>
 </dialog>
 <dialog id="studio" aria-labelledby="studio-title">
@@ -319,6 +333,7 @@
       <button class="primary" id="download"><span data-ja="PNGを保存">Save PNG</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></button>
       <button id="reset-figure" data-ja="元に戻す">Reset</button>
     </div>
+    <a class="project-share" href="/projects/signal-studio.html" target="_blank" rel="noopener noreferrer" data-ja="共有用の紹介ページを開く ↗">Open the project page to share ↗</a>
   </div>
 </dialog>
 <dialog id="feed-validator" aria-labelledby="feed-title">
@@ -361,6 +376,7 @@
     </div>
     <p class="footnote" data-ja="検証は最大256列までです。実際の取り込み結果はAdobe Targetで確認してください。">Checks cover up to 256 columns. Confirm the final import in Adobe Target.</p>
     <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://experienceleague.adobe.com/en/docs/target/using/recommendations/entities/feeds/feeds"><span data-ja="Adobeのフィード仕様">Adobe feed requirements</span><svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    <a class="project-share" href="/projects/target-feed-validator.html" target="_blank" rel="noopener noreferrer" data-ja="共有用の紹介ページを開く ↗">Open the project page to share ↗</a>
   </div>
 </dialog>
 </body>

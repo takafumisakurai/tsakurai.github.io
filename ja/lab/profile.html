@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja" data-locale="ja">
+<head>
+  <!-- Generated from /lab/profile.html by scripts/catalog.py -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>AEPのプロファイル統合 | Takafumi Sakurai</title>
+  <meta name="description" content="Adobe Experience Platformのマージポリシーを切り替えて、重複する会員情報で採用される値を比較します。">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/profile.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/identity-journey.js"></script>
+  <script defer src="/js/profile.js"></script>
+  <script defer src="/js/resource-links.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+  <link rel="stylesheet" href="/css/lab-export.css">
+  <script defer src="/js/lab-export.js"></script>
+  <!-- public catalog -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://www.tsakurai.com/ja/lab/profile.html">
+  <meta property="og:title" content="AEPのプロファイル統合 | Takafumi Sakurai">
+  <meta property="og:description" content="Adobe Experience Platformのマージポリシーを切り替えて、重複する会員情報で採用される値を比較します。">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/profile.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AEPのプロファイル統合 | Takafumi Sakurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/lab/profile.html">
+  <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/profile.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/profile.html">
+  <link rel="canonical" href="https://www.tsakurai.com/ja/lab/profile.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AEPのプロファイル統合 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/profile.html","inLanguage":"ja","description":"Adobe Experience Platformのマージポリシーを切り替えて、重複する会員情報で採用される値を比較します。","image":"https://www.tsakurai.com/image/share/profile.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <!-- end catalog -->
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker">Adobe Experience Platform · Real-Time Customer Profile</p>
+      <h1 data-ja="AEPのプロファイル統合" data-en="AEP Profile Simulator">AEPのプロファイル統合</h1>
+      <p id="pf-intro" data-ja="CRMではゴールド、店舗ではシルバー。同じ会員が「東京のゴールド会員」に入るかどうか、結合ポリシーごとに比べてみましょう。" data-en="CRM says Gold. The store says Silver. Does this customer belong in the Tokyo Gold audience? Try two merge policies on the same records.">CRMではゴールド、店舗ではシルバー。同じ会員が「東京のゴールド会員」に入るかどうか、結合ポリシーごとに比べてみましょう。</p>
+      <p class="lab-note" data-ja="架空の会員データのみを使います。処理はブラウザー内で完結します。" data-en="This demo runs in your browser with fictional member records.">架空の会員データのみを使います。処理はブラウザー内で完結します。</p>
+    </section>
+    <aside class="pf-journey" id="pf-journey" aria-labelledby="pf-origin" hidden>
+      <div>
+        <p class="lab-kicker">Customer Identity</p>
+        <h2 id="pf-origin"></h2>
+        <p id="pf-context"></p>
+        <p id="pf-replay" role="status"></p>
+      </div>
+      <a class="lab-button" id="pf-return" href="/lab/identity.html#journey" data-ja="この設定で再訪を試す →" data-en="Replay visit with these settings →">この設定で再訪を試す →</a>
+    </aside>
+    <noscript>Enable JavaScript to merge profiles. このデモには JavaScript が必要です。</noscript>
+    <div class="lab-grid pf-layout">
+      <section class="lab-panel pf-sources" aria-labelledby="pf-sources-title">
+        <div class="pf-heading">
+          <h2 id="pf-sources-title" data-ja="データセットの優先順位" data-en="Dataset priority">データセットの優先順位</h2>
+          <button class="pf-reset" type="button" id="pf-reset" data-ja="リセット" data-en="Reset">リセット</button>
+        </div>
+        <p class="lab-note" data-ja="上から順に優先します。矢印で店舗をCRMより上に動かし、データセット優先順の結果を確認しましょう。" data-en="The top dataset has first priority. Move Store above CRM and check the dataset precedence column.">上から順に優先します。矢印で店舗をCRMより上に動かし、データセット優先順の結果を確認しましょう。</p>
+        <ol id="pf-sources" aria-labelledby="pf-sources-title"></ol>
+        <label class="pf-delay">
+          <input type="checkbox" id="pf-delay" aria-describedby="pf-delay-note">
+          <span data-ja="CRMの取り込みを10時に遅らせる" data-en="Delay CRM ingestion until 10:00">CRMの取り込みを10時に遅らせる</span>
+        </label>
+        <p id="pf-delay-note" class="lab-note" data-ja="CRMでの更新は09:05のままです。取り込み時刻順でどの値が変わるか確認しましょう。" data-en="The original CRM update stays at 09:05. Which values change in the timestamp column?">CRMでの更新は09:05のままです。取り込み時刻順でどの値が変わるか確認しましょう。</p>
+        <p id="pf-short" class="lab-note"></p>
+        <a class="pf-jump" href="#pf-results" data-ja="結合結果を見る ↓" data-en="See merged profiles ↓">結合結果を見る ↓</a>
+      </section>
+      <section class="lab-panel pf-results" id="pf-results" aria-labelledby="pf-title">
+        <div class="pf-heading">
+          <h2 id="pf-title" data-ja="結合後のプロファイル" data-en="Merged profiles">結合後のプロファイル</h2>
+          <code id="pf-id">CRMID M01</code>
+        </div>
+        <p class="lab-note" id="pf-instructions" data-ja="列と項目名を選ぶと、採用された値の根拠を下に表示します。各値の下にデータの出所を示しています。" data-en="Select a column and a field to see why a value won. The source appears under each value.">列と項目名を選ぶと、採用された値の根拠を下に表示します。各値の下にデータの出所を示しています。</p>
+        <table id="pf-table" aria-labelledby="pf-title" aria-describedby="pf-instructions">
+          <thead>
+            <tr>
+              <th scope="col" data-ja="項目" data-en="Field">項目</th>
+              <th scope="col"><label><input name="pf-method" type="radio" id="pf-time" value="time" checked><span data-ja="取り込み時刻順" data-en="Timestamp ordered">取り込み時刻順</span></label></th>
+              <th scope="col"><label><input name="pf-method" type="radio" id="pf-priority" value="priority"><span data-ja="データセット優先順" data-en="Dataset precedence">データセット優先順</span></label></th>
+            </tr>
+          </thead>
+          <tbody id="pf-fields"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" data-ja="東京のゴールド会員" data-en="Tokyo Gold">東京のゴールド会員</th>
+              <td id="pf-audience-time"></td>
+              <td id="pf-audience-priority"></td>
+            </tr>
+          </tfoot>
+        </table>
+        <div class="pf-trace" role="status" aria-atomic="true">
+          <strong id="pf-result"></strong>
+          <p id="pf-reason"></p>
+          <p id="pf-summary"></p>
+        </div>
+        <a class="pf-jump" href="#pf-sources-title" data-ja="優先順位を変える ↑" data-en="Change priority ↑">優先順位を変える ↑</a>
+      </section>
+    </div>
+    <section id="lab-report" data-report="profile" aria-labelledby="lab-report-title" hidden>
+      <div class="lr-bar">
+        <div>
+          <h2 id="lab-report-title" data-ja="検証レポート" data-en="Lab report">検証レポート</h2>
+          <p class="lab-note" data-ja="現在の設定とシミュレーション結果を、端末内で出力します。" data-en="Save the current settings and simulated results on this device.">現在の設定とシミュレーション結果を、端末内で出力します。</p>
+        </div>
+        <div class="lr-actions">
+          <button type="button" class="lab-button secondary" id="lab-csv" data-ja="CSVを保存" data-en="Download CSV">CSVを保存</button>
+          <button type="button" class="lab-button" id="lab-print" data-ja="印刷・PDF保存" data-en="Print / Save PDF">印刷・PDF保存</button>
+        </div>
+      </div>
+      <p id="lr-notice" role="status"></p>
+      <details>
+        <summary data-ja="出力内容を確認" data-en="Preview report">出力内容を確認</summary>
+        <div id="lr-preview"></div>
+      </details>
+    </section>
+    <section class="pf-notes" aria-labelledby="pf-notes-title">
+      <h2 id="pf-notes-title" data-ja="結合の仕組み" data-en="How the merge works">結合の仕組み</h2>
+      <p data-ja="Timestamp ordered は、Adobe Experience Platform がレコードを取り込んだときに付けるシステム時刻で優先順位を決めます。古いデータでも、後から取り込まれると優先される場合があります。" data-en="Timestamp ordered uses the system time that Adobe Experience Platform assigns at ingestion. A record updated earlier at its source can take priority if it arrives later.">Timestamp ordered は、Adobe Experience Platform がレコードを取り込んだときに付けるシステム時刻で優先順位を決めます。古いデータでも、後から取り込まれると優先される場合があります。</p>
+      <p data-ja="Dataset precedence は、指定したデータセットの順で優先します。この例では3つすべてを対象にし、上位のデータにない項目は、値を持つ次のデータセットから補います。" data-en="Dataset precedence follows a chosen ranking. Here, all three datasets participate. If a field is absent, the next dataset with a value supplies it.">Dataset precedence は、指定したデータセットの順で優先します。この例では3つすべてを対象にし、上位のデータにない項目は、値を持つ次のデータセットから補います。</p>
+      <p data-ja="これは同じCRMIDを持つ3件のレコードを、同日・同一タイムゾーンで比較する簡易モデルです。IDの連結、同時刻の取り込み、配列、明示的な空値、イベントは扱いません。オーディエンス判定はこの画面だけの試算です。" data-en="This model uses three records with one CRMID on the same day in one time zone. It omits identity stitching, ties, arrays, explicit nulls and events. The audience result is a local illustration.">これは同じCRMIDを持つ3件のレコードを、同日・同一タイムゾーンで比較する簡易モデルです。IDの連結、同時刻の取り込み、配列、明示的な空値、イベントは扱いません。オーディエンス判定はこの画面だけの試算です。</p>
+      <div class="lab-actions">
+        <a id="pf-explore" href="/lab/identity.html" data-ja="この設定でタブレットの再訪を試す →" data-en="Try these settings on a tablet visit →">この設定でタブレットの再訪を試す →</a>
+        <a href="https://experienceleague.adobe.com/en/docs/experience-platform/profile/merge-policies/overview" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · 結合ポリシーの概要 ↗" data-en="Adobe · Merge policies overview ↗">Adobe公式 · 結合ポリシーの概要 ↗</a>
+        <a href="https://experienceleague.adobe.com/en/docs/experience-platform/profile/merge-policies/ui-guide" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · 結合ポリシーの設定 ↗" data-en="Adobe · Merge policies UI guide ↗">Adobe公式 · 結合ポリシーの設定 ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="lab-footer">
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ" data-en="Site map">サイトマップ</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定" data-en="Privacy &amp; measurement">プライバシー・計測設定</a>
+  </footer>
+</body>
+</html>

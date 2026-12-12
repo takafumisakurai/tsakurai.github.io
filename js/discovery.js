@@ -7,6 +7,13 @@
   // Group, path, title, Japanese title (if different), related terms in both languages.
   const catalog = [
     [0,'/start.html','Start Here','はじめに','guided tours introduction 3 5 15 min 初めて 体験コース 入門 時間'],
+    [0,'/health.html','Measurement Health Dashboard','計測の検証状況','release QA status Launch CI ヘルス ダッシュボード 計測品質 検証結果'],
+    [0,'/reference.html','Solution Design Reference','計測設計リファレンス','SDR implementation event eVar prop XDM dictionary 仕様書 変数 設計書'],
+    [0,'/lab/qa.html','Implementation QA Checklist','実装チェックリスト','Web SDK Analytics テスト 手順 QA export CSV PDF 検証'],
+    [0,'/lab/troubleshoot.html','Troubleshooting Decision Tree','計測トラブルの切り分け','guide decision tree 診断 フロー 相談 不具合 原因 調査'],
+    [0,'/traffic.html','Portfolio clicks','ホームのクリック分析','navigation dashboard Workspace CSV 入口 流入 集計'],
+    [4,'/changelog.html','Changelog','更新履歴','changes release history updates リリース'],
+    [4,'/ja/','Japanese guide','日本語版','日本語 ガイド Japanese'],
     [0,'/cases.html','Engineering Case Studies','技術課題と解決事例','incident 404 not-found cookie page name alias launch release monitoring QA 障害 ページ名 計測漏れ 調査 修正 事例 公開'],
     [0,'/architecture.html','How This Site Works','このサイトの仕組み','architecture data flow consent analytics target adobe launch privacy 入門 構成 設計 データフロー 同意 本番 仕組み'],
     [1,'/lab/incident.html','Technical Support Lab','消えた17件の注文','end to end technical support incident investigation 100 83 order 17 case お客様 調査 事例 17件 テクニカルサポート 注文 顧客報告 障害 通信'],
@@ -130,7 +137,7 @@
   };
   const route = new URLSearchParams(location.search).get('tour');
   const tour = Object.hasOwn(tours,route) && tours[route];
-  const step = tour ? tour.indexOf(location.pathname) : -1;
+  const step = tour ? tour.indexOf(location.pathname.replace(/^\/ja\//,'/')) : -1;
   function showTour() {
     if (step<0) return;
     const summary='/start.html#tour-'+route;
@@ -164,6 +171,21 @@
     const mount=home || document.querySelector('header[data-lab-header] .lab-nav');
     if (!mount) return;
     showTour();
+    const explicit = document.documentElement.dataset?.locale || document.documentElement.dataset?.guide || new URLSearchParams(location.search).get('lang');
+    if (explicit === 'ja' || explicit === 'en') {
+      const localizeLink = event => {
+        const link = event.target.closest?.('a[href^="/"]');
+        const href = link?.getAttribute('href');
+        if (!href || href.startsWith('//') || href === '/ja/' || link.hasAttribute('download') || link.lang === 'en') return;
+        const dest = new URL(href, location.href);
+        if (!/^\/(?:ja\/)?(?:$|(?:(?:lab|projects)\/)?[a-z-]+\.html$)/.test(dest.pathname) || /^\/lab\/web-sdk/.test(dest.pathname)) return;
+        if (dest.pathname.startsWith('/ja/') && document.documentElement.lang === 'ja') dest.searchParams.delete('lang');
+        else dest.searchParams.set('lang',document.documentElement.lang);
+        link.setAttribute('href',dest.pathname+dest.search+dest.hash);
+      };
+      document.addEventListener('click',localizeLink,true);
+      document.addEventListener('auxclick',localizeLink,true);
+    }
     const button=node('button','site-find');
     button.type='button';
     button.setAttribute('aria-keyshortcuts','Meta+K Control+K');
@@ -202,13 +224,16 @@
       selected=-1;
       const items=find(input.value);
       const query=normalize(input.value);
-      count.textContent=query ? t(items.length+' results',items.length+'件の検索結果') : t('Suggested starting points','おすすめの入口');
+      count.textContent=query ? t(items.length+' result'+(items.length===1?'':'s'),items.length+'件の検索結果') : t('Suggested starting points','おすすめの入口');
       results.replaceChildren();
       for(const item of items){
         const a=node('a','find-match');
         a.href=item.path;
         a.append(node('span',null,t(item.en,item.ja)),node('small',null,t(...groups[item.group])));
-        a.addEventListener('click',()=>dialog.close());
+        a.addEventListener('click',()=>{
+          if (home) document.dispatchEvent(new CustomEvent('portfolio:result',{detail:item.path}));
+          dialog.close();
+        });
         a.addEventListener('focus',()=>mark(Array.from(results.children).indexOf(a)));
         results.append(a);
       }
@@ -242,7 +267,10 @@
     dialog.addEventListener('close',()=>{ input.value='';results.replaceChildren(); });
     input.addEventListener('input',draw);
     dialog.addEventListener('keydown',e=>{
-      if(e.isComposing || e.keyCode===229 || !results.querySelector('a'))return;
+      if(e.isComposing || e.keyCode===229)return;
+      // A search input otherwise consumes the first Escape to clear the query.
+      if(e.key==='Escape'){e.preventDefault();dialog.close();return;}
+      if(!results.querySelector('a'))return;
       if(e.key==='ArrowDown'||e.key==='ArrowUp'){
         e.preventDefault();
         mark(selected+(e.key==='ArrowDown'?1:-1));

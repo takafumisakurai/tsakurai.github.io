@@ -1,0 +1,56 @@
+#lab-report {
+  margin-top:clamp(24px,4vw,46px);
+  padding:22px 0 12px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+#lab-report .lr-bar {display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+#lab-report .lr-bar > div:first-child {flex:1 1 310px}
+#lab-report-title {font-size:22px;margin:0 0 6px}
+#lab-report .lr-actions {display:flex;flex-wrap:wrap;gap:10px}
+#lab-report .lr-actions button {font-size:14px}
+#lr-notice:not(:empty) {margin-top:12px;color:var(--accent);font-size:14px}
+#lab-report details {margin:6px 0 0}
+#lab-report summary {width:fit-content;min-height:44px;padding-block:11px;line-height:1.5;font-size:14px;color:var(--accent)}
+#lab-report summary:hover {text-decoration:underline;text-underline-offset:4px}
+#lr-preview {padding:4px}
+.lr-sheet {
+  background:var(--paper);color:var(--ink);
+  padding:clamp(14px,3vw,32px);border:1px solid var(--line);
+  border-radius:16px;font:14px/1.55 var(--font);
+  font-variant-numeric:tabular-nums;
+}
+.lr-sheet > p:first-child {font:12px/1.6 var(--mono);color:var(--accent)}
+.lr-sheet > h3 {font-size:22px;margin:12px 0 8px}
+.lr-sheet > p {color:var(--soft);max-width:78ch}
+.lr-sheet .lr-scroll {overflow:auto;margin:22px 0 0}
+.lr-sheet table {width:100%;border-collapse:collapse;text-align:left;font:inherit;line-height:1.45}
+.lr-sheet caption {font-weight:600;text-align:left;margin-bottom:8px;color:var(--ink)}
+.lr-sheet :is(td,th) {border:0;border-bottom:1px solid var(--line);text-align:left;padding:7px 10px;vertical-align:top;min-width:6em;white-space:normal}
+.lr-sheet th {font-weight:500}
+.lr-sheet thead th {background:var(--wash);font-size:.92em;color:var(--soft)}
+.lr-sheet tbody th {width:28%;color:var(--ink)}
+.lr-sheet tbody td {color:var(--soft)}
+#lr-print {display:none}
+@media(max-width:480px) {
+  #lab-report .lr-actions {gap:8px;width:100%}
+  #lab-report .lr-actions button {padding-inline:12px;flex:1 1 auto}
+  #lr-preview {padding-inline:0}
+  .lr-sheet :is(td,th) {padding:7px 6px}
+}
+@media print {
+  /* Ordinary Ctrl+P still prints the lab. Only the report action adds #lr-print. */
+  .lab-page:has(> #lr-print) > :not(#lr-print) {display:none!important}
+  .lab-page:has(> #lr-print) {background:white;color:black}
+  #lr-print {
+    display:block;
+    --ink:#15151c;--paper:#fff;--soft:#33333c;--accent:#432aaf;--wash:#f2f1f7;--line:#ccccd4;
+    color-scheme:light;border:0;padding:0;font-size:10pt;line-height:1.35;
+  }
+  #lr-print .lr-scroll {overflow:visible;margin-top:12pt;break-inside:avoid}
+  #lr-print h3 {margin:6pt 0;font-size:16pt}
+  #lr-print table {line-height:1.35}
+  #lr-print :is(td,th) {min-width:0;padding:4pt;overflow-wrap:anywhere}
+  #lr-print :is(caption,thead,h3) {break-after:avoid}
+  #lr-print tr {break-inside:avoid}
+}

@@ -24,7 +24,7 @@ function element(attrs = {}) {
   const listeners = {};
   return Object.assign({
     dataset:{}, addEventListener(type, fn) { (listeners[type] ||= []).push(fn); },
-    fire(type) { for (const fn of listeners[type] || []) fn({target:this}); },
+    fire(type,detail) { for (const fn of listeners[type] || []) fn({target:this,detail}); },
     click() { this.fire('click'); },
     focus() { this.focused = true; },
     setAttribute(name, value) { this[name] = value; },
@@ -38,14 +38,16 @@ const items = Object.fromEntries([...home.matchAll(/\sid="([^"]+)"/g)].map(([,id
 const buttons = Object.entries(locations).map(([id,open]) =>
   Object.assign(items[id], {dataset:{open}, article:element()}));
 const dialogs = Object.values(locations).map(k => items[k]);
-const groups = {'[data-open]':buttons, dialog:dialogs, '[data-filter]':[element({dataset:{filter:'all'}})],
+const entries = [...home.matchAll(/data-entry="([^"]+)" data-to="([^"]+)"/g)]
+  .map(([,entry,to])=>element({dataset:{entry,to}}));
+const groups = {'[data-entry][data-to]':entries,'[data-open]':buttons, dialog:dialogs, '[data-filter]':[element({dataset:{filter:'all'}})],
   '[data-category]':buttons.map(b => b.article)};
 const document = element({
   documentElement:element(), readyState:'interactive', dispatchEvent(){},
   getElementById:id => items[id], querySelector:() => element(), querySelectorAll:q => groups[q] || []
 });
-const hits = [];
-const window = element({tsMeasurement:{track:(event,payload) => hits.push([event,payload.destination])}});
+const hits = [], positions=[];
+const window = element({tsMeasurement:{track:(event,payload) => { hits.push([event,payload.destination]); positions.push(payload.placement); }}});
 const location = {hash:'#trace-classifier'};
 const history = {replaceState(state,title,hash){location.hash=hash;}};
 vm.runInNewContext(read('js/site.js'), {
@@ -73,3 +75,25 @@ window.fire('hashchange');
 assert.ok(dialogs.every(d=>!d.open));
 assert.equal(location.hash,'#about');
 console.log('PASS four home dialog links, focus, close, history and fixed navigation labels');
+
+const traffic = require('../js/traffic.js');
+for (const link of entries) {
+  const n=hits.length;
+  link.click();
+  assert.equal(hits.length,n+1);
+  assert.equal(positions[n],link.dataset.entry);
+  assert.deepEqual(hits[n],['navigation_click',link.dataset.to]);
+}
+for(const {path} of require('../js/discovery.js').entries) {
+  const n=hits.length;
+  document.fire('portfolio:result',path);
+  assert.equal(hits.length,n+1,path);
+  assert.equal(positions[n],'search');
+  assert.ok(Object.hasOwn(traffic.titles,hits[n][1]),path);
+}
+const safeCount = hits.length;
+for(const input of ['a made up search','https://example.com/',undefined,{},'/lab/fake.html']){
+  document.fire('portfolio:result',input);
+}
+assert.equal(hits.length,safeCount);
+console.log('PASS one fixed navigation event per homepage result and entry, no typed queries');

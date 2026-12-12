@@ -9,7 +9,10 @@
       localStorage.setItem('portfolio.' + key, value);
     } catch (_) { /* The controls still work without persistent storage. */ }
   };
-  let japanese = pref('language') === 'ja';
+  const requestedLanguage = typeof location !== 'undefined' && location.search
+    ? new URLSearchParams(location.search).get('lang') : null;
+  const defaultJapanese = root.lang === 'ja' || pref('language') === 'ja';
+  let japanese = requestedLanguage === 'ja' || (requestedLanguage !== 'en' && defaultJapanese);
   let dark = pref('theme') === 'dark';
   const say = (en, ja) => japanese ? ja : en;
   const label = (id, en, ja) => byId(id).setAttribute('aria-label', say(en, ja));
@@ -119,6 +122,28 @@
   function navigation(placement, destination) {
     window.tsMeasurement?.track('navigation_click', { placement, destination });
   }
+  for (const link of all('[data-entry][data-to]')) {
+    link.addEventListener('click', () => navigation(link.dataset.entry, link.dataset.to));
+  }
+  // Search sends only a reviewed destination. The string typed in the box stays local.
+  document.addEventListener('portfolio:result', e => {
+    if (typeof e.detail !== 'string' || !e.detail.startsWith('/')) return;
+    const path = e.detail;
+    const fixed = {
+      '/':'home','/ja/':'ja','/sitemap_with_titles.html':'sitemap',
+      '/#projects':'projects','/#lab':'lab','/#insights':'insights','/#about':'about',
+      '/1.html':'browser','/2.html':'time','/4.html':'transitions',
+      '/#trace-classifier':'classifier','/#event-inspector':'inspector',
+      '/#signal-studio':'studio','/#target-feed-validator':'feed-validator',
+      '/5.html#commerce':'commerce','/3.html':'links','/customlink/custom_scroll.html':'scroll',
+      '/Cookie/index.html':'consent','/5.html':'analytics'
+    };
+    const file = path.split('#')[0];
+    const destination = fixed[path] || fixed[file] ||
+      (file.startsWith('/pdf_embed/') ? 'pdf' : file.startsWith('/lab/target/') ? 'target' :
+      file.match(/^\/(?:lab\/)?(start|health|qa|reference|traffic|troubleshoot|changelog|cases|architecture|insights|privacy|incident|case-study|har|assistant|challenges|analyzer|reconcile|har-diff|evaluator|tags|migration|data-view|flow|evar|classification|attribution|profile|compare|xdm|identity|segments|web-sdk|media|shop)\.html$/)?.[1]);
+    if (typeof destination === 'string') navigation('search', destination);
+  });
   for (const link of all('[data-lab]')) {
     link.addEventListener('click', () => navigation('lab', link.dataset.lab));
   }
@@ -228,7 +253,7 @@
   byId('add-item').addEventListener('click', () => { cart++; showCart(); });
   byId('reset-cart').addEventListener('click', () => { cart = 0; showCart(); });
 
-  const localized = all('[data-ja]').map(el => [el, el.textContent]);
+  const localized = all('[data-ja]').map(el => [el, el.dataset.en ?? el.textContent]);
   function localize() {
     root.lang = japanese ? 'ja' : 'en';
     for (const [el, en] of localized) el.textContent = say(en, el.dataset.ja);
@@ -265,6 +290,13 @@
   }
   byId('language').addEventListener('click', () => {
     japanese = !japanese;
+    if (requestedLanguage || root.dataset.locale) {
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set('lang', japanese ? 'ja' : 'en');
+        history.replaceState(history.state,'',url.pathname + url.search + url.hash);
+      } catch (_) { /* In-page controls still work on restricted previews. */ }
+    }
     pref('language', japanese ? 'ja' : 'en');
     localize();
   });

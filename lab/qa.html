@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Implementation QA Checklist | Takafumi Sakurai</title>
+  <meta name="description" content="Check Analytics and Web SDK consent, requests, fields, routing and Workspace results. Record your observations and export a local QA report.">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/qa.css">
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/qa.js"></script>
+  <script defer src="/js/discovery.js"></script>
+  <!-- public catalog -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.tsakurai.com/lab/qa.html">
+  <meta property="og:title" content="Implementation QA Checklist | Takafumi Sakurai">
+  <meta property="og:description" content="Check Analytics and Web SDK consent, requests, fields, routing and Workspace results. Record your observations and export a local QA report.">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/qa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Implementation QA Checklist | Takafumi Sakurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.tsakurai.com/lab/qa.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Implementation QA Checklist | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/qa.html","inLanguage":"en","description":"Check Analytics and Web SDK consent, requests, fields, routing and Workspace results. Record your observations and export a local QA report.","image":"https://www.tsakurai.com/image/share/qa.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <!-- end catalog -->
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main" id="qa">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="手動検証 · Adobe Analytics / Web SDK">Manual checks · Adobe Analytics / Web SDK</p>
+      <h1 data-ja="実装チェックリスト">Implementation QA Checklist</h1>
+      <p data-ja="このサイトのテスト計測を別タブで確認し、実際に観測した結果を記録します。通信の成功とレポートへの反映を個別に判定します。">Run a test in a separate tab and record what you observe. Check browser delivery and report processing separately.</p>
+    </section>
+    <noscript>Enable JavaScript to use the checklist. チェックには JavaScript が必要です。</noscript>
+    <div class="qa-layout">
+      <aside>
+        <section class="lab-panel">
+          <p class="lab-kicker" data-ja="全項目の進捗">Overall progress</p>
+          <h2 id="qa-total"></h2>
+          <progress id="qa-progress" aria-labelledby="qa-total" value="0" max="12"></progress>
+          <div role="status" id="qa-counts"></div>
+          <p class="lab-note" data-ja="記録はこのページ内だけで保持します。再読み込みや移動の前に全項目を保存してください。個人情報や生の通信データは入力しないでください。">Entries stay on this page. Export all checks before leaving or reloading. Keep personal details and raw requests out of notes.</p>
+          <div class="lab-actions">
+            <button id="qa-csv" class="lab-button" data-ja="CSV 保存">Save CSV</button>
+            <button id="qa-print" class="lab-button secondary" data-ja="印刷 / PDF">Print / PDF</button>
+          </div>
+          <button id="qa-clear" data-ja="全項目をリセット">Reset all checks</button>
+          <div id="qa-ask" hidden>
+            <p data-ja="すべての判定とメモを消去しますか？">Clear all statuses and notes?</p>
+            <button id="qa-confirm" data-ja="消去">Clear all</button>
+            <button id="qa-cancel" data-ja="キャンセル">Cancel</button>
+          </div>
+        </section>
+      </aside>
+      <div>
+        <div class="qa-options">
+          <div class="qa-scopes">
+            <button data-qa="all" aria-pressed="true" data-ja="すべて">All</button>
+            <button data-qa="analytics" aria-pressed="false">Analytics</button>
+            <button data-qa="sdk" aria-pressed="false">Web SDK</button>
+          </div>
+          <button id="qa-open" aria-pressed="false" data-ja="未解決のみ">Open only</button>
+        </div>
+        <p class="lab-note" id="qa-scope"></p>
+        <div id="qa-list"></div>
+        <p id="qa-empty" hidden data-ja="表示する未解決項目はありません。">No open checks in this view.</p>
+        <div class="lab-actions">
+          <a href="/reference.html" data-ja="計測設計リファレンス →">Solution Design Reference →</a>
+          <a href="/lab/troubleshoot.html" data-ja="原因を調べる →">Troubleshoot a failure →</a>
+        </div>
+      </div>
+    </div>
+    <section id="qa-report" aria-hidden="true"></section>
+  </main>
+  <footer class="lab-footer">
+    <a href="/health.html" data-ja="計測の検証状況">Measurement health</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

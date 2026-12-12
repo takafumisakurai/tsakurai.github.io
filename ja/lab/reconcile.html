@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja" data-locale="ja">
+<head>
+  <!-- Generated from /lab/reconcile.html by scripts/catalog.py -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>注文IDの突合 | Takafumi Sakurai</title>
+  <meta name="description" content="合計件数が一致しても、欠損と重複は相殺されます。模擬注文の台帳と送信記録、レポートをIDごとに照合できます。">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/reconcile.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/order-sample.js"></script>
+  <script defer src="/js/reconcile-model.js"></script>
+  <script defer src="/js/reconcile.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+  <link rel="stylesheet" href="/css/lab-export.css">
+  <script defer src="/js/lab-export.js"></script>
+  <!-- public catalog -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://www.tsakurai.com/ja/lab/reconcile.html">
+  <meta property="og:title" content="注文IDの突合 | Takafumi Sakurai">
+  <meta property="og:description" content="合計件数が一致しても、欠損と重複は相殺されます。模擬注文の台帳と送信記録、レポートをIDごとに照合できます。">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/reconcile.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="注文IDの突合 | Takafumi Sakurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/lab/reconcile.html">
+  <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/reconcile.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/reconcile.html">
+  <link rel="canonical" href="https://www.tsakurai.com/ja/lab/reconcile.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"注文IDの突合 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/reconcile.html","inLanguage":"ja","description":"合計件数が一致しても、欠損と重複は相殺されます。模擬注文の台帳と送信記録、レポートをIDごとに照合できます。","image":"https://www.tsakurai.com/image/share/reconcile.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <!-- end catalog -->
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="データ品質 · 注文IDの照合" data-en="Data quality · Order IDs">データ品質 · 注文IDの照合</p>
+      <h1 data-ja="注文IDの突合" data-en="Data Reconciliation">注文IDの突合</h1>
+      <p data-ja="同じ100件の注文を台帳、送信記録、レポートの順に追い、件数や売上が食い違う理由を調べます。" data-en="Follow 100 orders from the store to the report. Which purchases account for the difference in revenue?">同じ100件の注文を台帳、送信記録、レポートの順に追い、件数や売上が食い違う理由を調べます。</p>
+      <label class="rc-selector rc-sample"><span data-ja="調査する事例" data-en="Case">調査する事例</span>
+        <select id="rc-sample">
+          <option value="audit" data-ja="注文100件、集計も100件" data-en="100 orders, 100 reported">注文100件、集計も100件</option>
+          <option value="express" data-ja="簡易購入17件の欠損" data-en="17 missing express orders">簡易購入17件の欠損</option>
+        </select>
+      </label>
+    </section>
+
+    <noscript>Enable JavaScript to match the orders. 照合にはJavaScriptが必要です。</noscript>
+    <section class="lab-panel rc-overview" aria-labelledby="rc-title">
+      <div class="rc-head">
+        <h2 id="rc-title" data-ja="集計結果" data-en="Batch totals">集計結果</h2>
+        <span class="lab-note" data-ja="架空の注文 · 日本円" data-en="Fictional orders · JPY">架空の注文 · 日本円</span>
+      </div>
+      <dl class="rc-totals">
+        <div><dt data-ja="注文台帳" data-en="Orders">注文台帳</dt><dd id="rc-ledger"></dd><dd id="rc-book"></dd></div>
+        <div><dt data-ja="購入送信" data-en="Requests">購入送信</dt><dd id="rc-sends"></dd><dd id="rc-sources"></dd></div>
+        <div><dt data-ja="購入集計" data-en="Reported">購入集計</dt><dd id="rc-reported"></dd><dd id="rc-sales"></dd></div>
+      </dl>
+      <div class="rc-map" id="rc-map" aria-hidden="true"></div>
+      <ul class="rc-key">
+        <li class="rc-ok"><b aria-hidden="true">·</b><span data-ja="一致" data-en="Matched">一致</span> <strong id="rc-ok"></strong></li>
+        <li class="rc-missing"><b aria-hidden="true">−</b><span data-ja="欠損" data-en="Missing">欠損</span> <strong id="rc-missing"></strong></li>
+        <li class="rc-extra"><b aria-hidden="true">+</b><span data-ja="重複" data-en="Duplicate">重複</span> <strong id="rc-extra"></strong></li>
+      </ul>
+      <div id="rc-verdict" role="status" aria-atomic="true">
+        <strong id="rc-delta"></strong>
+        <p id="rc-summary"></p>
+      </div>
+      <div class="lab-actions">
+        <a id="rc-counts" href="/lab/analyzer.html#audit-000" data-ja="件数だけで分析する →" data-en="Analyze counts alone →">件数だけで分析する →</a>
+      </div>
+    </section>
+
+    <section class="lab-panel" aria-labelledby="rc-replay">
+      <div class="rc-head">
+        <h2 id="rc-replay" data-ja="修正を試す" data-en="Test a fix">修正を試す</h2>
+        <button type="button" class="lab-button secondary" id="rc-reset" data-ja="元に戻す" data-en="Reset">元に戻す</button>
+      </div>
+      <p class="lab-note" data-ja="変更するたびに同じ100件を最初から再現します。下の注文を開くと、どの変更が必要か確認できます。" data-en="Each change replays the same 100 orders from scratch. Open an order below to see which change it needs.">変更するたびに同じ100件を最初から再現します。下の注文を開くと、どの変更が必要か確認できます。</p>
+      <div class="rc-options">
+        <label><input type="checkbox" id="rc-express"><span data-ja="簡易購入も送信する" data-en="Track express checkout">簡易購入も送信する</span></label>
+        <label id="rc-route-option"><input type="checkbox" id="rc-route"><span data-ja="送信先をShopに統一" data-en="Route every order to Shop">送信先をShopに統一</span></label>
+        <label id="rc-legacy-option"><input type="checkbox" id="rc-legacy"><span data-ja="旧タグを停止する" data-en="Disable the legacy tag">旧タグを停止する</span></label>
+      </div>
+    </section>
+
+    <section class="lab-panel rc-list" aria-labelledby="rc-inspect">
+      <h2 id="rc-inspect" data-ja="注文ごとの記録" data-en="Order traces">注文ごとの記録</h2>
+      <div class="rc-head">
+        <label class="rc-selector"><span data-ja="表示" data-en="Show">表示</span>
+          <select id="rc-filter">
+            <option value="issues" data-ja="不一致のみ" data-en="All discrepancies">不一致のみ</option>
+            <option value="missing" data-ja="欠損のみ" data-en="Missing only">欠損のみ</option>
+            <option value="extra" data-ja="重複のみ" data-en="Duplicates only">重複のみ</option>
+            <option value="all" data-ja="全注文" data-en="All orders">全注文</option>
+          </select>
+        </label>
+        <span id="rc-count" class="lab-note" role="status"></span>
+      </div>
+      <div class="rc-line rc-labels" aria-hidden="true">
+        <span data-ja="注文ID" data-en="Order ID">注文ID</span><span data-ja="台帳" data-en="Store">台帳</span><span data-ja="送信" data-en="Sent">送信</span><span data-ja="集計" data-en="Report">集計</span><span data-ja="判定" data-en="Result">判定</span>
+      </div>
+      <div id="rc-rows"></div>
+      <div id="rc-pages" class="lab-actions" hidden>
+        <button type="button" class="lab-button secondary" id="rc-prev" data-ja="← 前へ" data-en="← Previous">← 前へ</button>
+        <button type="button" class="lab-button secondary" id="rc-next" data-ja="次へ →" data-en="Next →">次へ →</button>
+      </div>
+    </section>
+    <section id="lab-report" data-report="reconcile" aria-labelledby="lab-report-title" hidden>
+      <div class="lr-bar">
+        <div>
+          <h2 id="lab-report-title" data-ja="検証レポート" data-en="Lab report">検証レポート</h2>
+          <p class="lab-note" data-ja="現在の設定とシミュレーション結果を、端末内で出力します。" data-en="Save the current settings and simulated results on this device.">現在の設定とシミュレーション結果を、端末内で出力します。</p>
+        </div>
+        <div class="lr-actions">
+          <button type="button" class="lab-button secondary" id="lab-csv" data-ja="CSVを保存" data-en="Download CSV">CSVを保存</button>
+          <button type="button" class="lab-button" id="lab-print" data-ja="印刷・PDF保存" data-en="Print / Save PDF">印刷・PDF保存</button>
+        </div>
+      </div>
+      <p id="lr-notice" role="status"></p>
+      <details>
+        <summary data-ja="出力内容を確認" data-en="Preview report">出力内容を確認</summary>
+        <div id="lr-preview"></div>
+      </details>
+    </section>
+    <aside class="rc-method">
+      <p class="lab-note" data-ja="架空の送信ログと集計明細をブラウザ内で照合します。全注文は計測に同意済みで、注文ごとに1件の購入を想定しています。この演習ではShop宛の全送信を重複排除せずに集計します。実際の製品や過去のレポートには影響しません。" data-en="All records are fictional and stay in this browser. Every order has consent and should count once. This exercise counts every request routed to Shop without deduplication. It changes no live settings or historical reports.">架空の送信ログと集計明細をブラウザ内で照合します。全注文は計測に同意済みで、注文ごとに1件の購入を想定しています。この演習ではShop宛の全送信を重複排除せずに集計します。実際の製品や過去のレポートには影響しません。</p>
+      <div class="lab-actions">
+        <a id="rc-incident" href="/lab/incident.html" hidden data-ja="17件の欠損を最初から調査する →" data-en="Investigate the missing 17 from the start →">17件の欠損を最初から調査する →</a>
+        <a id="rc-har" href="/lab/har-diff.html"></a>
+      </div>
+    </aside>
+  </main>
+  <footer class="lab-footer">
+    <a href="/insights.html#offsets" data-ja="関連する検証ノート →" data-en="Read the field note →">関連する検証ノート →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ" data-en="Site map">サイトマップ</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定" data-en="Privacy &amp; measurement">プライバシー・計測設定</a>
+  </footer>
+</body>
+</html>

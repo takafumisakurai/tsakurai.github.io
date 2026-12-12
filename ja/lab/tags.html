@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja" data-locale="ja">
+<head>
+  <!-- Generated from /lab/tags.html by scripts/catalog.py -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Adobe Tagsの発火条件 | Takafumi Sakurai</title>
+  <meta name="description" content="Adobe Tagsの条件と実行順を変更して、簡易購入の欠落と二重送信の原因を調べます。">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/tags.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/order-sample.js"></script>
+  <script defer src="/js/tags.js"></script>
+  <script defer src="/js/resource-links.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+  <link rel="stylesheet" href="/css/lab-export.css">
+  <script defer src="/js/lab-export.js"></script>
+  <!-- public catalog -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://www.tsakurai.com/ja/lab/tags.html">
+  <meta property="og:title" content="Adobe Tagsの発火条件 | Takafumi Sakurai">
+  <meta property="og:description" content="Adobe Tagsの条件と実行順を変更して、簡易購入の欠落と二重送信の原因を調べます。">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/tags.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Adobe Tagsの発火条件 | Takafumi Sakurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/lab/tags.html">
+  <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/tags.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/tags.html">
+  <link rel="canonical" href="https://www.tsakurai.com/ja/lab/tags.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Adobe Tagsの発火条件 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/tags.html","inLanguage":"ja","description":"Adobe Tagsの条件と実行順を変更して、簡易購入の欠落と二重送信の原因を調べます。","image":"https://www.tsakurai.com/image/share/tags.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <!-- end catalog -->
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="Adobe Experience Platform · ルールの検証" data-en="Adobe Experience Platform · Rule testing">Adobe Experience Platform · ルールの検証</p>
+      <h1 data-ja="Adobe Tagsの発火条件" data-en="Adobe Tags Simulator">Adobe Tagsの発火条件</h1>
+      <p data-ja="通常購入83件と簡易購入17件。2つのルールを調整し、注文が確定したときだけ、購入を1件ずつ計測してみましょう。" data-en="83 standard orders. 17 express orders. Tune two rules to record each purchase exactly once, only after checkout completes.">通常購入83件と簡易購入17件。2つのルールを調整し、注文が確定したときだけ、購入を1件ずつ計測してみましょう。</p>
+      <p class="lab-note" data-ja="架空の注文を使ったブラウザー内の演習です。実際のタグの実行、イベントの送信、同意設定の変更はありません。" data-en="This exercise uses fictional orders in your browser. It runs no real tags, sends no events and leaves consent settings untouched.">架空の注文を使ったブラウザー内の演習です。実際のタグの実行、イベントの送信、同意設定の変更はありません。</p>
+    </section>
+    <noscript>Enable JavaScript to test rules. ルールの検証には JavaScript が必要です。</noscript>
+    <div class="tag-cases" role="group" aria-labelledby="tag-scenarios">
+      <span id="tag-scenarios" data-ja="シナリオ" data-en="Scenario">シナリオ</span>
+      <button type="button" data-case="missing" aria-pressed="true" data-ja="消えた17件" data-en="17 missing">消えた17件</button>
+      <button type="button" data-case="early" aria-pressed="false" data-ja="早すぎる送信" data-en="Send too early">早すぎる送信</button>
+      <button type="button" data-case="twice" aria-pressed="false" data-ja="二重送信" data-en="Double send">二重送信</button>
+    </div>
+    <div class="tag-lab">
+      <section class="lab-panel tag-editor" aria-labelledby="tag-editor-title">
+        <h2 id="tag-editor-title" data-ja="ルールを編集" data-en="Edit rules">ルールを編集</h2>
+        <p class="lab-note" data-ja="どちらのルールも計測の同意が必要です。設定を変えるとすべての注文を再テストします。" data-en="Both rules require consent. Each change replays every order.">どちらのルールも計測の同意が必要です。設定を変えるとすべての注文を再テストします。</p>
+        <label class="tag-order"><span data-ja="ルールの実行順" data-en="Rule order">ルールの実行順</span>
+          <select id="tag-order">
+            <option value="AB" data-ja="A（10）→ B（50）" data-en="A (10) → B (50)">A（10）→ B（50）</option>
+            <option value="BA" data-ja="B（10）→ A（50）" data-en="B (10) → A (50)">B（10）→ A（50）</option>
+          </select>
+        </label>
+        <div class="tag-rules">
+          <fieldset>
+            <legend><span data-ja="ルール A" data-en="Rule A">ルール A</span> <code id="tag-rank-A"></code></legend>
+            <label><span data-ja="イベント" data-en="Event">イベント</span><select id="tag-event-A"></select></label>
+            <label><span data-ja="条件" data-en="Condition">条件</span><select id="tag-condition-A"></select></label>
+            <label><span data-ja="アクション" data-en="Action">アクション</span><select id="tag-action-A"></select></label>
+          </fieldset>
+          <fieldset>
+            <legend><span data-ja="ルール B" data-en="Rule B">ルール B</span> <code id="tag-rank-B"></code></legend>
+            <label><span data-ja="イベント" data-en="Event">イベント</span><select id="tag-event-B"></select></label>
+            <label><span data-ja="条件" data-en="Condition">条件</span><select id="tag-condition-B"></select></label>
+            <label><span data-ja="アクション" data-en="Action">アクション</span><select id="tag-action-B"></select></label>
+          </fieldset>
+        </div>
+        <a class="tag-jump" href="#tag-result-title" id="tag-jump"></a>
+        <div class="lab-actions">
+          <button class="lab-button" type="button" id="tag-fix" data-ja="修正例を適用" data-en="Apply example fix">修正例を適用</button>
+          <button class="lab-button secondary" type="button" id="tag-reset" data-ja="シナリオをリセット" data-en="Reset scenario">シナリオをリセット</button>
+        </div>
+      </section>
+      <section class="lab-panel tag-result" aria-labelledby="tag-result-title">
+        <h2 id="tag-result-title" data-ja="再テスト結果" data-en="Replay results">再テスト結果</h2>
+        <div class="tag-summary" role="status" aria-atomic="true">
+          <div><strong id="tag-score"></strong><span data-ja="件 / 100件で1回だけ送信" data-en="of 100 orders sent once">件 / 100件で1回だけ送信</span></div>
+          <p id="tag-stats"></p>
+          <p id="tag-controls"></p>
+        </div>
+        <div class="tag-meter" aria-hidden="true" id="tag-meter"></div>
+        <div class="tag-legend"><span data-ja="通常 83" data-en="Standard 83">通常 83</span><span data-ja="簡易 17" data-en="Express 17">簡易 17</span></div>
+        <p id="tag-hint"></p>
+        <a id="tag-match" href="/lab/reconcile.html#express" data-ja="同じ注文をIDで照合する →" data-en="Match these orders by ID →">同じ注文をIDで照合する →</a>
+        <div class="tag-pick">
+          <h3 id="tag-trace-title" data-ja="実行の流れ" data-en="Rule trace">実行の流れ</h3>
+          <select id="tag-example" aria-labelledby="tag-trace-title">
+            <option value="standard" data-ja="通常購入 · 確定" data-en="Standard · complete">通常購入 · 確定</option>
+            <option value="express" selected data-ja="簡易購入 · 確定" data-en="Express · complete">簡易購入 · 確定</option>
+            <option value="startStandard" data-ja="通常購入 · 開始" data-en="Standard · start">通常購入 · 開始</option>
+            <option value="startExpress" data-ja="簡易購入 · 開始" data-en="Express · start">簡易購入 · 開始</option>
+            <option value="denyStandard" data-ja="通常購入 · 同意なし" data-en="Standard · no consent">通常購入 · 同意なし</option>
+            <option value="denyExpress" data-ja="簡易購入 · 同意なし" data-en="Express · no consent">簡易購入 · 同意なし</option>
+          </select>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <ol class="tag-trace" id="tag-trace" aria-labelledby="tag-trace-title"></ol>
+          <p id="tag-outcome"></p>
+        </div>
+      </section>
+    </div>
+    <section id="lab-report" data-report="tags" aria-labelledby="lab-report-title" hidden>
+      <div class="lr-bar">
+        <div>
+          <h2 id="lab-report-title" data-ja="検証レポート" data-en="Lab report">検証レポート</h2>
+          <p class="lab-note" data-ja="現在の設定とシミュレーション結果を、端末内で出力します。" data-en="Save the current settings and simulated results on this device.">現在の設定とシミュレーション結果を、端末内で出力します。</p>
+        </div>
+        <div class="lr-actions">
+          <button type="button" class="lab-button secondary" id="lab-csv" data-ja="CSVを保存" data-en="Download CSV">CSVを保存</button>
+          <button type="button" class="lab-button" id="lab-print" data-ja="印刷・PDF保存" data-en="Print / Save PDF">印刷・PDF保存</button>
+        </div>
+      </div>
+      <p id="lr-notice" role="status"></p>
+      <details>
+        <summary data-ja="出力内容を確認" data-en="Preview report">出力内容を確認</summary>
+        <div id="lr-preview"></div>
+      </details>
+    </section>
+    <section class="tag-method" aria-labelledby="tag-model">
+      <h2 id="tag-model" data-ja="このモデルの前提" data-en="How the replay works">このモデルの前提</h2>
+      <p data-ja="Adobe Tags では、イベントが発生すると条件を判定し、条件を満たしたルールのアクションを実行します。同じイベントを使うルールは順序の値が小さいものから開始します。非同期の処理では、開始順に完了するとは限りません。" data-en="In Adobe Tags, an event triggers the condition checks. Actions run when those checks pass. For rules sharing an event, the lower order number starts first. Asynchronous work can finish in a different order.">Adobe Tags では、イベントが発生すると条件を判定し、条件を満たしたルールのアクションを実行します。同じイベントを使うルールは順序の値が小さいものから開始します。非同期の処理では、開始順に完了するとは限りません。</p>
+      <p data-ja="この演習では各イベントを独立して同期処理します。「データ作成」でその注文の購入データを用意し、「送信」はデータがある場合のみ送信回数を1回増やします。「作成＋送信」は両方を実行します。これは演習用に設定した動作です。実際のレポートへの反映や重複除外は扱いません。" data-en="Here, each event starts with an empty payload and runs synchronously. Prepare builds the purchase payload. Send adds one simulated request only if a payload exists. Prepare + send does both. These actions are specific to the exercise. Report processing and deduplication are outside the model.">この演習では各イベントを独立して同期処理します。「データ作成」でその注文の購入データを用意し、「送信」はデータがある場合のみ送信回数を1回増やします。「作成＋送信」は両方を実行します。これは演習用に設定した動作です。実際のレポートへの反映や重複除外は扱いません。</p>
+      <p data-ja="確定した100件はすべて同意ありとします。別に、通常購入と簡易購入のそれぞれで「購入開始時」と「同意なしでの購入確定時」に送信がないか、合計4件を検証します。" data-en="All 100 completed orders have consent. Four separate checks test that neither checkout path sends at checkout start or at completion without consent.">確定した100件はすべて同意ありとします。別に、通常購入と簡易購入のそれぞれで「購入開始時」と「同意なしでの購入確定時」に送信がないか、合計4件を検証します。</p>
+      <div class="lab-actions">
+        <a href="/lab/case-study.html#purchase" data-ja="消えた購入を調査 →" data-en="Investigate missing purchases →">消えた購入を調査 →</a>
+        <a href="/lab/incident.html" data-ja="欠損17件の調査と報告 →" data-en="Investigate and report the 17 missing orders →">欠損17件の調査と報告 →</a>
+        <a href="/lab/migration.html" data-ja="Web SDK 移行を検証 →" data-en="Test a Web SDK migration →">Web SDK 移行を検証 →</a>
+        <a href="https://experienceleague.adobe.com/en/docs/experience-platform/tags/ui/rules" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · ルール ↗" data-en="Adobe · Rules ↗">Adobe公式 · ルール ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="lab-footer">
+    <a href="/#lab" data-ja="ラボ一覧" data-en="All labs">ラボ一覧</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ" data-en="Site map">サイトマップ</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定" data-en="Privacy &amp; measurement">プライバシー・計測設定</a>
+  </footer>
+</body>
+</html>

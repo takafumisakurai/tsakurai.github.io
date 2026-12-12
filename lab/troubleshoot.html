@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Troubleshooting Decision Tree | Takafumi Sakurai</title>
+  <meta name="description" content="Narrow down missing purchases, duplicate events, differences between Analytics and CJA, attribution changes and missing Target offers. Pick the next test from the evidence.">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/troubleshoot.css">
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/troubleshoot.js"></script>
+  <script defer src="/js/discovery.js"></script>
+  <!-- public catalog -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.tsakurai.com/lab/troubleshoot.html">
+  <meta property="og:title" content="Troubleshooting Decision Tree | Takafumi Sakurai">
+  <meta property="og:description" content="Narrow down missing purchases, duplicate events, differences between Analytics and CJA, attribution changes and missing Target offers. Pick the next test from the evidence.">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/troubleshoot.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Troubleshooting Decision Tree | Takafumi Sakurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.tsakurai.com/lab/troubleshoot.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Troubleshooting Decision Tree | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/troubleshoot.html","inLanguage":"en","description":"Narrow down missing purchases, duplicate events, differences between Analytics and CJA, attribution changes and missing Target offers. Pick the next test from the evidence.","image":"https://www.tsakurai.com/image/share/troubleshoot.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <!-- end catalog -->
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main troubleshoot">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="技術サポート · 調査ガイド">Technical support · Field guide</p>
+      <h1 data-ja="計測トラブルの切り分け">Troubleshooting Decision Tree</h1>
+      <p data-ja="実際に確認できたことを選ぶと、次に調べる場所と結果の確かめ方がわかります。データの入力やアップロードは不要です。">Choose what you observed to find the next check and how to verify it. No logs or uploads needed.</p>
+    </section>
+    <noscript>Enable JavaScript to choose a path. 調査を始めるには JavaScript を有効にしてください。</noscript>
+    <div class="tr-grid" id="tr-grid" hidden>
+      <section class="lab-panel" aria-labelledby="tr-title">
+        <div class="tr-tools">
+          <p class="lab-kicker" id="tr-step"></p>
+          <div id="tr-controls">
+            <button id="tr-back" type="button" data-ja="← 戻る">← Back</button>
+            <button id="tr-reset" type="button" data-ja="最初から">Start over</button>
+          </div>
+        </div>
+        <h2 id="tr-title" tabindex="-1"></h2>
+        <p id="tr-note"></p>
+        <div id="tr-options"></div>
+        <div id="tr-actions" hidden>
+          <h3 data-ja="次に試すこと">Test this next</h3>
+          <p id="tr-test"></p>
+          <h3 data-ja="判定のポイント">What to look for</h3>
+          <p id="tr-check"></p>
+          <div class="lab-actions">
+            <a class="lab-button" id="tr-lab"></a>
+            <a class="lab-button secondary" href="/lab/qa.html" data-ja="QA チェックリスト →">QA checklist →</a>
+          </div>
+        </div>
+      </section>
+      <aside class="lab-panel" aria-labelledby="tr-side-title">
+        <p class="lab-kicker" id="tr-caption"></p>
+        <h2 id="tr-side-title"></h2>
+        <div id="tr-example">
+          <dl class="tr-bars">
+            <div><dt data-ja="注文台帳">Store orders</dt><dd>100</dd></div>
+            <div><dt data-ja="購入リクエスト">Purchase requests</dt><dd>83</dd></div>
+            <div><dt data-ja="レポートの注文数">Reported orders</dt><dd>83</dd></div>
+          </dl>
+          <p data-ja="100件すべてに計測の同意があります。簡易購入の17件だけリクエストがありません。">All 100 orders had consent. Only the 17 express orders had no purchase request.</p>
+          <button type="button" class="lab-button secondary" id="tr-sample" data-ja="この例で結果を見る →">See this example →</button>
+        </div>
+        <div id="tr-history">
+          <ol id="tr-path"></ol>
+          <p class="lab-note" data-ja="回答を選ぶと、その質問からやり直せます。">Select an answer to return to that question.</p>
+          <button type="button" class="lab-button secondary" id="tr-print" data-ja="調査メモを印刷・PDF 保存">Print or save as PDF</button>
+        </div>
+      </aside>
+    </div>
+    <nav class="tr-links">
+      <a href="/health.html" data-ja="計測品質の確認 →">Measurement health →</a>
+      <a href="/reference.html" data-ja="計測設計書 →">Solution design reference →</a>
+      <a href="/lab/incident.html" data-ja="消えた17件の注文 →">17 missing orders →</a>
+    </nav>
+  </main>
+  <footer class="lab-footer">
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

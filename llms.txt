@@ -1,6 +1,19 @@
 # Takafumi Sakurai
 
-Personal portfolio and technology lab in Tokyo, Japan. Nine projects and twenty-three labs explore analytics, support engineering, machine learning and generative design. The exercises use synthetic data.
+Personal portfolio and technology lab in Tokyo, Japan. Nine projects and twenty-three labs explore analytics, support engineering, machine learning and generative design. The exercises use synthetic data. The QA notes distinguish simulated checks from website measurements. A click opens a tool and does not establish that the visitor finished it.
+
+## Measurement and troubleshooting
+
+- [Japanese guide](https://www.tsakurai.com/ja/) — 日本語で読む。注文の欠落、集計設定、計測設計の検証。
+- [消えた17件の注文](https://www.tsakurai.com/ja/lab/incident.html) — 模擬注文の照合から顧客への回答まで。
+- [Measurement health](https://www.tsakurai.com/health.html) — Compare automated checks with dated evidence for the site’s collection and reporting.
+- [Solution Design Reference](https://www.tsakurai.com/reference.html) — Inspect the portfolio’s implementation mappings and sample XDM fields.
+- [QA checklist](https://www.tsakurai.com/lab/qa.html) — Record test evidence locally and export the review.
+- [Troubleshooting guide](https://www.tsakurai.com/lab/troubleshoot.html) — Narrow the investigation by symptom and evidence.
+- [Portfolio clicks](https://www.tsakurai.com/traffic.html) — Compare sample navigation data or load aggregate counts locally.
+- [Changelog](https://www.tsakurai.com/changelog.html) — Review engineering changes and their verification.
+
+## Projects and labs
 
 - [Start Here](https://www.tsakurai.com/start.html) — Choose a three, five or fifteen minute tour.
 - [Technical Support Lab](https://www.tsakurai.com/lab/incident.html) — Follow the same 100 orders from a missing purchase request to a verified reply.
@@ -16,6 +29,10 @@ Personal portfolio and technology lab in Tokyo, Japan. Nine projects and twenty-
 - [Adobe Tags Simulator](https://www.tsakurai.com/lab/tags.html) — Change rule order and conditions to recover 17 orders.
 - [Web SDK Migration Lab](https://www.tsakurai.com/lab/migration.html) — Fix purchase, price and eVar differences after migration.
 - [CJA Data View Simulator](https://www.tsakurai.com/lab/data-view.html) — See why a longer session shifts ¥8,000 to Email.
+- [Trace Classifier](https://www.tsakurai.com/projects/trace-classifier.html) — Compare four stages with synthetic examples.
+- [Event Inspector](https://www.tsakurai.com/projects/event-inspector.html) — Turn cart actions into sample payloads.
+- [Signal Studio](https://www.tsakurai.com/projects/signal-studio.html) — Draw and export the homepage illustration.
+- [Target Feed Validator](https://www.tsakurai.com/projects/target-feed-validator.html) — Check sample CSV data locally.
 - [Projects](https://www.tsakurai.com/#projects) — Open Trace Classifier, Event Inspector, Signal Studio and Target Feed Validator directly on the home page.
 - [Interactive Case Study](https://www.tsakurai.com/lab/case-study.html) — Diagnose missing purchases or double-counted cart additions, test a rule change and draft a customer report.
 - [Network Request Analyzer](https://www.tsakurai.com/lab/har.html) — Inspect a sample or a sanitized local HAR file in the browser for Analytics, Web SDK and Target requests.

@@ -49,6 +49,7 @@
       <h2 data-ja="デモで扱うデータ">Data in the demos</h2>
       <div>
         <p data-ja="デモには架空のデータだけをお使いください。9つの作品はいずれも入力をブラウザー内で処理します。スライダーの値、模擬カートの内容、CSVの中身はAnalyticsに送信しません。">Use fictional data only. All nine projects process demo inputs in your browser. Slider values, simulated cart data and CSV contents are not sent to Analytics.</p>
+        <p data-ja="ホームで計測を許可した場合、検索結果などから選んだリンクの場所と移動先を固定の識別子で記録します。クリック分析用のCSVやチェックリストのメモはブラウザ内で処理し、送信しません。">If you allow measurement on the homepage, selecting a link, including a search result, records a fixed placement and destination. Click analysis files and checklist notes stay in your browser.</p>
         <p data-ja="サイト内検索の入力は端末内で照合し、検索語の保存や送信は行いません。体験コースのURLにはコースの分数が含まれます。">Site search works locally without saving or sending the query. Guided links include the selected duration in the URL.</p>
         <p data-ja="連携する演習では、事例や調査段階、模擬商品のID、検証設定をURLの「#」以降に含めることがあります。共有リンクや履歴に残るのは演習用の選択肢です。HARやCSVの内容、入力した回答文は引き継ぎません。">Linked exercises may include sample IDs, investigation stages or test settings after the # in the URL. Those choices can appear in shared links and browser history. We do not pass HAR or CSV contents or draft text between tools.</p>
         <h3 data-ja="CSVとHARファイル">CSV and HAR files</h3>
@@ -70,6 +71,7 @@
       <div>
         <p data-ja="ラボのAnalyticsイベントは専用のレポートスイートで集計します。計測を許可すると、E-commerce Sandboxで模擬購入イベントを送信し、重複を防ぐためにデモの注文IDをセッションストレージに保持する場合があります。">Analytics lab events use a separate report suite. With measurement enabled, the E-commerce Sandbox can send simulated purchase events and keep a demo order ID in session storage to prevent duplicates.</p>
         <p data-ja="Cookie &amp; Consentはブラウザー内で保存項目の名前を比較し、値は表示しません。Web SDKのプレビューはブラウザー内で動作し、ライブテストは許可後に別途イベントを送信します。Targetの検証にはAdobe Targetの配信とレポート機能を使います。">Cookie &amp; Consent compares storage names locally and hides the values. Web SDK previews run locally. The live test sends separate events when you allow measurement. Target exercises use Adobe Target for delivery and reporting.</p>
+        <p data-ja="計測の検証状況のページでは、公開済みの自動テスト結果をGitHubから取得します。通信時にIPアドレスなどがGitHubに伝わります。計測用のSDKやレポートの内容は使用しません。">The measurement health page requests public test results from GitHub. GitHub receives connection information such as your IP address. This request uses no measurement SDK or report data.</p>
         <p data-ja="PDFを開いたときは、計測とは別にAdobeのPDF閲覧サービスを利用します。">When you open a document, the viewer uses Adobe’s PDF service separately from measurement.</p>
       </div>
     </section>

@@ -34,7 +34,7 @@ for (const channel of ['all','web','app']) {
 
 const html = fs.readFileSync('lab/compare.html','utf8');
 const source = fs.readFileSync('js/compare.js','utf8');
-assert.deepEqual([...html.matchAll(/<script defer src="([^"]+)"/g)].map(m=>m[1]), ['/js/lab-shell.js','/js/compare.js','/js/resource-links.js', '/js/discovery.js']);
+assert.deepEqual([...html.matchAll(/<script defer src="([^"]+)"/g)].map(m=>m[1]), ['/js/lab-shell.js','/js/compare.js','/js/resource-links.js', '/js/discovery.js','/js/lab-export.js']);
 assert.doesNotMatch(source,/\b(fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|tsMeasurement)\b/);
 class Node {
   constructor(tag){this.tag=tag;}
