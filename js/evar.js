@@ -102,10 +102,6 @@
       options(allocation, allocations, reset ? 'last' : allocation.value);
       options(expiry, expiries, reset ? (i ? 'purchase' : 'visit') : expiry.value);
     });
-    for (const key of ['docs','settings']) {
-      const link = get(key);
-      link.href = link.href.replace(/\/(en|ja)\/docs\//, '/' + text('en','ja') + '/docs/');
-    }
   }
   function reportRow(value, amounts, total, footer) {
     const row = create('tr');

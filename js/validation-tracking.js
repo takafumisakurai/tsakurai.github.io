@@ -1,36 +1,48 @@
 (function () {
   const linkTypeLabels = {
-    o: "custom",
-    d: "download",
-    e: "exit"
+    o: ["Custom", "カスタム"],
+    d: ["Download", "ダウンロード"],
+    e: ["Exit", "外部"]
   };
+  const results = {
+    "sdk-called": ["SDK called", "SDK 呼び出し済み"],
+    "queued": ["Waiting for SDK", "SDK 待ち"],
+    "consent-blocked": ["Local only · measurement off", "このページのみ・計測オフ"],
+    "sdk-error": ["SDK error", "SDK エラー"],
+    "duplicate-blocked": ["Duplicate blocked", "重複を防止"]
+  };
+  const text = (en, ja) => document.documentElement.lang === "ja" ? ja : en;
+  const rows = [];
 
   function getTimestamp() {
     return new Date().toLocaleTimeString("ja-JP", { hour12: false });
   }
 
-  function renderTrackingLog(entry) {
+  function localizeLog() {
+    if (!rows.length) return;
+    const latest = rows[0].entry;
     const status = document.getElementById("tracking-status");
     if (status) {
-      status.textContent = entry.sent
-        ? `${entry.time} SDK called: ${entry.linkName}`
-        : `${entry.time} not SDK called: ${entry.linkName} (${entry.reason})`;
-      status.classList.toggle("is-warning", !entry.sent);
+      const result = results[latest.reason] || ["SDK call unconfirmed", "SDK 呼び出し未確認"];
+      status.textContent = [latest.time, latest.linkName, text(...result)].join(" · ");
+      status.classList.toggle("is-warning", !latest.sent);
     }
+    for (const {entry, type} of rows) {
+      const label = linkTypeLabels[entry.linkType];
+      type.textContent = label ? entry.linkType + " · " + text(...label) : entry.linkType;
+    }
+  }
+  document.addEventListener("lab:language", localizeLog);
 
+  function renderTrackingLog(entry) {
     const log = document.getElementById("tracking-log");
-    if (!log) {
-      return;
-    }
+    if (!log) return;
 
     const item = document.createElement("li");
     const name = document.createElement("strong");
     const type = document.createElement("span");
-
-    name.textContent = entry.linkName;
-    type.textContent = linkTypeLabels[entry.linkType] || entry.linkType;
+    name.textContent = entry.time + " · " + entry.linkName;
     item.append(name, type);
-
     if (entry.detail) {
       const detail = document.createElement("small");
       detail.textContent = entry.detail;
@@ -38,17 +50,18 @@
     }
 
     log.prepend(item);
-
-    while (log.children.length > 6) {
+    rows.unshift({entry, type});
+    if (rows.length > 6) {
+      rows.pop();
       log.lastElementChild.remove();
     }
+    localizeLog();
   }
 
   function trackAdobeLink(options) {
     const config = Object.assign({ linkType: "o", linkObject: true, detail: "" }, options);
-    const variablePreview = "Measurement: TS | Event name + fixed scenario attributes; native commerce only for commerce fixtures";
     const entry = {
-      detail: [config.detail, variablePreview].filter(Boolean).join(" | "),
+      detail: config.detail,
       linkName: config.linkName,
       linkType: config.linkType,
       reason: "",

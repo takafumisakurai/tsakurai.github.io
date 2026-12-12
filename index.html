@@ -39,11 +39,13 @@
 <script src="js/signals.js?v=4" defer></script>
 <script src="js/feed-validator.js?v=1" defer></script>
 <script src="js/feed-ui.js?v=1" defer></script>
-<script src="js/site.js?v=lab-4" defer></script>
+<script src="js/site.js?v=lab-5" defer></script>
+<script defer src="/js/resource-links.js"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
   <symbol id="mark" viewBox="0 0 36 36"><path fill="currentColor" stroke="none" d="M1 4h23l-3 6h-8l3 6-8 16H1l11-22H1zm24 0h10l-3 6h-4a2.8 2.8 0 0 0-2 4.8l3.3 3.4A8.2 8.2 0 0 1 23.5 32H11l3-6h9a2.7 2.7 0 0 0 2-4.6l-3.2-3.3A8.6 8.6 0 0 1 25 4Z"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
   <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
@@ -136,30 +138,30 @@
         <p data-ja="ログの件数差から原因の候補を絞り、次の調査手順とお客様への回答案を日英で作成します。">Rank likely causes from sample logs, plan the next check and draft a customer update.</p>
       </article>
       <article data-category="ai">
-        <button class="project" data-open="classifier" aria-haspopup="dialog">
+        <button class="project" data-open="classifier" id="trace-classifier" aria-haspopup="dialog" aria-controls="classifier">
           <span class="cover"><canvas id="clusters" width="840" height="500" aria-hidden="true"></canvas></span>
-          <span class="project-title">Trace Classifier<svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+          <span class="project-title">Trace Classifier<svg aria-hidden="true"><use href="#expand"/></svg></span>
         </button>
         <p data-ja="操作と集計の件数を比べ、どの段階から調べるべきかを機械学習で推定します。">Use a small machine learning model to spot gaps in an event pipeline.</p>
       </article>
       <article data-category="analytics">
-        <button class="project" data-open="inspector" aria-haspopup="dialog">
+        <button class="project" data-open="inspector" id="event-inspector" aria-haspopup="dialog" aria-controls="inspector">
           <span class="cover"><canvas id="streams" width="840" height="500" aria-hidden="true"></canvas></span>
-          <span class="project-title">Event Inspector<svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+          <span class="project-title">Event Inspector<svg aria-hidden="true"><use href="#expand"/></svg></span>
         </button>
         <p data-ja="架空の買い物を通して、クリックがどんなデータに変わるかを確認できます。">See how a shopping cart turns a click into an analytics event.</p>
       </article>
       <article data-category="visual">
-        <button class="project" data-open="studio" aria-haspopup="dialog">
+        <button class="project" data-open="studio" id="signal-studio" aria-haspopup="dialog" aria-controls="studio">
           <span class="cover"><canvas id="terrain" width="840" height="500" aria-hidden="true"></canvas></span>
-          <span class="project-title">Signal Studio<svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+          <span class="project-title">Signal Studio<svg aria-hidden="true"><use href="#expand"/></svg></span>
         </button>
         <p data-ja="波のねじれや視点を変えて、トップの立体図形を自分で描けます。">Shape the lines in the opening illustration and export your own version.</p>
       </article>
       <article data-category="analytics">
-        <button class="project" data-open="feed-validator" aria-haspopup="dialog">
+        <button class="project" data-open="feed-validator" id="target-feed-validator" aria-haspopup="dialog" aria-controls="feed-validator">
           <span class="cover"><canvas id="records" width="840" height="500" aria-hidden="true"></canvas></span>
-          <span class="project-title">Target Feed Validator<svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+          <span class="project-title">Target Feed Validator<svg aria-hidden="true"><use href="#expand"/></svg></span>
         </button>
         <p data-ja="Adobe Targetのレコメンド用CSVで、商品IDの重複や価格の書き方をチェックします。">Catch duplicate IDs and price formatting errors in a Target Recommendations feed.</p>
       </article>

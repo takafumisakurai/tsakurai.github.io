@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/css/insights.css">
   <script defer src="/js/lab-shell.js"></script>
   <script defer src="/js/insights.js"></script>
+  <script defer src="/js/resource-links.js"></script>
 </head>
 <body class="lab-page">
   <header data-lab-header="insights"></header>
@@ -66,7 +67,7 @@
             <p data-ja="会員IDはそのままで、区切りを60分に延ばすと、元の12件は3セッションにまとまります。この例では人物の分け方と時間の区切り方を別々に変えています。">Keep the member IDs and extend the timeout to 60 minutes. The same 12 events now form three sessions. In this example, one setting changes how events are grouped by person and the other changes the boundary between sessions.</p>
             <p data-ja="最初に両側のIDと無操作時間をそろえ、片方だけ変えてみてください。この例では端末を結ぶ会員IDをあらかじめ用意しています。実際のデータでその値がどこから来るかも確認しましょう。">Match the identifier and timeout on both sides first. Then vary one setting. The sample supplies the cross-device link explicitly, so verify where that link would come from in your own data.</p>
             <a class="note-try" href="/lab/compare.html">Analytics vs CJA →</a>
-            <a class="note-source" href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/combined-dataset" rel="noreferrer">Adobe · CJA · Combined event datasets ↗</a>
+            <a class="note-source" href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/combined-dataset" target="_blank" rel="noopener noreferrer" data-ja="Adobe · CJA · 組み合わせイベントデータセット ↗">Adobe · CJA · Combined event datasets ↗</a>
           </div>
         </details>
         <details class="note" data-section="data" id="segments">
@@ -76,7 +77,7 @@
             <p data-ja="Visitorでは11件になります。訪問者Bは1日目に購入し、2日目にサポートページを開きました。対象期間内に同じ訪問者が購入しているため、翌日の訪問も抽出されます。">The Visitor container includes 11 hits. Visitor B bought on day one and returned for support on day two. The return visit qualifies because the same visitor purchased within the selected range.</p>
             <p data-ja="期間を2日目だけにすると、Bの購入は対象期間から外れます。サポートページの色がどう変わるかを、購入そのもののヒットと見比べてください。">Switch to day two only. B’s purchase is now outside the date range. Check the support hit again and compare the highlighted context with the actual purchase hits.</p>
             <a class="note-try" href="/lab/segments.html">Segment Visualizer →</a>
-            <a class="note-source" href="https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/seg-containers" rel="noreferrer">Adobe · Analytics · Segment containers ↗</a>
+            <a class="note-source" href="https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/seg-containers" target="_blank" rel="noopener noreferrer" data-ja="Adobe · Analytics · セグメントコンテナ ↗">Adobe · Analytics · Segment containers ↗</a>
           </div>
         </details>
         <details class="note" data-section="data" id="tablet">
@@ -86,7 +87,7 @@
             <p data-ja="タブレットの記録から分かるのは、同じブラウザを両方のアカウントが使ったことです。2人が同一人物かどうかは判断できません。もう一方のデモルールでは、ブラウザごとに最後のログインの線だけを残します。">The tablet shows that the accounts used one browser. That observation alone cannot establish that Aki and Ren are the same person. The demo’s alternative rule keeps just the most recent login link for each browser.</p>
             <p data-ja="ルールを切り替え、タブレットでAkiが再びログインしたときに動く線を追います。ここでの簡略ルールと、利用環境のID連携ルールを比較してください。">Change the rule and sign in again as Aki on the tablet. Follow the edge that changes. Compare this simplified policy with the identity rules configured in your own environment.</p>
             <a class="note-try" href="/lab/identity.html">Identity Playground →</a>
-            <a class="note-source" href="https://experienceleague.adobe.com/en/docs/experience-platform/identity/features/identity-graph-linking-rules/overview" rel="noreferrer">Adobe · AEP · Identity graph linking rules ↗</a>
+            <a class="note-source" href="https://experienceleague.adobe.com/en/docs/experience-platform/identity/features/identity-graph-linking-rules/overview" target="_blank" rel="noopener noreferrer" data-ja="Adobe · AEP · IDグラフのリンクルール ↗">Adobe · AEP · Identity graph linking rules ↗</a>
           </div>
         </details>
         <details class="note" data-section="implementation" id="xdm-events">
@@ -96,7 +97,7 @@
             <p data-ja="Adobe Analyticsでは、XDMから導かれるイベント群より、同時に渡したdata.__adobe.analytics.eventsの指定が優先されます。ここにevent101しか入っていないと、XDM側に購入があってもAnalyticsでは購入が欠ける可能性があります。">When Adobe Analytics processes a payload containing both, its recognized events string takes precedence over the set derived from XDM. Supplying just event101 in that string can therefore leave purchase out of Analytics even when XDM contains it.</p>
             <p data-ja="両方の出力を見比べます。送信するイベント一式をどちらで定義するか決め、検証用の注文で最終的な集計を確認します。">Compare the two outputs side by side. Choose one source for the complete event list and verify the final Analytics result using a test order.</p>
             <a class="note-try" href="/lab/xdm.html">XDM Mapper →</a>
-            <a class="note-source" href="https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping" rel="noreferrer">Adobe · Analytics · Data object variable mapping ↗</a>
+            <a class="note-source" href="https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping" target="_blank" rel="noopener noreferrer" data-ja="Adobe · Analytics · dataオブジェクトのマッピング ↗">Adobe · Analytics · Data object variable mapping ↗</a>
           </div>
         </details>
         <details class="note" data-section="implementation" id="page-id">

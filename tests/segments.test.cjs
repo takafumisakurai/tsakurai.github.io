@@ -78,7 +78,6 @@ assert.match(node('summary').textContent, /^0 included/);
 ja = true;
 document.events['lab:language']();
 assert.match(node('explanation').textContent, /サポート/);
-assert.match(node('docs').href, /\/ja\//);
 node('reset').events.click();
 assert.equal(node('action').value, 'buy');
 assert.equal(node('period').value, 'both');

@@ -95,6 +95,7 @@ body #measurement-consent a {color: var(--accent) !important; padding: 6px 0; te
 @media(prefers-reduced-motion:reduce) {:root {scroll-behavior:auto}}
 
 .directory {margin:0;padding:0;list-style:none}
+.directory + .lab-kicker {margin:22px 0 4px}
 .directory li+li {border-top:1px solid var(--line)}
 .directory a {display:flex;justify-content:space-between;gap:10px;align-items:center;text-decoration:none;color:var(--ink);padding:10px 0}
 .directory a::after {content:"→";font-size:18px;color:var(--muted)}

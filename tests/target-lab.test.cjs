@@ -33,3 +33,75 @@ function setup(scenario='ab-manual',value='pending',late=false,query='?private=s
  for(const file of fs.readdirSync('lab/target').filter(f=>f.endsWith('.html'))){const html=fs.readFileSync('lab/target/'+file,'utf8');assert.ok(html.includes('noindex,nofollow'));assert.ok(!/measurement\.js|launch-|AppMeasurement/.test(html));}
  console.log('PASS Target Lab: consent, isolated routing, render-before-display, conversion scope, cross-tab withdrawal, delayed-response withdrawal, XT, Recommendations and page isolation');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+// All seven activities share the portfolio shell but keep their original
+// Target controls and QA links. The activity list never loads the adapter.
+const targetIndex=fs.readFileSync('lab/target/index.html','utf8');
+const targetPages=fs.readdirSync('lab/target').filter(file=>file.endsWith('.html'));
+assert.equal(targetPages.length,8);
+for (const file of targetPages) {
+ const page=fs.readFileSync('lab/target/'+file,'utf8');
+ for (const part of ['data-lab-header','class="lab-main"','/css/lab-shell.css','/js/lab-shell.js','/lab/web-sdk.html','/1.html']) {
+  assert.ok(page.includes(part),file+' '+part);
+ }
+ if (file==='index.html') {
+  assert.ok(!page.includes('target-lab.js'));
+  continue;
+ }
+ const key=file.replace('.html','');
+ assert.ok(targetIndex.includes('href="'+file+'"'));
+ assert.ok(page.includes('href="/lab/target/"'));
+ assert.ok(page.includes('data-scenario="'+key+'"'));
+ assert.ok(page.includes('href="'+file+'?at_qa_mode="'));
+ assert.equal(page.match(/<script src="\/js\/target-lab\.js" defer><\/script>/g)?.length,1);
+ assert.ok(page.includes('src="/js/target-language.js"'));
+ for (const id of ['status','results','allow','deny','request','convert','exit-qa','qa-state','target-primary','mvt-heading','proposal-count','render-count','conversion-count']) {
+  assert.equal(page.split('id="'+id+'"').length,2,file+' '+id);
+ }
+ assert.equal(page.includes('id="segment"'),key==='xt');
+ assert.equal(page.includes('id="product"'),key==='recommendations');
+ for (const id of ['target-secondary','mvt-message']) {
+  assert.equal(page.includes('id="'+id+'"'),['mvt','ap'].includes(key));
+ }
+ // Changing language must not overwrite the live offer or MVT changes.
+ const stage=page.match(/<section class="experiment"[\s\S]+?<\/section>/)[0];
+ assert.doesNotMatch(stage,/data-ja=/);
+ assert.match(stage,/fallback-en/);
+ assert.match(stage,/fallback-ja/);
+}
+
+// Run the presentation layer against the adapter's real initial strings,
+// then simulate later status changes, including an unknown message.
+{
+ const pending=setup(),qa=setup('ab-manual','pending',false,'?at_preview_token=qa');
+ const status=pending.els.status, qaState=qa.els['qa-state'];
+ const jaStatus=status.textContent,jaQA=qaState.textContent,observers=new Map(),updates=[];
+ let japanese=false;
+ class Observer {
+  constructor(fn){this.fn=fn;}
+  observe(el){observers.set(el,this.fn);}
+ }
+ const document={
+  getElementById:id=>({status,'qa-state':qaState})[id],
+  addEventListener(type,fn){assert.equal(type,'lab:language');updates.push(fn);}
+ };
+ const window={LabUI:{text:(en,ja)=>japanese?ja:en}};
+ vm.runInNewContext(fs.readFileSync('js/target-language.js','utf8'),{window,document,MutationObserver:Observer});
+ assert.match(status.textContent,/Waiting for consent/);
+ assert.match(qaState.textContent,/Activity QA/);
+ japanese=true;updates.forEach(fn=>fn());
+ assert.equal(status.textContent,jaStatus);
+ assert.equal(qaState.textContent,jaQA);
+ pending.els.deny.click();observers.get(status)();
+ assert.equal(status.textContent,'計測を停止しました');
+ japanese=false;updates.forEach(fn=>fn());
+ assert.equal(status.textContent,'Measurement stopped.');
+ observers.get(status)();
+ assert.equal(status.textContent,'Measurement stopped.');
+ status.textContent='New SDK status';observers.get(status)();
+ japanese=true;updates.forEach(fn=>fn());
+ assert.equal(status.textContent,'New SDK status');
+ assert.equal(pending.calls.length,0);
+ assert.equal(pending.scripts.length,0);
+ console.log('PASS Target directory and activity markup, isolated offers, bilingual consent and QA status updates');
+}

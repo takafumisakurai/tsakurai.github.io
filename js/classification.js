@@ -197,10 +197,6 @@
       ' · 抽出前の注文は' + result.orders + '件。灰色の棒はセグメント内の変更前の件数、紫色は変更後の件数です。');
     drawRows(result);
     get('why').textContent = explain(result, settings);
-    for (const name of ['rules', 'legacy']) {
-      const link = get('doc-' + name);
-      link.href = link.href.replace(/\/(en|ja)\/docs\//, '/' + t('en','ja') + '/docs/');
-    }
   }
 
   for (const k of Object.keys(defaults)) get(k).addEventListener('change', render);

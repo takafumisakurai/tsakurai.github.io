@@ -1,138 +1,118 @@
-<!DOCTYPE html>
-<html lang="ja">
-
+<!doctype html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JST / UTC 時刻表示と画像クリック増殖サンプル</title>
-    <link rel="stylesheet" href="css/validation.css">
+    <title>Time and clicks | Takafumi Sakurai</title>
+    <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/lab-shell.css">
+    <link rel="stylesheet" href="/css/lab-bench.css">
+    <link rel="stylesheet" href="/css/validation.css">
 
     <!-- Adobe Launch -->
     <script src="/js/measurement.js?v=809467384310"></script>
     <!-- End Adobe Launch -->
 </head>
+<body class="lab-page validation">
+    <header data-lab-header></header>
+    <main class="lab-main">
+        <section class="lab-intro">
+            <p class="lab-kicker">Adobe Analytics · AppMeasurement</p>
+            <h1 data-ja="時刻とクリック">Time and clicks</h1>
+            <p data-ja="日本標準時と協定世界時を見比べます。画像をクリックして増やし、画面の枚数と操作ログを照合してみましょう。">Compare the same moment in Tokyo and UTC. Add a copy of the image, then compare the event log with the number of images on screen.</p>
+        </section>
 
-<body>
-    <div class="shell">
-        <header class="site-header">
-            <a class="brand" href="1.html">
-                <span class="brand-mark">S</span>
-                <span class="brand-copy">
-                    <span class="brand-title">SignalScope Lab</span>
-                    <span class="brand-subtitle">AEP &amp; Tracking Validation</span>
-                </span>
-            </a>
-            <nav class="test-nav" aria-label="検証ページ">
-                <a href="1.html">1.html</a>
-                <a href="2.html" aria-current="page">2.html</a>
-                <a href="3.html">3.html</a>
-                <a href="4.html">4.html</a>
-                <a href="5.html">5.html</a>
-                <a href="/lab/target/">Target Lab</a>
-            </nav>
-        </header>
+        <nav class="test-nav" aria-label="Adobe Analytics">
+            <a href="1.html" data-ja="01 · ブラウザ">01 · Browser</a>
+            <a href="2.html" aria-current="page" data-ja="02 · 時刻">02 · Time</a>
+            <a href="3.html" data-ja="03 · リンク">03 · Link types</a>
+            <a href="4.html" data-ja="04 · ページ遷移">04 · Navigation</a>
+            <a href="5.html#catalog" data-ja="05 · カタログ">05 · Catalog</a>
+            <a href="/lab/target/">Target Lab</a>
+        </nav>
 
-        <main>
-            <section class="hero">
-                <div>
-                    <p class="eyebrow">Test 02</p>
-                    <h1>SignalScope Lab</h1>
-                    <p class="lead">AEP &amp; Tracking Validation / JST / UTC / Image Lab</p>
+        <div class="lab-grid">
+            <section class="lab-panel">
+                <h2 data-ja="現在時刻">Current time</h2>
+                <p class="lab-note" data-ja="同じ瞬間を日本標準時と協定世界時で表示します。ボタンを押すと、画面内のログに両方の時刻が残ります。">These clocks show one instant in two time zones. Record both readings in the local log.</p>
+                <div class="time-list">
+                    <p class="time-row"><span class="time-label">JST</span><span id="jst"></span></p>
+                    <p class="time-row"><span class="time-label">UTC</span><span id="utc"></span></p>
                 </div>
-                <div class="status-pill">JST / UTC<br>Image Lab</div>
+                <div class="lab-actions">
+                    <button type="button" class="button lab-button" id="clockTrackButton" data-ja="時刻を記録">Log both times</button>
+                </div>
             </section>
 
-            <section class="grid">
-                <article class="panel">
-                    <h2>現在時刻</h2>
-                    <div class="time-list">
-                        <p class="time-row">
-                            <span class="time-label">JST（日本標準時）</span>
-                            <span class="time-box" id="jst"></span>
-                        </p>
-                        <p class="time-row">
-                            <span class="time-label">UTC</span>
-                            <span class="time-box" id="utc"></span>
-                        </p>
-                    </div>
-                </article>
-
-                <article class="panel">
-                    <h2>画像をクリックすると増えるよ</h2>
-                    <p>Bitcoin 画像クリック時に <code>bitcoin_image_clone_click</code> を送信します。</p>
-                    <div class="image-lab" id="img-container">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Bitcoin.svg/800px-Bitcoin.svg.png" alt="Bitcoinロゴ" width="100" id="bitcoin-img">
-                    </div>
-                </article>
-
-                <article class="panel panel-wide tracking-console">
-                    <h2>時刻・画像状態の計測検証</h2>
-                    <p>時刻表示や画像数の状態を任意のカスタムリンクとして送信できます。</p>
-                    <div class="tracking-actions">
-                        <button class="button" id="clockTrackButton">時刻ステータス送信</button>
-                        <button class="button button-secondary" id="imageStatusButton">画像数ステータス送信</button>
-                    </div>
-                    <p class="tracking-status" id="tracking-status">Ready for time and image tracking validation.</p>
-                    <ol class="tracking-log" id="tracking-log"></ol>
-                </article>
-
-                <article class="panel panel-wide">
-                    <h2>次の検証ページ</h2>
-                    <p>SignalScope Lab の静的検証ページへ進みます。</p>
-                    <a class="next-link" href="3.html">
-                        <img class="next-icon" src="https://sato-icons.com/wp/wp-content/uploads/2020/10/%E6%AC%A1%E3%81%AB%E9%80%B2%E3%82%80%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B36.png" width="50" alt="次に進むアイコン">
-                    </a>
-                </article>
+            <section class="lab-panel">
+                <h2 data-ja="画像の複製">Image clicks</h2>
+                <p class="lab-note" data-ja="ロゴを押すと画像が1枚増えます。複製したロゴでも試せます。">Select any logo to add one more copy. Each copy works like the original.</p>
+                <span hidden id="imageAction" data-ja="Bitcoin ロゴを1枚追加">Add a copy of the Bitcoin logo</span>
+                <div class="image-lab" id="img-container">
+                    <button type="button" class="coin-button" aria-labelledby="imageAction">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Bitcoin.svg/800px-Bitcoin.svg.png" alt="Bitcoin" width="50" height="50" id="bitcoin-img">
+                    </button>
+                </div>
+                <p class="metric"><span data-ja="画像の枚数">Images</span> <output id="imageCount">1</output></p>
+                <div class="lab-actions">
+                    <button type="button" class="button button-secondary lab-button secondary" id="imageStatusButton" data-ja="枚数を記録">Log image count</button>
+                </div>
             </section>
-        </main>
-    </div>
+        </div>
+
+        <section class="lab-panel tracking-console">
+            <h2 data-ja="操作ログ">Activity log</h2>
+            <p class="lab-note" data-ja="直近6件を新しい順に表示します。許可した場合は検証用のイベントが送信されます。SDK の呼び出しだけでは受信や集計は確認できません。">The latest six actions appear first. With permission, these events go to the lab. An SDK call alone cannot confirm delivery or reporting.</p>
+            <p class="tracking-status" id="tracking-status" role="status"><span data-ja="操作するとイベント名と計測の状態が表示されます。">Try an action to see its event name and measurement status.</span></p>
+            <ol class="tracking-log" id="tracking-log"></ol>
+        </section>
+
+        <section class="lab-panel bench-heading">
+            <div>
+                <h2 data-ja="次のテスト">Next test</h2>
+                <p class="lab-note" data-ja="カスタム、ダウンロード、外部リンクの違いを見比べ、フォーム送信を試します。">Compare custom, download and exit links, then try a form submission.</p>
+            </div>
+            <a class="next-link lab-button secondary" href="3.html" data-ja="リンクの種類 →">Link types →</a>
+        </section>
+        <a class="brand" href="1.html" data-ja="↺ 最初のテストに戻る">↺ Return to the first test</a>
+    </main>
 
     <script src="js/validation-tracking.js"></script>
+    <script defer src="/js/lab-shell.js"></script>
     <script>
         function updateClocks() {
-            // 現在の日時を取得（ローカル時刻）
             const now = new Date();
-
-            // JST（日本標準時）は UTC+9
-            // toLocaleString で日本時間として表示
             const jst = now.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
-            // UTC表記
             const utc = now.toISOString().replace('T', ' ').substring(0, 19);
-
             document.getElementById('jst').textContent = jst;
-            document.getElementById('utc').textContent = utc + " UTC";
+            document.getElementById('utc').textContent = utc;
         }
 
-        updateClocks(); // 初回表示
-        setInterval(updateClocks, 1000); // 1秒ごとに更新
+        updateClocks();
+        setInterval(updateClocks, 1000);
 
         const container = document.getElementById('img-container');
-        const imgSrc = "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Bitcoin.svg/800px-Bitcoin.svg.png";
-
-        // 増殖させる関数
-        function addImage() {
-            const img = document.createElement('img');
-            img.src = imgSrc;
-            img.alt = "Bitcoinロゴ";
-            img.width = 100;
-            img.style.cursor = "pointer";
-            img.onclick = addImage; // 新しい画像にもクリックイベントを追加
-            container.appendChild(img);
+        const original = container.querySelector('button');
+        // Native buttons support Enter and Space on every copy.
+        container.addEventListener('click', function (event) {
+            if (!event.target.closest('button')) return;
+            const button = original.cloneNode(true);
+            button.querySelector('img').removeAttribute('id');
+            container.appendChild(button);
+            const count = container.children.length;
+            document.getElementById('imageCount').textContent = count;
             window.SignalScope.trackAdobeLink({
                 linkName: 'bitcoin_image_clone_click',
                 linkType: 'o',
-                detail: `imageCount=${container.querySelectorAll('img').length}`
+                detail: `imageCount=${count}`
             });
-        }
-
-        // 最初の画像にもクリックイベントを追加
-        document.getElementById('bitcoin-img').onclick = addImage;
+        });
 
         document.getElementById('clockTrackButton').addEventListener('click', function () {
             window.SignalScope.trackAdobeLink({
                 linkName: 'clock_status_snapshot',
                 linkType: 'o',
-                detail: `jst=${document.getElementById('jst').textContent}; utc=${document.getElementById('utc').textContent}`
+                detail: `jst=${document.getElementById('jst').textContent}; utc=${document.getElementById('utc').textContent} UTC`
             });
         });
 
@@ -145,5 +125,4 @@
         });
     </script>
 </body>
-
 </html>

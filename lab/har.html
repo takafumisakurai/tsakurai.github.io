@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/css/har.css">
   <script defer src="/js/lab-shell.js"></script>
   <script defer src="/js/har.js"></script>
+  <script defer src="/js/resource-links.js"></script>
 </head>
 <body class="lab-page">
   <header data-lab-header="projects"></header>
@@ -74,9 +75,9 @@
       <p data-ja="同じ宛先・方式・送信内容の通信が1秒以内に続くと後の行に印を付けます。リクエストIDなど一部の差を無視するため、再試行や正当な連続操作を含む場合があります。HTTP 400以上、応答コード不明も確認対象です。2xxでも集計への反映は別途確認してください。">A second matching send within one second gets a repeat flag. Comparison uses destination, method and payload, ignoring some changing fields such as request IDs. Retries and legitimate actions can also match. HTTP 400 and above or missing status codes are flagged. Check reporting separately even for a 2xx response.</p>
       <p data-ja="表示するのは許可した変数名やイベント名、XDMの既知の項目のみです。アーカイブ内のCookieやヘッダー、レスポンス本文は調査しません。大きな送信内容や未対応の形式は解析を省略します。">Only recognized variable names, event names and XDM fields are shown. The analyzer ignores cookies, headers and response bodies. Large or unsupported request payloads can be skipped.</p>
       <div class="lab-actions">
-        <a href="https://experienceleague.adobe.com/en/docs/analytics/implementation/validate/debugging" rel="noreferrer">Adobe Analytics</a>
-        <a href="https://experienceleague.adobe.com/en/docs/experience-platform/collection/debugging/inspect-requests" rel="noreferrer">Web SDK</a>
-        <a href="https://experienceleague.adobe.com/en/docs/target-dev/developer/api/delivery-api/getting-started" rel="noreferrer">Adobe Target</a>
+        <a href="https://experienceleague.adobe.com/en/docs/analytics/implementation/validate/debugging" target="_blank" rel="noopener noreferrer">Adobe Analytics ↗</a>
+        <a href="https://experienceleague.adobe.com/en/docs/experience-platform/collection/debugging/inspect-requests" target="_blank" rel="noopener noreferrer">Web SDK ↗</a>
+        <a href="https://experienceleague.adobe.com/en/docs/target-dev/developer/api/delivery-api/getting-started" target="_blank" rel="noopener noreferrer">Adobe Target ↗</a>
       </div>
     </details>
   </main>

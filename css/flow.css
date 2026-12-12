@@ -19,7 +19,8 @@
 .stations button[data-state=pass] small {color:#7de7d0}
 .stations button[data-state=halt] small {color:#ffb791}
 .transport {gap:10px;margin-top:22px}
-.speed {margin-left:auto;display:flex;gap:10px;align-items:center}
+.speed {margin-left:auto;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.speed select {width:auto}
 #flow-play {min-width:120px;gap:12px}
 #flow-play::before {content:'';display:block;border:6px solid transparent;border-left:10px solid currentColor;border-right:0}
 #flow-play[data-playing=true]::before {border:solid currentColor;border-width:0 3px;width:10px;height:12px}
@@ -63,7 +64,6 @@
   .stations button {padding-left:96px}
   .transport {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
   .speed {justify-self:stretch;margin:0;gap:5px;justify-content:center}
-  .speed select {width:auto}
   .transport .lab-button {padding:8px}
   #flow-payload {padding:14px;font-size:12px}
 }

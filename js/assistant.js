@@ -4,7 +4,7 @@
   const tickets = {
     purchase: {
       id:'01', link:'/lab/case-study.html#purchase',
-      source:['Tags · Rules','experience-platform/tags/ui/rules'],
+      source:['Tags · Rules','Tags · ルール','experience-platform/tags/ui/rules'],
       question:['We have 100 confirmed orders, but only 83 in Analytics. Are any orders missing?',
         '注文確定は100件ですが、Analyticsでは83件です。注文が消えたのでしょうか。'],
       facts:[
@@ -33,7 +33,7 @@
     },
     duplicate: {
       id:'02', link:'/lab/case-study.html#duplicate',
-      source:['Analytics · Cart additions','analytics/components/metrics/cart-additions'],
+      source:['Analytics · Cart additions','Analytics · カート追加','analytics/components/metrics/cart-additions'],
       question:['The cart changed 24 times. Analytics shows 48 additions. Which number can we use?',
         'カート更新は24回ですが、Analyticsの追加は48回です。どちらを使えばよいですか。'],
       facts:[
@@ -62,7 +62,7 @@
     },
     person: {
       id:'03', link:'/lab/flow.html#person',
-      source:['CJA · Connections','analytics-platform/using/cja-connections/manage-connections'],
+      source:['CJA · Connections','CJA · 接続の管理','analytics-platform/using/cja-connections/manage-connections'],
       question:['AEP has 80 events. Why are only 72 in our CJA connection?',
         'AEPには80件ありますが、CJAの接続に追加されたのは72件です。なぜでしょうか。'],
       facts:[
@@ -229,8 +229,9 @@
     }));
     $('verify').href=scenario.link;
     $('verify').textContent=(current==='person'?t('Trace the data flow','データの流れを追う'):t('Work through this case','この事例を検証する'))+' →';
-    $('source').href='https://experienceleague.adobe.com/en/docs/'+scenario.source[1];
-    $('source').textContent='Adobe · '+scenario.source[0]+' ↗';
+    const [sourceEn,sourceJa,path]=scenario.source;
+    $('source').href='https://experienceleague.adobe.com/'+t('en','ja')+'/docs/'+path;
+    $('source').textContent='Adobe · '+t(sourceEn,sourceJa)+' ↗';
     for (const [group,name] of [['tickets',t('Cases','問い合わせ')],['kind',t('Draft type','下書きの種類')],['output-language',t('Output language','出力言語')],['prompt',t('Prompt','プロンプト')]]) $(group).setAttribute('aria-label',name);
     $('request').placeholder=t('Example: explain this to a store manager.','例　店舗責任者にもわかる言葉で');
     for (const [attr,value] of [['ticket',current],['kind',kind],['output',lang]]) {

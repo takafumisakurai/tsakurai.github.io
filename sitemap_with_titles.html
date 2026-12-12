@@ -13,7 +13,7 @@
   <script defer src="/js/lab-shell.js"></script>
 </head>
 <body class="lab-page">
-  <header data-lab-header></header>
+  <header data-lab-header="home"></header>
   <main class="lab-main">
     <section class="lab-intro">
       <p class="lab-kicker">Takafumi Sakurai</p>
@@ -25,18 +25,32 @@
         <ul class="directory">
           <li><a href="/" data-ja="トップページ">Home</a></li>
           <li><a href="/#projects" data-ja="主な作品">Selected projects</a></li>
+          <li><a href="/#lab" data-ja="計測ラボ">Analytics lab</a></li>
+          <li><a href="/#insights" data-ja="ホームの検証ノート">Featured notes</a></li>
+          <li><a href="/insights.html" data-ja="検証ノート全10本">All 10 notes</a></li>
+          <li><a href="/#about" data-ja="自己紹介・連絡先">About &amp; contact</a></li>
+          <li><a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a></li>
+        </ul>
+      </section>
+      <section class="lab-panel">
+        <h2 data-ja="作品">Projects</h2>
+        <ul class="directory">
           <li><a href="/lab/case-study.html">Interactive Case Study</a></li>
           <li><a href="/lab/har.html">Network Request Analyzer</a></li>
           <li><a href="/lab/assistant.html">AI Support Assistant</a></li>
           <li><a href="/lab/challenges.html">Debugging Challenge</a></li>
           <li><a href="/lab/analyzer.html">AI Log Analyzer</a></li>
-          <li><a href="/#lab" data-ja="計測ラボ">Analytics lab</a></li>
-          <li><a href="/insights.html" data-ja="検証ノート全10本">All 10 notes</a></li>
-          <li><a href="/#about" data-ja="自己紹介・連絡先">About &amp; contact</a></li>
+        </ul>
+        <h3 class="lab-kicker" data-ja="ホームで試す">Try on the home page</h3>
+        <ul class="directory">
+          <li><a href="/#trace-classifier">Trace Classifier</a></li>
+          <li><a href="/#event-inspector">Event Inspector</a></li>
+          <li><a href="/#signal-studio">Signal Studio</a></li>
+          <li><a href="/#target-feed-validator">Target Feed Validator</a></li>
         </ul>
       </section>
       <section class="lab-panel">
-        <h2 data-ja="計測ラボ">Analytics lab</h2>
+        <h2 data-ja="計測ラボ · データ">Data labs</h2>
         <ul class="directory">
           <li><a href="/lab/flow.html">Data Flow Visualizer</a></li>
           <li><a href="/lab/evar.html">Analytics Simulator</a></li>
@@ -47,6 +61,11 @@
           <li><a href="/lab/xdm.html">XDM Mapper</a></li>
           <li><a href="/lab/identity.html">Identity Playground</a></li>
           <li><a href="/lab/segments.html">Segment Visualizer</a></li>
+        </ul>
+      </section>
+      <section class="lab-panel">
+        <h2 data-ja="計測ラボ · 実装">Implementation labs</h2>
+        <ul class="directory">
           <li><a href="/lab/web-sdk.html">Web SDK</a></li>
           <li><a href="/5.html#catalog">Adobe Analytics</a></li>
           <li><a href="/lab/target/">Adobe Target</a></li>

@@ -124,7 +124,6 @@
       included + ' included · ' + totals.hit + ' matched · ' + other + ' additional · ' + excluded + ' excluded',
       '抽出 ' + included + '件（条件一致 ' + totals.hit + '件 ＋ 他 ' + other + '件） · 対象外 ' + excluded + '件');
     get('explanation').textContent = explanation(scope);
-    get('docs').href = 'https://experienceleague.adobe.com/' + text('en', 'ja') + '/docs/analytics/components/segmentation/seg-containers';
   }
   [action, period, ...radios].forEach(el => el.addEventListener('change', render));
   get('reset').addEventListener('click', () => {

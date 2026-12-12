@@ -63,10 +63,15 @@ test('Assistant · all 36 samples, scope isolation, manual edits, copy fallback 
   assert.doesNotMatch(n.prompt.value,/Shorter please/);
   click('purchase');assert.equal(n.draft.value,'My own draft');
   translate();assert.equal(n.draft.lang,'en');assert.match(n.question.textContent,/注文/);
+  assert.equal(n.source.href,'https://experienceleague.adobe.com/ja/docs/experience-platform/tags/ui/rules');
+  assert.match(n.source.textContent,/ルール ↗/);
   await click('copy-draft');assert.ok(n.draft.selected);
   click('clear');assert.equal(n.request.value,'');assert.notEqual(n.draft.value,'My own draft');
   location.hash='#person';window.fire('hashchange');assert.match(n.question.textContent,/CJA/);assert.equal(n.verify.href,'/lab/flow.html#person');
+  assert.match(n.source.href,/\/ja\/docs\/.*\/manage-connections$/);
+  assert.match(n.source.textContent,/接続の管理 ↗/);
   const fromCase=boot({hash:'#duplicate',ja:true}).nodes;
+  assert.equal(fromCase.source.href,'https://experienceleague.adobe.com/ja/docs/analytics/components/metrics/cart-additions');
   assert.equal(fromCase.phase.value,'2');assert.match(fromCase.draft.value,/24回/);
   assert.equal(fromCase.verify.href,'/lab/case-study.html#duplicate');
 });
