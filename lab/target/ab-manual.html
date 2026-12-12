@@ -1,1 +1,78 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>A/B テスト | Target Lab</title><link rel="stylesheet" href="/css/target-lab.css"><script src="/js/target-lab.js" defer></script></head><body><div class="shell"><header><a class="brand" href="/lab/target/">S<span>SignalScope Lab<small>Adobe Target / Experience validation</small></span></a><nav aria-label="Labナビゲーション"><a href="/1.html">計測Lab</a><a href="/lab/web-sdk.html">Web SDK Lab</a><a href="/privacy.html">Privacy</a></nav></header><main data-scenario="ab-manual"><section class="hero compact"><p class="eyebrow">TARGET VALIDATION / AB-MANUAL</p><h1>A/B テスト</h1><p class="lead">A・Bを50%ずつ割り当て、表示と成果の対応を確認します。</p></section><section class="controls panel"><h2>検証コントロール</h2><p>同意するとAdobe Targetから体験を取得します。このページは本番Analyticsへ送信しません。同意の変更はサイト内の他のタブにも反映されます。</p><div class="actions"><button id="allow">計測を許可</button><button id="deny" class="secondary">拒否・同意を撤回</button></div><p id="status" role="status">同意状態を確認しています</p><div class="actions"><button id="request" disabled>配信を再確認</button><button id="convert" disabled>成果を送信</button><a id="exit-qa" href="ab-manual.html?at_qa_mode=">Target QAを終了</a></div><p id="qa-state"></p></section><section class="experiment" aria-label="Target配信内容"><div id="target-primary" class="stage"><p class="eyebrow">DEFAULT CONTENT</p><h2 id="mvt-heading">検証する体験を待っています。</h2><p>Targetのオファーを受信すると、この領域に表示します。</p></div></section><section class="panel"><h2>検証結果</h2><div class="metrics"><div><small>受信した提案</small><strong id="proposal-count">0</strong></div><div><small>表示を確認</small><strong id="render-count">0</strong></div><div><small>成果送信</small><strong id="conversion-count">0</strong></div></div><p>受信・表示通知・成果送信を区別して記録します。送信成功はEdgeの応答確認であり、Targetレポートへの反映確認は別です。</p><pre id="results" aria-label="Target検証ログ">[]</pre></section><aside class="note"><h2>確認のポイント</h2><p>通常配信では訪問者ごとに割り当てが維持される場合があります。すべての体験を見るにはTargetの「アクティビティ QA」を利用してください。QA終了リンクで通常配信に戻れます。</p><p>学習を伴う種類では、配信・成果送信の動作と、学習モデルの完成を分けて評価します。十分なデータがない段階の結果から勝者や最適化効果は判断できません。</p></aside></main><footer><p>検証専用・検索エンジン非掲載。配信はAdobe Target、レポートもTargetを使用します。</p><a href="/lab/target/">全種類の検証へ</a> · <a href="/">ポートフォリオへ</a></footer></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>A/B Test · Adobe Target | Takafumi Sakurai</title>
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/target-lab.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script src="/js/target-lab.js" defer></script>
+  <script defer src="/js/target-language.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main" data-scenario="ab-manual">
+    <section class="lab-intro">
+      <p class="lab-kicker"><a href="/lab/target/" data-ja="← Target一覧">← Target activities</a> · 01 / 07</p>
+      <h1 data-ja="A/B テスト">A/B Test</h1>
+      <p data-ja="A・Bに50%ずつ配分し、表示された体験と成果の対応を確認します。">Compare two experiences with a 50/50 traffic split. Check which one appears and record a conversion.</p>
+    </section>
+    <noscript>Enable JavaScript to test delivery. 検証にはJavaScriptが必要です。</noscript>
+    <div class="lab-grid target-grid">
+      <section class="controls panel lab-panel" aria-labelledby="settings-heading">
+        <h2 id="settings-heading" data-ja="配信設定">Delivery settings</h2>
+        <p data-ja="計測を許可するとAdobe Targetから体験を取得します。このページから本番のAnalyticsへの送信はありません。設定の変更はこのサイトの他のタブにも反映されます。">Allow measurement to request an experience from Adobe Target. This page sends no production Analytics events. Your choice applies across tabs on this site.</p>
+        <div class="lab-actions">
+          <button id="allow" class="lab-button" data-ja="計測を許可">Allow measurement</button>
+          <button id="deny" class="lab-button secondary" data-ja="拒否・同意を撤回">Decline or withdraw</button>
+        </div>
+        <p id="status" role="status">Checking your choice…</p>
+        <div class="lab-actions">
+          <button id="request" class="lab-button secondary" disabled data-ja="配信を再確認">Check delivery again</button>
+          <button id="convert" class="lab-button" disabled data-ja="成果を送信">Send conversion</button>
+        </div>
+        <div class="qa">
+          <p id="qa-state" class="lab-note"></p>
+          <a id="exit-qa" href="ab-manual.html?at_qa_mode=" data-ja="Target QAを終了">Exit Target QA</a>
+        </div>
+      </section>
+      <div class="delivery">
+        <section class="experiment" aria-label="Adobe Target">
+          <div id="target-primary" class="stage">
+            <p class="lab-kicker eyebrow"><span class="fallback-en">Default experience</span><span class="fallback-ja">デフォルトの体験</span></p>
+            <h2 id="mvt-heading"><span class="fallback-en">Experience preview</span><span class="fallback-ja">検証する体験を待っています。</span></h2>
+            <p><span class="fallback-en">Offers from Target appear here.</span><span class="fallback-ja">Targetのオファーが届くと、この領域に表示します。</span></p>
+          </div>
+        </section>
+        <section class="panel lab-panel">
+          <h2 data-ja="検証結果">Results</h2>
+          <div class="metrics">
+            <div><small data-ja="受信した提案">Received</small><strong id="proposal-count">0</strong></div>
+            <div><small data-ja="表示">Displayed</small><strong id="render-count">0</strong></div>
+            <div><small data-ja="成果送信">Conversions</small><strong id="conversion-count">0</strong></div>
+          </div>
+          <p class="lab-note" data-ja="提案の受信、表示、成果送信を区別します。Edge応答の確認後、Targetのレポートへの反映を別途確認してください。">These counts track proposals, displays and conversions. After an Edge response, check Target reporting separately.</p>
+          <details>
+            <summary id="log-label" data-ja="Target検証ログ">Target activity log</summary>
+            <pre id="results" class="lab-log" tabindex="0" aria-labelledby="log-label">[]</pre>
+          </details>
+        </section>
+      </div>
+    </div>
+    <aside class="testing-note">
+      <h2 data-ja="確認のポイント">What to check</h2>
+      <p data-ja="通常配信では同じ訪問者に同じ体験が表示される場合があります。特定の体験を指定するには、Targetの「アクティビティ QA」を使います。通常配信に戻るには「Target QAを終了」を選びます。">A returning visitor may see the same experience. Use Activity QA in Target to inspect a specific one. Select “Exit Target QA” to return to regular delivery.</p>
+    </aside>
+    <nav class="related" aria-labelledby="related-heading">
+      <h2 id="related-heading" class="lab-kicker" data-ja="関連するラボ">Related labs</h2>
+      <a href="/lab/target/" data-ja="Target一覧">All Target activities</a>
+      <a href="/lab/web-sdk.html">Web SDK Lab</a>
+      <a href="/1.html" data-ja="ブラウザ情報とクリック計測">Browser information and clicks</a>
+    </nav>
+  </main>
+</body>
+</html>

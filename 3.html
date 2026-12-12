@@ -7,6 +7,7 @@
     <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/css/lab-shell.css">
     <link rel="stylesheet" href="/css/lab-bench.css">
+    <link rel="stylesheet" href="/css/validation.css">
 
     <!-- Adobe Launch -->
     <script src="/js/measurement.js?v=809467384310"></script>
@@ -21,6 +22,15 @@
             <h1>Link Tracking Lab</h1>
             <p data-ja="リンクやフォームを操作して、イベント名とリンクタイプを比べます。計測を許可しなくても、このページのログで違いを確認できます。">Try a link or submit the sample form to compare event names and link types. The local log works even with measurement off.</p>
         </section>
+
+        <nav class="test-nav" aria-label="Adobe Analytics">
+            <a href="1.html" data-ja="01 · ブラウザ">01 · Browser</a>
+            <a href="2.html" data-ja="02 · 時刻">02 · Time</a>
+            <a href="3.html" aria-current="page" data-ja="03 · リンク">03 · Link types</a>
+            <a href="4.html" data-ja="04 · ページ遷移">04 · Navigation</a>
+            <a href="5.html#catalog" data-ja="05 · カタログ">05 · Catalog</a>
+            <a href="/lab/target/">Target Lab</a>
+        </nav>
 
         <div class="lab-grid">
             <section class="lab-panel">
@@ -70,9 +80,9 @@
         <section class="lab-panel bench-heading">
             <div>
                 <h2 data-ja="実際のページ遷移を試す">Try a real page transition</h2>
-                <p class="lab-note" data-ja="次のページで、遷移元とクリック位置を示す aa_* パラメーターを URL で確認できます。">Follow the link and inspect the aa_* parameters in the URL for the source page and click position.</p>
+                <p class="lab-note" data-ja="上のナビゲーションから移動した場合と、ここのボタンから移動した場合で、次のページの aa_slot を比べてみましょう。">Open the next test with this button, then try the Navigation link above. Compare the aa_slot value on arrival.</p>
             </div>
-            <a class="button lab-button secondary" href="4.html" data-ja="4.html を開く →">Open 4.html →</a>
+            <a class="button lab-button secondary" href="4.html" data-ja="ページ遷移を試す →">Open page transitions →</a>
         </section>
     </main>
 

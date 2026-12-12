@@ -1,6 +1,7 @@
 /* The commerce demo and the existing Analytics catalog share one entry page. */
 html { background: var(--bg); }
 #commerce { padding-top: 24px; }
+.commerce-links .lab-kicker { margin: 0; }
 #catalog { margin-top: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); padding-top: 26px; }
 .commerce-links {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
@@ -13,7 +14,6 @@ html { background: var(--bg); }
   margin: 0; font-size: clamp(32px, 5vw, 60px);
   font-weight: 550; letter-spacing: -.055em; line-height: 1.08;
 }
-#catalogTitle { font-size: clamp(28px, 4vw, 44px); }
 .commerce-intro { color: var(--soft); max-width: 68ch; margin: 16px 0 28px; line-height: 1.7; }
 .commerce-layout {
   display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(350px, 1fr);
@@ -92,26 +92,40 @@ html { background: var(--bg); }
 .commerce-footnote, #commerceLocal { margin: 12px 0 0; color: var(--soft); font-size: 13px; line-height: 1.6; }
 #commerceLocal { color: var(--accent); font-weight: 600; }
 
-/* Match the catalog's legacy validation controls to the lab palette. */
-#catalog .test-nav { justify-content: flex-start; }
-#catalog .panel h2 { font-size: clamp(20px, 2.3vw, 25px); font-weight: 550; letter-spacing: -.025em; line-height: 1.25; }
-#catalog .panel p { color: var(--soft); }
-#catalog .button, #catalog .test-nav a[aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 550; }
-#catalog .button-secondary, #catalog .test-nav a:not([aria-current]),
-#catalog input, #catalog select { background: var(--paper); color: var(--ink); border-color: var(--line); font-weight: 500; }
-#catalog .button:is(:hover,:focus-visible), #catalog .test-nav a:hover { color: var(--accent); border-color: var(--accent); background: var(--tint); }
-#catalog :is(.route-state, .media-card, .data-layer-output, .tracking-log li, .tracking-status) {
-  background: var(--wash); color: var(--ink); border-color: var(--line);
-  font-weight: 500; overflow-wrap: anywhere;
+/* Shared lab controls, with the catalog-specific form and log layouts. */
+.catalog-shortcuts {
+  display: flex; align-items: baseline; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; margin: 20px 0 28px; font-size: 14px;
 }
-#catalog :is(.tracking-log span, .tracking-status.is-warning, #siteConsentState) { color: var(--accent); }
-#catalog .meter { background: var(--paper); }
-#catalog .meter span { background: var(--accent); }
-#catalog .grid > :is(.panel, .panel-wide) { overflow-wrap: anywhere; }
-#catalog :is(.mini-form input, .scenario-stack input, select) { min-width: 0; width: 100%; }
-#catalog .zone-row { grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); }
-#catalog .site-consent { border: 1px solid var(--line); background: var(--tint); border-radius: 10px; padding: 16px; margin-bottom: 18px; }
-#catalog .button:disabled { cursor: default; opacity: .6; }
+.catalog-shortcuts details { flex: 1 1 190px; min-width: 0; }
+.catalog-shortcuts summary { color: var(--accent); width: fit-content; }
+.catalog-shortcuts .lab-note { max-width: 65ch; margin-top: 10px; }
+#catalog .panel-wide { grid-column: 1 / -1; }
+#catalog .panel h3 { margin-bottom: 12px; font-size: clamp(20px, 2.1vw, 25px); }
+#catalog .panel > p:not(.tracking-status), #catalog .site-consent p {
+  color: var(--soft); font-size: 15px; line-height: 1.65; margin-bottom: 14px;
+}
+#catalog .mini-form, .scenario-stack { display: grid; gap: 8px; margin-top: 18px; }
+#catalog label, #catalog .media-card strong { font-size: 14px; font-weight: 550; }
+#catalog input, #catalog select {
+  min-width: 0; max-width: 100%; width: 100%; min-height: 44px; padding: 9px 12px;
+  background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 9px;
+}
+#catalog .mini-form input + label, #catalog .mini-form .lab-button,
+#catalog :is(.scenario-stack,.media-card) .lab-actions { margin-top: 10px; }
+#catalog .mini-form .lab-button { justify-self: start; }
+#catalog :is(.route-state, .media-card, .data-layer-output) {
+  margin: 16px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--wash);
+  overflow-wrap: anywhere; max-width: 100%;
+}
+#catalog .panel > .route-state { margin-bottom: 0; }
+#catalog .data-layer-output { font: 13px/1.7 var(--mono); white-space: pre-wrap; }
+#catalog .meter { height: 9px; background: var(--paper); overflow: hidden; border-radius: 9px; margin: 12px 0 18px; }
+#catalog .meter span { display: block; width: 0; height: 100%; background: var(--accent); }
+#catalog .zone-row { display: flex; flex-wrap: wrap; gap: 10px; }
+#catalog .site-consent { border: 1px solid var(--line); background: var(--tint); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+#catalog .site-consent #siteConsentState { color: var(--accent); font-weight: 550; }
+#catalog .tracking-console > a { display: inline-block; margin-top: 18px; font-size: 14px; }
 
 @media (max-width: 960px) {
   .commerce-layout { grid-template-columns: minmax(0, 1fr); }

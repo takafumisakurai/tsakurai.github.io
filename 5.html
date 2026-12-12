@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-commerce Sandbox &amp; AA Implementation Catalog | SignalScope Lab</title>
+    <title>Adobe Analytics &amp; E-commerce Sandbox | Takafumi Sakurai</title>
     <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
     <meta name="description" content="Walk through a demo order and inspect native Adobe Analytics commerce events, then try the AppMeasurement test catalog.">
-    <link rel="stylesheet" href="css/validation.css">
     <link rel="stylesheet" href="/css/lab-shell.css">
     <link rel="stylesheet" href="/css/commerce.css">
+    <link rel="stylesheet" href="/css/validation.css">
     <script defer src="/js/lab-shell.js"></script>
     <script defer src="/js/commerce.js"></script>
 
@@ -24,7 +24,7 @@
         <section id="commerce" aria-labelledby="commerceTitle">
             <div class="commerce-links">
                 <span class="lab-kicker">Adobe Analytics · AppMeasurement</span>
-                <a href="#catalog" data-ja="その他の計測テスト ↓">More Analytics tests ↓</a>
+                <a href="#catalog" data-ja="実装カタログ ↓">Implementation catalog ↓</a>
             </div>
             <h1 id="commerceTitle">E-commerce Sandbox</h1>
             <p class="commerce-intro" data-ja="商品閲覧から購入までの 4 つの操作と、Adobe Analytics のイベントを見比べられます。実際の注文や決済は発生しません。">Follow four steps from product view to purchase and see the Adobe Analytics events for each. No real orders or payments.</p>
@@ -139,150 +139,161 @@
         <section id="catalog" aria-labelledby="catalogTitle">
             <div class="commerce-links">
                 <a href="/#lab" data-ja="← ラボ一覧">← All labs</a>
-                <a href="#commerce" data-ja="購入デモに戻る ↑">E-commerce Sandbox ↑</a>
+                <a href="#commerce" data-ja="購入デモへ ↑">E-commerce Sandbox ↑</a>
             </div>
-            <h2 id="catalogTitle">AA Implementation Catalog</h2>
-            <p class="commerce-intro" data-ja="各操作で AppMeasurement のイベント名と固定の検証項目を確認できます。入力値や検索条件は画面内だけで使います。">Try AppMeasurement events with fixed test attributes. Text fields and search filters are for the on-page preview only.</p>
-            <nav class="test-nav" aria-label="SignalScope Lab">
-                <a href="1.html">01 · Browser</a>
-                <a href="2.html">02 · Time</a>
-                <a href="3.html">03 · Link types</a>
-                <a href="4.html">04 · Navigation</a>
-                <a href="5.html#catalog" aria-current="page">05 · Catalog</a>
+            <p class="lab-kicker" data-ja="実装カタログ">Implementation catalog</p>
+            <h2 id="catalogTitle">Adobe Analytics</h2>
+            <p class="commerce-intro" data-ja="サイト内検索やフォームの操作を試し、AppMeasurement のイベント名を確認できます。入力値や検索条件はこの画面内だけで使います。">Try a search or a form submission and inspect the corresponding AppMeasurement event. Text fields and search filters stay on this page.</p>
+            <nav class="test-nav" aria-labelledby="catalogTitle">
+                <a href="1.html" data-ja="01 · ブラウザ">01 · Browser</a>
+                <a href="2.html" data-ja="02 · 時刻">02 · Time</a>
+                <a href="3.html" data-ja="03 · リンク">03 · Link types</a>
+                <a href="4.html" data-ja="04 · ページ遷移">04 · Navigation</a>
+                <a href="5.html#catalog" aria-current="page" data-ja="05 · カタログ">05 · Catalog</a>
                 <a href="/lab/target/">Target Lab</a>
             </nav>
+            <div class="catalog-shortcuts">
+                <details id="transitionParams">
+                    <summary data-ja="ページ遷移パラメーター">Navigation parameters</summary>
+                    <p class="lab-note" data-ja="検証ページ間のリンクに付く値を表示します。値がない場合は「—」と表示します。これらの値は Analytics の変数には設定しません。">Inspect the parameters passed between test pages. A dash marks a missing value. These parameters stay out of Analytics dimensions.</p>
+                    <dl class="transition-params" id="transitionParamState">
+                        <dt>aa_from</dt><dd id="aa_from">—</dd>
+                        <dt>aa_to</dt><dd id="aa_to">—</dd>
+                        <dt>aa_slot</dt><dd id="aa_slot">—</dd>
+                        <dt>aa_nav</dt><dd id="aa_nav">—</dd>
+                        <dt>codex</dt><dd id="codex">—</dd>
+                    </dl>
+                </details>
+                <a href="#catalog-log" data-ja="操作ログへ ↓">Event log ↓</a>
+            </div>
 
-            <div class="grid">
-                <article class="panel panel-wide">
-                    <h2 data-ja="ページ遷移パラメータ">Navigation parameters</h2>
-                    <p data-ja="検証ページ間のリンクに付く aa_nav、aa_from、aa_to、aa_slot、codex を画面で確認できます。これらの値は Analytics の変数には設定しません。">Inspect aa_nav, aa_from, aa_to, aa_slot and codex on links between test pages. These values are shown here without mapping them to Analytics dimensions.</p>
-                    <p class="route-state" id="transitionParamState">Current transition parameters: loading</p>
-                </article>
-
-                <article class="panel">
-                    <h2 data-ja="実装方式のラベル">Implementation labels</h2>
+            <div class="grid lab-grid">
+                <article class="panel lab-panel">
+                    <h3 id="implementationTitle" data-ja="実装方式のラベル">Implementation labels</h3>
                     <p data-ja="このページの SDK は AppMeasurement です。ボタンは検証用のラベルだけを変更します。実際の Web SDK は別ページで検証できます。">Both buttons log a sample label. This page always uses AppMeasurement. Try the separate lab to test the Web SDK.</p>
-                    <a href="/lab/web-sdk.html">Web SDK Lab →</a>
-                    <div class="tracking-actions" role="group" aria-label="Implementation label">
-                        <button class="button" id="modeAppMeasurement">AppMeasurement</button>
-                        <button class="button button-secondary" id="modeWebSdk" data-ja="Web SDK（ラベルのみ）">Web SDK label only</button>
+                    <a href="/lab/web-sdk.html" data-ja="Web SDK ラボへ →">Web SDK Lab →</a>
+                    <div class="tracking-actions lab-actions" role="group" aria-labelledby="implementationTitle">
+                        <button class="button lab-button" id="modeAppMeasurement">AppMeasurement</button>
+                        <button class="button button-secondary lab-button secondary" id="modeWebSdk" data-ja="Web SDK（ラベルのみ）">Web SDK label only</button>
                     </div>
                 </article>
 
-                <article class="panel">
-                    <h2 data-ja="キャンペーン流入">Campaign Landing</h2>
+                <article class="panel lab-panel">
+                    <h3 data-ja="キャンペーン流入">Campaign Landing</h3>
                     <p data-ja="キャンペーンコードと流入元を画面下のログで確認します。">Preview the campaign code and source in the log below.</p>
                     <form class="mini-form" id="campaignForm">
-                        <label for="campaignCode">Campaign code</label>
+                        <label for="campaignCode" data-ja="キャンペーンコード">Campaign code</label>
                         <input id="campaignCode" type="text" value="spring_sale_2026">
-                        <label for="campaignSource">Source / medium</label>
+                        <label for="campaignSource" data-ja="流入元 / メディア">Source / medium</label>
                         <input id="campaignSource" type="text" value="newsletter / email">
-                        <button class="button" type="submit" data-ja="流入イベントを試す">Test campaign event</button>
+                        <button class="button lab-button" type="submit" data-ja="流入イベントを試す">Test campaign event</button>
                     </form>
                 </article>
 
-                <article class="panel">
-                    <h2 data-ja="サイト内検索">Internal Search</h2>
+                <article class="panel lab-panel">
+                    <h3 data-ja="サイト内検索">Internal Search</h3>
                     <p data-ja="検索結果が 0 件のときと、それ以外のイベントを試せます。">Compare the events for searches with and without results.</p>
                     <form class="mini-form" id="searchForm">
-                        <label for="searchTerm">Search term</label>
+                        <label for="searchTerm" data-ja="検索語">Search term</label>
                         <input id="searchTerm" type="search" value="analytics">
-                        <label for="searchFilter">Filter</label>
+                        <label for="searchFilter" data-ja="絞り込み">Filter</label>
                         <select id="searchFilter">
-                            <option value="none">No filter</option>
-                            <option value="type:article">type:article</option>
-                            <option value="type:product">type:product</option>
-                            <option value="zero-result">force zero result</option>
+                            <option value="none" data-ja="絞り込みなし">No filter</option>
+                            <option value="type:article" data-ja="記事のみ">Articles only</option>
+                            <option value="type:product" data-ja="商品のみ">Products only</option>
+                            <option value="zero-result" data-ja="結果が 0 件の場合を試す">Simulate no results</option>
                         </select>
-                        <button class="button" type="submit" data-ja="検索イベントを試す">Test search event</button>
+                        <button class="button lab-button" type="submit" data-ja="検索イベントを試す">Test search event</button>
                     </form>
                 </article>
 
-                <article class="panel">
-                    <h2 data-ja="SPA とコンポーネント">SPA / Component Events</h2>
+                <article class="panel lab-panel">
+                    <h3 data-ja="SPA とコンポーネント">SPA / Component Events</h3>
                     <p data-ja="仮想ページビューとモーダルのイベントを模擬します。">Simulate a virtual page view or a modal event.</p>
-                    <div class="tracking-actions">
-                        <button class="button" id="routeAButton">Route A</button>
-                        <button class="button button-secondary" id="routeBButton">Route B</button>
-                        <button class="button button-secondary" id="modalButton" data-ja="モーダルを模擬">Simulate modal</button>
+                    <div class="tracking-actions lab-actions">
+                        <button class="button lab-button" id="routeAButton" data-ja="ルート A">Route A</button>
+                        <button class="button button-secondary lab-button secondary" id="routeBButton" data-ja="ルート B">Route B</button>
+                        <button class="button button-secondary lab-button secondary" id="modalButton" data-ja="モーダルを模擬">Simulate modal</button>
                     </div>
-                    <p class="route-state" id="routeState">Current route: /lab/home</p>
+                    <p class="route-state" role="status"><span data-ja="現在のルート">Current route</span> <code id="routeState">/lab/home</code></p>
                 </article>
 
-                <article class="panel">
-                    <h2 data-ja="サイト全体の計測設定">Site-wide measurement</h2>
+                <article class="panel lab-panel">
+                    <h3 data-ja="サイト全体の計測設定">Site-wide measurement</h3>
                     <div class="site-consent">
                         <p id="siteConsentNotice" data-ja="以下のボタンで、このブラウザでのサイト全体の Adobe Analytics と Adobe Target の設定が実際に変わります。選択は 180 日間保存され、許可を取り消すとページが再読み込みされる場合があります。">These buttons change your actual Adobe Analytics and Adobe Target preferences across this site in this browser for 180 days. Withdrawing consent may reload the page.</p>
                         <p id="siteConsentState" role="status"></p>
-                        <a href="/privacy.html" data-ja="プライバシーの詳細">Privacy details</a>
-                        <div class="tracking-actions">
-                            <button class="button button-secondary" id="consentInButton" aria-describedby="siteConsentNotice" data-ja="サイト全体で許可">Allow site-wide</button>
-                            <button class="button button-secondary" id="consentOutButton" aria-describedby="siteConsentNotice" data-ja="サイト全体で拒否">Decline site-wide</button>
+                        <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+                        <div class="tracking-actions lab-actions">
+                            <button class="button button-secondary lab-button secondary" id="consentInButton" aria-describedby="siteConsentNotice" data-ja="サイト全体で許可">Allow site-wide</button>
+                            <button class="button button-secondary lab-button secondary" id="consentOutButton" aria-describedby="siteConsentNotice" data-ja="サイト全体で拒否">Decline site-wide</button>
                         </div>
                     </div>
-                    <button class="button button-secondary" id="apiErrorButton" data-ja="API エラーを模擬">Simulate API error</button>
+                    <button class="button button-secondary lab-button secondary" id="apiErrorButton" data-ja="API エラーを模擬">Simulate API error</button>
                 </article>
 
-                <article class="panel">
-                    <h2 data-ja="フォーム">Form Funnel</h2>
+                <article class="panel lab-panel">
+                    <h3 data-ja="フォーム">Form Funnel</h3>
                     <p data-ja="フォーム開始、入力エラー、送信成功を模擬します。メールアドレスの入力は不要です。">Simulate form start, validation error and success. No personal email needed.</p>
                     <div class="scenario-stack">
-                        <input id="leadEmail" type="email" value="lab@example.com" aria-label="Lead email">
-                        <div class="tracking-actions">
-                            <button class="button button-secondary" id="formStartButton">formStart</button>
-                            <button class="button button-secondary" id="formErrorButton">fieldError</button>
-                            <button class="button" id="formSubmitButton">formSuccess</button>
+                        <label for="leadEmail" data-ja="サンプルのメールアドレス">Sample email address</label>
+                        <input id="leadEmail" type="email" value="lab@example.com" autocomplete="off">
+                        <div class="tracking-actions lab-actions">
+                            <button class="button button-secondary lab-button secondary" id="formStartButton" data-ja="入力開始">Start form</button>
+                            <button class="button button-secondary lab-button secondary" id="formErrorButton" data-ja="入力エラー">Field error</button>
+                            <button class="button lab-button" id="formSubmitButton" data-ja="送信成功">Successful submission</button>
                         </div>
                     </div>
                 </article>
 
-                <article class="panel">
-                    <h2 data-ja="アカウント">Account Lifecycle</h2>
+                <article class="panel lab-panel">
+                    <h3 data-ja="アカウント">Account Lifecycle</h3>
                     <p data-ja="登録、ログイン、ログアウトのイベントを模擬します。">Simulate account creation, login and logout.</p>
-                    <div class="tracking-actions">
-                        <button class="button" id="signupButton">Signup</button>
-                        <button class="button button-secondary" id="loginButton">Login</button>
-                        <button class="button button-secondary" id="logoutButton">Logout</button>
+                    <div class="tracking-actions lab-actions">
+                        <button class="button lab-button" id="signupButton" data-ja="新規登録">Sign up</button>
+                        <button class="button button-secondary lab-button secondary" id="loginButton" data-ja="ログイン">Log in</button>
+                        <button class="button button-secondary lab-button secondary" id="logoutButton" data-ja="ログアウト">Log out</button>
                     </div>
                 </article>
 
-                <article class="panel">
-                    <h2 data-ja="メディアの再生">Media Progress</h2>
+                <article class="panel lab-panel">
+                    <h3 data-ja="メディアの再生">Media Progress</h3>
                     <p data-ja="再生開始から完了までのイベントを模擬します。">Simulate playback milestones from start to finish.</p>
                     <div class="media-card">
-                        <strong>SignalScope Demo Clip</strong>
+                        <strong data-ja="サンプル動画">Demo clip</strong>
                         <div class="meter" aria-hidden="true"><span id="mediaMeter"></span></div>
-                        <div class="tracking-actions">
-                            <button class="button button-secondary" data-media-progress="start">Start</button>
-                            <button class="button button-secondary" data-media-progress="25">25%</button>
-                            <button class="button button-secondary" data-media-progress="50">50%</button>
-                            <button class="button" data-media-progress="complete">Complete</button>
+                        <div class="tracking-actions lab-actions">
+                            <button class="button button-secondary lab-button secondary" data-media-progress="start" data-ja="再生開始">Start</button>
+                            <button class="button button-secondary lab-button secondary" data-media-progress="25">25%</button>
+                            <button class="button button-secondary lab-button secondary" data-media-progress="50">50%</button>
+                            <button class="button lab-button" data-media-progress="complete" data-ja="再生完了">Complete</button>
                         </div>
                     </div>
                 </article>
 
-                <article class="panel">
-                    <h2 data-ja="同じ文言のボタン">Repeated button labels</h2>
+                <article class="panel lab-panel">
+                    <h3 data-ja="同じ文言のボタン">Repeated button labels</h3>
                     <p data-ja="同名のボタンを押すと、配置の違いを画面下のログで確認できます。">Compare three identical labels by placement in the on-page log.</p>
                     <div class="zone-row">
-                        <button class="button button-secondary activity-cta" data-zone="hero" data-ja="詳しく見る">Learn more</button>
-                        <button class="button button-secondary activity-cta" data-zone="product" data-ja="詳しく見る">Learn more</button>
-                        <button class="button button-secondary activity-cta" data-zone="footer" data-ja="詳しく見る">Learn more</button>
+                        <button class="button button-secondary lab-button secondary activity-cta" data-zone="hero" data-ja="詳しく見る">Learn more</button>
+                        <button class="button button-secondary lab-button secondary activity-cta" data-zone="product" data-ja="詳しく見る">Learn more</button>
+                        <button class="button button-secondary lab-button secondary activity-cta" data-zone="footer" data-ja="詳しく見る">Learn more</button>
                     </div>
                 </article>
 
-                <article class="panel panel-wide">
-                    <h2 data-ja="データレイヤーの例">Data Layer Snapshot</h2>
+                <article class="panel panel-wide lab-panel">
+                    <h3 data-ja="データレイヤーの例">Data Layer Snapshot</h3>
                     <p data-ja="digitalData のサンプルを表示します。Analytics へ送るデータとは異なります。">Generate a sample digitalData object for local inspection. The JSON stays on this page.</p>
-                    <button class="button" id="dataLayerButton" data-ja="サンプルを生成">Generate sample</button>
+                    <button class="button lab-button" id="dataLayerButton" data-ja="サンプルを生成">Generate sample</button>
                     <pre class="data-layer-output" id="dataLayerOutput">{}</pre>
                 </article>
 
-                <article class="panel panel-wide tracking-console">
-                    <h2 data-ja="カタログの操作ログ">Catalog event log</h2>
+                <article class="panel panel-wide lab-panel tracking-console" id="catalog-log">
+                    <h3 data-ja="カタログの操作ログ">Catalog event log</h3>
                     <p data-ja="操作名と計測 API の呼び出し状態を表示します。通信やレポート反映は別途ご確認ください。">Review catalog actions and SDK calls. Check network delivery and reporting separately.</p>
-                    <p class="tracking-status" id="tracking-status" role="status">Ready for AA implementation catalog validation.</p>
+                    <p class="tracking-status" id="tracking-status" role="status"><span data-ja="まだ操作はありません。">No actions yet.</span></p>
                     <ol class="tracking-log" id="tracking-log"></ol>
+                    <a href="#catalog" data-ja="実装カタログの先頭へ ↑">Back to catalog ↑</a>
                 </article>
             </div>
         </section>
@@ -291,13 +302,12 @@
     <script src="js/validation-tracking.js"></script>
     <script>
         const pageParams = new URLSearchParams(window.location.search);
-        const transitionParamKeys = ['aa_nav', 'aa_from', 'aa_to', 'aa_slot', 'codex'];
-        const transitionParamText = transitionParamKeys
-            .map(function (key) {
-                return `${key}=${pageParams.get(key) || 'not set'}`;
-            })
-            .join('; ');
-        document.getElementById('transitionParamState').textContent = `Current transition parameters: ${transitionParamText}`;
+        for (const key of ['aa_from', 'aa_to', 'aa_slot', 'aa_nav', 'codex']) {
+            const value = pageParams.get(key);
+            if (!value) continue;
+            document.getElementById(key).textContent = value;
+            document.getElementById('transitionParams').open = true;
+        }
 
         function trackCatalog(linkName, detail, config) {
             window.SignalScope.trackAdobeLink(Object.assign({
@@ -331,12 +341,12 @@
         });
 
         document.getElementById('routeAButton').addEventListener('click', function () {
-            document.getElementById('routeState').textContent = 'Current route: /lab/route-a';
+            document.getElementById('routeState').textContent = '/lab/route-a';
             trackCatalog('spa_virtual_page_view', 'route=/lab/route-a', {vars: {eVar40: "route-a"}});
         });
 
         document.getElementById('routeBButton').addEventListener('click', function () {
-            document.getElementById('routeState').textContent = 'Current route: /lab/route-b';
+            document.getElementById('routeState').textContent = '/lab/route-b';
             trackCatalog('spa_virtual_page_view', 'route=/lab/route-b', {vars: {eVar40: "route-b"}});
         });
 
@@ -412,7 +422,7 @@
         document.getElementById('dataLayerButton').addEventListener('click', function () {
             const snapshot = {
                 page: {
-                    name: 'SignalScope Lab: AA Implementation Catalog',
+                    name: 'Adobe Analytics | Takafumi Sakurai',
                     type: 'validation',
                     language: document.documentElement.lang
                 },

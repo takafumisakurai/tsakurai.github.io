@@ -125,15 +125,39 @@
   for (const link of all('[data-project]')) {
     link.addEventListener('click', () => navigation('projects', link.dataset.project));
   }
-  for (const button of all('[data-open]')) {
+  const projectButtons = all('[data-open]');
+  function showProject(button) {
+    const dialog = byId(button.dataset.open);
+    if (dialog.open) return;
+    if (dialog.id === 'studio') resetStudio();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  for (const button of projectButtons) {
     button.addEventListener('click', () => {
-      const dialog = byId(button.dataset.open);
-      if (dialog.id === 'studio') resetStudio();
-      dialog.showModal();
-      dialog.scrollTop = 0;
-      navigation('projects', dialog.id);
+      showProject(button);
+      navigation('projects', button.dataset.open);
+    });
+    byId(button.dataset.open).addEventListener('close', () => {
+      if (location.hash === '#' + button.id) {
+        history.replaceState(history.state, '', '#projects');
+      }
     });
   }
+  // Direct links from the directory are not clicks on a project card.
+  function openLinkedProject() {
+    const button = projectButtons.find(item => location.hash === '#' + item.id);
+    for (const dialog of all('dialog')) {
+      if (dialog.open && dialog.id !== button?.dataset.open) dialog.close();
+    }
+    if (!button || byId(button.dataset.open).open) return;
+    if (button.closest('article').hidden) {
+      filters.find(item => item.dataset.filter === 'all').click();
+    }
+    button.focus({preventScroll:true});
+    showProject(button);
+  }
+  window.addEventListener('hashchange', openLinkedProject);
   for (const dialog of all('dialog')) {
     dialog.querySelector('.close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', e => {
@@ -218,6 +242,9 @@
     label('sculpture', 'A folded loop made of violet lines', '紫の線で描いた立体的な輪');
     label('composition', 'Generative drawing', '生成した図形');
     document.querySelector('.filters').setAttribute('aria-label', say('Project filters', '作品の絞り込み'));
+    for (const button of projectButtons) {
+      button.title = say('Try here', 'ここで試す');
+    }
     for (const btn of all('.close')) btn.setAttribute('aria-label', say('Close', '閉じる'));
     // Keep the existing adapter's original elements, event handlers and consent semantics.
     const panel = byId('measurement-consent');
@@ -241,8 +268,12 @@
     pref('language', japanese ? 'ja' : 'en');
     localize();
   });
+  function initialize() {
+    localize();
+    openLinkedProject();
+  }
   // The measurement adapter adds the consent UI at DOMContentLoaded.
   if (document.readyState === 'loading' || document.readyState === 'interactive') {
-    document.addEventListener('DOMContentLoaded', localize, { once: true });
-  } else localize();
+    document.addEventListener('DOMContentLoaded', initialize, { once: true });
+  } else initialize();
 })();

@@ -77,7 +77,6 @@ class Element {
 const ids = [...html.matchAll(/id="(ev-[\w-]+)"/g)].map(m=>m[1]);
 const nodes = Object.fromEntries(ids.map(id => [id,new Element()]));
 const get = key => nodes['ev-'+key];
-for (const id of ['settings','docs']) get(id).href = 'https://experienceleague.adobe.com/en/docs/analytics/';
 const document = Object.assign(new Element(), {
   getElementById:id=>nodes[id],createElement:tag=>new Element(tag)
 });
@@ -107,7 +106,6 @@ ja = true;
 document.events['lab:language']();
 assert.equal(get('b-expiry').value,'day');
 assert.match(get('result').textContent,/3件とも/);
-assert.match(get('docs').href,/ja\/docs/);
 assert.ok(details()[1].open);
 get('reset').events.click();
 assert.match(get('result').textContent,/注文2/);

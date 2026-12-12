@@ -1,79 +1,90 @@
-<!DOCTYPE html>
-<html lang="ja">
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>カスタムリンクトラッキングサンプル</title>
-    <link rel="stylesheet" href="css/validation.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page transitions | Takafumi Sakurai</title>
+    <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/lab-shell.css">
+    <link rel="stylesheet" href="/css/lab-bench.css">
+    <link rel="stylesheet" href="/css/validation.css">
 
     <!-- Adobe Launch -->
     <script src="/js/measurement.js?v=809467384310"></script>
     <!-- End Adobe Launch -->
 </head>
+<body class="lab-page validation">
+    <header data-lab-header></header>
+    <main class="lab-main">
+        <section class="lab-intro">
+            <p class="lab-kicker">Adobe Analytics · AppMeasurement</p>
+            <h1 data-ja="ページ遷移">Page transitions</h1>
+            <p data-ja="どのリンクからこのページに来たかを確認します。カスタムリンクとカタログへのリンクを開き、移動先のURLを比べてみましょう。">See which link brought you here. Then follow a custom link or continue to the catalog to compare how the URL changes.</p>
+        </section>
 
-<body>
-    <div class="shell">
-        <header class="site-header">
-            <a class="brand" href="1.html">
-                <span class="brand-mark">S</span>
-                <span class="brand-copy">
-                    <span class="brand-title">SignalScope Lab</span>
-                    <span class="brand-subtitle">AEP &amp; Tracking Validation</span>
-                </span>
-            </a>
-            <nav class="test-nav" aria-label="検証ページ">
-                <a href="1.html">1.html</a>
-                <a href="2.html">2.html</a>
-                <a href="3.html">3.html</a>
-                <a href="4.html" aria-current="page">4.html</a>
-                <a href="5.html?codex=6f6c85b&amp;aa_nav=signalscope_p4_to_p5_nav&amp;aa_from=4.html&amp;aa_to=5.html&amp;aa_slot=nav">5.html</a>
-                <a href="/lab/target/">Target Lab</a>
-            </nav>
-        </header>
+        <nav class="test-nav" aria-label="Adobe Analytics">
+            <a href="1.html" data-ja="01 · ブラウザ">01 · Browser</a>
+            <a href="2.html" data-ja="02 · 時刻">02 · Time</a>
+            <a href="3.html" data-ja="03 · リンク">03 · Link types</a>
+            <a href="4.html" aria-current="page" data-ja="04 · ページ遷移">04 · Navigation</a>
+            <a href="5.html?codex=6f6c85b&amp;aa_nav=signalscope_p4_to_p5_nav&amp;aa_from=4.html&amp;aa_to=5.html&amp;aa_slot=nav#catalog" data-ja="05 · カタログ">05 · Catalog</a>
+            <a href="/lab/target/">Target Lab</a>
+        </nav>
 
-        <main>
-            <section class="hero">
-                <div>
-                    <p class="eyebrow">Test 04</p>
-                    <h1>カスタムリンクトラッキングテスト</h1>
-                    <p class="lead">Adobe Launch のタグを読み込み、クリック時のカスタムリンク計測を検証します。</p>
+        <div class="lab-grid">
+            <section class="lab-panel">
+                <h2 data-ja="このページへの遷移">Arrival details</h2>
+                <p class="lab-note" data-ja="遷移元、移動先、リンクの位置を示すURLパラメーターです。直接開いた場合は「—」と表示します。">These URL parameters identify the source, destination and link position. A dash indicates a missing parameter.</p>
+                <dl class="transition-params">
+                    <dt>aa_from</dt><dd id="aa_from">—</dd>
+                    <dt>aa_to</dt><dd id="aa_to">—</dd>
+                    <dt>aa_slot</dt><dd id="aa_slot">—</dd>
+                    <dt>aa_nav</dt><dd id="aa_nav">—</dd>
+                </dl>
+            </section>
+
+            <section class="lab-panel">
+                <h2 data-ja="カスタムリンク">Custom link</h2>
+                <p class="lab-note" data-ja="このボタンでは遷移パラメーターを付けずにブラウザ情報のページを開きます。検証するイベント名は次のとおりです。">Open the browser test without adding navigation parameters. This link uses the following event name.</p>
+                <p><code>customlinktracking_test</code></p>
+                <div class="lab-actions">
+                    <a class="button lab-button" id="customLink" href="/1.html" data-ja="ブラウザ情報を開く →">Open browser information →</a>
                 </div>
-                <div class="status-pill">Custom Link<br>Tracking</div>
             </section>
+        </div>
 
-            <section class="grid">
-                <article class="panel panel-wide callout">
-                    <h2>カスタムリンクトラッキングサンプル</h2>
-                    <p>リンククリックで <code>customlinktracking_test</code> を送信します。</p>
-                    <a class="button" href="https://www.tsakurai.com/1.html" onclick="
-                       if (window.SignalScope) {
-                         window.SignalScope.trackAdobeLink({ linkName: 'customlinktracking_test', linkType: 'o', detail: 'primary-link' });
-                       } else if (window.tsMeasurement) {
-                         window.tsMeasurement.track('customlinktracking_test', {scenario:'customlinktracking_test'});
-                       }
-                     ">
-                        Click here
-                    </a>
-                </article>
+        <section class="lab-panel tracking-console">
+            <h2 data-ja="操作ログ">Activity log</h2>
+            <p class="lab-note" data-ja="直近6件を新しい順に表示します。許可した場合は検証用のイベントが送信されます。SDK の呼び出しだけでは受信や集計は確認できません。">The latest six actions appear first. With permission, these events go to the lab. An SDK call alone cannot confirm delivery or reporting.</p>
+            <p class="tracking-status" id="tracking-status" role="status"><span data-ja="操作するとイベント名と計測の状態が表示されます。">Try an action to see its event name and measurement status.</span></p>
+            <ol class="tracking-log" id="tracking-log"></ol>
+        </section>
 
-                <article class="panel panel-wide tracking-console">
-                    <h2>カスタムリンク検証ログ</h2>
-                    <p>クリック時に呼び出した linkName を表示します。</p>
-                    <p class="tracking-status" id="tracking-status">Ready for custom link validation.</p>
-                    <ol class="tracking-log" id="tracking-log"></ol>
-                </article>
-
-                <article class="panel panel-wide">
-                    <h2>次の検証ページ</h2>
-                    <p>キャンペーン、内部検索、EC、SPA、同意、失敗ケースのカタログへ進みます。</p>
-                    <a class="button button-secondary" href="5.html?codex=6f6c85b&amp;aa_nav=signalscope_p4_to_p5_cta&amp;aa_from=4.html&amp;aa_to=5.html&amp;aa_slot=cta">5.html へ進む</a>
-                </article>
-            </section>
-        </main>
-    </div>
+        <section class="lab-panel bench-heading">
+            <div>
+                <h2 data-ja="次のテスト">Next test</h2>
+                <p class="lab-note" data-ja="キャンペーン、サイト内検索、仮想ページビュー、同意の検証に進みます。カタログの冒頭で新しい遷移パラメーターを確認できます。">Open the tests for campaigns, site search, virtual page views and consent. Check the new arrival parameters at the top of the catalog.</p>
+            </div>
+            <a class="button button-secondary lab-button secondary" href="5.html?codex=6f6c85b&amp;aa_nav=signalscope_p4_to_p5_cta&amp;aa_from=4.html&amp;aa_to=5.html&amp;aa_slot=cta#catalog" data-ja="実装カタログ →">Implementation catalog →</a>
+        </section>
+        <a class="brand" href="1.html" data-ja="↺ 最初のテストに戻る">↺ Return to the first test</a>
+    </main>
 
     <script src="js/validation-tracking.js"></script>
-</body>
+    <script defer src="/js/lab-shell.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        for (const key of ['aa_from', 'aa_to', 'aa_slot', 'aa_nav']) {
+            document.getElementById(key).textContent = params.get(key) || '—';
+        }
 
+        document.getElementById('customLink').addEventListener('click', function () {
+            if (window.SignalScope) {
+                window.SignalScope.trackAdobeLink({ linkName: 'customlinktracking_test', linkType: 'o', detail: 'primary-link' });
+            } else if (window.tsMeasurement) {
+                window.tsMeasurement.track('customlinktracking_test', {scenario:'customlinktracking_test'});
+            }
+        });
+    </script>
+</body>
 </html>

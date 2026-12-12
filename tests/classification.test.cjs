@@ -67,7 +67,6 @@ class Element {
 const nodes = Object.fromEntries([...html.matchAll(/id="(cl-[^"]+)"/g)].map(([,id]) => [id,new Element()]));
 const el = id => nodes['cl-' + id];
 for (const [name,options] of Object.entries(controls)) el(name).value = options[0];
-for (const [,url,id] of html.matchAll(/href="(https:[^"]+)" id="(cl-doc-[^"]+)"/g)) nodes[id].href = url;
 const document = Object.assign(new Element(), {
   createElement:() => new Element(), getElementById:id => nodes[id]
 });
@@ -82,7 +81,6 @@ assert.equal(el('all')['aria-pressed'],'false');
 assert.equal(el('delta').textContent,'+8');
 ja = true;
 document.events['lab:language']();
-assert.match(el('doc-rules').href,/\/ja\/docs\//);
 assert.match(el('why').textContent,/9月/);
 assert.equal(el('months').children[0]['aria-pressed'],'true');
 el('policy').value = 'blank';
