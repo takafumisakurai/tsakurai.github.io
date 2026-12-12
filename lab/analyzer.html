@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>AI Log Analyzer | Takafumi Sakurai</title>
+  <meta name="description" content="Trace synthetic analytics events from action to report, compare possible causes and draft a customer update in English or Japanese.">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/analyzer.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/trace-model.js?v=1"></script>
+  <script defer src="/js/analyzer.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header="projects"></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="機械学習 · ブラウザ内で実行">Machine learning · Runs locally</p>
+      <h1>AI Log Analyzer</h1>
+      <p data-ja="100件の注文のうち、レポートに載ったのは83件。どこで差が生じたのか、架空の集計ログを使って調べ、お客様への回答を組み立てます。">Only 83 of 100 orders appear in a report. Trace the difference through a synthetic event log, then turn the evidence into a customer update.</p>
+    </section>
+
+    <div class="lab-grid analysis-grid">
+      <section class="lab-panel editor" aria-labelledby="log-title">
+        <h2 id="log-title" data-ja="集計ログ">Batch log</h2>
+        <label for="preset" data-ja="シナリオ">Scenario</label>
+        <select id="preset">
+          <option value="purchase" data-ja="購入の不足 · 100件 → 83件">Missing purchases · 100 → 83</option>
+          <option value="healthy" data-ja="各段階で一致">Matching counts</option>
+          <option value="transport" data-ja="送信後の減少">Delivery gap</option>
+          <option value="duplicate" data-ja="送信の重複">Repeated sends</option>
+          <option value="reporting" data-ja="レポート反映時の減少">Reporting gap</option>
+          <option value="mixed" data-ja="複数の差異 · 合計は一致">Mixed gaps · matching totals</option>
+          <option value="custom" disabled data-ja="カスタム入力">Custom input</option>
+        </select>
+        <label for="batch-log" data-ja="架空のCSV · 最大24行のデータ">Synthetic CSV · Up to 24 data rows</label>
+        <textarea id="batch-log" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-describedby="log-guide log-error">actions,attempted,accepted,reported
+100,83,83,83</textarea>
+        <p class="lab-note" id="log-guide" data-ja="1行につき同じ集計対象の操作数、送信試行数、受理数、レポート件数を0〜100の整数で入力します。実データは使用しないでください。入力内容の送信や保存はありません。">Use one row per batch. Enter actions, send attempts, accepted events and reported events as integers from 0 to 100. Use fictional counts only. The tool never sends or saves the log.</p>
+        <p id="log-error" role="alert" hidden></p>
+        <div class="lab-actions">
+          <button class="lab-button" id="analyze" type="button" data-ja="ログを分析">Analyze log</button>
+          <button class="lab-button secondary" id="clear-log" type="button" data-ja="クリア">Clear</button>
+        </div>
+      </section>
+
+      <section class="lab-panel flow" aria-labelledby="flow-title">
+        <p class="lab-kicker" data-ja="操作からレポートまで">Action to report</p>
+        <h2 id="flow-title" role="status"></h2>
+        <p id="flow-summary"></p>
+        <div id="flow-content">
+          <div class="flow-chart">
+            <div id="stage-counts"></div>
+            <svg aria-hidden="true" viewBox="0 0 480 120" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="ribbon" x1="0" x2="1" y1="0" y2="0">
+                  <stop stop-color="#653eea"/><stop offset=".52" stop-color="#5d76ff"/><stop offset="1" stop-color="#168c96"/>
+                </linearGradient>
+              </defs>
+              <path id="volume" fill="url(#ribbon)"/>
+              <path d="M60 0V120M180 0V120M300 0V120M420 0V120" stroke="currentColor" stroke-opacity=".23" stroke-dasharray="2 4"/>
+              <path id="edges" stroke="currentColor" stroke-width="1.3" fill="none" opacity=".8"/>
+            </svg>
+            <ul id="stage-deltas"></ul>
+          </div>
+          <h3 data-ja="各行の判定">Batch predictions</h3>
+          <ul id="predictions" tabindex="0" aria-label="k-NN"></ul>
+          <p class="lab-note" data-ja="k近傍法で各行に似た5件の学習例を探します。分数は同じ判定に投票した例の数で、原因の確率は表しません。">The k-nearest neighbors model finds five similar training examples per row. The fraction counts their votes for the leading label. It does not estimate causal probability.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="lab-grid analysis-grid findings" id="findings">
+      <section class="lab-panel" aria-labelledby="rank-title">
+        <p class="lab-kicker" data-ja="原因候補と調査手順">Possible causes</p>
+        <h2 id="rank-title" data-ja="どこから調べるか">Where to investigate</h2>
+        <p class="lab-note" id="rank-guide" data-ja="段階ごとの増減を別々に集計し、差の件数が多い順に表示します。同数ならモデルの支持票を優先します。">Each direction is counted separately. Larger gaps come first. Model votes break ties.</p>
+        <ol id="ranking"></ol>
+      </section>
+      <section class="lab-panel" aria-labelledby="reply-title">
+        <p class="lab-kicker" data-ja="テンプレートから生成">Template draft</p>
+        <div class="reply-heading">
+          <h2 id="reply-title" data-ja="お客様への回答案">Customer update</h2>
+          <div class="reply-languages">
+            <button type="button" id="reply-en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+            <button type="button" id="reply-ja" lang="ja" aria-label="日本語" aria-pressed="false">JA</button>
+          </div>
+        </div>
+        <textarea id="reply" readonly aria-labelledby="reply-title" rows="9"></textarea>
+        <p class="lab-note" data-ja="集計結果と調査の優先順位から下書きを作成します。文面を確認してからご利用ください。自動送信は行いません。">This draft uses the counts and the first investigation step. Review it before use. Nothing is sent automatically.</p>
+        <div class="lab-actions">
+          <button type="button" id="copy-reply" class="lab-button" data-ja="回答案をコピー">Copy draft</button>
+          <span id="copy-state" class="lab-note" role="status"></span>
+        </div>
+      </section>
+    </div>
+
+    <details class="lab-panel method">
+      <summary data-ja="判定方法と前提">How the analysis works</summary>
+      <p data-ja="完了済みの各バッチで、操作1回につきイベント1件を想定しています。受理数は送信試行数以下、レポート件数は受理数以下です。送信が操作数を上回る場合も扱えます。">Each row is a closed batch with one expected event per action. Accepted counts cannot exceed attempts, and reported counts cannot exceed accepted counts. Repeated attempts are allowed.</p>
+      <p data-ja="Trace Classifierと同じモデルが3区間の相対差を学習例と比較します。学習例は正常か、1区間だけに差がある架空のデータです。複数の差がある場合もモデルは代表ラベルを1つだけ選ぶため、すべての区間の実測差を別途表示します。">The Trace Classifier model compares the three relative changes with synthetic examples that either match or contain one type of gap. It picks one label even for a mixed batch. The investigation list separately includes every observed gap.</p>
+      <p data-ja="調査候補はルールで並べ、回答案は定型文から作成します。件数だけでは個別イベントの一致や原因を確定できません。実際の調査では集計範囲や処理時刻もそろえます。">Rules rank the investigation steps. Templates produce the draft. Counts alone cannot confirm a root cause or an event-by-event match. Check the reporting scope and processing window separately.</p>
+    </details>
+  </main>
+  <footer class="lab-footer">
+    <a href="/insights.html#offsets" data-ja="関連する検証ノート →">Read the field note →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

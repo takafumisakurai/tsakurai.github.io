@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare visits and sessions across the same sample events by changing the ID and inactivity threshold.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Analytics vs CJA | Takafumi Sakurai</title>
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/compare.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/compare.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="計測ラボ · 集計の仕組み">Analytics lab · Counting visits</p>
+      <h1>Analytics vs CJA</h1>
+      <p data-ja="2人が3台の端末で買い物をしました。同じ12件の操作を、Adobe Analytics と Customer Journey Analytics（CJA）の2通りの設定で集計してみましょう。">Two shoppers, three devices, twelve actions. See how Adobe Analytics and Customer Journey Analytics (CJA) can group the same activity differently.</p>
+      <p class="lab-note" data-ja="架空のデータを使った簡易モデルです。計算はブラウザ内で完結します。">This simplified model runs in your browser using fictional data.</p>
+    </section>
+
+    <section class="controls" aria-label="Settings">
+      <label>
+        <span data-ja="共通の入力データ">Input for both views</span>
+        <select id="channel">
+          <option value="all" data-ja="Webとアプリ">Web + app</option>
+          <option value="web" data-ja="Webのみ">Web only</option>
+          <option value="app" data-ja="アプリのみ">App only</option>
+        </select>
+      </label>
+      <label>
+        <span data-ja="CJAの人物ID">CJA Person ID</span>
+        <select id="person">
+          <option value="member" data-ja="会員ID">Member ID</option>
+          <option value="device" data-ja="端末ID">Device ID</option>
+        </select>
+      </label>
+      <label>
+        <span data-ja="CJAの無操作時間">CJA timeout</span>
+        <select id="timeout">
+          <option value="5" data-ja="5分">5 min</option>
+          <option value="30" data-ja="30分">30 min</option>
+          <option value="45" data-ja="45分">45 min</option>
+          <option value="60" selected data-ja="60分">60 min</option>
+          <option value="120" data-ja="120分">120 min</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button class="lab-button" id="align" type="button" data-ja="集計条件をそろえる">Match settings</button>
+        <button class="lab-button secondary" id="reset" type="button" data-ja="初期設定に戻す">Reset</button>
+      </div>
+    </section>
+
+    <noscript>Enable JavaScript to run the comparison. 比較にはJavaScriptが必要です。</noscript>
+    <div class="lab-grid panels">
+      <section class="lab-panel view" aria-labelledby="aa-title">
+        <h2 id="aa-title" lang="en">Adobe Analytics</h2>
+        <p class="lab-note" data-ja="端末ID · 無操作時間30分で固定">Device ID · 30 min inactivity, fixed</p>
+        <dl>
+          <div><dt data-ja="ユニーク訪問者">Unique visitors</dt><dd id="aa-people"></dd></div>
+          <div><dt data-ja="訪問">Visits</dt><dd id="aa-visits"></dd></div>
+          <div><dt data-ja="ヒット">Hits</dt><dd id="aa-hits"></dd></div>
+        </dl>
+        <div class="chart" id="aa-chart" aria-hidden="true"></div>
+        <p class="explain" id="aa-explain"></p>
+      </section>
+      <section class="lab-panel view cja" aria-labelledby="cja-title">
+        <h2 id="cja-title" lang="en">Customer Journey Analytics</h2>
+        <p class="lab-note" id="configuration"></p>
+        <dl>
+          <div><dt data-ja="人数">People</dt><dd id="cja-people"></dd></div>
+          <div><dt data-ja="セッション">Sessions</dt><dd id="cja-visits"></dd></div>
+          <div><dt data-ja="イベント">Events</dt><dd id="cja-hits"></dd></div>
+        </dl>
+        <div class="chart" id="cja-chart" aria-hidden="true"></div>
+        <p class="explain" id="cja-explain"></p>
+      </section>
+    </div>
+    <p class="guide lab-note" data-ja="横軸は操作順です。線でつながる点は同じ訪問またはセッションに含まれます。枠付きの点は下で選択した操作です。">Dots follow the order of actions. A line connects actions in one visit or session. The ring marks the action selected below.</p>
+
+    <section class="lab-panel investigate" aria-labelledby="explain-title">
+      <div class="pick">
+        <h2 id="explain-title" data-ja="1件ずつ確かめる">Inspect an action</h2>
+        <label>
+          <span data-ja="操作を選択">Action</span>
+          <select id="inspect" aria-describedby="aa-explain cja-explain"></select>
+        </label>
+      </div>
+      <p id="breakdown" role="status" aria-atomic="true"></p>
+      <details id="records">
+        <summary data-ja="元データと各操作の集計先">Source rows and group assignments</summary>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby="compare-caption">
+          <table>
+            <caption id="compare-caption" data-ja="各行を選ぶと、両方の図でその操作を追えます。訪問とセッションには開始順に番号を付けています。">Select a row to find it on both charts. Visit and session numbers follow start order.</caption>
+            <thead><tr>
+              <th scope="col" data-ja="操作">Action</th>
+              <th scope="col" data-ja="時刻">Time</th>
+              <th scope="col" data-ja="経路">Channel</th>
+              <th scope="col" data-ja="端末">Device</th>
+              <th scope="col" data-ja="会員">Member</th>
+              <th scope="col" data-ja="訪問">Visit</th>
+              <th scope="col" data-ja="セッション">Session</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="method">
+      <h2 data-ja="このモデルの前提">How the model works</h2>
+      <p data-ja="すべての行に端末ID（D）と会員ID（M）が記録済みです。M1はD1とD2、M2はD3を使います。ここではAdobe Analyticsの訪問者IDに端末IDを使います。CJAは接続で選ぶ人物IDに応じて行をまとめます。端末同士を自動で結び付ける処理は行いません。">Every row already has a device ID (D) and a member ID (M). M1 uses D1 and D2. M2 uses D3. This example uses the device ID as the Adobe Analytics visitor ID. CJA groups rows by the Person ID selected for the connection. There is no automatic identity stitching here.</p>
+      <p data-ja="両方の入力を同じ経路に絞り、1行を1ヒット・1イベントとして時系列で集計します。各IDの初回と、前回からの間隔が指定時間を超えた時に新しい区切りを作ります。実環境ではCJAのデータビューでセッション条件を設定できます。この例では無操作時間以外の終了条件を省いています。">The channel selection limits the input before grouping. Both views count one row per action. Each ID starts a group on its first action and again when the gap since its previous action exceeds the selected timeout. CJA defines session settings in a data view. This example omits other ways of ending a visit or session.</p>
+      <details>
+        <summary data-ja="Adobe公式資料">Adobe documentation</summary>
+        <ul>
+          <li><a href="https://experienceleague.adobe.com/en/docs/analytics/components/metrics/unique-visitors">Adobe Analytics · Unique visitors</a></li>
+          <li><a href="https://experienceleague.adobe.com/en/docs/analytics/components/metrics/visits">Adobe Analytics · Visits</a></li>
+          <li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/combined-dataset">CJA · Combined event datasets</a></li>
+          <li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview">CJA · Data view settings</a></li>
+        </ul>
+      </details>
+      <div class="lab-actions">
+        <a class="lab-button secondary" href="/lab/identity.html">Identity Playground →</a>
+        <a class="lab-button secondary" href="/lab/segments.html">Segment Visualizer →</a>
+      </div>
+    </section>
+  </main>
+  <footer class="lab-footer">
+    <a href="/insights.html#people" data-ja="関連する検証ノート →">Read the field note →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

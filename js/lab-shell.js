@@ -12,13 +12,18 @@
   const text = (en, jp) => ja ? jp : en;
   window.LabUI = {text};
   const header = document.querySelector('[data-lab-header]');
+  const backLink = header.dataset.labHeader === 'projects'
+    ? '<a href="/#projects" data-ja="← 作品一覧">← Projects</a>'
+    : header.dataset.labHeader === 'insights'
+      ? '<a href="/#insights" data-ja="← ホーム">← Home</a>'
+      : '<a href="/#lab" data-ja="← ラボ一覧">← All labs</a>';
   header.innerHTML = `
     <a href="/" class="lab-brand" aria-label="Takafumi Sakurai">
       <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M1 4h23l-3 6h-8l3 6-8 16H1l11-22H1zm24 0h10l-3 6h-4a2.8 2.8 0 0 0-2 4.8l3.3 3.4A8.2 8.2 0 0 1 23.5 32H11l3-6h9a2.7 2.7 0 0 0 2-4.6l-3.2-3.3A8.6 8.6 0 0 1 25 4Z"/></svg>
       <span>Takafumi Sakurai</span>
     </a>
     <nav class="lab-nav">
-      <a href="/#lab" data-ja="← ラボ一覧">← All labs</a>
+      ${backLink}
       <button id="lab-language" type="button"></button>
       <button id="lab-theme" type="button">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">

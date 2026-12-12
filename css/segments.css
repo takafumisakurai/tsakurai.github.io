@@ -1,0 +1,61 @@
+.seg-rule {display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.seg-rule label {display:grid;gap:6px;flex:1 1 180px;min-width:0}
+.seg-rule label span,.seg-options legend {font-size:14px;color:var(--soft)}
+.seg-rule select {width:100%;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--bg);cursor:pointer}
+.seg-options {border:0;min-width:0;margin:24px 0 0;padding:0}
+.seg-options legend {padding:0;margin-bottom:8px}
+.seg-options > div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.seg-options label {position:relative;cursor:pointer}
+.seg-options input {position:absolute;top:18px;right:16px;width:17px;height:17px;margin:0;accent-color:var(--accent);cursor:pointer}
+.seg-card {display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;height:100%;font-size:13px;color:var(--soft)}
+.seg-card strong {font-size:16px;color:var(--ink)}
+.seg-count {font:500 23px/1.25 var(--mono);letter-spacing:-.05em;color:var(--ink)}
+.seg-track {display:block;height:5px;border-radius:99px;background:var(--line)}
+.seg-track span {display:block;height:100%;border-radius:inherit;background:var(--muted)}
+.seg-options label:hover .seg-card {border-color:var(--accent)}
+.seg-options input:checked + .seg-card {border-color:var(--accent);background:var(--tint)}
+.seg-options input:checked + .seg-card :is(strong,.seg-count) {color:var(--accent)}
+.seg-options input:checked + .seg-card .seg-track span {background:var(--accent)}
+.seg-flow {margin-top:26px}
+.seg-key {display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--soft)}
+.seg-key > span,.seg-event {display:flex;align-items:center;gap:6px}
+.seg-key > span::before,.seg-event::before {display:inline-grid;place-content:center;width:16px;height:16px;border-radius:50%;font:600 12px/1 var(--mono);flex:none}
+.match::before {content:'✓' / '';color:var(--paper);background:var(--accent)}
+.context::before {content:'+' / '';color:var(--accent);border:1px solid var(--accent)}
+.outside::before {content:'−' / '';color:var(--muted);border:1px dashed var(--muted)}
+#seg-journeys {margin:16px 0 12px}
+.seg-row {display:grid;grid-template-columns:100px repeat(2,minmax(0,1fr));gap:18px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+.seg-row.single {grid-template-columns:100px 1fr}
+.seg-row h4 {margin:0;font-weight:550;font-size:15px}
+.seg-day {font:12px var(--mono);color:var(--muted);margin-bottom:8px}
+.seg-hits {display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.seg-event {font-size:13px;padding:7px 9px;border-radius:8px;gap:5px;color:var(--soft);background:var(--wash)}
+.seg-event.match {background:var(--accent);color:var(--paper);font-weight:550}
+.seg-event.match::before {color:var(--paper);border:1px solid currentColor}
+.seg-event.context {color:var(--accent);background:var(--tint)}
+.seg-result {padding:18px 22px;background:var(--wash);border-radius:12px}
+.seg-result strong {font-weight:550}
+.seg-result p {margin-top:6px;color:var(--soft);font-size:15px}
+.seg-method {margin:20px auto 0;font-size:14px}
+.seg-method a {display:inline-block;margin-top:8px}
+@media (max-width:990px) {
+  .seg-row {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+  .seg-row.single {grid-template-columns:1fr}
+  .seg-row h4 {grid-column:1/-1}
+}
+@media (max-width:700px) {
+  .seg-options > div,.seg-row {grid-template-columns:1fr;gap:10px}
+  .seg-rule {gap:10px}
+  .seg-rule label {flex-basis:140px}
+  .seg-card {display:grid;grid-template-columns:66px 1fr auto;gap:4px 10px;padding:10px 12px 10px 40px;align-items:center}
+  .seg-options input {top:14px;left:12px;right:auto}
+  .seg-count {font-size:17px;grid-column:3}
+  .seg-track {grid-column:2;grid-row:1}
+  .seg-card > span:last-child {grid-column:1/-1}
+  .seg-event {padding:6px 8px}
+  .seg-result {padding:14px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .seg-track span {transition:width .22s ease}
+}
+.seg-accessible {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

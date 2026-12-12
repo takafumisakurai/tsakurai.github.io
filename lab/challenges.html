@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solve five fictional Adobe Analytics support cases. Compare requests, data layers, tag rules, consent and reports in your browser.">
+  <meta name="referrer" content="no-referrer">
+  <title>Debugging Challenge | Takafumi Sakurai</title>
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/challenges.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/challenges.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header="projects"></header>
+  <main class="lab-main">
+    <section class="lab-intro case-intro">
+      <p class="lab-kicker">Adobe Analytics · Support engineering</p>
+      <h1>Debugging Challenge</h1>
+      <p data-ja="架空の問い合わせが5件届きました。ログとレポートを照らし合わせ、数字がずれた理由を特定しましょう。">Five fictional support cases. Compare logs with reports and work out where the numbers diverge.</p>
+    </section>
+    <noscript>Enable JavaScript to solve the cases. この演習には JavaScript が必要です。</noscript>
+    <section id="case-board" hidden aria-labelledby="case-title">
+      <div class="case-toolbar">
+        <div class="case-progress">
+          <span id="case-count" role="status"></span>
+          <progress id="case-progress" aria-labelledby="case-count" value="0" max="5"></progress>
+        </div>
+        <button class="case-link" type="button" id="case-reset" data-ja="すべてリセット">Reset all</button>
+      </div>
+      <div class="case-confirm" id="case-confirm" hidden>
+        <span data-ja="5件の解答と進捗を消去しますか？">Clear answers and progress for all five cases?</span>
+        <button type="button" class="case-link" id="case-cancel" data-ja="キャンセル">Cancel</button>
+        <button type="button" class="lab-button" id="case-clear" data-ja="リセットする">Reset all</button>
+      </div>
+      <div id="case-picker" role="group">
+        <button type="button" id="case-1">01</button>
+        <button type="button" id="case-2">02</button>
+        <button type="button" id="case-3">03</button>
+        <button type="button" id="case-4">04</button>
+        <button type="button" id="case-5">05</button>
+      </div>
+      <div class="case-brief" id="case-brief">
+        <div>
+          <p class="lab-kicker" id="case-id"></p>
+          <h2 id="case-title" tabindex="-1"></h2>
+          <p id="case-story"></p>
+        </div>
+        <div id="case-comparison"></div>
+      </div>
+      <div class="case-columns">
+        <section class="lab-panel case-evidence" aria-labelledby="case-evidence-title">
+          <div class="case-head">
+            <h3 id="case-evidence-title" data-ja="調査資料">Evidence</h3>
+            <span class="lab-note" id="case-viewed"></span>
+          </div>
+          <div id="case-tabs" role="tablist" aria-labelledby="case-evidence-title"></div>
+          <div id="case-panels"></div>
+          <button type="button" class="case-link" aria-controls="case-hint" aria-expanded="false" id="case-help"></button>
+          <p id="case-hint" class="lab-note" hidden></p>
+        </section>
+        <section class="lab-panel case-answers" aria-labelledby="case-question">
+          <h3 id="case-question" data-ja="資料から何が分かりますか？">Which explanation fits the evidence?</h3>
+          <div id="case-choices" role="radiogroup" aria-labelledby="case-question">
+            <label><input id="case-a" type="radio" name="answer"><span id="case-choice-a"></span></label>
+            <label><input id="case-b" type="radio" name="answer"><span id="case-choice-b"></span></label>
+            <label><input id="case-c" type="radio" name="answer"><span id="case-choice-c"></span></label>
+          </div>
+          <div id="case-feedback" tabindex="-1" hidden>
+            <strong id="case-verdict"></strong>
+            <p id="case-reason"></p>
+            <div id="case-resolution" hidden>
+              <h4 data-ja="調査と確認の進め方">How to verify it</h4>
+              <ol id="case-steps"></ol>
+              <a href="/lab/analyzer.html" id="case-analyzer" data-ja="同じ件数を AI Log Analyzer で調べる →">Explore these counts in AI Log Analyzer →</a>
+            </div>
+          </div>
+          <div class="lab-actions">
+            <button class="lab-button" type="button" id="case-check" data-ja="答え合わせ" disabled>Check diagnosis</button>
+            <button class="lab-button" type="button" id="case-next" hidden data-ja="次の未解決ケースへ →">Next unsolved case →</button>
+            <button class="case-link" type="button" id="case-retry" hidden data-ja="このケースをやり直す">Retry this case</button>
+          </div>
+        </section>
+      </div>
+      <p class="lab-note case-note" data-ja="すべて演習用のデータです。解答は送信されず、ページを再読み込みすると進捗は消えます。">All records are simulated. Your answers stay on this page. Reloading clears your progress.</p>
+    </section>
+  </main>
+  <footer class="lab-footer">
+    <a href="/insights.html#missing-orders" data-ja="関連する検証ノート →">Read the field note →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

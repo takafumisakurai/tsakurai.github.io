@@ -1,0 +1,58 @@
+.analysis-grid {grid-template-columns:minmax(0, 2fr) minmax(0, 3fr)}
+.analysis-grid h2 {margin:0 0 14px}
+.analysis-grid :is(textarea,select) {
+  display:block; width:100%; max-width:100%; min-width:0; color:var(--ink);
+  background:var(--bg); border:1px solid var(--line); padding:12px; border-radius:10px;
+}
+.editor label {display:block; margin:16px 0 6px; font-size:14px; font-weight:550}
+.editor select {font-size:15px}
+.analysis-grid textarea {resize:vertical; min-height:6rem; margin:0 0 12px}
+#batch-log {background:#171825; border-color:transparent; color:#cbf4ea; font:14px/1.7 var(--mono); tab-size:2}
+#batch-log[aria-invalid=true] {border-color:#f47061}
+#log-error {font-size:14px; font-weight:550; color:#af3425}
+[data-theme="dark"] #log-error {color:#ffac98}
+.flow {background:linear-gradient(145deg,var(--tint),var(--paper) 64%)}
+#flow-title {font-size:clamp(26px,2.6vw,36px); margin-bottom:6px}
+#flow-summary {color:var(--soft)}
+.flow-chart {margin:26px 0 20px; width:100%; text-align:center}
+#stage-counts, #stage-deltas {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:end}
+#stage-counts span {font-size:13px; color:var(--soft); line-height:1.4}
+#stage-counts strong {display:block; color:var(--ink); font:500 clamp(20px,2vw,28px)/1.3 var(--mono)}
+.flow-chart svg {width:100%; height:clamp(80px,9vw,118px); display:block; margin:6px 0; border-radius:9px}
+#stage-deltas, #predictions, #ranking {list-style:none; margin:0; padding:0}
+#stage-deltas {margin:0 12.5%; grid-template-columns:repeat(3,1fr); color:var(--muted); font:14px/1.4 var(--mono)}
+#stage-deltas .changed {color:var(--accent); font-weight:650}
+.flow h3 {font-size:17px; margin:0 0 8px}
+#predictions {overflow:auto; max-height:12rem; margin-bottom:12px}
+#predictions li {display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1px solid var(--line); padding:9px 0; font-size:14px}
+#predictions code {font-size:12px; white-space:nowrap; color:var(--soft)}
+#predictions span {text-align:right}
+.lab-page .findings {grid-template-columns:repeat(2,minmax(0,1fr))}
+#ranking {counter-reset:rank}
+#ranking li {margin-top:16px; border-top:1px solid var(--line); padding-top:16px; counter-increment:rank}
+#ranking h3 {display:flex; align-items:baseline; gap:10px; font-size:18px; margin-bottom:6px}
+#ranking h3::before {content:counter(rank,decimal-leading-zero); font:14px var(--mono); color:var(--accent)}
+#ranking p {font-size:15px; margin-top:7px; line-height:1.65}
+#ranking .evidence {color:var(--accent); font:13px/1.6 var(--mono)}
+#ranking .step {color:var(--soft)}
+.reply-heading {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px}
+.reply-heading h2 {margin:0}
+.reply-languages {display:flex; gap:4px; padding:3px; border-radius:30px; background:var(--wash)}
+.reply-languages button {border:0; padding:6px 12px; border-radius:20px; color:var(--soft); background:none; font:14px/1.45 var(--mono)}
+.reply-languages button[aria-pressed=true] {background:var(--ink); color:var(--bg)}
+#reply {font:16px/1.65 var(--font); background:var(--bg)}
+#copy-state {flex:1 1 130px}
+.method {margin-top:24px}
+.method summary {font-weight:550}
+.method p {max-width:80ch; color:var(--soft); margin-top:14px}
+@media(max-width:940px) {
+  .analysis-grid, .lab-page .findings {grid-template-columns:1fr}
+  .analysis-grid {gap:16px}
+  #batch-log, .editor select {font-size:16px}
+}
+@media(max-width:520px) {
+  #stage-counts span {font-size:11px}
+  #predictions li {gap:6px; flex-wrap:wrap; font-size:13px}
+  #predictions code {font-size:11px}
+  .analysis-grid .lab-panel {padding:18px 14px}
+}

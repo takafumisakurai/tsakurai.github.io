@@ -107,6 +107,13 @@
       item.hidden = button.dataset.filter !== 'all' && item.dataset.category !== button.dataset.filter;
     }
   });
+  const labFilters = all('[data-scope]');
+  for (const button of labFilters) button.addEventListener('click', () => {
+    const scope = button.dataset.scope;
+    for (const item of labFilters) item.setAttribute('aria-pressed', String(item === button));
+    for (const lab of all('[data-lab]')) lab.hidden = scope !== 'all' && scope !== lab.dataset.group;
+  });
+
   // Hash and LinkedIn links are already handled by measurement.js. Only these
   // new same-site destinations require an explicit, fixed navigation label.
   function navigation(placement, destination) {
@@ -114,6 +121,9 @@
   }
   for (const link of all('[data-lab]')) {
     link.addEventListener('click', () => navigation('lab', link.dataset.lab));
+  }
+  for (const link of all('[data-project]')) {
+    link.addEventListener('click', () => navigation('projects', link.dataset.project));
   }
   for (const button of all('[data-open]')) {
     button.addEventListener('click', () => {
@@ -145,6 +155,9 @@
       input.nextElementSibling.value = input.value;
     }
     const { actions, attempted, accepted, reported } = batch;
+    // Keep only the four bounded demo counts in a local URL fragment.
+    const trace = [actions, attempted, accepted, reported].join(',');
+    byId('analyze-trace').setAttribute('href', '/lab/analyzer.html#trace=' + trace);
     const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
     const { label: result, votes, k } = TraceModel.predict(batch);
     const empty = actions === 0 && attempted === 0;
@@ -199,6 +212,7 @@
     label('menu', 'Menu', 'メニュー');
     label('theme', 'Dark mode', 'ダークモード');
     label('navigation', 'Main', 'メイン');
+    label('lab-filters', 'Lab filters', 'ラボの絞り込み');
     label('previous', 'Previous form', '前の図形');
     label('next', 'Next form', '次の図形');
     label('sculpture', 'A folded loop made of violet lines', '紫の線で描いた立体的な輪');

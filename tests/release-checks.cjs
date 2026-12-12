@@ -13,6 +13,13 @@ require('./link-cookie.test.cjs');
 require('./scroll-lab.test.cjs');
 require('./web-sdk-experiments.test.cjs');
 require('./pdf-viewer.test.cjs');
+require('./analyzer.test.cjs');
+require('./challenges.test.cjs');
+require('./compare.test.cjs');
+require('./segments.test.cjs');
+require('./identity.test.cjs');
+require('./xdm.test.cjs');
+require('./interactive-labs.test.cjs');
 const manifest = JSON.parse(fs.readFileSync('adobe/release-manifest.json','utf8'));
 let checks = 0;
 function check(name, run) { run(); checks++; console.log('PASS ' + name); }

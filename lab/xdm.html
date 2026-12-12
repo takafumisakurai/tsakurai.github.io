@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Map sample AppMeasurement variables to Web SDK XDM and data payloads locally.">
+  <title>XDM Mapper | Takafumi Sakurai</title>
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/xdm.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/xdm.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker">Adobe Analytics &nbsp; / &nbsp; Web SDK</p>
+      <h1>XDM Mapper</h1>
+      <p data-ja="AppMeasurementの変数を編集して、Web SDKのsendEventに渡すJSONを組み立てます。出力方式を切り替えると、同じ値をどこに入れるか比較できます。">Edit AppMeasurement variables to build the JSON passed to Web SDK’s sendEvent. Switch formats to see where each value goes.</p>
+      <p class="lab-note" data-ja="架空の値だけを使ってください。入力内容はブラウザー内で処理し、保存・送信しません。">Use fictional values only. This tool processes the input locally without saving or sending it.</p>
+    </section>
+
+    <section class="lab-panel mapper" aria-labelledby="mapper-title">
+      <div class="map-heading">
+        <h2 id="mapper-title" data-ja="サンプルを選ぶ">Choose a sample</h2>
+        <div id="map-presets" role="group" aria-labelledby="mapper-title">
+          <button type="button" data-preset="page" aria-pressed="true" data-ja="ページ表示">Page view</button>
+          <button type="button" data-preset="link" aria-pressed="false" data-ja="リンク">Link click</button>
+          <button type="button" data-preset="purchase" aria-pressed="false" data-ja="購入">Purchase</button>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <div>
+          <div class="map-label">
+            <label for="map-source">AppMeasurement</label>
+            <button type="button" id="map-restore" data-ja="サンプルに戻す">Restore sample</button>
+          </div>
+          <textarea id="map-source" rows="12" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off" aria-describedby="map-format"></textarea>
+          <p class="lab-note" id="map-format" data-ja="1ヒット分のJSONを入力します。値はすべて文字列で指定し、s. は省略できます。入力を変えると結果も更新されます。">Use a flat JSON object with string values for one hit. The s. prefix is optional. Results update as you edit.</p>
+        </div>
+        <div>
+          <div class="map-label">
+            <label for="map-route" data-ja="出力方式">Output format</label>
+            <select id="map-route">
+              <option value="xdm" data-ja="XDMを優先">XDM first</option>
+              <option value="data" data-ja="Analytics dataのみ">Analytics data only</option>
+            </select>
+          </div>
+          <textarea id="map-output" rows="12" spellcheck="false" readonly aria-label="Web SDK sendEvent JSON"></textarea>
+          <div class="map-copy">
+            <span id="map-copy-status" class="lab-note" role="status"></span>
+            <button type="button" id="map-copy" class="lab-button" data-ja="JSONをコピー">Copy JSON</button>
+          </div>
+        </div>
+      </div>
+      <p id="map-summary" role="status"></p>
+      <ul id="map-notices" hidden></ul>
+    </section>
+
+    <section class="lab-panel" aria-labelledby="map-fields-title">
+      <p class="lab-kicker">AppMeasurement → Web SDK</p>
+      <h2 id="map-fields-title" data-ja="変数の対応表">Field mappings</h2>
+      <p class="lab-note" id="map-explanation"></p>
+      <dl id="map-fields"></dl>
+      <details class="map-guide">
+        <summary data-ja="対応する変数と制約">Supported fields and limits</summary>
+        <p data-ja="このデモでは、ページ表示には pageName または pageURL を、リンクには linkType（o、d、e）と linkName または linkURL を指定します。リンクの例では s.tl の引数もJSONの項目で表します。">For page views, supply pageName or pageURL. For link hits, supply linkType (o, d, e) plus linkName or linkURL. The link sample represents the s.tl arguments as JSON fields.</p>
+        <p data-ja="channel、server、referrer、campaign、eVar1〜250、prop1〜75、list1〜3 に対応します。複数値の区切りはレポートスイートに依存するため、list は Analytics data に残します。">You can also map channel, server, referrer, campaign, eVar1–250, prop1–75 and list1–3. List delimiters depend on report suite settings, so list strings stay in Analytics data.</p>
+        <p data-ja="events はカンマ区切りで指定します。event1〜1000、event7=2、event8:ABC1、prodView、scOpen、scAdd、scRemove、scView、scCheckout、purchase に対応します。">Use comma-separated events. Try event1–1000, event7=2, event8:ABC1, prodView, scOpen, scAdd, scRemove, scView, scCheckout or purchase.</p>
+        <p data-ja="購入例では purchaseID、currencyCode、products に対応します。products はカテゴリー・商品・数量・行合計を半角セミコロンで区切り、複数行はカンマで区切ります。商品別イベントやマーチャンダイジングeVarは対象外です。">For purchases, add purchaseID, currencyCode and products. Separate category, SKU, quantity and line total with semicolons. Separate products with commas. The demo excludes product-level events and merchandising eVars.</p>
+        <p data-ja="上限は入力16,384文字、64変数、32イベント、20商品です。実装前にスキーマ、データストリーム、レポートスイートの設定を確認してください。">The demo accepts 16,384 characters, 64 variables, 32 events and 20 products. Verify your schema, datastream and report suite settings before implementation.</p>
+      </details>
+    </section>
+    <aside class="map-docs" aria-label="Adobe Experience League">
+      <strong>Adobe Experience League</strong>
+      <a href="https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/xdm-var-mapping" target="_blank" rel="noopener noreferrer" data-ja="XDMの対応表 ↗">XDM mapping ↗</a>
+      <a href="https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping" target="_blank" rel="noopener noreferrer" data-ja="dataの対応表 ↗">Data mapping ↗</a>
+      <a href="https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/hit-types" target="_blank" rel="noopener noreferrer" data-ja="ヒットの判定 ↗">Hit types ↗</a>
+    </aside>
+  </main>
+  <footer class="lab-footer">
+    <a href="/insights.html#xdm-events" data-ja="関連する検証ノート →">Read the field note →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>
