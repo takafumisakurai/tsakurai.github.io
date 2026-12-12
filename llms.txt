@@ -8,7 +8,9 @@ Personal portfolio and technology lab in Tokyo, Japan. Nine projects and twenty-
 - [消えた17件の注文](https://www.tsakurai.com/ja/lab/incident.html) — 模擬注文の照合から顧客への回答まで。
 - [Measurement health](https://www.tsakurai.com/health.html) — Compare automated checks with dated evidence for the site’s collection and reporting.
 - [Solution Design Reference](https://www.tsakurai.com/reference.html) — Inspect the portfolio’s implementation mappings and sample XDM fields.
-- [QA checklist](https://www.tsakurai.com/lab/qa.html) — Record test evidence locally and export the review.
+- [Analytics glossary](https://www.tsakurai.com/glossary.html) — Bilingual definitions linked to working examples.
+- [HAR specification check](https://www.tsakurai.com/lab/har.html#spec) — Compare sample or local requests with the site’s test plan and export a summary.
+- [QA checklist](https://www.tsakurai.com/lab/qa.html) — Record test evidence locally and resume the review from an exported CSV.
 - [Troubleshooting guide](https://www.tsakurai.com/lab/troubleshoot.html) — Narrow the investigation by symptom and evidence.
 - [Portfolio clicks](https://www.tsakurai.com/traffic.html) — Compare sample navigation data or load aggregate counts locally.
 - [Changelog](https://www.tsakurai.com/changelog.html) — Review engineering changes and their verification.

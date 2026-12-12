@@ -8,13 +8,14 @@
 // neither the website nor Adobe services receive test visits or form data.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const accessibility = require('./accessibility.cjs');
 const path = require('node:path');
 const root = fs.realpathSync(path.resolve(__dirname, '../..'));
 const origin = 'http://127.0.0.1:4173';
 const extraReports = ['evar','classification','compare','profile','attribution','tags','migration','data-view','segments']
   .map(id => '/lab/' + id + '.html');
 const routes = [
-  ...extraReports,
+  ...extraReports, '/cases.html', '/glossary.html', '/lab/har.html', '/lab/har-diff.html',
   '/', '/ja/', '/lab/incident.html', '/ja/lab/incident.html', '/lab/assistant.html',
   '/lab/evaluator.html', '/lab/reconcile.html', '/health.html', '/reference.html',
   '/lab/qa.html', '/traffic.html', '/lab/troubleshoot.html', '/changelog.html'
@@ -150,10 +151,20 @@ async function dashboard(page) {
   assert.equal(await page.locator('#qa-progress').evaluate(el=>el.value), 1);
   await page.locator('#qa-list summary').first().click();
   await page.locator('#qa-list textarea').first().fill('Synthetic test evidence');
-  assert.match(await downloadCSV(page,'#qa-csv'), /Synthetic test evidence/);
+  const saved = await downloadCSV(page,'#qa-csv');
+  assert.match(saved, /Synthetic test evidence/);
   await page.locator('#qa-clear').click();
   await page.locator('#qa-confirm').click();
   assert.equal(await page.locator('#qa-progress').evaluate(el=>el.value), 0);
+  await page.locator('#qa-file').setInputFiles({
+    name:'review.csv', mimeType:'text/csv', buffer:Buffer.from(saved)
+  });
+  await page.locator('#qa-comparison').waitFor();
+  assert.equal(await page.locator('#qa-list textarea').first().inputValue(),'Synthetic test evidence');
+  await page.locator('#qa-jump-W4').click();
+  assert.match(await page.locator('#qa-list select:focus').getAttribute('aria-label'),/Web SDK/);
+  await page.locator('#qa-list select:focus').selectOption('pass');
+  assert.equal(await page.locator('#qa-progress').evaluate(el=>el.value),2);
   await visit(page,'/traffic.html');
   await page.locator('#tr-source').selectOption('search');
   assert.equal(await page.locator('#tr-count').innerText(),'72');
@@ -196,6 +207,49 @@ async function japanese(page) {
   }
 }
 
+async function investigations(page) {
+  await visit(page,'/cases.html?lang=ja#search-ime');
+  await page.locator('#try-search').click();
+  const input=page.locator('#site-search input');
+  assert.equal(await input.inputValue(),'二重計上');
+  await page.locator('#site-search a[href="/lab/case-study.html#duplicate"]').waitFor();
+  await input.dispatchEvent('keydown',{key:'Escape',isComposing:true,bubbles:true});
+  await input.waitFor();
+  await input.fill('zzzxyznoresult');
+  await input.press('Escape');
+  await input.waitFor({state:'hidden'});
+  await visit(page,'/glossary.html?lang=ja');
+  await follow(page,'a[href="/reference.html#event152"]','/reference.html');
+  await page.locator('#event152[open]').waitFor();
+  await follow(page,'a[href="/lab/har.html#spec"]','/lab/har.html');
+  const summary=await page.locator('#har-spec-status').innerText();
+  assert.match(summary,/1 \/ 4/);
+  assert.match(summary,/4 \/ 4/);
+  for (const state of ['missing','different','repeat']) {
+    await page.locator('#har-spec [data-state="'+state+'"]').first().waitFor();
+  }
+  const report=await downloadCSV(page,'#har-export');
+  assert.match(report,/eVar155/);
+  assert.doesNotMatch(report,/https?:|cookie|visitorID|postData/i);
+  await visit(page,'/lab/troubleshoot.html?lang=ja#cross');
+  for (const path of [['dataset','empty','connection','mapping'],['dataset','complete','panel','segment']]) {
+    if (path[1]==='complete') await page.locator('#tr-other').click();
+    for(const choice of path) await page.locator('#tr-choices [data-choice="'+choice+'"]').click();
+    await page.locator('#tr-result').waitFor();
+    await layout(page);
+  }
+  await visit(page,'/health.html?lang=ja#history');
+  await page.locator('#health-releases button').nth(1).click();
+  assert.match(await page.locator('#health-matrix').innerText(),/導入前/);
+  await page.locator('#health-releases button').first().click();
+  assert.equal(await page.locator('#health-matrix .changed').count(),2);
+  await visit(page,'/lab/evar.html?lang=ja#sim1.evar.first.never.last.visit.next.1');
+  assert.equal(await page.locator('#ev-a-allocation').inputValue(),'first');
+  assert.equal(await page.locator('#ev-a-expiry').inputValue(),'never');
+  assert.match(await page.locator('.lr-replay').innerText(),/適用しました/);
+  await layout(page);
+}
+
 async function main() {
   checkFixtures();
   if (process.argv.includes('--fixtures')) return;
@@ -224,7 +278,7 @@ async function main() {
       const page = await context.newPage();
       page.setDefaultTimeout(7000);
       page.on('pageerror',error=>problems.push(error.message));
-      for (const test of [caseStudy, exportReport, dashboard, japanese]) {
+      for (const test of [caseStudy, exportReport, dashboard, japanese, investigations, accessibility]) {
         console.log('Checking', viewport.width, test.name);
         try {
           await test(page);

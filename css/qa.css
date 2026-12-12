@@ -13,9 +13,20 @@
 [data-theme=dark] #qa [data-result=blocked] {--result:#ffd091}
 #qa-counts b {color:var(--result);font:600 15px var(--mono)}
 #qa .lab-button {font-size:14px;padding:8px 13px;flex:auto}
-#qa-clear,#qa-ask button {border:none;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--soft);font-size:14px;padding:10px 0;margin:8px 12px 0 0}
-#qa-ask {padding:14px;background:var(--wash);border-radius:10px;margin-top:16px;font-size:14px}
-#qa-ask button {margin-top:2px;padding-bottom:0;color:var(--accent)}
+#qa-import {flex-basis:100%}
+#qa-format {margin-top:12px}
+#qa-message {color:var(--accent);font-size:14px}
+#qa-message:empty {margin:0}
+#qa-message[data-result=fail] {color:var(--result)}
+#qa-clear,:is(#qa-ask,#qa-replacing) button {border:none;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--soft);font-size:14px;padding:10px 0;margin:8px 12px 0 0}
+#qa-ask,#qa-replacing {padding:14px;background:var(--wash);border-radius:10px;margin-top:16px;font-size:14px}
+:is(#qa-ask,#qa-replacing) button {margin-top:2px;padding-bottom:0;color:var(--accent)}
+#qa-comparison {padding:18px 20px;margin-bottom:20px;border-radius:14px;background:var(--tint);font-size:15px;font-variant-numeric:tabular-nums}
+#qa-baseline {color:var(--soft);font-size:14px;margin-bottom:8px;letter-spacing:0;line-height:1.5}
+#qa-resume {margin-top:12px;font-size:14px}
+#qa-resume button {flex:0 1 auto;background:var(--paper)}
+#qa-resume button:hover {background:var(--accent)}
+#qa-list article p.qa-change {color:var(--accent);font-size:14px;margin:0}
 .qa-options,.qa-scopes {display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .qa-options {justify-content:space-between}
 .qa-options button {border:0;border-radius:30px;padding:10px 15px;background:transparent;font-size:14px;color:var(--soft)}
@@ -33,6 +44,9 @@
 #qa-list textarea {width:100%;display:block;resize:vertical;font-size:16px;color:var(--ink);border:1px solid var(--line);padding:10px 13px;background:var(--paper);border-radius:12px;margin:6px 0 0}
 #qa-empty {padding:28px 0}
 #qa-report {display:none}
+@media(max-height:820px) {
+  .qa-layout .lab-panel {position:static}
+}
 @media(max-width:850px) {
   .qa-layout {grid-template-columns:1fr}
   #qa-counts {grid-template-columns:repeat(4,1fr)}

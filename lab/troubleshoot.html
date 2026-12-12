@@ -38,6 +38,54 @@
       <p data-ja="実際に確認できたことを選ぶと、次に調べる場所と結果の確かめ方がわかります。データの入力やアップロードは不要です。">Choose what you observed to find the next check and how to verify it. No logs or uploads needed.</p>
     </section>
     <noscript>Enable JavaScript to choose a path. 調査を始めるには JavaScript を有効にしてください。</noscript>
+    <nav class="tr-modes" id="tr-modes" aria-label="Investigation" hidden>
+      <a href="#guide" id="guide" data-ja="症状から調べる">Choose a symptom</a>
+      <a href="#cross" id="cross" data-ja="製品横断演習 · Analytics / AEP / CJA">Practice · Analytics / AEP / CJA</a>
+    </nav>
+    <div class="tr-grid" id="tr-cross" hidden>
+      <section class="lab-panel" aria-labelledby="tr-question">
+        <div class="tr-tools">
+          <p class="lab-kicker" id="tr-progress"></p>
+          <div id="tr-practice">
+            <button id="tr-prev" type="button" data-ja="← 戻る">← Back</button>
+            <button id="tr-retry" type="button" data-ja="最初から">Start over</button>
+          </div>
+        </div>
+        <h2 id="tr-question" tabindex="-1"></h2>
+        <p id="tr-context"></p>
+        <table class="tr-records">
+          <caption id="tr-source"></caption>
+          <thead><tr id="tr-fields"></tr></thead>
+          <tbody id="tr-rows"></tbody>
+        </table>
+        <div id="tr-choices"></div>
+        <p id="tr-tip" role="status"></p>
+        <div id="tr-result" hidden>
+          <h3 data-ja="依頼者への報告例">What to tell the requester</h3>
+          <p id="tr-summary"></p>
+          <div class="lab-actions">
+            <button class="lab-button" id="tr-other" type="button"></button>
+            <button class="lab-button secondary" id="tr-save" type="button" data-ja="印刷・PDF 保存">Print or save as PDF</button>
+          </div>
+        </div>
+      </section>
+      <aside class="lab-panel" aria-labelledby="tr-ledger">
+        <p class="lab-kicker" data-ja="架空の注文 · 送信なし">Synthetic orders · No sends</p>
+        <h2 id="tr-ledger" data-ja="Analytics で4件、CJA で3件">4 in Analytics, 3 in CJA</h2>
+        <p data-ja="会員によるテスト注文4件はすべて計測に同意済みです。Web SDK から同じデータストリームで Analytics と AEP に送り、CJA では AEP のデータセットを使用します。">All four test orders come from signed-in members who opted in. One Web SDK datastream routes events to Analytics and AEP. CJA reads the AEP dataset.</p>
+        <dl class="tr-counts" id="tr-counts"></dl>
+        <p id="tr-reason"></p>
+        <div class="lab-actions">
+          <button type="button" id="tr-switch" class="lab-button secondary"></button>
+        </div>
+        <div class="tr-resources">
+          <a href="/lab/har.html" data-ja="通信を確認する →">Inspect a HAR →</a>
+          <a href="/lab/har-diff.html" data-ja="修正前後の通信を比べる →">Compare two captures →</a>
+          <a href="/lab/qa.html" data-ja="QA チェックリスト →">QA checklist →</a>
+          <a id="tr-doc" href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/manage-connections" target="_blank" rel="noopener noreferrer" data-ja="Adobe 公式資料 · CJA 接続の管理 ↗">Adobe · Manage CJA connections ↗</a>
+        </div>
+      </aside>
+    </div>
     <div class="tr-grid" id="tr-grid" hidden>
       <section class="lab-panel" aria-labelledby="tr-title">
         <div class="tr-tools">
@@ -57,6 +105,7 @@
           <p id="tr-check"></p>
           <div class="lab-actions">
             <a class="lab-button" id="tr-lab"></a>
+            <a class="lab-button secondary" href="#cross" id="tr-practice-link" data-ja="注文4件を製品横断で追う →" hidden>Trace four orders across products →</a>
             <a class="lab-button secondary" href="/lab/qa.html" data-ja="QA チェックリスト →">QA checklist →</a>
           </div>
         </div>

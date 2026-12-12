@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const {test} = require('node:test');
 const fs = require('node:fs');
-const {manual, steps, snapshot, state, readRun} = require('../js/health.js');
+const {manual, steps, releases, timeline, differences, snapshot, state, readRun} = require('../js/health.js');
 const manifest = JSON.parse(fs.readFileSync('adobe/release-manifest.json','utf8'));
 const html = fs.readFileSync('health.html','utf8');
 const workflow = fs.readFileSync('.github/workflows/measurement-checks.yml','utf8');
@@ -21,7 +21,7 @@ test('The dashboard lists real CI steps separately from dated manual checks', ()
     assert.ok(html.includes('data-check="' + key + '"'));
     assert.ok(!Object.hasOwn(snapshot.checks,key));
   }
-  assert.equal(snapshot.checks.browser,'unknown');
+  assert.equal(snapshot.checks.browser,'passed');
   assert.equal(snapshot.checks.cdn,'passed');
   assert.equal(manual.transport,'observed');
   assert.equal(manual.delivery,'observed');
@@ -76,7 +76,7 @@ test('Offline preview keeps the dated result and only filters confirmed checks',
     addEventListener(name,handler){ this.listeners[name]=handler; },
     append(child){ this.children.push(child); },
     replaceChildren(...children){ this.children=children; },
-    setAttribute(name,value){ this.attributes[name]=value; },
+    focus(){}, setAttribute(name,value){ this.attributes[name]=value; },
     getAttribute(name){ return this.attributes[name]; }
   });
   const nodes = Object.fromEntries([...html.matchAll(/id="(health-[\w-]+)"/g)].map(([,id])=>[id,makeElement()]));
@@ -99,18 +99,40 @@ test('Offline preview keeps the dated result and only filters confirmed checks',
   });
   const script = fs.readFileSync('js/health.js','utf8');
   require('node:vm').runInNewContext(script,{document:doc, window:{location:{origin:'null'}}});
-  assert.match(nodes['health-source'].textContent,/PR #23/);
-  assert.match(nodes['health-stamp'].textContent,/2026-12-12 23:53 JST/);
+  assert.match(nodes['health-source'].textContent,/PR #24/);
+  assert.match(nodes['health-stamp'].textContent,/2026-12-13 00:26 JST/);
   assert.equal(stats[2].querySelector().children[0],String(Object.values(manual).filter(v=>v === 'manual').length));
   nodes['health-open'].listeners.click();
   const item = key => rows.find(row => row.dataset.check === key);
   assert.equal(item('routing').hidden,true);
   assert.equal(item('transport').hidden,true);
-  assert.equal(item('browser').hidden,false);
+  assert.equal(item('browser').hidden,true);
+  assert.equal(nodes['health-releases'].children.length,5);
+  assert.equal(nodes['health-matrix'].children.length,6);
+  assert.match(nodes['health-change'].textContent,/Links.*Browser tests/);
+  assert.ok(nodes['health-run'].href.endsWith('/48991390421'));
   doc.documentElement.lang='ja';
   doc.listeners['lab:language']();
   assert.equal(item('cdn').querySelector().textContent,'合格');
   assert.equal(item('routing').hidden,true);
+  nodes['health-releases'].children[1].listeners.click();
+  assert.equal(nodes['health-current'].textContent,'PR #23');
+  assert.equal(nodes['health-prior'].textContent,'PR #22');
+  assert.equal(nodes['health-matrix'].children[5].children[2].textContent,'導入前');
   nodes['health-all'].listeners.click();
   assert.ok(rows.every(row=>!row.hidden));
+});
+test('Release history compares only observed CI steps and never duplicates the same run', async()=>{
+  assert.equal(releases.length,5);
+  assert.equal(new Set(releases.map(r=>r.id)).size,5);
+  assert.deepEqual(differences(releases[1],snapshot),['links','browser']);
+  assert.equal(timeline(snapshot).length,5);
+  assert.equal(timeline({...snapshot,run:'running'})[0].run,'running');
+  const live=await readRun(mock());
+  const list=timeline(live);
+  assert.equal(list.length,6);
+  assert.equal(list[0].checks.cdn,'failed');
+  assert.equal(list[1].checks.cdn,'passed');
+  assert.ok(differences(snapshot,live).includes('cdn'));
+  assert.ok(list.every(item=>!('workspace' in item.checks)));
 });

@@ -187,6 +187,7 @@
   const notice = document.getElementById('lr-notice');
   const save = document.getElementById('lab-csv');
   const print = document.getElementById('lab-print');
+  const share = document.getElementById('lab-share');
   const element = (tag, content) => {
     const el = document.createElement(tag);
     if (content !== undefined) el.textContent = content;
@@ -225,9 +226,12 @@
     rememberRun();
     for (const name of ['mig-run','mig-reset']) document.getElementById(name).addEventListener('click',rememberRun);
   }
+  let shared;
   function refresh() {
     const problem = issue(id,document,t,applied);
     save.disabled = print.disabled = details.hidden = Boolean(problem);
+    if (share) share.disabled = Boolean(problem);
+    shared?.clear();
     notice.textContent = problem;
     if (details.open && !problem) preview.replaceChildren(sheet(snapshot(id,document,t)));
     else preview.replaceChildren();
@@ -236,9 +240,11 @@
   details.addEventListener('toggle',refresh);
   const main = container.closest('main');
   for (const event of ['change','input','click']) main.addEventListener(event, e => {
-    if (!container.contains(e.target)) refresh();
+    if (!container.contains(e.target)) {
+      if (e.target.closest('button,select,input')) shared?.edited();
+      refresh();
+    }
   });
-  window.addEventListener('hashchange',refresh);
   document.addEventListener('lab:language',refresh);
   save.addEventListener('click', () => {
     if (!refresh()) return;
@@ -260,6 +266,9 @@
     window.addEventListener('afterprint', () => report.remove(), {once:true});
     window.print();
   });
+  if (share) shared = window.LabShare?.mount(id,controls[id],document);
+  // Rebuild an open preview only after the selected simulator has replayed.
+  window.addEventListener('hashchange',refresh);
   refresh();
   container.hidden = false;
 })();

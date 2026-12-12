@@ -85,6 +85,9 @@ const cards = {
   challenges:['Debugging','Challenge',()=>petals()+n(5,i=>dot(210+198*Math.sin(i*2*Math.PI/5),210-198*Math.cos(i*2*Math.PI/5),13,navy,paper,5))],
   evaluator:['AI Answer','Evaluator',()=>checklist(true)],
   health:['Measurement','Health',()=>grid()+n(30,i=>path(`M0 ${218+i}h78l47 ${-79+i*1.8}L190 ${361+i*1.4}L248 ${18+i*1.8}L309 ${217+i}H420`,1.4,ramp(Math.floor(i/8))))],
+  glossary:['Analytics','Glossary',()=>n(2,i=>transform(i?'translate(420 0) scale(-1 1)':'translate(0 0)',
+    n(12,j=>path('M210 368Q124 316 '+(12+j*7)+' 326V'+(65-j*4)+'Q155 50 210 114Z',2,ramp(Math.floor(j/3))))+
+    n(5,j=>path('M109 '+(111+j*40)+'q44 4 78 29',5,navy))))],
   reference:['Solution Design','Reference',()=>stack(18)+n(3,i=>path(`M${60+i*50} ${95-i*25}l200 100`,3))+n(3,i=>path(`M${60+i*50} ${145+i*25}l200 -100`,3))],
   troubleshoot:['Troubleshooting','Decision Tree',()=>n(2,i=>ribbons(30,210,206,112+196*i,21))+n(4,i=>ribbons(203,112+196*Math.floor(i/2),392,63+98*i,13,ramp(i)))+
     node(30,210,24)+node(206,112,20)+node(206,308,20)+n(4,i=>node(392,63+98*i,16,ramp(i)))],

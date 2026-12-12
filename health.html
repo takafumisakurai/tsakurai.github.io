@@ -41,8 +41,8 @@
     <section class="lab-panel health-summary" aria-labelledby="health-source">
       <div class="health-heading">
         <div role="status">
-          <h2 id="health-source" data-ja="検証記録 · PR #23">Recorded checks · PR #23</h2>
-          <p class="lab-note" id="health-stamp">2026-12-12 23:53 JST</p>
+          <h2 id="health-source" data-ja="検証記録 · PR #24">Recorded checks · PR #24</h2>
+          <p class="lab-note" id="health-stamp">2026-12-13 00:26 JST</p>
         </div>
         <button id="health-update" class="lab-button secondary" type="button" hidden data-ja="再取得">Refresh</button>
       </div>
@@ -67,6 +67,7 @@
         </div>
       </div>
       <p class="lab-note" id="health-context" data-ja="表示しているのは過去の実行記録です。">These results come from a previous release.</p>
+      <a href="#history" data-ja="過去の検証結果と比べる ↓">Compare release checks ↓</a>
     </section>
     <section aria-labelledby="health-title">
       <div class="health-heading health-tools">
@@ -124,6 +125,26 @@
           <p data-ja="A/Bテスト用ラボでオファーを1件受信し、バリエーションBの表示と表示通知の成功を確認しました。成果イベントは送信していません。ほかのアクティビティは確認対象外です。">The A/B lab returned one offer, rendered variation B and confirmed the display notification. I did not send a conversion or test the other activities.</p>
           <a href="/lab/target/" data-ja="Targetラボを開く →">Explore Target →</a>
         </details>
+      </div>
+    </section>
+    <section id="history" aria-labelledby="health-history-title">
+      <h2 id="health-history-title" data-ja="リリース別の検証履歴">Release history</h2>
+      <p class="lab-note" data-ja="比較したい回を選んでください。2026年の5回の記録に、公開版では取得できた最新の実行結果を加えます。数字は自動検証の合格数と対象数です。">Select a run to compare it with the previous record. The five archived runs from 2026 are shown alongside the latest available push. Counts show passed checks out of those included.</p>
+      <div id="health-releases"></div>
+      <div id="health-comparison" class="lab-panel">
+        <div role="status" aria-atomic="true">
+          <h3 id="health-change"></h3>
+          <p id="health-detail"></p>
+        </div>
+        <table>
+          <thead><tr><th scope="col" data-ja="自動検証">Automated check</th><th scope="col" id="health-prior"></th><th scope="col" id="health-current"></th></tr></thead>
+          <tbody id="health-matrix"></tbody>
+        </table>
+        <p class="lab-note" data-ja="「導入前」は当時の自動検証に含まれなかった項目です。実通信、配信と集計の確認は上の手動確認に記録しています。">“Not in CI” marks checks added later. See manual review above for actual network requests, live offers and reporting.</p>
+        <div class="lab-actions">
+          <a id="health-more" data-ja="変更に関連するページ →">Explore the change →</a>
+          <a id="health-run" rel="noreferrer" data-ja="GitHub Actions の実行記録 ↗">GitHub Actions run ↗</a>
+        </div>
       </div>
     </section>
     <nav class="lab-actions">

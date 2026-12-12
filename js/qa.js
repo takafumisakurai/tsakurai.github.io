@@ -49,24 +49,79 @@
   function include(item,row,scope,openOnly) {
     return (scope==='all'||item.scope==='both'||scope===item.scope) && (!openOnly||row.result!=='pass');
   }
+  const headers=[
+    ['Exported (UTC)','ID','Scope','Check','Procedure','Manual result','Notes'],
+    ['出力時刻 (UTC)','ID','範囲','項目','手順','手動判定','メモ']
+  ];
+  // Double an intentional apostrophe before a formula-like note so the next
+  // import can distinguish it from the single spreadsheet safety prefix.
+  const protect=/^'*[\s\u0000-\u001f]*[=+@\-＝＋－＠]/u;
+  const maxBytes=64*1024, maxNote=500;
+  // Pasted terminal controls must not make an exported review unreadable.
+  const noteText=value=>value.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g,' ');
   function csv(data,lang,stamp) {
     const line=cells=>cells.map(cell=>{
-      // Treat notes as text even when opened directly by a spreadsheet.
-      const text=/^[\s\u0000-\u001f]*[=+@\-＝＋－＠]/u.test(cell) ? "'"+cell : cell;
+      const text=protect.test(cell) ? "'"+cell : cell;
       return '"'+text.replace(/"/g,'""')+'"';
     }).join(',');
-    const headers=lang ? ['出力時刻 (UTC)','ID','範囲','項目','手順','手動判定','メモ'] : ['Exported (UTC)','ID','Scope','Check','Procedure','Manual result','Notes'];
-    return '\uFEFF'+[line(headers),...checks.map((item,i)=>line([
-      stamp,item.id,groups[item.scope][lang],item.title[lang],item.steps[lang],labels[data[i].result][lang],data[i].note
+    return '\uFEFF'+[line(headers[lang]),...checks.map((item,i)=>line([
+      stamp,item.id,groups[item.scope][lang],item.title[lang],item.steps[lang],labels[data[i].result][lang],noteText(data[i].note)
     ]))].join('\r\n')+'\r\n';
   }
-  if(typeof document==='undefined'){module.exports={checks,blank,totals,include,csv};return;}
+  // Accept only a complete export of this checklist. Never take instructions,
+  // titles or field names from an imported file to render in the page.
+  function parseCSV(input) {
+    if(input.length>maxBytes)return {error:'size'};
+    const text=input.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');
+    if(!text.trim())return {error:'empty'};
+    const invalid={error:'invalid'};
+    const cell=/"((?:[^"]|"")*)"(,|\n|$)/y;
+    const rows=[];
+    let row=[];
+    while(cell.lastIndex<text.length){
+      const match=cell.exec(text);
+      if(!match || row.length===7 || rows.length>checks.length)return invalid;
+      row.push(match[1].replace(/""/g,'"'));
+      if(match[2]!==','){
+        if(row.length!==7)return invalid;
+        rows.push(row);row=[];
+      }
+    }
+    if(row.length || rows.length!==checks.length+1)return invalid;
+    const header=rows.shift();
+    const n=headers.findIndex(names=>names.every((name,i)=>name===header[i]));
+    if(n<0)return invalid;
+    const stamp=rows[0][0], when=new Date(stamp);
+    if(!Number.isFinite(when.getTime()) || when.toISOString()!==stamp.replace(/(:\d\d)Z$/,'$1.000Z'))return invalid;
+    const data=[];
+    for(const [time,id,group,title,steps,label,raw] of rows){
+      const index=checks.findIndex(item=>item.id===id);
+      const item=checks[index];
+      if(time!==stamp || !item || data[index] || group!==groups[item.scope][n] ||
+         title!==item.title[n] || steps!==item.steps[n])return invalid;
+      const result=Object.keys(labels).find(key=>labels[key][n]===label);
+      if(!result || (protect.test(raw) && !raw.startsWith("'")))return invalid;
+      const note=protect.test(raw) ? raw.slice(1) : raw;
+      if(note.length>maxNote || /[\u0000-\u0008\u000b-\u001f\u007f]/.test(note))return invalid;
+      data[index]={result,note};
+    }
+    return {stamp,data};
+  }
+  async function readCSV(file) {
+    if(!/\.csv$/i.test(file.name))return {error:'type'};
+    if(file.size>maxBytes)return {error:'size'};
+    try {
+      const bytes=await file.arrayBuffer();
+      return parseCSV(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+    } catch (_) { return {error:'read'}; }
+  }
+  if(typeof document==='undefined'){module.exports={checks,blank,totals,include,csv,parseCSV,readCSV};return;}
   const $=id=>document.getElementById(id);
   const lang=()=>document.documentElement.lang==='ja'?1:0;
   const t=window.LabUI.text;
   const scopes=document.querySelectorAll('[data-qa]');
   const data=blank();
-  let scope='all', openOnly=false;
+  let scope='all', openOnly=false, baseline=null, replacement=null, request=0, message='';
   function node(tag,text) {
     const element=document.createElement(tag);
     if(text!==undefined)element.textContent=text;
@@ -81,8 +136,10 @@
       const option=node('option');
       option.value=key;select.append(option);
     }
-    note.maxLength=500;note.rows=2;note.autocomplete='off';note.spellcheck=false;
-    details.append(summary,note);article.append(header,select,procedure,details);
+    note.maxLength=maxNote;note.rows=2;note.autocomplete='off';note.spellcheck=false;
+    const change=node('p');
+    change.className='qa-change';
+    details.append(summary,note);article.append(header,select,change,procedure,details);
     $('qa-list').append(article);
     select.addEventListener('change',()=>{
       data[i].result=select.value;
@@ -93,13 +150,42 @@
       }
     });
     note.addEventListener('input',()=>{
-      data[i].note=note.value;
+      const clean=noteText(note.value);
+      if(note.value!==clean)note.value=clean;
+      data[i].note=clean;
       summary.textContent=note.value?t('Edit note','メモを編集'):t('Add note','メモを追加');
     });
-    return {article,select,details,note,summary,procedure,group,title};
+    return {article,select,details,note,summary,procedure,group,title,change};
   });
+  const reports=['A4','W4'].map(id=>{
+    const index=checks.findIndex(item=>item.id===id), button=$('qa-jump-'+id);
+    button.addEventListener('click',()=>{
+      if(controls[index].article.hidden){scope='all';refresh();}
+      const {article,select,details,note}=controls[index];
+      if(note.value)details.open=true;
+      select.focus({preventScroll:true});
+      article.scrollIntoView({block:'center'});
+    });
+    return {index,button};
+  });
+  function comparison(counts) {
+    $('qa-comparison').hidden=!baseline;
+    if(!baseline){
+      $('qa-baseline').textContent=$('qa-delta').textContent='';
+      return;
+    }
+    const prior=totals(baseline.data);
+    const timestamp=baseline.stamp.slice(0,16).replace('T',' ')+' UTC';
+    $('qa-baseline').textContent=t('Saved '+timestamp+' → Now',timestamp+' 保存分 → 現在');
+    $('qa-delta').textContent=['pass','fail','pending','blocked'].map(key=>
+      labels[key][lang()]+' '+prior[key]+' → '+counts[key]
+    ).join('  ·  ');
+    for(const {index,button} of reports)button.hidden=data[index].result==='pass';
+    $('qa-resume').hidden=reports.every(({button})=>button.hidden);
+  }
   function refresh(){
     const counts=totals(data),done=data.length-counts.pending-counts.blocked;
+    comparison(counts);
     $('qa-progress').max=data.length;
     $('qa-progress').value=done;
     $('qa-total').textContent=done+' / '+data.length+t(' tested',' 件判定済み');
@@ -113,16 +199,35 @@
     for(const button of scopes)button.setAttribute('aria-pressed',String(button.dataset.qa===scope));
     $('qa-open').setAttribute('aria-pressed',String(openOnly));
     let visible=0;
-    controls.forEach(({article},i)=>{
+    controls.forEach(({article,change},i)=>{
       article.hidden=!include(checks[i],data[i],scope,openOnly);
       article.dataset.result=data[i].result;
+      const previous=baseline?.data[i].result;
+      change.hidden=!previous || previous===data[i].result;
+      change.textContent=change.hidden ? '' : t('Saved result · ','保存時の判定 · ')+labels[previous][lang()];
       if(!article.hidden)visible++;
     });
     $('qa-empty').hidden=visible>0;
     $('qa-scope').textContent=t(visible+' shown · Both paths include shared checks. Exports include all checks.',visible+'件表示中。どちらの経路にも共通項目を含め、出力時には全項目を保存します。');
   }
+  const messages={
+    loading:['Reading CSV…','CSV を読み込んでいます。'],
+    empty:['The file is empty. Choose a saved QA checklist.','空のファイルです。保存したチェックリストを選んでください。'],
+    size:['Choose a CSV no larger than 64 KiB.','64 KiB 以内の CSV を選んでください。'],
+    type:['Choose a .csv file.','拡張子が .csv のファイルを選んでください。'],
+    read:['Could not read the file. Choose a UTF-8 CSV.','読み込めませんでした。UTF-8 の CSV を選んでください。'],
+    invalid:['Choose an unedited CSV saved here with all 12 checks. Your entries are unchanged.','ここで保存した未編集の全12項目の CSV を選んでください。現在の記録は変更していません。'],
+    restored:['Restored all 12 checks and notes.','全12項目の判定とメモを復元しました。'],
+    cancelled:['Kept your current entries.','現在の記録を維持しました。']
+  };
+  function notify(key){
+    message=key;
+    $('qa-message').dataset.result=['empty','size','type','read','invalid'].includes(key)?'fail':'';
+    $('qa-message').textContent=key ? messages[key][lang()] : '';
+  }
   function localize() {
     const n=lang();
+    notify(message);
     controls.forEach(({select,group,title,procedure,summary,note},i)=>{
       const item=checks[i];
       group.textContent=item.id+' / '+groups[item.scope][n];
@@ -142,7 +247,54 @@
   }
   for(const button of scopes)button.addEventListener('click',()=>{scope=button.dataset.qa;refresh();});
   $('qa-open').addEventListener('click',()=>{openOnly=!openOnly;refresh();});
+  function stage(imported){
+    replacement=imported;
+    $('qa-replacing').hidden=!replacement;
+  }
+  function restore(imported){
+    // Keep the original snapshot separate so edits don't change the comparison.
+    baseline=imported;
+    stage(null);
+    data.splice(0,data.length,...(imported ? imported.data.map(row=>({...row})) : blank()));
+    controls.forEach(({select,note,details},i)=>{
+      select.value=data[i].result;note.value=data[i].note;details.open=false;
+    });
+    $('qa-report').replaceChildren();
+    scope='all';
+    const passed=totals(data).pass;
+    openOnly=passed>0 && passed<data.length;
+    notify(imported ? 'restored' : '');
+    localize();
+  }
+  const fileInput=$('qa-file');
+  $('qa-import').addEventListener('click',()=>fileInput.click());
+  fileInput.addEventListener('change',async()=>{
+    const file=fileInput.files[0];
+    fileInput.value='';
+    if(!file)return;
+    const ticket=++request;
+    stage(null);
+    $('qa-ask').hidden=true;
+    $('qa-clear').hidden=false;
+    notify('loading');
+    const imported=await readCSV(file);
+    if(ticket!==request)return;
+    if(imported.error){notify(imported.error);return;}
+    if(baseline || data.some(row=>row.result!=='pending' || row.note)){
+      stage(imported);
+      notify('');
+      $('qa-keep').focus();
+    }else restore(imported);
+  });
+  $('qa-replace').addEventListener('click',()=>{
+    if(replacement)restore(replacement);
+    $('qa-import').focus();
+  });
+  $('qa-keep').addEventListener('click',()=>{
+    stage(null);notify('cancelled');$('qa-import').focus();
+  });
   function ask(yes) {
+    if(yes){request++;stage(null);notify('');}
     $('qa-ask').hidden=!yes;
     $('qa-clear').hidden=yes;
     $(yes?'qa-cancel':'qa-clear').focus();
@@ -150,11 +302,8 @@
   $('qa-clear').addEventListener('click',()=>ask(true));
   $('qa-cancel').addEventListener('click',()=>ask(false));
   $('qa-confirm').addEventListener('click',()=>{
-    data.splice(0,data.length,...blank());
-    controls.forEach(({select,note,details})=>{select.value='pending';note.value='';details.open=false;});
-    $('qa-report').replaceChildren();
-    scope='all';openOnly=false;
-    ask(false);localize();
+    restore(null);
+    ask(false);
   });
   $('qa-csv').addEventListener('click',()=>{
     const stamp=new Date().toISOString();
@@ -168,9 +317,11 @@
   function report(){
     const n=lang(),out=$('qa-report');
     out.replaceChildren(node('p',t('Manual checks · ','手動検証 · ')+new Date().toISOString()+' · '+$('qa-total').textContent));
+    if(baseline)out.append(node('p',$('qa-baseline').textContent),node('p',$('qa-delta').textContent));
     checks.forEach((item,i)=>{
       const section=node('article'),row=data[i];
       section.append(node('h2',item.id+' / '+item.title[n]+' · '+labels[row.result][n]),node('p',item.steps[n]));
+      if(!controls[i].change.hidden)section.append(node('p',controls[i].change.textContent));
       if(row.note)section.append(node('p',t('Notes · ','メモ · ')+row.note));
       out.append(section);
     });

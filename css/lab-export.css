@@ -9,6 +9,13 @@
 #lab-report-title {font-size:22px;margin:0 0 6px}
 #lab-report .lr-actions {display:flex;flex-wrap:wrap;gap:10px}
 #lab-report .lr-actions button {font-size:14px}
+#lab-share[hidden], #lr-link[hidden], .lr-replay[hidden] {display:none}
+.lab-intro .lr-replay {color:var(--accent);margin-top:12px}
+#lr-link {
+  width:100%;max-width:100%;box-sizing:border-box;margin-top:10px;
+  border:1px solid var(--line);border-radius:8px;padding:12px;
+  background:var(--paper);color:var(--ink);font:16px/1.4 var(--mono);
+}
 #lr-notice:not(:empty) {margin-top:12px;color:var(--accent);font-size:14px}
 #lab-report details {margin:6px 0 0}
 #lab-report summary {width:fit-content;min-height:44px;padding-block:11px;line-height:1.5;font-size:14px;color:var(--accent)}
@@ -35,10 +42,12 @@
 @media(max-width:480px) {
   #lab-report .lr-actions {gap:8px;width:100%}
   #lab-report .lr-actions button {padding-inline:12px;flex:1 1 auto}
+  #lab-report #lab-share {flex-basis:100%}
   #lr-preview {padding-inline:0}
   .lr-sheet :is(td,th) {padding:7px 6px}
 }
 @media print {
+  #lr-link, .lr-replay {display:none}
   /* Ordinary Ctrl+P still prints the lab. Only the report action adds #lr-print. */
   .lab-page:has(> #lr-print) > :not(#lr-print) {display:none!important}
   .lab-page:has(> #lr-print) {background:white;color:black}

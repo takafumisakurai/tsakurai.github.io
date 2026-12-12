@@ -2,15 +2,16 @@
 (() => {
   'use strict';
   const groups = [
-    ['Guide','ガイド'],['Project','作品'],['Lab','ラボ'],['Note','ノート'],['Site','サイト']
+    ['Guide','ガイド'],['Project','作品'],['Lab','ラボ'],['Note','ノート'],['Site','サイト'],['Term','用語']
   ];
   // Group, path, title, Japanese title (if different), related terms in both languages.
   const catalog = [
     [0,'/start.html','Start Here','はじめに','guided tours introduction 3 5 15 min 初めて 体験コース 入門 時間'],
     [0,'/health.html','Measurement Health Dashboard','計測の検証状況','release QA status Launch CI ヘルス ダッシュボード 計測品質 検証結果'],
     [0,'/reference.html','Solution Design Reference','計測設計リファレンス','SDR implementation event eVar prop XDM dictionary 仕様書 変数 設計書'],
-    [0,'/lab/qa.html','Implementation QA Checklist','実装チェックリスト','Web SDK Analytics テスト 手順 QA export CSV PDF 検証'],
+    [0,'/lab/qa.html','Implementation QA Checklist','実装チェックリスト','Web SDK Analytics テスト 手順 QA export import restore resume CSV PDF 検証 再開 復元 読み込み'],
     [0,'/lab/troubleshoot.html','Troubleshooting Decision Tree','計測トラブルの切り分け','guide decision tree 診断 フロー 相談 不具合 原因 調査'],
+    [0,'/glossary.html','Analytics Glossary','Analytics 用語辞典','dictionary terms definitions 用語集 用語辞書 基礎 用語解説'],
     [0,'/traffic.html','Portfolio clicks','ホームのクリック分析','navigation dashboard Workspace CSV 入口 流入 集計'],
     [4,'/changelog.html','Changelog','更新履歴','changes release history updates リリース'],
     [4,'/ja/','Japanese guide','日本語版','日本語 ガイド Japanese'],
@@ -36,6 +37,7 @@
     [2,'/5.html#data-layer','Data Layer Snapshot','データレイヤーの例','digitalData data layer データレイヤー'],
     [2,'/5.html#catalog-log','Catalog event log','カタログの操作ログ','appmeasurement log 操作ログ'],
     [1,'/lab/case-study.html','Interactive Case Study','','support 100 83 17 missing purchase duplicate add to cart 顧客対応 注文 購入 計測漏れ 欠損 二重 重複 カート 障害 調査'],
+    [1,'/lab/case-study.html#duplicate','A cart addition counted twice','カート追加の二重計上','double add duplicate cart double counting 重複 二重送信'],
     [2,'/lab/reconcile.html','Data Reconciliation','注文 ID の突合','100 order id match ledger missing duplicate transaction report 注文 照合 突合 欠落 重複 欠損 台帳 集計 購入'],
     [2,'/lab/har-diff.html','HAR Diff Analyzer','HAR 差分解析','network request before after regression 修正前後 比較 差分 通信 変数 解析 重複 二重送信'],
     [2,'/lab/evaluator.html','AI Answer Evaluator','AI 回答の評価','evidence verification support hallucination 矛盾 生成AI 回答 評価 根拠 事実 確認 顧客対応'],
@@ -92,6 +94,29 @@
     [3,'/insights.html#page-id','HTTP 200, measured as a 404','開けるページが計測上は404に','cookie alias ページ名'],
     [3,'/insights.html#placement','Three buttons, one click label','3つのボタンが同じクリックに','placement CTA 位置'],
     [3,'/insights.html#edge','What does an Edge response prove?','送信成功で何がわかるか','web sdk HTTP 200'],
+    [0,'/cases.html#search-ime','Search with Japanese input','日本語入力とサイト内検索','IME Escape composition キーボード 変換 確定 検索'],
+    [0,'/health.html#history','Verification history','検証履歴','release history QA dashboard checks リリース 公開履歴 テスト結果 改善履歴'],
+    [0,'/lab/troubleshoot.html#cross','Trace four orders across Analytics, AEP and CJA','Analytics・AEP・CJA で注文4件を追う','person id troubleshooting cross product missing data ingestion 製品横断 トラブルシューティング 取り込み 人物 ID'],
+    [2,'/lab/har.html#spec','HAR specification check','計測仕様の自動照合','HAR QA validation expected events eVar safe export network summary check 計測設計書 自動チェック 匿名化 共有用 レポート 検証 変数'],
+    [5,'/glossary.html#evar','eVar','','conversion variable コンバージョン変数 配分 有効期限 永続性'],
+    [5,'/glossary.html#prop','prop','','traffic variable トラフィック変数'],
+    [5,'/glossary.html#success-event','Success event','成功イベント','custom event カスタムイベント event152'],
+    [5,'/glossary.html#classification','Classification','分類','分類ルール'],
+    [5,'/glossary.html#segment','Segment','セグメント','container コンテナ'],
+    [5,'/glossary.html#attribution','Attribution','アトリビューション','配分'],
+    [5,'/glossary.html#tags','Tags','','タグ Launch'],
+    [5,'/glossary.html#web-sdk','Web SDK','','websdk alloy sendEvent'],
+    [5,'/glossary.html#edge','Edge Network','','エッジ'],
+    [5,'/glossary.html#har','HAR','','HTTP Archive'],
+    [5,'/glossary.html#xdm','XDM','','experience data model エクスペリエンスデータモデル'],
+    [5,'/glossary.html#ecid','ECID','','experience cloud id 訪問者ID'],
+    [5,'/glossary.html#identity-graph','Identity graph','ID グラフ','IDグラフ'],
+    [5,'/glossary.html#merge-policy','Merge policy','結合ポリシー','mergepolicy マージポリシー 統合'],
+    [5,'/glossary.html#dataset','Dataset','データセット','data set'],
+    [5,'/glossary.html#connection','Connection','接続','CJA コネクション'],
+    [5,'/glossary.html#person-id','Person ID','人物 ID','CJA personid ユーザーID'],
+    [5,'/glossary.html#data-view','Data view','データビュー','CJA dataview'],
+    [5,'/glossary.html#session','Session','セッション','タイムアウト'],
     [4,'/','Home','ホーム','top トップ'],
     [4,'/#projects','Selected projects','主な作品',''],
     [4,'/#lab','Analytics lab','計測ラボ','一覧'],
@@ -108,14 +133,41 @@
   const entries = catalog.map(([group,path,en,ja,keywords]) => ({
     group,path,en,ja:ja || en,title:normalize(en+' '+ja), terms:normalize([en,ja,...groups[group],keywords].join(' '))
   }));
+  const byPath = new Map(entries.map(item=>[item.path,item]));
+  // Keep symptom matches explicit. Never construct a URL from the query.
+  // A phrase can match several topics, so prefer specific causes over generic gaps.
+  const symptoms = [
+    [/二重(?:計上|送信|発火|計測|カウント)|重複(?:計上|送信|計測|して)|2回(?:発火|送信|計測)|\bduplicate[ds]?\b|double[ -]?count|fires? twice|counted twice/,
+      ['/lab/case-study.html#duplicate','/lab/reconcile.html','/lab/har-diff.html']],
+    [/(?:cja|aep).*(?:合わな|違う|差が|少な|漏れ|欠損|反映|取れな|missing|differ|mismatch|lower)|(?:missing|mismatch|discrepanc).*?(?:cja|aep)/,
+      ['/lab/troubleshoot.html#cross','/lab/compare.html','/lab/flow.html']],
+    [/(?:注文|購入|受注|コンバージョン|cv).*(?:少な|足りな|抜け|漏れ|欠け|欠損|落ち|減っ|合わな|反映されな|計測されな|取れな)|(?:missing|fewer|lost|low) (?:orders?|purchases?|conversions?)|(?:orders?|purchases?|conversions?).*(?:missing|low|short|drop|match)/,
+      ['/lab/incident.html','/lab/reconcile.html','/lab/troubleshoot.html','/insights.html#missing-orders']],
+    [/(?:売上|金額|収益|件数|数値|数字|集計).*(?:合わな|ずれ|ズレ|違う|差が|一致しな|少な)|(?:revenue|sales|counts?).*(?:mismatch|match|differ|wrong|off|lower|discrepanc)/,
+      ['/lab/reconcile.html','/lab/troubleshoot.html','/lab/attribution.html']],
+    [/(?:タグ|ルール).*(?:発火しな|動かない)|(?:tag|rule).*not fir/,
+      ['/lab/tags.html','/lab/har.html#spec','/lab/qa.html']],
+    [/反映されな|反映しな|集計されな|計測されな|計測できな|データ.*(?:取れな|とれな|来な|入らな|出な|届かな|出てこな)|(?:data|event|report).*(?:missing|not show|not appear|delay|not collect)|no data|missing data/,
+      ['/lab/troubleshoot.html','/insights.html#edge','/lab/har.html#spec','/lab/qa.html']]
+  ];
+  const fallback = ['/lab/troubleshoot.html','/glossary.html','/sitemap_with_titles.html'].map(path=>byPath.get(path));
   function find(value) {
-    const query = normalize(value);
+    const query = normalize(value).replace(/[?!。、]+$/,'').trim();
     if (!query) return entries.slice(0,10);
     const words = query.split(' ');
-    return entries.filter(e=>words.every(word=>{
+    const matches = entries.filter(e=>words.every(word=>{
       if (/^[a-z]{1,3}$/.test(word)) return e.terms.split(' ').some(term=>term.startsWith(word));
       return e.terms.includes(word);
     })).sort((a,b)=>score(b)-score(a));
+    const phrase = query.replace(/([ぁ-ヿ一-鿿々]) (?=[ぁ-ヿ一-鿿々])/g,'$1');
+    const related = symptoms.find(([pattern])=>pattern.test(phrase));
+    const term = query.replace(/^what (?:is|are) (?:an? |the )?/,'').replace(/(?:とは|って何|の意味)何?(?:ですか)?$/,'').trim();
+    const definitions = term && term !== query ? entries.filter(e=>e.group===5 && e.terms.includes(term)) : [];
+    const suggested = related ? related[1].map(path=>byPath.get(path)) : [];
+    // Preserve direct title matches, including note titles that describe symptoms.
+    if (matches.some(item=>normalize(item.en)===query || normalize(item.ja)===query))
+      return [...new Set([...matches,...suggested])];
+    return [...new Set([...definitions,...suggested,...matches])];
     function score(item) {
       return (normalize(item.en)===query || normalize(item.ja)===query ? 20 : 0) +
         (item.title.includes(query) ? 5 : 0) + words.filter(w=>item.title.includes(w)).length;
@@ -127,7 +179,7 @@
     '5':['/lab/case-study.html','/lab/evaluator.html'],
     '15':['/lab/tags.html','/lab/har-diff.html','/lab/migration.html','/lab/reconcile.html','/lab/data-view.html']
   };
-  if (typeof document==='undefined') { module.exports={find,entries,tours}; return; }
+  if (typeof document==='undefined') { module.exports={find,entries,tours,symptoms}; return; }
   const t = (en,ja)=>document.documentElement.lang==='ja' ? ja : en;
   const node = (tag,cls,txt) => {
     const el=document.createElement(tag);
@@ -210,7 +262,8 @@
     count.setAttribute('role','status');
     const results=node('div','find-results');
     const foot=node('div','find-help');
-    dialog.append(head,count,results,foot);
+    const hint=node('p','find-empty');
+    dialog.append(head,count,hint,results,foot);
     document.body.append(dialog);
     let selected=-1;
     const mark=i=>{
@@ -226,7 +279,9 @@
       const query=normalize(input.value);
       count.textContent=query ? t(items.length+' result'+(items.length===1?'':'s'),items.length+'件の検索結果') : t('Suggested starting points','おすすめの入口');
       results.replaceChildren();
-      for(const item of items){
+      hint.hidden=items.length>0;
+      hint.textContent=t('No match. Try one of these starting points.','該当する項目がありません。こちらから探せます。');
+      for(const item of items.length ? items : fallback){
         const a=node('a','find-match');
         a.href=item.path;
         a.append(node('span',null,t(item.en,item.ja)),node('small',null,t(...groups[item.group])));
@@ -237,8 +292,7 @@
         a.addEventListener('focus',()=>mark(Array.from(results.children).indexOf(a)));
         results.append(a);
       }
-      if(!items.length) results.append(node('p','find-empty', t('Try “HAR”, “CJA” or “purchase”.','「HAR」「CJA」「購入」などで検索できます。')));
-      else mark(0);
+      if(items.length) mark(0);
       results.scrollTop=0;
     }
     function translate(){
@@ -247,7 +301,7 @@
       button.setAttribute('aria-label',name);
       dialog.setAttribute('aria-label',name);
       input.setAttribute('aria-label',name);
-      input.placeholder=t('Search projects, labs and notes','作品・ラボ・ノートを検索');
+      input.placeholder=t('Try “missing orders” or “ECID”','「二重計上」「ECID」などを検索');
       close.setAttribute('aria-label',t('Close search','検索を閉じる'));
       foot.textContent=t('↑ ↓  Select     ↵  Open     Esc  Close','↑ ↓  選択     ↵  開く     Esc  閉じる');
       if(dialog.open)draw();
@@ -273,7 +327,7 @@
       if(!results.querySelector('a'))return;
       if(e.key==='ArrowDown'||e.key==='ArrowUp'){
         e.preventDefault();
-        mark(selected+(e.key==='ArrowDown'?1:-1));
+        mark(e.key==='ArrowDown' ? selected+1 : selected<0 ? -1 : selected-1);
         results.children[selected].focus({preventScroll:true});
         results.children[selected].scrollIntoView({block:'nearest'});
       }else if(e.target===input && e.key==='Enter' && selected>=0){

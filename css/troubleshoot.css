@@ -3,22 +3,22 @@
 .tr-grid {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
 .tr-grid aside {background:var(--tint);border-color:transparent}
 .tr-grid aside h2 {font-size:clamp(21px,2vw,26px)}
-.tr-tools,.tr-links,#tr-controls,.tr-bars div {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tr-tools,.tr-links,:is(#tr-controls,#tr-practice),.tr-bars div {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tr-tools {margin:-8px 0 14px;min-height:38px;gap:0 12px}
 .tr-tools .lab-kicker {margin:0}
-#tr-controls button,#tr-path button,#tr-options button {text-align:left;background:transparent;border:0;padding:0}
-#tr-controls button {color:var(--soft);font-size:14px;min-height:40px}
-#tr-controls button:hover,#tr-path button:hover strong,.tr-links a:hover {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+:is(#tr-controls,#tr-practice) button,#tr-path button,#tr-options button,#tr-choices button {text-align:left;background:transparent;border:0;padding:0}
+:is(#tr-controls,#tr-practice) button {color:var(--soft);font-size:14px;min-height:40px}
+:is(#tr-controls,#tr-practice) button:hover,#tr-path button:hover strong,.tr-links a:hover {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 #tr-title {margin-bottom:10px}
-#tr-title:focus {outline:0}
+#tr-title:focus-visible,#tr-question:focus-visible {outline-offset:5px}
 #tr-note,#tr-example p,#tr-actions p {color:var(--soft)}
 #tr-actions h3 {font-size:18px;margin:22px 0 6px}
 #tr-actions .lab-actions {margin-top:26px}
-#tr-options:not(:empty) {margin-top:22px;display:grid;gap:10px}
-#tr-options button {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:500;line-height:1.4}
+:is(#tr-options,#tr-choices):not(:empty) {margin-top:22px;display:grid;gap:10px}
+:is(#tr-options,#tr-choices) button {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:500;line-height:1.4}
 #tr-options button span {font:13px var(--mono);color:var(--accent)}
-#tr-options button::after {content:'→';font-size:18px;color:var(--accent)}
-#tr-options button:is(:hover,:focus-visible) {color:var(--accent);border-color:var(--accent);background:var(--tint)}
+:is(#tr-options,#tr-choices) button::after {content:'→';font-size:18px;color:var(--accent)}
+:is(#tr-options,#tr-choices) button:is(:hover,:focus-visible) {color:var(--accent);border-color:var(--accent);background:var(--tint)}
 .tr-bars {margin:24px 0}
 .tr-bars div {font-size:14px;gap:6px;position:relative;padding-bottom:13px}
 .tr-bars div + div {margin-top:13px}
@@ -39,13 +39,35 @@
 #tr-path strong {font-weight:550}
 .tr-links {justify-content:flex-start;gap:14px 32px;padding-top:24px;margin-top:32px;border-top:1px solid var(--line);font-size:15px}
 .tr-links a {text-decoration:none}
+.tr-modes {display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;margin-bottom:22px}
+.tr-modes a {padding:10px 0 8px;color:var(--soft);text-decoration:none;border-bottom:2px solid transparent;font-weight:500;font-size:15px}
+.tr-modes a:is(:hover,[aria-current="location"]) {color:var(--accent);border-color:currentColor}
+#tr-context,#tr-cross aside>p:not(.lab-kicker),#tr-result p {color:var(--soft)}
+#tr-choices button {grid-template-columns:minmax(0,1fr) auto}
+#tr-tip:not(:empty) {color:var(--accent);background:var(--tint);border-radius:12px;padding:14px 16px;margin-top:14px}
+#tr-result {margin-top:24px}
+.tr-records {table-layout:fixed;width:100%;border-collapse:collapse;margin-top:20px;font-size:15px}
+.tr-records caption {text-align:left;margin-bottom:10px;font-weight:550}
+.tr-records :is(td,th) {padding:7px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.tr-records th {font-weight:500}
+.tr-records thead th {color:var(--soft);font-size:14px;background:var(--wash)}
+.tr-records th:first-child {width:24%;text-align:left;padding-left:12px}
+.tr-records tbody th {font-family:var(--mono)}
+.tr-counts {margin:18px 0}
+.tr-counts div {display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.tr-counts dd {margin:0;font:600 15px var(--mono);color:var(--accent)}
+.tr-resources {display:grid;gap:12px;margin-top:24px;font-size:14px}
 @media (max-width:820px) {
   .tr-grid {grid-template-columns:1fr;gap:16px}
-  #tr-options button {padding:12px;gap:10px}
+  :is(#tr-options,#tr-choices) button {padding:12px;gap:10px}
+  .tr-records {font-size:14px}
+  .tr-records :is(td,th) {padding:7px 4px}
+  .tr-records th:first-child {padding-left:5px}
+  .tr-modes a {font-size:14px}
 }
 @media print {
   :root,:root[data-theme] {--ink:#16161a;--soft:#404048;--bg:white;--paper:white;--accent:#333;--tint:white;--outer:0;--line:#ddd;color-scheme:light}
-  .lab-page [data-lab-header],#lab-monitor,.tr-links,.lab-page .lab-footer,#tr-controls,#tr-actions .lab-actions,#tr-print,#tr-history .lab-note,.troubleshoot .lab-intro p {display:none}
+  .lab-page [data-lab-header],#lab-monitor,.tr-modes,.tr-resources,#tr-cross .lab-actions,.tr-links,.lab-page .lab-footer,:is(#tr-controls,#tr-practice),#tr-actions .lab-actions,#tr-print,#tr-history .lab-note,.troubleshoot .lab-intro p {display:none}
   .tr-grid {display:block}
   .tr-grid .lab-panel {padding:14px 0;border:none;break-inside:avoid}
   .troubleshoot .lab-intro {padding:0}

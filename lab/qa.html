@@ -45,10 +45,19 @@
           <h2 id="qa-total"></h2>
           <progress id="qa-progress" aria-labelledby="qa-total" value="0" max="12"></progress>
           <div role="status" id="qa-counts"></div>
-          <p class="lab-note" data-ja="記録はこのページ内だけで保持します。再読み込みや移動の前に全項目を保存してください。個人情報や生の通信データは入力しないでください。">Entries stay on this page. Export all checks before leaving or reloading. Keep personal details and raw requests out of notes.</p>
+          <p class="lab-note" data-ja="移動や再読み込みの前に CSV を保存してください。記録は外部に送信しません。メモに個人情報や生の通信データを含めないでください。">Save a CSV before leaving or reloading. Entries stay on this device. Keep personal details and raw requests out of notes.</p>
           <div class="lab-actions">
             <button id="qa-csv" class="lab-button" data-ja="CSV 保存">Save CSV</button>
             <button id="qa-print" class="lab-button secondary" data-ja="印刷 / PDF">Print / PDF</button>
+            <button id="qa-import" class="lab-button secondary" aria-describedby="qa-format" data-ja="CSV から再開">Resume from CSV</button>
+          </div>
+          <input id="qa-file" type="file" accept=".csv,text/csv" aria-labelledby="qa-import" hidden>
+          <p class="lab-note" id="qa-format" data-ja="このページで保存した日英いずれかの CSV（UTF-8、64 KiB まで）を端末内で読み込みます。">Reopen a Japanese or English CSV saved here, locally on your device (UTF-8, up to 64 KiB).</p>
+          <p id="qa-message" role="status"></p>
+          <div id="qa-replacing" hidden>
+            <p id="qa-warning" data-ja="現在の判定とメモを CSV の内容で置き換えますか？">Replace the current results and notes with this CSV?</p>
+            <button id="qa-replace" data-ja="置き換える">Replace checks</button>
+            <button id="qa-keep" aria-describedby="qa-warning" data-ja="キャンセル">Cancel</button>
           </div>
           <button id="qa-clear" data-ja="全項目をリセット">Reset all checks</button>
           <div id="qa-ask" hidden>
@@ -59,6 +68,15 @@
         </section>
       </aside>
       <div>
+        <section id="qa-comparison" aria-labelledby="qa-baseline" hidden>
+          <h2 id="qa-baseline"></h2>
+          <p id="qa-delta"></p>
+          <div id="qa-resume" class="lab-actions">
+            <span data-ja="Workspace の集計を確認">Check Workspace results</span>
+            <button id="qa-jump-A4" class="lab-button secondary">A4 · Analytics</button>
+            <button id="qa-jump-W4" class="lab-button secondary">W4 · Web SDK</button>
+          </div>
+        </section>
         <div class="qa-options">
           <div class="qa-scopes">
             <button data-qa="all" aria-pressed="true" data-ja="すべて">All</button>
@@ -72,6 +90,8 @@
         <p id="qa-empty" hidden data-ja="表示する未解決項目はありません。">No open checks in this view.</p>
         <div class="lab-actions">
           <a href="/reference.html" data-ja="計測設計リファレンス →">Solution Design Reference →</a>
+          <a href="/lab/har.html#spec" data-ja="HAR と仕様を照合 →">Check HAR against specs →</a>
+          <a href="/lab/har-diff.html" data-ja="修正前後の HAR を比較 →">Compare two HAR files →</a>
           <a href="/lab/troubleshoot.html" data-ja="原因を調べる →">Troubleshoot a failure →</a>
         </div>
       </div>

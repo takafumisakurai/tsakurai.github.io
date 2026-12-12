@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/css/discovery.css">
   <script defer src="/js/discovery.js"></script>
   <link rel="stylesheet" href="/css/lab-export.css">
+  <script defer src="/js/lab-share.js"></script>
   <script defer src="/js/lab-export.js"></script>
   <!-- public catalog -->
   <meta property="og:type" content="website">
@@ -106,14 +107,16 @@
       <div class="lr-bar">
         <div>
           <h2 id="lab-report-title" data-ja="検証レポート" data-en="Lab report">検証レポート</h2>
-          <p class="lab-note" data-ja="現在の設定とシミュレーション結果を、端末内で出力します。" data-en="Save the current settings and simulated results on this device.">現在の設定とシミュレーション結果を、端末内で出力します。</p>
+          <p class="lab-note" data-ja="結果を端末に保存するか、同じ条件を再現できるリンクを共有できます。" data-en="Save results locally or share a link to replay these settings.">結果を端末に保存するか、同じ条件を再現できるリンクを共有できます。</p>
         </div>
         <div class="lr-actions">
+          <button type="button" class="lab-button secondary" id="lab-share" data-ja="設定リンクをコピー" hidden data-en="Copy settings link">設定リンクをコピー</button>
           <button type="button" class="lab-button secondary" id="lab-csv" data-ja="CSVを保存" data-en="Download CSV">CSVを保存</button>
           <button type="button" class="lab-button" id="lab-print" data-ja="印刷・PDF保存" data-en="Print / Save PDF">印刷・PDF保存</button>
         </div>
       </div>
       <p id="lr-notice" role="status"></p>
+      <input type="text" readonly hidden id="lr-link" aria-describedby="lr-notice" spellcheck="false" autocomplete="off">
       <details>
         <summary data-ja="出力内容を確認" data-en="Preview report">出力内容を確認</summary>
         <div id="lr-preview"></div>

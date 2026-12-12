@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const read = file => fs.readFileSync(file,'utf8');
-const {find,entries,tours}=require('../js/discovery.js');
+const {find,entries,tours,symptoms}=require('../js/discovery.js');
 const {trace,identify}=require('../js/guide.js');
 
 const paths = new Set(entries.map(e=>e.path));
@@ -36,6 +36,22 @@ assert.equal(find('CJA シミュレーター')[0].path,'/lab/data-view.html');
 assert.equal(find('注文 突合')[0].path,'/lab/reconcile.html');
 assert.equal(find('アドビ タグ')[0].path,'/lab/tags.html');
 assert.deepEqual(new Set(find('404 cookie').map(e=>e.path)),new Set(['/cases.html#alias','/cases.html','/insights.html#page-id']));
+for(const [,urls] of symptoms) for(const path of urls) assert.ok(paths.has(path),path);
+for(const [path,queries] of [
+  ['/lab/case-study.html#duplicate',['二重計上','カートの二重カウント','counted twice','Double-counting','Duplicate events']],
+  ['/lab/incident.html',['注文数が少ない','購入件数が少ない','ＣＶが合わない','注文 が 足りない','missing orders','Why are purchases low?']],
+  ['/lab/reconcile.html',['売上が合わない','金額のズレ','Sales mismatch']],
+  ['/lab/troubleshoot.html',['反映されない','データが取れない','data not showing up','No data']],
+  ['/lab/troubleshoot.html#cross',['CJAとAnalyticsの集計が合わない','Missing data in CJA']],
+  ['/lab/tags.html',['タグが発火しない','Rule not firing']],
+  ['/lab/har.html#spec',['計測仕様の自動照合','HAR specification check']],
+  ['/glossary.html#ecid',['ECIDとは何ですか？','what is an ecid?']],
+  ['/glossary.html#merge-policy',['マージポリシーとは','What is a merge policy?']]
+])for(const query of queries) {
+  const results=find(query).map(item=>item.path);
+  assert.equal(results[0],path,query);
+  assert.equal(results.length,new Set(results).size,query);
+}
 assert.equal(find('<img src=x>').length,0);
 assert.ok(find('')[0].path==='/start.html');
 assert.doesNotMatch(read('js/discovery.js')+read('js/guide.js'),/\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|tsMeasurement|sessionStorage|localStorage|innerHTML)\b/);
@@ -75,6 +91,7 @@ assert.equal(new Set(identify('/Cookie/index.html')).size,1);
 // Exercise the search dialog and the step controls with a small DOM double.
 class El {
   constructor(tag){this.tag=tag;}
+  matches(tag){return this.tag===tag;}
   events={}; children=[];dataset={};value='';classList={add(){},remove(){},toggle(){}};
   setAttribute(key,value){this[key]=value;}
   addEventListener(type,handler){(this.events[type]??=[]).push(handler);}
@@ -125,11 +142,14 @@ for(const home of [true,false]){
   const {doc,mount}=page('/','',home);
   const modal=doc.body.children[0],button=mount.children[0];
   button.click();
-  const [head,count,results]=modal.children;
+  const [head,count,hint,results]=modal.children;
   const input=head.children[0];
   assert.ok(modal.open);
   input.value='HAR';input.fire('input');
-  assert.equal(results.children.length,2);
+  assert.deepEqual(new Set(results.children.map(item=>item.href)),new Set([
+    '/lab/har.html','/lab/har-diff.html','/lab/har.html#spec','/glossary.html#har'
+  ]));
+  assert.ok(hint.hidden);
   modal.fire('keydown',{key:'ArrowDown',target:input});
   const other=results.children[1];
   modal.fire('keydown',{key:'Enter',target:input});
@@ -143,6 +163,13 @@ for(const home of [true,false]){
   assert.ok(modal.open);
   input.value='no-hits-here';input.fire('input');
   assert.equal(count.textContent,'0件の検索結果');
+  assert.ok(!hint.hidden);
+  assert.deepEqual(results.children.map(item=>item.href),['/lab/troubleshoot.html','/glossary.html','/sitemap_with_titles.html']);
+  modal.fire('keydown',{key:'Enter',target:input});
+  assert.ok(modal.open,'No automatic navigation for an unmatched search');
+  modal.fire('keydown',{key:'ArrowDown',target:input});
+  modal.fire('keydown',{key:'Enter',target:input,isComposing:true});
+  assert.ok(modal.open);
   modal.fire('keydown',{key:'Escape',target:input,isComposing:true});
   assert.ok(modal.open);
   modal.fire('keydown',{key:'Escape',target:input});

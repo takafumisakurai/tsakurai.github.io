@@ -8,6 +8,7 @@ const scriptsFor = id => {
   const shared = {
     'case-study':['order-sample'],
     assistant:['assistant-cases'],
+    har:['har-qa'],
     analyzer:['trace-model','order-sample','reconcile-model'],
     identity:['identity-journey'],
     profile:['identity-journey'],
@@ -15,7 +16,7 @@ const scriptsFor = id => {
   };
   return ['/js/lab-shell.js', ...(shared[id] || []).map(file=>'/js/'+file+'.js'), '/js/'+id+'.js',
     ...(id==='har' ? ['/js/order-sample.js','/js/har-diff.js'] : []), ...resourceScripts(id), '/js/discovery.js',
-    ...(['evar','attribution','classification','profile','compare','segments'].includes(id)?['/js/lab-export.js']:[])];
+    ...(['evar','attribution','classification','profile','compare','segments'].includes(id)?['/js/lab-share.js','/js/lab-export.js']:[])];
 };
 const home = read('index.html');
 const notebook = read('insights.html');

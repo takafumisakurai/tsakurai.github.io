@@ -6,6 +6,8 @@
   const MAX_PARAMETERS = 512;
   const MAX_FIELDS = 48;
   const PAGE_SIZE = 8;
+  // The incident lab reuses the base parser without the optional QA workbench.
+  const checks = typeof module!=='undefined' && module.exports ? require('./har-qa.js') : window.HarQA;
   const products = {aa:'Analytics', edge:'Web SDK', target:'Target'};
   const isObject = obj => !!obj && typeof obj === 'object' && !Array.isArray(obj);
   const has = (obj, key) => isObject(obj) && Object.hasOwn(obj,key);
@@ -46,6 +48,13 @@
   function inspectRequest(request, url, kind) {
     const names = new Set();
     let partial = false;
+    const qa = {hits:[],unread:false};
+    const app = kind==='aa' && checks ? checks.probe(kind) : null;
+    function collect(probe) {
+      const {hits,ambiguous} = probe.finish();
+      qa.hits.push(...hits);
+      if (ambiguous) qa.unread=true;
+    }
     function add(name) {
       if (names.size < MAX_FIELDS) names.add(name);
       else if (!names.has(name)) partial = true;
@@ -68,11 +77,14 @@
         }
       } else if (['pageName','products','purchaseID','channel','pe','linkType','currencyCode'].includes(name)) add(name);
     }
-    function fields(obj) {
+    function fields(obj,probe) {
       if (!isObject(obj)) return;
       const keys = Object.keys(obj);
       if (keys.length > MAX_PARAMETERS) partial = true;
-      for (const key of keys.slice(0,MAX_PARAMETERS)) variable(key,obj[key]);
+      for (const key of keys.slice(0,MAX_PARAMETERS)) {
+        variable(key,obj[key]);
+        probe?.accept(key,obj[key]);
+      }
     }
     function edgeEvent(event) {
       if (!isObject(event)) { partial = true; return; }
@@ -100,8 +112,10 @@
       const data = event.data?.__adobe?.analytics;
       if (isObject(data)) {
         add('data.__adobe.analytics');
-        fields(data);
-      }
+        const probe=checks?.probe('edge');
+        fields(data,probe);
+        if (probe) collect(probe);
+      } else if (data!==undefined || (!isObject(xdm) && !isObject(event.data))) qa.unread=true;
     }
     function decodeBody(body) {
       let obj;
@@ -109,7 +123,7 @@
       if (!isObject(obj)) { partial = true; return; }
       if (kind === 'edge') {
         if (Array.isArray(obj.events)) {
-          if (obj.events.length > 100) partial = true;
+          if (!obj.events.length || obj.events.length > 100) partial = true;
           for (const event of obj.events.slice(0,100)) edgeEvent(event);
         } else if (has(obj,'event')) edgeEvent(obj.event);
         else edgeEvent(obj);
@@ -120,7 +134,7 @@
           }
         }
         if (has(obj,'notifications')) add('notifications');
-      } else fields(obj);
+      } else fields(obj,app);
     }
     // Bounded parsing protects the UI even when a single entry has a very
     // large POST body. The comparison key exists only during this analysis.
@@ -149,8 +163,12 @@
         for (const [key, value] of params) {
           if (key === 'c.' || key === 'cid.') nested = true;
           else if (key === '.c' || key === '.cid') nested = false;
-          else if (!nested) variable(key,value);
+          else if (!nested) {
+            variable(key,value);
+            app?.accept(key,value);
+          }
         }
+        if (nested) qa.unread=true;
       }
       if (kind === 'edge') params.delete('requestId');
       if (kind === 'aa') params.delete('t');
@@ -172,7 +190,9 @@
     const path = kind === 'aa' ? url.pathname.replace(/\/s\d+\/?$/,'') : url.pathname;
     const key = !partial && names.size && (body || query.length)
       ? JSON.stringify([request.method,url.origin,path,query,body]) : null;
-    return {fields:[...names],partial,key};
+    if (app) collect(app);
+    if (kind==='aa' && !names.size || kind==='edge' && request.method!=='POST') qa.unread=true;
+    return {fields:[...names],partial,key,...(checks ? {qa} : {})};
   }
 
   function analyze(archive) {
@@ -180,11 +200,16 @@
     if (!Array.isArray(entries)) throw new Error('invalid');
     if (entries.length > MAX_ROWS) throw new Error('rows');
     const rows = [];
+    let incomplete=false;
     entries.forEach((entry,i) => {
       const request = entry?.request;
-      if (!['GET','POST'].includes(request?.method) || typeof request.url !== 'string' || request.url.length > MAX_BODY) return;
+      if (typeof request?.method!=='string' || typeof request.url!=='string' || request.url.length > MAX_BODY) {
+        incomplete=true;
+        return;
+      }
+      if (!['GET','POST'].includes(request.method)) return;
       let url;
-      try { url = new URL(request.url); } catch (_) { return; }
+      try { url = new URL(request.url); } catch (_) { incomplete=true;return; }
       const kind = endpoint(url);
       if (!kind) return;
       const status = entry.response?.status;
@@ -210,7 +235,7 @@
       }
       row.flagged = row.code === null || row.code >= 400 || !!row.repeat;
     }
-    return {total:entries.length,rows};
+    return {total:entries.length,rows,...(incomplete ? {incomplete} : {})};
   }
 
   if (typeof module !== 'undefined' && module.exports) {

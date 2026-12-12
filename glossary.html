@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Analytics Glossary | Takafumi Sakurai</title>
+  <meta name="description" content="Explore Adobe Analytics, Web SDK, AEP and CJA terms in English and Japanese. Follow each definition to a hands-on example with sample data.">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/glossary.css">
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/glossary.js"></script>
+  <script defer src="/js/discovery.js"></script>
+  <!-- public catalog -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.tsakurai.com/glossary.html">
+  <meta property="og:title" content="Analytics Glossary | Takafumi Sakurai">
+  <meta property="og:description" content="Explore Adobe Analytics, Web SDK, AEP and CJA terms in English and Japanese. Follow each definition to a hands-on example with sample data.">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/glossary.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Analytics Glossary | Takafumi Sakurai">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.tsakurai.com/glossary.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Analytics Glossary | Takafumi Sakurai","url":"https://www.tsakurai.com/glossary.html","inLanguage":"en","description":"Explore Adobe Analytics, Web SDK, AEP and CJA terms in English and Japanese. Follow each definition to a hands-on example with sample data.","image":"https://www.tsakurai.com/image/share/glossary.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <!-- end catalog -->
+</head>
+<body class="lab-page">
+  <header data-lab-header="home"></header>
+  <main class="lab-main" id="glossary">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="用語と実例">Terms and examples</p>
+      <h1 data-ja="Analytics 用語辞典">Analytics Glossary</h1>
+      <p data-ja="eVar の値は次の購入まで残る？ 用語を日本語・英語で調べて、関連するラボで設定を変えてみましょう。">Will an eVar keep its value until the next purchase? Look up a term in English or Japanese, then try it in a working example.</p>
+    </section>
+    <div id="gl-tools" hidden>
+      <div id="gl-topics" role="group" aria-label="Topic">
+        <button type="button" data-topic="all" aria-pressed="true" data-ja="すべて">All</button>
+        <button type="button" data-topic="analytics" aria-pressed="false">Analytics</button>
+        <button type="button" data-topic="collection" aria-pressed="false" data-ja="データ収集">Collection</button>
+        <button type="button" data-topic="aep" aria-pressed="false">AEP</button>
+        <button type="button" data-topic="cja" aria-pressed="false">CJA</button>
+      </div>
+      <label class="gl-search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="gl-query" aria-label="Search terms and examples" autocomplete="off" spellcheck="false" maxlength="80">
+      </label>
+      <div class="gl-status">
+        <span id="gl-count" role="status"></span>
+        <button type="button" id="gl-reset" data-ja="絞り込みを解除">Clear filters</button>
+      </div>
+    </div>
+    <p id="gl-empty" hidden data-ja="条件に合う用語がありません。絞り込みを解除するか、計測設計リファレンスで変数名を検索してください。">No terms match. Clear the filters or look up a variable in the design reference.</p>
+    <div id="gl-terms">
+      <article id="evar" data-topic="analytics" data-alias="conversion variable コンバージョン変数 配分 永続性">
+        <h2><a href="#evar">eVar</a></h2>
+        <p data-ja="購入などの成果と結び付けるカスタムディメンションです。配分と有効期限を変えると、3件の注文でどの販促施策に売上が付くかが変わります。">A custom dimension that can retain a value across hits. Change allocation and expiration to see which promotion earns credit for three orders.</p>
+        <a href="/lab/evar.html" data-ja="有効期限を変える →">Change expiration →</a>
+      </article>
+      <article id="prop" data-topic="analytics" data-alias="traffic variable トラフィック変数">
+        <h2><a href="#prop">prop</a></h2>
+        <p data-ja="値を送ったヒットだけに適用するカスタムディメンションです。変換例では、商品一覧の表示形式を prop2 に記録します。">A custom dimension that applies to the hit on which you send it. In the mapper, prop2 holds the catalog layout for one view.</p>
+        <a href="/reference.html#prop2" data-ja="prop2 の変換例を見る →">Inspect the prop2 mapping →</a>
+      </article>
+      <article id="success-event" data-topic="analytics" data-alias="custom event カスタムイベント">
+        <h2><a href="#success-event" data-ja="成功イベント">Success event</a></h2>
+        <p data-ja="特定の行動や成果を数値で記録する指標です。このサイトでは、ホームのナビゲーションをクリックした回数を event152 で数えます。">A metric that measures an action or outcome. This site uses event152 to count navigation clicks on the homepage.</p>
+        <a href="/reference.html#event152" data-ja="計測仕様と照合する →">Check the event design →</a>
+      </article>
+      <article id="classification" data-topic="analytics" data-alias="classifications 分類ルール">
+        <h2><a href="#classification" data-ja="分類">Classification</a></h2>
+        <p data-ja="元の値をキーに属性を付けます。キャンペーンコードを別のチャネルに分類し直すと、過去の注文がどのチャネルに含まれるかも変わります。">An attribute mapped to a key. Reassign a campaign code to a different channel and see how earlier orders move between groups.</p>
+        <a href="/lab/classification.html" data-ja="過去の注文を再分類する →">Reclassify past orders →</a>
+      </article>
+      <article id="segment" data-topic="analytics" data-alias="segment scope hit visit visitor ヒット 訪問 訪問者">
+        <h2><a href="#segment" data-ja="セグメント">Segment</a></h2>
+        <p data-ja="条件に合うデータを抽出するルールです。購入を条件に、ヒット、訪問、訪問者のどの範囲まで含めるかを比べられます。">A rule that selects a subset of data. Use a purchase as the condition and compare the hits included by hit, visit and visitor containers.</p>
+        <a href="/lab/segments.html" data-ja="コンテナを切り替える →">Switch containers →</a>
+      </article>
+      <article id="attribution" data-topic="analytics" data-alias="first touch last touch linear 初回接触 最終接触 線形">
+        <h2><a href="#attribution" data-ja="アトリビューション">Attribution</a></h2>
+        <p data-ja="購入に貢献した接点に成果を配分する考え方です。同じ注文でも初回接触と最終接触では売上が付くチャネルが違うことがあります。">A way to assign credit to touchpoints. For one order, first touch and last touch can give the same revenue to different channels.</p>
+        <a href="/lab/attribution.html" data-ja="配分モデルを比べる →">Compare credit models →</a>
+      </article>
+      <article id="tags" data-topic="collection" data-alias="タグ Launch">
+        <h2><a href="#tags">Tags</a></h2>
+        <p data-ja="イベントと条件に応じて処理を実行するルールを管理します。購入ルールの条件を変え、簡易購入17件が漏れる原因を探ります。">A system for managing rules that run actions when events and conditions match. Check which condition skips 17 express orders.</p>
+        <a href="/lab/tags.html" data-ja="発火条件を試す →">Test rule conditions →</a>
+      </article>
+      <article id="web-sdk" data-topic="collection" data-alias="websdk alloy sendEvent">
+        <h2><a href="#web-sdk">Web SDK</a></h2>
+        <p data-ja="Web ページから Adobe の Edge Network にイベントを送るライブラリです。移行例では、同じ注文を AppMeasurement と Web SDK で比較します。">A library that sends web events to the Adobe Experience Platform Edge Network. The migration lab compares a sample order across AppMeasurement and Web SDK.</p>
+        <a href="/lab/migration.html" data-ja="移行前後を比較する →">Compare both implementations →</a>
+      </article>
+      <article id="edge" data-topic="collection" data-alias="エッジ 応答 http 200">
+        <h2><a href="#edge">Edge Network</a></h2>
+        <p data-ja="Web SDK などからイベントを受け取り、設定に従って各サービスに渡す仕組みです。応答の確認後、レポートへの反映を別途確認します。">A network that receives events and routes them to configured services. After an Edge response, check the destination report separately.</p>
+        <a href="/insights.html#edge" data-ja="応答の意味を確認する →">Interpret a response →</a>
+      </article>
+      <article id="har" data-topic="collection" data-alias="http archive ハー">
+        <h2><a href="#har">HAR</a></h2>
+        <p data-ja="ブラウザの通信を記録するファイル形式です。Cookie などを含む場合があります。ラボのサンプルなら手元のファイルを使わずに確認できます。">HTTP Archive is a file format for browser network activity. Recordings can include cookies. Use the built-in sample to try a check without a personal file.</p>
+        <a href="/lab/har.html#spec" data-ja="サンプルの通信を確認する →">Inspect a sample capture →</a>
+      </article>
+      <article id="xdm" data-topic="aep" data-alias="Experience Data Model エクスペリエンスデータモデル">
+        <h2><a href="#xdm">XDM</a></h2>
+        <p data-ja="顧客やイベントのデータ構造を定義する共通のモデルです。変換例では、注文番号を commerce.order.purchaseID に入れます。">Experience Data Model describes the structure of customer and event data. In the mapper, an order ID goes into commerce.order.purchaseID.</p>
+        <a href="/lab/xdm.html" data-ja="購入データを変換する →">Map a purchase →</a>
+      </article>
+      <article id="ecid" data-topic="aep" data-alias="experience cloud id 訪問者 ID">
+        <h2><a href="#ecid">ECID</a></h2>
+        <p data-ja="Experience Cloud ID です。この例ではブラウザを識別します。共用タブレットでは、別の会員が同じ ECID を使うことがあります。">An Experience Cloud ID identifies a browser in this example. Two members using the same tablet can share one ECID.</p>
+        <a href="/lab/identity.html#journey" data-ja="再訪時の ID を追う →">Trace a return visit →</a>
+      </article>
+      <article id="identity-graph" data-topic="aep" data-alias="IDグラフ">
+        <h2><a href="#identity-graph" data-ja="ID グラフ">Identity graph</a></h2>
+        <p data-ja="識別子どうしのつながりを示すグラフです。共用端末でログインした2人の会員 ID がどのようにつながるかを追います。">A graph of links between identifiers. Follow how two member IDs become connected when both sign in on one shared device.</p>
+        <a href="/lab/identity.html" data-ja="ID のつながりを見る →">Inspect identity links →</a>
+      </article>
+      <article id="merge-policy" data-topic="aep" data-alias="マージポリシー 統合 競合">
+        <h2><a href="#merge-policy" data-ja="結合ポリシー">Merge policy</a></h2>
+        <p data-ja="複数の情報源からプロファイルを組み立てる際の優先ルールです。店舗と CRM で会員ランクが違うときに採用される値を比べます。">Rules for combining profile fragments and resolving conflicts. Compare which membership tier wins when a store record and CRM disagree.</p>
+        <a href="/lab/profile.html" data-ja="優先順位を変える →">Change record priority →</a>
+      </article>
+      <article id="dataset" data-topic="aep" data-alias="data set">
+        <h2><a href="#dataset" data-ja="データセット">Dataset</a></h2>
+        <p data-ja="スキーマに沿ったデータを格納する単位です。注文がレポートにないときは、まず該当の注文がどこまで取り込まれたかを追います。">A collection of data organized according to a schema. Follow one order through ingestion to check whether it reached the dataset.</p>
+        <a href="/lab/flow.html" data-ja="注文を追跡する →">Follow one order →</a>
+      </article>
+      <article id="connection" data-topic="cja" data-alias="コネクション">
+        <h2><a href="#connection" data-ja="接続">Connection</a></h2>
+        <p data-ja="CJA で分析する AEP のデータセットと取り込み条件を設定します。4件の注文がどこまで届いたかを段階ごとに確認します。">A connection defines which AEP datasets CJA brings in and how to process them. Check where four orders arrive at each stage.</p>
+        <a href="/lab/troubleshoot.html#cross" data-ja="4件の注文を照合する →">Trace four orders →</a>
+      </article>
+      <article id="person-id" data-topic="cja" data-alias="personid 人物ID ユーザーID">
+        <h2><a href="#person-id" data-ja="人物 ID">Person ID</a></h2>
+        <p data-ja="一連の行動を同じ人物に結び付けるための識別子です。端末 ID と会員 ID で、同じ行動履歴から数えた人数を比べます。">An identifier used to group events by person. Compare the people counted with device IDs and member IDs on the same set of actions.</p>
+        <a href="/lab/compare.html" data-ja="人数を数え直す →">Recount people →</a>
+      </article>
+      <article id="data-view" data-topic="cja" data-alias="dataview">
+        <h2><a href="#data-view" data-ja="データビュー">Data view</a></h2>
+        <p data-ja="接続したデータを分析するためのディメンション、指標、セッションなどの設定です。設定を変え、注文の集計先がどう変わるかを調べます。">A set of reporting choices for a connection, including dimensions, metrics and session rules. See how a rule changes the channel credited with an order.</p>
+        <a href="/lab/data-view.html" data-ja="集計設定を試す →">Edit a data view →</a>
+      </article>
+      <article id="session" data-topic="cja" data-alias="訪問 タイムアウト timeout">
+        <h2><a href="#session" data-ja="セッション">Session</a></h2>
+        <p data-ja="ある人物の一連の行動を、無操作時間などの条件で区切った単位です。30分と60分で同じ行動がどこで分かれるかを確認します。">A group of actions by a person, bounded by rules such as a period of inactivity. Compare the breaks with 30 and 60 minute timeouts.</p>
+        <a href="/lab/data-view.html#analysis" data-ja="区切り方を比較する →">Compare session boundaries →</a>
+      </article>
+    </div>
+    <a class="gl-reference" href="/reference.html" data-ja="計測設計リファレンスで変数を調べる →">Look up a variable in the design reference →</a>
+  </main>
+  <footer class="lab-footer">
+    <a href="/lab/qa.html" data-ja="実装チェックリスト">QA checklist</a>
+    <a href="/lab/troubleshoot.html" data-ja="トラブルシューティング">Troubleshooting</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>
