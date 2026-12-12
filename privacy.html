@@ -12,6 +12,8 @@
   <script defer src="/js/lab-shell.js"></script>
   <script defer src="/js/privacy.js"></script>
   <script defer src="/js/resource-links.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
 </head>
 <body class="lab-page privacy">
   <header data-lab-header="home"></header>
@@ -47,14 +49,17 @@
       <h2 data-ja="デモで扱うデータ">Data in the demos</h2>
       <div>
         <p data-ja="デモには架空のデータだけをお使いください。9つの作品はいずれも入力をブラウザー内で処理します。スライダーの値、模擬カートの内容、CSVの中身はAnalyticsに送信しません。">Use fictional data only. All nine projects process demo inputs in your browser. Slider values, simulated cart data and CSV contents are not sent to Analytics.</p>
+        <p data-ja="サイト内検索の入力は端末内で照合し、検索語の保存や送信は行いません。体験コースのURLにはコースの分数が含まれます。">Site search works locally without saving or sending the query. Guided links include the selected duration in the URL.</p>
         <h3 data-ja="CSVとHARファイル">CSV and HAR files</h3>
-        <p data-ja="Target Feed ValidatorはCSVをメモリー上で読み取り、ツールを閉じると入力を消去します。Network Request Analyzerには機密情報を除いたHARファイルだけを使ってください。メモリー上で一部のメタデータを取り出して表示し、ファイルのアップロードや保存は行いません。">Target Feed Validator reads CSV files in memory and clears your input when you close the tool. Only open sanitized HAR exports in Network Request Analyzer. It processes the file in memory and displays selected metadata. The site does not upload or save the archive.</p>
+        <p data-ja="Target Feed ValidatorはCSVをメモリー上で読み取り、ツールを閉じると入力を消去します。Network Request AnalyzerとHAR Diff Analyzerには機密情報を除いたHARファイルだけを使ってください。メモリー上で一部のメタデータを取り出して表示し、ファイルのアップロードや保存は行いません。">Target Feed Validator reads CSV files in memory and clears your input when you close the tool. Use sanitized captures in Network Request Analyzer and HAR Diff Analyzer. Both work in memory, display selected metadata and never upload or save the files.</p>
         <h3 data-ja="ログの分析と回答の生成">Log analysis and draft replies</h3>
         <p data-ja="Trace Classifierの例をAI Log Analyzerで開くと、4つの件数がURLの「#」以降に含まれます。履歴や共有リンクに残る場合があります。分析には端末内の分類器とテンプレートを使用し、AIサービスにログを送りません。">Opening a Trace Classifier example in AI Log Analyzer puts four counts in the URL fragment. They may appear in browser history or copied links. The analyzer uses a local classifier and templates. It does not send logs to an AI service.</p>
         <p data-ja="AI Support Assistantには回答例が用意されています。任意の生成機能ではブラウザー内蔵の言語モデルを利用します。モデルのダウンロードには通信量と端末の空き容量が必要になる場合があります。指示文と下書きはページのメモリーに保持し、外部のAIサービスには送信しません。コピーした文章はクリップボードに入るため、共有先にご注意ください。">AI Support Assistant includes prepared examples. Optional generation uses the browser’s built-in language model. Downloading it can use bandwidth and device storage. Prompts and drafts stay in page memory and are not sent to a remote AI service. Copying puts selected text on the clipboard. Share it only where appropriate.</p>
+        <p data-ja="AI Answer Evaluatorでは架空の回答を読み、事例ごとに用意した解答と比較します。採点に外部のAIは使いません。">AI Answer Evaluator scores your review of fictional drafts against a fixed answer key in the browser.</p>
         <h3 data-ja="Adobeの計測を行わないページ">Pages without Adobe measurement</h3>
         <p data-ja="Interactive Case Study、Network Request Analyzer、AI Support Assistant、Debugging Challenge、AI Log Analyzerの各ページでは、Adobeの計測スクリプトを読み込みません。">Interactive Case Study, Network Request Analyzer, AI Support Assistant, Debugging Challenge and AI Log Analyzer run without an Adobe measurement script on their pages.</p>
         <p data-ja="Data Flow Visualizer、Analytics Simulator（eVar）、Classification Simulator、Attribution Playground、AEP Profile Simulator、Analytics vs CJA、XDM Mapper、Identity Playground、Segment Visualizerも同様です。">This also applies to Data Flow Visualizer, Analytics Simulator (eVar), Classification Simulator, Attribution Playground, AEP Profile Simulator, Analytics vs CJA, XDM Mapper, Identity Playground and Segment Visualizer.</p>
+        <p data-ja="「はじめに」の全コースに含まれるページと、実践ラボ6件もAdobeの計測スクリプトを読み込みません。">All pages on the three guided tours, including the six practice labs, also run without Adobe measurement scripts.</p>
       </div>
     </section>
 

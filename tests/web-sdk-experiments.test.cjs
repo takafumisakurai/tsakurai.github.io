@@ -68,7 +68,7 @@ test('the dedicated adapter and diagnostics stay isolated and precede the previe
   const scripts = Array.from(html.matchAll(/<script [^>]*src="([^"]+)"/g), m => m[1]);
   assert.deepEqual(scripts, [
     '/js/web-sdk-lab.js?v=6fc9e078117c', '/js/lab-status.js?v=20260913-1',
-    '/js/lab-shell.js', '/js/web-sdk-experiments.js'
+    '/js/lab-shell.js', '/js/web-sdk-experiments.js', '/js/discovery.js'
   ]);
   assert.doesNotMatch(experiments, /\b(?:alloy|fetch|XMLHttpRequest|sendBeacon|cookie|localStorage|sessionStorage|innerHTML|location)\b/);
   assert.match(html, /href="\/lab\/target\/"/);

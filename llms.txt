@@ -1,7 +1,16 @@
 # Takafumi Sakurai
 
-Personal portfolio and technology lab in Tokyo, Japan. Nine projects and seventeen labs explore analytics, support engineering, machine learning and generative design. The exercises use synthetic data.
+Personal portfolio and technology lab in Tokyo, Japan. Nine projects and twenty-three labs explore analytics, support engineering, machine learning and generative design. The exercises use synthetic data.
 
+- [Start Here](https://www.tsakurai.com/start.html) — Choose a three, five or fifteen minute tour.
+- [Engineering Case Studies](https://www.tsakurai.com/cases.html) — Read the evidence behind the page name fix, traffic separation and release checks.
+- [How This Site Works](https://www.tsakurai.com/architecture.html) — Explore the routes for local tools and consented measurement.
+- [Data Reconciliation](https://www.tsakurai.com/lab/reconcile.html) — Find missing and duplicate orders hidden by matching totals.
+- [HAR Diff Analyzer](https://www.tsakurai.com/lab/har-diff.html) — Compare two captures for repeated sends and missing fields.
+- [AI Answer Evaluator](https://www.tsakurai.com/lab/evaluator.html) — Check each claim in an AI draft against the evidence.
+- [Adobe Tags Simulator](https://www.tsakurai.com/lab/tags.html) — Change rule order and conditions to recover 17 orders.
+- [Web SDK Migration Lab](https://www.tsakurai.com/lab/migration.html) — Fix purchase, price and eVar differences after migration.
+- [CJA Data View Simulator](https://www.tsakurai.com/lab/data-view.html) — See why a longer session shifts ¥8,000 to Email.
 - [Projects](https://www.tsakurai.com/#projects) — Open Trace Classifier, Event Inspector, Signal Studio and Target Feed Validator directly on the home page.
 - [Interactive Case Study](https://www.tsakurai.com/lab/case-study.html) — Diagnose missing purchases or double-counted cart additions, test a rule change and draft a customer report.
 - [Network Request Analyzer](https://www.tsakurai.com/lab/har.html) — Inspect a sample or a sanitized local HAR file in the browser for Analytics, Web SDK and Target requests.

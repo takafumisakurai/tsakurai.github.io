@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>AI Answer Evaluator | Takafumi Sakurai</title>
+  <meta name="description" content="Check a sample AI reply against the evidence in three fictional support cases. Find unsupported claims and compare a revised customer update.">
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/evaluator.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/evaluator.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-kicker" data-ja="技術サポート · 回答レビュー">Support engineering · Reply review</p>
+      <h1>AI Answer Evaluator</h1>
+      <p data-ja="このままお客様に送れるのはどの文でしょうか。AIの回答を想定した下書きを一文ずつ調査記録と照らし合わせ、最後に修正文と比較します。">Which sentences could you send to a customer? Check each claim in a simulated AI reply against the investigation notes, then compare a revised draft.</p>
+    </section>
+    <noscript>Enable JavaScript for this exercise. この演習にはJavaScriptが必要です。</noscript>
+    <div class="review-picker" id="review-picker" role="group">
+      <button type="button" data-review="purchase" aria-pressed="true"><small>01 / Analytics</small><strong data-ja="本番に反映済み？">Is the fix live?</strong></button>
+      <button type="button" data-review="edge" aria-pressed="false"><small>02 / Web SDK</small><strong data-ja="HTTP 200なら計測済み？">What does 200 prove?</strong></button>
+      <button type="button" data-review="person" aria-pressed="false"><small>03 / CJA</small><strong data-ja="過去の8件も復元済み？">Did we recover 8 rows?</strong></button>
+    </div>
+    <div class="lab-grid review-desk">
+      <section class="lab-panel" aria-labelledby="review-question">
+        <p class="lab-kicker" data-ja="お客様からの質問">Customer question</p>
+        <h2 id="review-question"></h2>
+        <h3 id="review-files" data-ja="調査記録">Evidence</h3>
+        <ol id="review-evidence" aria-labelledby="review-files"></ol>
+      </section>
+      <section class="lab-panel" aria-labelledby="review-title">
+        <div class="review-heading">
+          <h2 id="review-title" tabindex="-1" data-ja="回答の下書き">Draft reply</h2>
+          <span id="review-count"></span>
+        </div>
+        <p class="lab-note" id="review-help" data-ja="各文の判定を選んでください。記録だけでは判断できなければ「未確認」、記録と食い違えば「矛盾」です。">Choose a verdict for each sentence. Use “Unverified” if the evidence leaves the question open and “Contradicted” if it rules the claim out.</p>
+        <p id="review-score" tabindex="-1" role="status" hidden></p>
+        <div id="review-claims"></div>
+        <div class="lab-actions">
+          <button type="button" class="lab-button" id="review-check" data-ja="答え合わせ">Check answers</button>
+          <button type="button" class="lab-button" id="review-read" data-ja="修正文を読む ↓" hidden>Read revision ↓</button>
+          <button type="button" class="lab-button secondary" id="review-reset" data-ja="この事例をやり直す">Reset case</button>
+        </div>
+        <p class="lab-note" role="status" id="review-missing"></p>
+      </section>
+    </div>
+    <section class="lab-panel" id="review-result" aria-labelledby="review-result-title" hidden>
+      <p class="lab-kicker" data-ja="お客様への回答例">Customer update</p>
+      <h2 id="review-result-title" tabindex="-1" data-ja="確認できた事実をもとにした修正文">A reply grounded in evidence</h2>
+      <p id="review-revision"></p>
+      <div class="lab-actions">
+        <button type="button" class="lab-button" id="review-next" data-ja="次の事例へ →">Next case →</button>
+        <button type="button" class="lab-button secondary" id="review-back" data-ja="判定を見直す ↑">Revisit verdicts ↑</button>
+      </div>
+    </section>
+    <aside class="review-method">
+      <p class="lab-note" data-ja="3つの事例と下書きは架空です。正解は事例ごとに設定してあり、ブラウザ内で採点します。AIによる自動判定や外部への送信は行いません。ページを再読み込みすると進捗は消えます。">The three cases and drafts are fictional. Your browser checks your choices against a fixed answer key. This exercise uses no AI model, sends no answers and clears progress on reload.</p>
+      <div class="lab-actions">
+        <a href="/lab/assistant.html" data-ja="AIで回答を作る →">AI Support Assistant →</a>
+        <a href="/lab/case-study.html" data-ja="修正を検証する →">Interactive Case Study →</a>
+        <a href="/insights.html#edge" data-ja="検証ノート · 送信成功の意味 →">Field note · What does success prove? →</a>
+      </div>
+    </aside>
+  </main>
+  <footer class="lab-footer">
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

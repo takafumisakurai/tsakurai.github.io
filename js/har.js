@@ -214,7 +214,12 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {analyze,sample};
+    module.exports = {analyze,sample,maxFile:MAX_FILE};
+    return;
+  }
+  // Share the bounded, redacting parser with the comparison page only.
+  if (document.getElementById('har-diff')) {
+    window.HarCapture = Object.freeze({analyze,sample,maxFile:MAX_FILE});
     return;
   }
   const el = id => document.getElementById('har-' + id);

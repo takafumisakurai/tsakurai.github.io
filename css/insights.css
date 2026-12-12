@@ -36,3 +36,5 @@
   .note-body {margin:0 0 28px 30px}
   .note-body, .note-body:lang(ja) {font-size:15px}
 }
+
+.note-try-secondary {display:block;width:fit-content;margin:16px 0 4px;font-size:15px}

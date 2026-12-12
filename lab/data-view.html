@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Change a CJA data view over 14 sample events. Compare channel totals, session boundaries and the exact events that get credit for each order.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>CJA Data View Simulator | Takafumi Sakurai</title>
+  <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/lab-shell.css">
+  <link rel="stylesheet" href="/css/data-view.css">
+  <script defer src="/js/lab-shell.js"></script>
+  <script defer src="/js/data-view.js"></script>
+  <script defer src="/js/resource-links.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
+</head>
+<body class="lab-page">
+  <header data-lab-header></header>
+  <main class="lab-main dv">
+    <section class="lab-intro">
+      <p class="lab-kicker">Customer Journey Analytics</p>
+      <h1>CJA Data View Simulator</h1>
+      <p data-ja="セッションのタイムアウトを30分から60分に延ばすと、メール経由の売上が8,000円増えます。集計が変わった注文を探してみましょう。">Extend the session timeout from 30 to 60 minutes and Email gains ¥8,000 in revenue. Which order moved?</p>
+      <p class="lab-note" data-ja="架空の顧客3人 · 14イベント · 注文7件。ブラウザー内で完結する簡易モデルです。">3 fictional shoppers · 14 events · 7 orders. This simplified model runs in your browser.</p>
+    </section>
+    <noscript>Enable JavaScript to run the simulation. シミュレーションにはJavaScriptが必要です。</noscript>
+
+    <div class="lab-grid dv-comparison">
+      <section class="lab-panel" aria-labelledby="dv-settings">
+        <h2 id="dv-settings" data-ja="変更後の設定">Edit the view</h2>
+        <div class="dv-controls">
+          <label><span data-ja="比較する指標（両方に適用）">Metric in both views</span>
+            <select id="dv-metric">
+              <option value="revenue" data-ja="売上（合計）">Revenue · Sum</option>
+              <option value="orders" data-ja="注文数（件数）">Orders · Count</option>
+            </select>
+          </label>
+          <label><span data-ja="集計対象の注文金額">Order value to include</span>
+            <select id="dv-minimum">
+              <option value="0" data-ja="すべての注文">All orders</option>
+              <option value="5000" data-ja="5,000円以上">¥5,000 and up</option>
+              <option value="10000" data-ja="10,000円以上">¥10,000 and up</option>
+            </select>
+          </label>
+          <label><span data-ja="流入元の永続性">Channel persistence</span>
+            <select id="dv-allocation">
+              <option value="recent" data-ja="セッション内で最新の値">Session · Most recent</option>
+              <option value="original" data-ja="セッション内で最初の値">Session · Original</option>
+              <option value="off" data-ja="オフ（同一イベントのみ）">Off · Same event only</option>
+            </select>
+          </label>
+          <label><span data-ja="セッションのタイムアウト">Session timeout</span>
+            <select id="dv-timeout">
+              <option value="10" data-ja="10分">10 min</option>
+              <option value="30" data-ja="30分">30 min</option>
+              <option value="60" selected data-ja="60分">60 min</option>
+            </select>
+          </label>
+        </div>
+        <div class="lab-actions">
+          <button class="lab-button secondary" id="dv-reset" type="button" data-ja="最初の例に戻す">Reset example</button>
+        </div>
+      </section>
+      <section class="lab-panel" aria-labelledby="dv-title">
+        <h2 id="dv-title" data-ja="流入元別の売上">Revenue by channel</h2>
+        <p class="lab-note" data-ja="変更前は全注文を対象に、セッション内で最新の流入元を適用します。タイムアウトは30分です。">The baseline includes every order and uses the most recent channel in each session with a 30-minute timeout.</p>
+        <table class="dv-chart" aria-labelledby="dv-title">
+          <thead>
+            <tr>
+              <th scope="col" data-ja="流入元">Channel</th>
+              <th scope="col" data-ja="変更前">Before</th>
+              <th scope="col" data-ja="変更後">After</th>
+            </tr>
+          </thead>
+          <tbody id="dv-bars"></tbody>
+          <tfoot>
+            <tr><th scope="row" data-ja="合計">Total</th><td id="dv-total-a"></td><td id="dv-total-b"></td></tr>
+            <tr><th scope="row" data-ja="セッション数">Sessions</th><td id="dv-count-a"></td><td id="dv-count-b"></td></tr>
+          </tfoot>
+        </table>
+        <p id="dv-impact" role="status" aria-atomic="true"></p>
+      </section>
+    </div>
+
+    <section class="lab-panel" aria-labelledby="dv-trace">
+      <div class="dv-trace-head">
+        <h2 id="dv-trace" data-ja="注文ごとの集計根拠">Trace an order</h2>
+        <label><span data-ja="購入イベント">Purchase event</span>
+          <select id="dv-order"></select>
+        </label>
+      </div>
+      <p id="dv-gap"></p>
+      <div class="dv-trace" aria-live="polite" aria-atomic="true">
+        <section><h3 data-ja="変更前">Before</h3><p class="dv-credit" id="dv-credit-a"></p><p id="dv-why-a"></p></section>
+        <section><h3 data-ja="変更後">After</h3><p class="dv-credit" id="dv-credit-b"></p><p id="dv-why-b"></p></section>
+      </div>
+      <details>
+        <summary data-ja="14イベントの元データとセッション区切り">All 14 events and session boundaries</summary>
+        <div class="dv-scroll" role="region" tabindex="0" aria-labelledby="dv-caption">
+          <table>
+            <caption id="dv-caption" data-ja="時刻はすべて同日。強調した行は選択中の購入です。各顧客のセッションを開始順に示します。">All times are on the same day. The selected purchase is highlighted. Session numbers start at 1 for each shopper.</caption>
+            <thead><tr>
+              <th scope="col" data-ja="番号">ID</th><th scope="col" data-ja="時刻">Time</th><th scope="col" data-ja="顧客">Shopper</th>
+              <th scope="col" data-ja="操作">Action</th><th scope="col" data-ja="記録された流入元">Raw channel</th>
+              <th scope="col" data-ja="金額">Amount</th><th scope="col" data-ja="変更前のセッション">Session before</th>
+              <th scope="col" data-ja="変更後のセッション">Session after</th>
+            </tr></thead>
+            <tbody id="dv-events"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    <section class="dv-method">
+      <h2 data-ja="モデルの前提">How the model works</h2>
+      <p data-ja="顧客ごとに、前回の操作からの間隔が指定時間を超えると新しいセッションを開始します。流入元の永続性をオンにすると、同じセッションの購入時点までに記録された最新または最初の流入元に注文を割り当てます。オフでは購入イベント自体に記録された値だけを使います。">Each shopper starts a new session when the gap since their last event exceeds the timeout. With persistence, a purchase uses the most recent or first channel recorded so far in that session. With persistence off, only a channel on the purchase itself qualifies.</p>
+      <p data-ja="金額条件を満たす購入の金額を合計するか、該当する購入を1件ずつ数えます。条件を満たさない行もセッションの判定には使います。各購入は1イベントで、IDの統合や指標側のアトリビューション変更は扱いません。">Sum qualifying purchase amounts or count one order per qualifying purchase. The value filter affects the metric only, so all events still contribute to sessions. Each purchase has one event. This example omits ID stitching and metric attribution overrides.</p>
+      <details>
+        <summary data-ja="Adobe公式資料">Adobe documentation</summary>
+        <ul>
+          <li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/persistence" target="_blank" rel="noopener noreferrer" data-ja="ディメンションの永続性 ↗">Dimension persistence ↗</a></li>
+          <li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/session-settings" target="_blank" rel="noopener noreferrer" data-ja="セッション設定 ↗">Session settings ↗</a></li>
+          <li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/include-exclude-values" target="_blank" rel="noopener noreferrer" data-ja="値を含める／除外 ↗">Include and exclude values ↗</a></li>
+        </ul>
+      </details>
+      <div class="lab-actions">
+        <a class="lab-button secondary" href="/lab/compare.html">Analytics vs CJA →</a>
+        <a class="lab-button secondary" href="/lab/flow.html">Data Flow Visualizer →</a>
+      </div>
+    </section>
+  </main>
+  <footer class="lab-footer">
+    <a href="/insights.html#people" data-ja="関連する検証ノート →">Read the field note →</a>
+    <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
+    <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
+  </footer>
+</body>
+</html>

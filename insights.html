@@ -12,6 +12,8 @@
   <script defer src="/js/lab-shell.js"></script>
   <script defer src="/js/insights.js"></script>
   <script defer src="/js/resource-links.js"></script>
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/js/discovery.js"></script>
 </head>
 <body class="lab-page">
   <header data-lab-header="insights"></header>
@@ -39,6 +41,7 @@
             <p data-ja="サンプルを2つに分けます。最初の50操作で送信を60回試み、6回は成功応答がなく、集計は54件でした。次の50操作では送信を46回しか試みず、46件すべてが集計されました。">Split the sample in two. The first 50 actions led to 60 attempts. Six attempts lacked a success response, leaving 54 in the report. The next 50 actions led to just 46 attempts. All 46 appear in the report.</p>
             <p data-ja="最初の組で4件多く、次の組で4件少ないため、総数は一致します。どの操作が重複したか、どれが欠落したかを件数だけで特定することはできません。">The two batches end four above and four below their starting counts. Their totals match even though the intermediate stages diverge. The counts alone cannot tell us which actions were duplicated or lost.</p>
             <p data-ja="混在サンプルを開き、行ごとの差を見比べます。修正案を出す前に、テスト用の操作IDを1つ決め、発火、通信、集計を順に追います。">Open the mixed sample. Compare each row, then check one synthetic action ID across the trigger, request and report before proposing a fix.</p>
+            <a class="note-try-secondary" href="/lab/reconcile.html" data-ja="注文IDで突合する →">Compare individual order IDs →</a>
             <a class="note-try" href="/lab/analyzer.html#mixed">AI Log Analyzer →</a>
           </div>
         </details>
@@ -96,6 +99,7 @@
             <p data-ja="購入サンプルにはpurchaseとevent101があります。XDMモードではcommerce配下の購入を、Analyticsのdataモードではdata.__adobe.analytics.eventsに並ぶ2つのイベントを探します。">Start with the purchase sample, which includes purchase and event101. In XDM mode, look for the purchase under commerce. In Analytics data mode, look for the two events together in data.__adobe.analytics.events.</p>
             <p data-ja="Adobe Analyticsでは、XDMから導かれるイベント群より、同時に渡したdata.__adobe.analytics.eventsの指定が優先されます。ここにevent101しか入っていないと、XDM側に購入があってもAnalyticsでは購入が欠ける可能性があります。">When Adobe Analytics processes a payload containing both, its recognized events string takes precedence over the set derived from XDM. Supplying just event101 in that string can therefore leave purchase out of Analytics even when XDM contains it.</p>
             <p data-ja="両方の出力を見比べます。送信するイベント一式をどちらで定義するか決め、検証用の注文で最終的な集計を確認します。">Compare the two outputs side by side. Choose one source for the complete event list and verify the final Analytics result using a test order.</p>
+            <a class="note-try-secondary" href="/lab/migration.html" data-ja="移行前後の数値を比較する →">Compare migration results →</a>
             <a class="note-try" href="/lab/xdm.html">XDM Mapper →</a>
             <a class="note-source" href="https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping" target="_blank" rel="noopener noreferrer" data-ja="Adobe · Analytics · dataオブジェクトのマッピング ↗">Adobe · Analytics · Data object variable mapping ↗</a>
           </div>
@@ -105,7 +109,8 @@
           <div class="note-body">
             <p data-ja="2026年9月の検証では、/Cookie/ を開くとサーバーは HTTP 200 を返しました。一方、当時の計測コードをモックで実行すると、ページ名は not-found になりました。">In September 2026, a request for /Cookie/ returned HTTP 200. When I ran the measurement code with a mock tracker, it assigned the page name not-found.</p>
             <p data-ja="サーバーは /Cookie/ と /Cookie/index.html で同じページを表示します。計測側の許可リストには、ファイル名まで含む後者だけが登録されていました。">The server served the same document at /Cookie/ and /Cookie/index.html. The tracking code recognized only the second path.</p>
-            <p data-ja="修正するなら、既知のディレクトリだけを対応するファイル名に変換します。未知のパスは個人情報を含む可能性があるため、固定値のままにします。この検証だけでは、本番レポートへの影響件数は分かりません。">I would map known directory aliases to their file names and keep unknown paths anonymous. A raw path might contain personal data. The test did not establish how many visits were affected in reporting.</p>
+            <p data-ja="12月12日の修正で、既知の4つのURLを計測前に正規化しました。模擬テストでは正式なURLと同じページ名になりました。過去のレポートへの影響件数は未確認です。">On December 12, I normalized four directory URLs before measurement. The mock tracker then assigned the same page names as the full URLs. The impact on historical reports is still unknown.</p>
+            <a class="note-try-secondary" href="/cases.html#alias" data-ja="修正前後を比較する →">Replay the fix →</a>
             <a class="note-try" href="/Cookie/index.html">Cookie &amp; Consent →</a>
           </div>
         </details>
@@ -115,6 +120,7 @@
             <p data-ja="計測ラボのボタンを上部、商品欄、下部の順に押してみました。2026年9月に記録したSDK入力を比較すると、3か所とも同じイベント名で、位置を表す値がありませんでした。">I tried the buttons at the top, in the product section and in the footer of a lab page. In the September 2026 test, all three produced the same event name and no placement field at the SDK boundary.</p>
             <p data-ja="まず、レポートよりも手前で値を比べます。ボタン自体に位置の情報があっても、SDKへの変換処理でその値を渡していませんでした。">I compared the values before opening a report. The page knew the placement, but the adapter passed only the scenario to the SDK for these clicks.</p>
             <p data-ja="位置を分析したい場合は、hero、product、footer の3つに値を限定します。ボタンの表示文言を変えても比較でき、自由入力の文字列も送りません。">For placement analysis, I would pass one of three fixed values — hero, product or footer. The comparison survives copy changes, and no free text has to leave the page.</p>
+            <a class="note-try-secondary" href="/cases.html#placement" data-ja="配置と送信項目を見比べる →">Compare the click fields →</a>
             <a class="note-try" href="/5.html#catalog">Adobe Analytics →</a>
           </div>
         </details>

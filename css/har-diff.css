@@ -1,0 +1,67 @@
+#har-diff {--hd-alert:#a73e23;--hd-added:#08765f}
+[data-theme="dark"] #har-diff {--hd-alert:#ffad97;--hd-added:#79dbc2}
+.hd-drop,.hd-help,.hd-controls,.hd-summary dl div {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hd-drop {padding:clamp(18px,2.3vw,30px);border-style:dashed;border-color:var(--muted)}
+#hd-after {border-color:var(--accent);background:linear-gradient(110deg,var(--tint),var(--paper))}
+.hd-drop[data-drag="true"] {box-shadow:0 0 0 3px var(--accent)}
+.hd-drop h2 {display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:21px}
+.hd-drop h2 span:first-child {font:500 13px var(--mono);padding:5px 8px;border-radius:7px;background:var(--ink);color:var(--bg)}
+#hd-after h2 span:first-child {background:var(--accent)}
+.hd-drop p {font-size:14px}
+.hd-error {color:var(--hd-alert)}
+.hd-help {margin:18px 0 24px}
+.hd-help p {flex:1 1 360px;max-width:74ch}
+.hd-help .lab-actions {margin:0}
+#hd-status {border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:20px 0;font-size:16px}
+#hd-status:empty {display:none}
+#hd-results {display:grid;gap:24px}
+.hd-summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 16px;gap:24px}
+.hd-summary h3 {font-size:17px;margin-bottom:16px;letter-spacing:-.015em}
+.hd-summary > div+div {border-left:1px solid var(--line);padding-left:24px}
+.hd-bar {display:grid;align-items:center;gap:10px;grid-template-columns:52px minmax(0,1fr) 5.2ch;font:14px/1.6 var(--mono)}
+.hd-bar > span:first-child,.hd-field > span {font:14px/1.5 var(--font);color:var(--soft)}
+.hd-bar > span:nth-child(2),.hd-bar span span {display:block;height:8px;border-radius:4px;background:var(--wash)}
+.hd-bar span .hd-a {background:var(--muted)}
+.hd-bar span .hd-b {background:var(--accent)}
+.hd-bar strong,.hd-field strong {text-align:right;font-weight:550}
+.hd-bar+.hd-bar {margin-top:6px}
+.hd-summary dl {margin:12px 0 0;font-size:14px;color:var(--soft);max-height:20rem;overflow:auto}
+.hd-summary dl div {border-top:1px solid var(--line);padding:7px 0;gap:2px 8px}
+.hd-summary dd {margin:0;font:14px/1.5 var(--mono);color:var(--ink)}
+.hd-summary div > p {margin-top:12px}
+.hd-controls {margin:18px 0 12px}
+#hd-filters,.hd-controls label {display:flex;align-items:center;flex-wrap:wrap;gap:4px;font:14px/1.5 var(--font)}
+#hd-filters button {border:0;border-radius:24px;background:none;color:var(--soft);padding:6px 14px;min-height:38px}
+#hd-filters button:hover {background:var(--wash)}
+#hd-filters [aria-pressed="true"] {color:var(--bg);background:var(--ink)}
+.hd-controls label {gap:8px;cursor:pointer;color:var(--soft)}
+.hd-controls input {accent-color:var(--accent);margin:0;width:18px;height:18px}
+#hd-count {margin-bottom:12px}
+.hd-field {display:grid;grid-template-columns:90px minmax(0,1fr) 110px 14ch;gap:12px;align-items:center;border-top:1px solid var(--line);padding:13px 0;font:14px/1.5 var(--mono)}
+.hd-field span.hd-missing {color:var(--hd-alert);font-weight:550}
+.hd-field span.hd-new {color:var(--hd-added);font-weight:550}
+.hd-field code {font-size:14px;overflow-wrap:anywhere}
+#hd-pager {justify-content:center;font:14px var(--mono);gap:14px}
+.hd-notes {margin-top:24px}
+.hd-notes summary {font-weight:550}
+.hd-notes p {margin-top:12px;font-size:15px;color:var(--soft);max-width:79ch}
+.hd-links {gap:10px 24px;margin-top:24px}
+@media(max-width:960px) {
+  .hd-summary {gap:14px}
+  .hd-summary > div+div {padding-left:14px}
+}
+@media(max-width:790px) {
+  .hd-pair {gap:12px}
+  .hd-drop {padding:16px}
+  .hd-summary {grid-template-columns:1fr}
+  .hd-summary > div+div {border:0;border-top:1px solid var(--line);padding:18px 0 0}
+}
+@media(max-width:650px) {
+  .hd-field {grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .hd-field span:nth-child(3) {grid-column:2;grid-row:1;justify-self:end}
+  .hd-field > span {font-size:12px}
+  .hd-field strong,.hd-field code {font-size:13px}
+  #hd-filters button {padding:6px 9px;font-size:13px}
+  .hd-summary dl div {padding:5px 0}
+  #hd-pager {gap:8px;flex-wrap:wrap}
+}

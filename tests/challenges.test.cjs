@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const html = readFileSync('lab/challenges.html','utf8');
 const code = readFileSync('js/challenges.js','utf8');
 assert.deepEqual(Array.from(html.matchAll(/<script defer src="([^"]+)"/g),m=>m[1]),
-  ['/js/lab-shell.js','/js/challenges.js?v=2']);
+  ['/js/lab-shell.js','/js/challenges.js?v=2', '/js/discovery.js']);
 assert.doesNotMatch(code,/\b(?:fetch|XMLHttpRequest|sendBeacon|cookie|localStorage|sessionStorage|innerHTML|tsMeasurement)\b/);
 assert.doesNotMatch(html,/https?:|github\.com|measurement\.js/);
 
