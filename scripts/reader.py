@@ -25,7 +25,7 @@ def home_schema(lang):
         return structured({'@type': 'WebSite', '@id': SITE_ID, 'url': BASE+'/', 'name': title,
                            'inLanguage': ['en', 'ja']})
     return structured({'@type': 'CollectionPage', 'url': BASE+'/ja/', 'inLanguage': lang,
-                       'name': 'データ分析と技術サポートの実践ラボ | Takafumi Sakurai',
+                       'name': 'Adobe Analyticsの計測を調べる日本語ガイド | Takafumi Sakurai',
                        'isPartOf': {'@id': SITE_ID}})
 
 

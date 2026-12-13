@@ -111,6 +111,57 @@ async function caseStudy(page) {
   assert.equal(await page.locator('[data-review="purchase"]').getAttribute('aria-pressed'), 'true');
 }
 
+async function featuredHome(page) {
+  await visit(page, '/');
+  const projects = page.locator('[data-category]:visible');
+  const labs = page.locator('[data-lab]:visible');
+  async function checkSelection(filter, scope, projectCount, labCount) {
+    assert.equal(await page.locator('[data-filter][aria-pressed=true]').getAttribute('data-filter'), filter);
+    assert.equal(await page.locator('[data-scope][aria-pressed=true]').getAttribute('data-scope'), scope);
+    assert.equal(await projects.count(), projectCount);
+    assert.equal(await labs.count(), labCount);
+    await layout(page);
+  }
+  await checkSelection('featured', 'featured', 3, 6);
+  await page.locator('[data-filter=all]').click();
+  await page.locator('[data-scope=all]').click();
+  await checkSelection('all', 'all', 9, 23);
+  await page.locator('[data-filter=visual]').click();
+  await page.locator('[data-scope=models]').click();
+  await checkSelection('visual', 'models', 1, 9);
+  assert.ok(await projects.locator('#signal-studio').isVisible());
+  assert.equal(await page.locator('[data-lab][data-group=models]:visible').count(), 9);
+  await page.locator('[data-filter=featured]').click();
+  await page.locator('[data-scope=featured]').click();
+  await page.locator('#language').click();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'ja');
+  await checkSelection('featured', 'featured', 3, 6);
+  const dimensions = await page.evaluate(() => {
+    const top = id => Math.round(document.getElementById(id).getBoundingClientRect().top + scrollY);
+    return {width:innerWidth, height:document.documentElement.scrollHeight,
+      projects:top('projects'), insights:top('insights'), lab:top('lab')};
+  });
+  console.log('Japanese homepage layout', JSON.stringify(dimensions));
+  assert.ok(dimensions.projects < dimensions.insights && dimensions.insights < dimensions.lab);
+  for (const href of ['/ja/insights/web-sdk-purchase.html', '/ja/insights/classification-history.html',
+    ...[3,5,15].map(minutes=>'/start.html?lang=ja#tour-'+minutes)]) {
+    assert.ok(await page.locator('main a[href="' + href + '"]:visible').count(), href);
+  }
+
+  await follow(page, 'a[href="/start.html?lang=ja#tour-5"]', '/start.html');
+  await page.locator('#tour-5:visible').waitFor();
+  assert.equal(await page.locator('[data-min="5"]').getAttribute('aria-pressed'),'true');
+
+  // A shared project URL must reveal the card so focus has somewhere to return.
+  await page.goto(origin + '/?lang=ja#signal-studio');
+  await page.locator('#studio[open]').waitFor();
+  assert.ok(await projects.locator('#signal-studio').isVisible());
+  await page.locator('#studio .close').click();
+  await page.waitForURL(url => url.hash === '#projects');
+  await page.locator('#language').click();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+}
+
 async function downloadCSV(page, selector) {
   const [download] = await Promise.all([page.waitForEvent('download'), page.locator(selector).click()]);
   assert.match(download.suggestedFilename(), /\.csv$/i);
@@ -434,7 +485,7 @@ async function main() {
       const page = await context.newPage();
       page.setDefaultTimeout(7000);
       page.on('pageerror',error=>problems.push(error.message));
-      for (const test of [caseStudy, exportReport, dashboard, japanese, navigation, qaProject, investigations, accessibility, replayLinks]) {
+      for (const test of [caseStudy, featuredHome, exportReport, dashboard, japanese, navigation, qaProject, investigations, accessibility, replayLinks]) {
         console.log('Checking', viewport.width, test.name);
         try {
           await test(page);

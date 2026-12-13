@@ -17,9 +17,9 @@
     compare:'Analytics vs CJA', xdm:'XDM Mapper', identity:'Identity Playground', segments:'Segment Visualizer',
     'web-sdk':'Web SDK', analytics:'Adobe Analytics', target:'Adobe Target', pdf:'PDF Embed', scroll:'Scroll Tracking',
     links:'Link Tracking', consent:'Cookie & Consent', commerce:'E-commerce Sandbox', media:'Media Analytics Lab',
-    shop:'Sample Shop', start:'Start Here', cases:'Engineering Case Studies', architecture:'How This Site Works',
+    shop:'Sample Shop', start:'Guided tours', cases:'Engineering Case Studies', architecture:'How This Site Works',
     health:'Measurement Health', traffic:'Portfolio clicks', reference:'Solution Design Reference', glossary:'Analytics Glossary',
-    qa:'Implementation QA Checklist', troubleshoot:'Troubleshooting', changelog:'Changelog', ja:'日本語',
+    qa:'Implementation QA Checklist', troubleshoot:'Troubleshooting', changelog:'Changelog', ja:'日本語ガイド',
     projects:'Projects', lab:'Analytics Lab', insights:'Insights', about:'Contact', top:'Home', home:'Home',
     browser:'Browser information', time:'Time and clicks', transitions:'Page transitions',
     content:'Skip to content', sitemap:'Site map', privacy:'Privacy & measurement'
@@ -110,7 +110,7 @@
   const t = window.LabUI.text;
   const jaTitles = {
     incident:'消えた17件の注文', evaluator:'AI 回答の評価', reconcile:'注文 ID の突合', 'har-diff':'HAR 差分解析',
-    cases:'技術課題と解決事例', architecture:'このサイトの仕組み', start:'はじめに', projects:'主な作品', lab:'計測ラボ',
+    cases:'技術課題と解決事例', architecture:'このサイトの仕組み', start:'体験コース', projects:'主な作品', lab:'計測ラボ',
     media:'メディア計測ラボ', shop:'模擬ショップ', health:'計測の検証状況', traffic:'ホームのクリック分析', reference:'計測設計書', glossary:'分析用語辞典',
     qa:'実装チェックリスト', troubleshoot:'トラブルシューティング', changelog:'更新履歴', insights:'検証ノート',
     top:'ホーム', home:'ホーム', about:'連絡先', content:'本文へ', sitemap:'サイトマップ', privacy:'プライバシー・計測設定'

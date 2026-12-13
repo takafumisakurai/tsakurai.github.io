@@ -6,7 +6,7 @@ Interactive labs and technical notes on Adobe Analytics, Customer Journey Analyt
 
 - [Home](https://www.tsakurai.com/)
 - [Field notes](https://www.tsakurai.com/insights.html)
-- [日本語版](https://www.tsakurai.com/ja/)
+- [日本語ガイド](https://www.tsakurai.com/ja/)
 - [検証ノート](https://www.tsakurai.com/ja/insights.html)
 
 ## Investigations
@@ -32,7 +32,7 @@ Interactive labs and technical notes on Adobe Analytics, Customer Journey Analyt
 - [Target Feed Validator](https://www.tsakurai.com/projects/target-feed-validator.html) — Check a Recommendations catalog for duplicate product IDs and price errors before importing it. Use a built-in sample or a non-sensitive test CSV.
 - [Trace Classifier](https://www.tsakurai.com/projects/trace-classifier.html) — Start with 50 actions and 31 reported events. Identify which stage to investigate by comparing the four counts with synthetic examples.
 - [Solution Design Reference](https://www.tsakurai.com/reference.html) — Look up the Adobe Analytics events and eVars used by this portfolio. Compare the Web SDK data object with local prop and XDM examples.
-- [Start Here](https://www.tsakurai.com/start.html) — Choose a three, five or fifteen minute tour of the site, an analytics support case or five measurement labs.
+- [Guided tours](https://www.tsakurai.com/start.html) — Choose a three, five or fifteen minute tour of the site, an analytics support case or five measurement labs.
 - [Portfolio clicks](https://www.tsakurai.com/traffic.html) — Compare homepage clicks by destination and link placement. Explore a synthetic sample or open aggregated Adobe Analytics counts locally.
 
 ## Labs

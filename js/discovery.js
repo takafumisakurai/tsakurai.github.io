@@ -6,7 +6,7 @@
   ];
   // Group, path, title, Japanese title (if different), related terms in both languages.
   const catalog = [
-    [0,'/start.html','Start Here','はじめに','guided tours introduction 3 5 15 min 初めて 体験コース 入門 時間'],
+    [0,'/start.html','Guided tours','体験コース','start here introduction 3 5 15 min 初めて はじめに 入門 時間 3分 5分 15分'],
     [0,'/health.html','Measurement Health Dashboard','計測の検証状況','release QA status Launch CI ヘルス ダッシュボード 計測品質 検証結果'],
     [0,'/reference.html','Solution Design Reference','計測設計リファレンス','SDR implementation event eVar prop XDM dictionary 仕様書 変数 設計書'],
     [0,'/lab/qa.html','Implementation QA Checklist','実装チェックリスト','Web SDK Analytics テスト 手順 QA export import restore resume CSV PDF 検証 再開 復元 読み込み'],
@@ -14,7 +14,7 @@
     [0,'/glossary.html','Analytics Glossary','Analytics 用語辞典','dictionary terms definitions 用語集 用語辞書 基礎 用語解説'],
     [0,'/traffic.html','Portfolio clicks','ホームのクリック分析','navigation dashboard Workspace CSV 入口 流入 集計'],
     [4,'/changelog.html','Changelog','更新履歴','changes release history updates リリース'],
-    [4,'/ja/','Japanese guide','日本語版','日本語 ガイド Japanese'],
+    [4,'/ja/','Japanese guide','日本語ガイド','日本語版 目的別に探す Japanese'],
     [0,'/cases.html','Engineering Case Studies','技術課題と解決事例','incident 404 not-found cookie page name alias launch release monitoring QA 障害 ページ名 計測漏れ 調査 修正 事例 公開'],
     [0,'/architecture.html','How This Site Works','このサイトの仕組み','architecture data flow consent analytics target adobe launch privacy 入門 構成 設計 データフロー 同意 本番 仕組み'],
     [1,'/lab/incident.html','Technical Support Lab','消えた17件の注文','end to end technical support incident investigation 100 83 order 17 case お客様 調査 事例 17件 テクニカルサポート 注文 顧客報告 障害 通信'],
