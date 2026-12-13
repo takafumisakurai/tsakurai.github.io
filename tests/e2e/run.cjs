@@ -261,12 +261,14 @@ async function qaProject(page) {
     const work=qa.getByRole('region',{name:'主な作品'});
     const card=work.getByRole('link',{name:'Technical Support Lab',exact:true});
     assert.equal(await card.getAttribute('data-project'),'incident');
+    // A browser-created background tab need not have window.opener.
+    // Observe the new page at context level, then verify both tabs.
     const [lab]=await Promise.all([
-      qa.waitForEvent('popup'),
+      qa.context().waitForEvent('page',{timeout:7000}),
       card.click({modifiers:['ControlOrMeta']})
     ]);
     try {
-      await lab.waitForLoadState('domcontentloaded');
+      await lab.waitForLoadState('domcontentloaded',{timeout:7000});
       assert.equal(new URL(lab.url()).pathname,'/lab/incident.html');
       assert.equal(new URL(lab.url()).search,'?lang=ja');
       assert.equal(await lab.locator('html').getAttribute('lang'),'ja');
