@@ -20,7 +20,7 @@
     shop:'Sample Shop', start:'Start Here', cases:'Engineering Case Studies', architecture:'How This Site Works',
     health:'Measurement Health', traffic:'Portfolio clicks', reference:'Solution Design Reference', glossary:'Analytics Glossary',
     qa:'Implementation QA Checklist', troubleshoot:'Troubleshooting', changelog:'Changelog', ja:'日本語',
-    projects:'Projects', lab:'Analytics Lab', insights:'Insights', about:'About', top:'Home', home:'Home',
+    projects:'Projects', lab:'Analytics Lab', insights:'Insights', about:'Contact', top:'Home', home:'Home',
     browser:'Browser information', time:'Time and clicks', transitions:'Page transitions',
     content:'Skip to content', sitemap:'Site map', privacy:'Privacy & measurement'
   };
@@ -113,7 +113,7 @@
     cases:'技術課題と解決事例', architecture:'このサイトの仕組み', start:'はじめに', projects:'主な作品', lab:'計測ラボ',
     media:'メディア計測ラボ', shop:'模擬ショップ', health:'計測の検証状況', traffic:'ホームのクリック分析', reference:'計測設計書', glossary:'分析用語辞典',
     qa:'実装チェックリスト', troubleshoot:'トラブルシューティング', changelog:'更新履歴', insights:'検証ノート',
-    top:'ホーム', home:'ホーム', about:'自己紹介', content:'本文へ', sitemap:'サイトマップ', privacy:'プライバシー・計測設定'
+    top:'ホーム', home:'ホーム', about:'連絡先', content:'本文へ', sitemap:'サイトマップ', privacy:'プライバシー・計測設定'
   };
   const title = id=>t(titles[id],jaTitles[id] || titles[id]);
   const number = n=>n.toLocaleString('en-US');

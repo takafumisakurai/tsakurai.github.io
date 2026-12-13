@@ -6,9 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-  <title>Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？｜櫻井崇史</title>
+  <title>Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？ | Takafumi Sakurai</title>
   <meta name="description" content="人物を識別するIDと、セッションを区切る無操作時間を別々に確認します。同じ12件の模擬操作でも、端末別・30分で7訪問、会員別・60分で3セッションになります。">
-  <meta name="author" content="櫻井崇史">
   <link rel="canonical" href="https://www.tsakurai.com/ja/insights/analytics-cja-visits.html">
   <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/insights/analytics-cja-visits.html">
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/insights/analytics-cja-visits.html">
@@ -16,11 +15,11 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://www.tsakurai.com/ja/insights/analytics-cja-visits.html">
-  <meta property="og:title" content="Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？｜櫻井崇史">
+  <meta property="og:title" content="Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？ | Takafumi Sakurai">
   <meta property="og:description" content="人物を識別するIDと、セッションを区切る無操作時間を別々に確認します。同じ12件の模擬操作でも、端末別・30分で7訪問、会員別・60分で3セッションになります。">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/compare.png">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"櫻井崇史","alternateName":"Takafumi Sakurai","url":"https://www.tsakurai.com/ja/about.html"},"datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-connections/combined-dataset","https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-dataviews/create-dataview"],"url":"https://www.tsakurai.com/ja/insights/analytics-cja-visits.html","name":"Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？｜櫻井崇史","inLanguage":"ja","description":"人物を識別するIDと、セッションを区切る無操作時間を別々に確認します。同じ12件の模擬操作でも、端末別・30分で7訪問、会員別・60分で3セッションになります。","image":"https://www.tsakurai.com/image/share/compare.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-connections/combined-dataset","https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-dataviews/create-dataview"],"url":"https://www.tsakurai.com/ja/insights/analytics-cja-visits.html","name":"Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？ | Takafumi Sakurai","inLanguage":"ja","description":"人物を識別するIDと、セッションを区切る無操作時間を別々に確認します。同じ12件の模擬操作でも、端末別・30分で7訪問、会員別・60分で3セッションになります。","image":"https://www.tsakurai.com/image/share/compare.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/discovery.css">
@@ -37,8 +36,7 @@
         <a class="lab-kicker" href="/ja/insights.html">検証ノート / 技術解説</a>
         <h1>Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？</h1>
         <p class="lede">人物を識別するIDと、セッションを区切る無操作時間を別々に確認します。同じ12件の模擬操作でも、端末別・30分で7訪問、会員別・60分で3セッションになります。</p>
-        <p class="byline"><a href="/ja/about.html" rel="author">櫻井崇史</a>
-          <time datetime="2026-12-13">2026年12月13日</time></p>
+        <time class="published" datetime="2026-12-13">2026年12月13日</time>
       </header>
       <div class="reading">
         <section><h2>同じ会員が端末を替えた場面を追う</h2><p>「Webとアプリ」を対象に、両側を端末ID・30分にそろえます。操作05を選んだまま、Customer Journey Analytics（CJA）側だけを会員IDに切り替えます。9時04分に端末D1のWebで商品を見た会員M1が、8分後に端末D2のアプリで商品を見ています。会員IDでまとめると、この2件が同じセッションに入ります。</p></section>

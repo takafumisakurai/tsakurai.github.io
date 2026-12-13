@@ -19,7 +19,7 @@
   }
   const guide = root.dataset.guide === 'ja';
   const defaultJapanese = root.lang === 'ja' || preference('language') === 'ja';
-  // Paired articles and profiles have separate, complete documents in each language.
+  // Paired articles and indexes have separate, complete documents in each language.
   let ja = root.dataset.reader ? root.lang === 'ja' : guide || requestedLanguage === 'ja' || (requestedLanguage !== 'en' && defaultJapanese);
   let dark = preference('theme') === 'dark';
   const text = (en, jp) => ja ? jp : en;
