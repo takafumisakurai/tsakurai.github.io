@@ -103,19 +103,27 @@
     link.click();
   });
 
-  const filters = all('[data-filter]');
-  for (const button of filters) button.addEventListener('click', () => {
-    for (const item of filters) item.setAttribute('aria-pressed', String(item === button));
-    for (const item of all('[data-category]')) {
-      item.hidden = button.dataset.filter !== 'all' && item.dataset.category !== button.dataset.filter;
+  // All links are readable without JavaScript. Only collapse the catalog once
+  // the visitor can reveal the rest with the filters.
+  function setUpFilters(controls, items, key, group) {
+    function select(value) {
+      for (const button of controls) {
+        button.setAttribute('aria-pressed', String(button.dataset[key] === value));
+      }
+      for (const item of items) {
+        item.hidden = value === 'featured' ? item.dataset.featured === undefined
+          : value !== 'all' && item.dataset[group] !== value;
+      }
     }
-  });
-  const labFilters = all('[data-scope]');
-  for (const button of labFilters) button.addEventListener('click', () => {
-    const scope = button.dataset.scope;
-    for (const item of labFilters) item.setAttribute('aria-pressed', String(item === button));
-    for (const lab of all('[data-lab]')) lab.hidden = scope !== 'all' && scope !== lab.dataset.group;
-  });
+    for (const button of controls) {
+      button.addEventListener('click', () => select(button.dataset[key]));
+    }
+    select('featured');
+    return select;
+  }
+  const selectProjects = setUpFilters(all('[data-filter]'), all('[data-category]'), 'filter', 'category');
+  setUpFilters(all('[data-scope]'), all('[data-lab]'), 'scope', 'group');
+  for (const group of all('.filters')) group.hidden = false;
 
   // Hash and LinkedIn links are already handled by measurement.js. Only these
   // new same-site destinations require an explicit, fixed navigation label.
@@ -180,7 +188,7 @@
     }
     if (!button || byId(button.dataset.open).open) return;
     if (button.closest('article').hidden) {
-      filters.find(item => item.dataset.filter === 'all').click();
+      selectProjects('all');
     }
     button.focus({preventScroll:true});
     showProject(button);

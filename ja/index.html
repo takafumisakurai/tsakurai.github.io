@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-  <title>データ分析と技術サポートの実践ラボ | Takafumi Sakurai</title>
-  <meta name="description" content="Adobe Analytics、Web SDK、CJAの計測を題材に、注文の欠落や二重計上の原因をブラウザで調査できます。">
+  <title>Adobe Analyticsの計測を調べる日本語ガイド | Takafumi Sakurai</title>
+  <meta name="description" content="注文数や売上が合わない原因を調べる日本語ガイドです。Adobe Analytics、Web SDK、CJAの演習と技術解説を、所要時間や調査したい内容から選べます。">
   <link rel="canonical" href="https://www.tsakurai.com/ja/">
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/">
   <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/">
@@ -14,9 +14,10 @@
   <meta property="og:url" content="https://www.tsakurai.com/ja/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:title" content="データ分析と技術サポートの実践ラボ | Takafumi Sakurai">
-  <meta property="og:description" content="成立した注文は100件、レポートには83件。模擬データで原因究明から修正、顧客への報告までを体験できます。">
-  <meta property="og:image" content="https://www.tsakurai.com/image/lab-cover.png">
+  <meta property="og:title" content="Adobe Analyticsの計測を調べる日本語ガイド | Takafumi Sakurai">
+  <meta property="og:description" content="注文は100件、レポートには83件。原因の調査から顧客への報告までを体験できます。時間別のコースと、計測のずれを解説する記事も用意しています。">
+  <meta property="og:image" content="https://www.tsakurai.com/image/share/incident.png">
+  <meta property="og:image:alt" content="Technical Support Lab。注文の計測漏れをドットで示した図。">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
@@ -27,7 +28,7 @@
   <script defer src="/js/guide-jp.js"></script>
   <script defer src="/js/discovery.js"></script>
   <!-- public catalog -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://www.tsakurai.com/ja/","inLanguage":"ja","name":"データ分析と技術サポートの実践ラボ | Takafumi Sakurai","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://www.tsakurai.com/ja/","inLanguage":"ja","name":"Adobe Analyticsの計測を調べる日本語ガイド | Takafumi Sakurai","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -35,12 +36,26 @@
   <main class="lab-main">
     <div class="hero">
       <div>
-        <p class="lab-kicker" lang="en">Analytics Lab</p>
-        <h1>データ分析と<br>技術サポートの<br><em>実践ラボ。</em></h1>
-        <p>注文は100件。レポートには83件。残りの17件はどこで消えたのか。架空の注文データを使って、原因の特定から修正、顧客への報告までを体験できます。</p>
+        <p class="lab-kicker"><span lang="en">Adobe Analytics</span> &nbsp; / &nbsp; 日本語ガイド</p>
+        <h1>注文は100件。<br>集計は<em>83件。</em></h1>
+        <p>残りの17件はどこで消えたのでしょうか。架空の注文データを使って、原因の特定から計測ルールの修正、顧客への報告までを体験できます。</p>
         <a class="primary lab-button" href="/ja/lab/incident.html">消えた17件を調査する →</a>
       </div>
       <canvas width="1160" height="928" aria-hidden="true"></canvas>
+    </div>
+    <div class="jp-paths">
+      <section>
+        <h2>時間で選ぶ体験コース</h2>
+        <a href="/start.html?lang=ja#tour-3"><span class="duration">3分</span><span>正常なページが404と記録される理由を探る</span></a>
+        <a href="/start.html?lang=ja#tour-5"><span class="duration">5分</span><span>計測漏れを直し、AIの回答を検証する</span></a>
+        <a href="/start.html?lang=ja#tour-15"><span class="duration">15分</span><span>タグの発火から売上集計までの5問を解く</span></a>
+      </section>
+      <section>
+        <h2>技術解説を読む</h2>
+        <a href="/ja/insights/web-sdk-purchase.html">Web SDKへの移行後、なぜ購入件数が減ったのか</a>
+        <a href="/ja/insights/classification-history.html">11月の分類変更で、なぜ9月の集計が変わるのか</a>
+        <a href="/ja/insights.html">すべての技術解説と検証ノートを見る</a>
+      </section>
     </div>
     <section id="projects" class="jp-row">
       <div><p class="lab-kicker">01 &nbsp; / &nbsp; 調査</p><h2>原因を特定する</h2></div>
@@ -52,7 +67,7 @@
         <a href="/ja/lab/migration.html">Web SDKへの移行前後を照合する</a>
         <a href="/ja/lab/flow.html">Web SDKからCJAまでのデータの流れを追う</a>
         <a href="/lab/evaluator.html?lang=ja">AIの回答と調査記録を照合する</a>
-        <a href="/?lang=ja#projects">すべての作品を見る</a>
+        <a href="/?lang=ja#projects">トップページの主な作品を見る</a>
       </div>
     </section>
     <section id="lab" class="jp-row">
@@ -71,7 +86,6 @@
     <section id="insights" class="jp-row">
       <div><p class="lab-kicker">03 &nbsp; / &nbsp; 実装</p><h2>このサイトの計測</h2></div>
       <div>
-        <a href="/ja/insights.html">技術解説と検証ノートを読む</a>
         <a href="/health.html?lang=ja">自動テストと実通信の検証記録</a>
         <a href="/reference.html?lang=ja">eVar、イベント、XDMの設計リファレンス</a>
         <a href="/glossary.html?lang=ja">分析用語を調べてデモで試す</a>

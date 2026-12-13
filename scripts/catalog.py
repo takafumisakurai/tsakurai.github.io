@@ -158,7 +158,7 @@ guide = ['# Takafumi Sakurai', '',
          'Interactive labs and technical notes on Adobe Analytics, Customer Journey Analytics, Adobe Experience Platform and Web SDK. The exercises use synthetic data. The engineering notes distinguish simulations from observations on this site.', '',
          '## Home and guides', '']
 for lang in ('en', 'ja'):
-    for path,label in [('/', '日本語版' if lang == 'ja' else 'Home'),
+    for path,label in [('/', '日本語ガイド' if lang == 'ja' else 'Home'),
                        ('/insights.html', '検証ノート' if lang == 'ja' else 'Field notes')]:
         guide.append(f'- [{label}]({BASE+localized(path,lang)})')
 guide += ['', '## Investigations', '']
