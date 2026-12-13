@@ -261,19 +261,26 @@ async function qaProject(page) {
     const work=qa.getByRole('region',{name:'主な作品'});
     const card=work.getByRole('link',{name:'Technical Support Lab',exact:true});
     assert.equal(await card.getAttribute('data-project'),'incident');
+    const target=origin+'/lab/incident.html?lang=ja';
+    assert.equal(await card.evaluate(el=>el.href),target);
     // A browser-created background tab need not have window.opener.
     // Observe the new page at context level, then verify both tabs.
     const [lab]=await Promise.all([
       qa.context().waitForEvent('page',{timeout:7000}),
-      card.click({modifiers:['ControlOrMeta']})
+      card.locator('.project-title').click({modifiers:['ControlOrMeta']})
     ]);
     try {
-      await lab.waitForLoadState('domcontentloaded',{timeout:7000});
-      assert.equal(new URL(lab.url()).pathname,'/lab/incident.html');
-      assert.equal(new URL(lab.url()).search,'?lang=ja');
+      // Chrome can first report the opener or an empty document in the new
+      // tab. Wait for the actual document and its localized heading.
+      await lab.waitForURL(url=>url.origin+url.pathname+url.search===target,
+        {waitUntil:'domcontentloaded',timeout:7000});
+      await lab.getByRole('heading',{level:1,name:'消えた17件の注文'}).waitFor({timeout:7000});
       assert.equal(await lab.locator('html').getAttribute('lang'),'ja');
       assert.equal(new URL(qa.url()).pathname,'/');
       assert.equal(await qa.locator('html').getAttribute('data-measurement-consent'),'denied');
+    } catch (error) {
+      console.error('QA source and resulting tab',qa.url(),lab.url());
+      throw error;
     } finally { await lab.close(); }
   } finally { await qa.close(); }
 }
