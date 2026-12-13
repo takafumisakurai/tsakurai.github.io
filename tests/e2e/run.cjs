@@ -16,7 +16,7 @@ const extraReports = ['evar','classification','compare','profile','attribution',
   .map(id => '/lab/' + id + '.html');
 const deferredPages = ['/1.html','/2.html','/3.html','/4.html','/Cookie/index.html'];
 const routes = [
-  ...deferredPages, '/5.html', '/lab/web-sdk.html', '/sitemap_with_titles.html', '/ja/lab/evar.html',
+  ...deferredPages, '/advanced.html', '/5.html', '/lab/web-sdk.html', '/sitemap_with_titles.html', '/ja/lab/evar.html',
   ...extraReports, '/cases.html', '/glossary.html', '/lab/har.html', '/lab/har-diff.html',
   '/', '/ja/', '/lab/incident.html', '/ja/lab/incident.html', '/lab/assistant.html',
   '/lab/evaluator.html', '/lab/reconcile.html', '/health.html', '/reference.html',
@@ -485,7 +485,8 @@ async function main() {
       const page = await context.newPage();
       page.setDefaultTimeout(7000);
       page.on('pageerror',error=>problems.push(error.message));
-      for (const test of [caseStudy, featuredHome, exportReport, dashboard, japanese, navigation, qaProject, investigations, accessibility, replayLinks]) {
+      const advanced = page => require('./advanced.cjs')(page, origin);
+      for (const test of [caseStudy, featuredHome, exportReport, dashboard, japanese, navigation, qaProject, investigations, accessibility, replayLinks, advanced]) {
         console.log('Checking', viewport.width, test.name);
         try {
           await test(page);

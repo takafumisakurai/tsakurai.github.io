@@ -7,6 +7,17 @@
   // Group, path, title, Japanese title (if different), related terms in both languages.
   const catalog = [
     [0,'/start.html','Guided tours','体験コース','start here introduction 3 5 15 min 初めて はじめに 入門 時間 3分 5分 15分'],
+    [0,'/advanced.html','Advanced Lab','上級演習','Kinu Market research engineering 検証ノート データと実装'],
+    [2,'/advanced.html#incident','Enterprise Incident Simulator','売上の計測障害を調査する','Kinu SQL · QA 上級演習'],
+    [2,'/advanced.html#experiment','A/B Testing Forensics','CVRが20%改善。全員に配信する？','Kinu SRM · BAYES 上級演習'],
+    [2,'/advanced.html#history','Analytics Time Machine','先月の売上が変わった理由','Kinu SHAPLEY 上級演習'],
+    [2,'/advanced.html#identity','Identity Graph Engine','共有端末で何人がひとりに見える？','Kinu UNION–FIND 上級演習'],
+    [2,'/advanced.html#processing','Analytics Processing Engine','生イベントから売上を再集計する','Kinu EVENT REPLAY 上級演習'],
+    [2,'/advanced.html#causal','Causal Inference Lab','広告がなくても買っていた人は？','Kinu DiD · MMM 上級演習'],
+    [2,'/advanced.html#diagnosis','AI Root Cause Analyzer','次に何を調べるべきか','Kinu BAYES · ENTROPY 上級演習'],
+    [2,'/advanced.html#journey','Customer Journey Reconstruction','断片的なログから購買経路を復元','Kinu GRAPH · BFS 上級演習'],
+    [2,'/advanced.html#benchmark','AI Support Benchmark','AIの顧客回答を108問で評価','Kinu 108 CASES 上級演習'],
+    [2,'/advanced.html#optimizer','Marketing Investment Optimizer','10億円をどう配分する？','Kinu MONTE CARLO 上級演習'],
     [0,'/health.html','Measurement Health Dashboard','計測の検証状況','release QA status Launch CI ヘルス ダッシュボード 計測品質 検証結果'],
     [0,'/reference.html','Solution Design Reference','計測設計リファレンス','SDR implementation event eVar prop XDM dictionary 仕様書 変数 設計書'],
     [0,'/lab/qa.html','Implementation QA Checklist','実装チェックリスト','Web SDK Analytics テスト 手順 QA export import restore resume CSV PDF 検証 再開 復元 読み込み'],

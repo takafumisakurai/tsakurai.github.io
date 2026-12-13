@@ -138,7 +138,7 @@
     if (typeof e.detail !== 'string' || !e.detail.startsWith('/')) return;
     const path = e.detail;
     const fixed = {
-      '/':'home','/ja/':'ja','/sitemap_with_titles.html':'sitemap',
+      '/':'home','/advanced.html':'advanced','/ja/':'ja','/sitemap_with_titles.html':'sitemap',
       '/insights/web-sdk-purchase.html':'insights',
       '/insights/analytics-cja-visits.html':'insights','/insights/segment-containers.html':'insights',
       '/insights/classification-history.html':'insights',
