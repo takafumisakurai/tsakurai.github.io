@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Engineering Case Studies | Takafumi Sakurai</title>
-  <meta name="description" content="Four engineering decisions from this site, with reproduced findings, tests and limits of the evidence.">
+  <meta name="description" content="Five engineering investigations on this site, from incorrect page names to a search dialog that took two presses of Escape to close.">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/guide.css">
@@ -17,14 +17,14 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/cases.html">
   <meta property="og:title" content="Engineering Case Studies | Takafumi Sakurai">
-  <meta property="og:description" content="Four engineering decisions from this site, with reproduced findings, tests and limits of the evidence.">
+  <meta property="og:description" content="Five engineering investigations on this site, from incorrect page names to a search dialog that took two presses of Escape to close.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/cases.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Engineering Case Studies | Takafumi Sakurai">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.tsakurai.com/cases.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Engineering Case Studies | Takafumi Sakurai","url":"https://www.tsakurai.com/cases.html","inLanguage":"en","description":"Four engineering decisions from this site, with reproduced findings, tests and limits of the evidence.","image":"https://www.tsakurai.com/image/share/cases.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Engineering Case Studies | Takafumi Sakurai","url":"https://www.tsakurai.com/cases.html","inLanguage":"en","description":"Five engineering investigations on this site, from incorrect page names to a search dialog that took two presses of Escape to close.","image":"https://www.tsakurai.com/image/share/cases.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -33,13 +33,14 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="このサイトの開発記録">Engineering notes  /  This site</p>
       <h1 data-ja="技術課題と解決事例">Engineering Case Studies</h1>
-      <p data-ja="このサイトで実際に調べた計測のずれと、再発を防ぐために実装した仕組みを紹介します。">Four investigations and design decisions from this site. Follow the evidence from a misleading page name to the checks I run before a release.</p>
+      <p data-ja="ページ名の誤りや検索の操作など、このサイトで起きた問題をどう調べ、修正を確かめたか。5つの事例を紹介します。">Five investigations from this site. Follow the evidence from a misleading page name to a search dialog that took two presses of Escape to close.</p>
     </section>
     <div class="guide-links">
       <a href="#alias" data-ja="01　ページ名">01　Page names</a>
       <a href="#placement" data-ja="02　クリック位置">02　Click placement</a>
       <a href="#traffic" data-ja="03　送信先">03　Destinations</a>
       <a href="#release" data-ja="04　公開時の検証">04　Release checks</a>
+      <a href="#search-ime" data-ja="05　検索とEscキー">05　Search and Escape</a>
     </div>
     <article class="story" id="alias">
       <div>
@@ -124,6 +125,26 @@
         </dl>
         <p data-ja="照合でわかるのは、確認時点のファイルが基準と一致したことです。ブラウザでの通信とレポートへの反映は、別々に検証します。">A matching fingerprint establishes which bytes were served at the time of the check. Browser delivery and processed reporting need their own evidence.</p>
         <a href="/insights.html#edge" data-ja="送信成功でわかる範囲 →">What a successful response proves →</a>
+      </div>
+    </article>
+    <article class="story" id="search-ime">
+      <div>
+        <p class="lab-kicker" data-ja="05　修正済み · 2026年12月13日">05　Fixed · 13 Dec 2026</p>
+        <h2 data-ja="検索を閉じるのにEscが2回必要だった">Why did search need two presses of Escape?</h2>
+        <p data-ja="Chromeでサイト内検索に文字を入力し、Escを1回押すと、文字だけが消えて検索画面が残りました。">With a query in the Chrome search box, pressing Escape cleared the text and left the dialog open.</p>
+        <a href="/health.html#history" data-ja="検証履歴を見る →">View release checks →</a>
+      </div>
+      <div>
+        <h3 data-ja="検索欄とダイアログの両方がEscを使う">Two controls shared one key</h3>
+        <p data-ja="検索欄が最初のEscで文字を消すと、ダイアログは閉じません。さらに、候補が0件のときは、候補の移動を扱う処理が途中で終了していました。">Chrome used the first press to clear a search input. The keyboard handler also returned early when there were no suggestions to navigate.</p>
+        <section class="lab-panel path-proof">
+          <h3 data-ja="今の検索で確かめる">Try the current search</h3>
+          <p data-ja="「二重計上」を入力した状態で検索を開きます。Escを1回押すと、このボタンに戻ります。スマホでは閉じるボタンを使えます。">Open search with “double counting” filled in. Press Escape once to return here, or use the close button on a phone.</p>
+          <button type="button" class="lab-button" id="try-search" data-ja="「二重計上」を検索">Search for “double counting”</button>
+        </section>
+        <h3 data-ja="入力中の操作を守る">Preserve text composition</h3>
+        <p data-ja="日本語の変換中は入力側に操作を任せます。変換中でなければ、候補の有無を調べる前にEscで検索を閉じます。検索文字列は送信も保存もしません。">While an input method is composing text, it keeps control of Escape. Otherwise, search handles Escape before checking the result list. Queries stay in memory on the page.</p>
+        <p data-ja="PC幅とスマートフォン幅のChromeで検索を開き、文字を入れてからEscを1回押し、閉じることを確認しました。実機の日本語入力は別の手動確認項目です。">The Chrome test opens search at desktop and phone widths, enters a query and checks that one Escape closes it. Physical keyboards and native input methods still need device testing.</p>
       </div>
     </article>
   </main>

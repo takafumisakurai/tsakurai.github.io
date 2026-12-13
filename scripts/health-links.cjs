@@ -29,6 +29,11 @@ for (const file of files) {
   }
   pages.set(file,{ids,refs});
 }
+// Field rows are built from this exact catalog at runtime.
+const reference = pages.get('/reference.html');
+if (reference && fs.readFileSync(path.join(root, 'reference.html'),'utf8').includes('src="/js/reference.js"')) {
+  for (const row of require('../js/reference.js').rows) reference.ids.add(row.id);
+}
 // These fragments select scripted scenarios, rather than HTML elements.
 function scenario(file,hash) {
   const lab = file.match(/^\/(?:ja\/)?lab\/([\w-]+)\.html$/)?.[1];

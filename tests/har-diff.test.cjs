@@ -87,6 +87,7 @@ let japanese = false;
 const window = Object.assign(new Element(),{LabUI:{text:(en,ja)=>japanese?ja:en}});
 const scope = vm.createContext({document,window,URL,URLSearchParams,location:{hash:'#express'}});
 vm.runInContext(fs.readFileSync('js/order-sample.js','utf8'),scope);
+vm.runInContext(fs.readFileSync('js/har-qa.js','utf8'),scope);
 vm.runInContext(fs.readFileSync('js/har.js','utf8'),scope);
 vm.runInContext(script,scope);
 assert.equal(get('case').hidden,false);

@@ -35,6 +35,12 @@
     choose();
   });
   if(courses.length){choose();window.addEventListener('hashchange',choose);}
+  $('try-search')?.addEventListener('click', () => {
+    document.querySelector('.site-find').click();
+    const input=document.querySelector('#site-search input');
+    input.value=document.documentElement.lang==='ja' ? '二重計上' : 'double counting';
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+  });
   function render(){
     const ja=document.documentElement.lang==='ja';
     if($('source-route')){

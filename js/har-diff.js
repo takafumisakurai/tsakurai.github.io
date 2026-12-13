@@ -182,10 +182,13 @@
   }
   function render() {
     drawView();
-    const example = captures.before.source === 'sample' || captures.before.source === 'express';
+    const spec = captures.before.source === 'spec';
+    const example = captures.before.source === 'sample' || captures.before.source === 'express' || spec;
     const express = captures.before.source === 'express';
-    get('demo').setAttribute('aria-pressed',String(example && !express));
+    get('demo').setAttribute('aria-pressed',String(captures.before.source==='sample'));
     get('express').setAttribute('aria-pressed',String(express));
+    get('spec')?.setAttribute('aria-pressed',String(spec));
+    window.HarQA?.render(captures);
     get('case').hidden = !express;
     for (const side of slots) {
       const {data,error,source} = captures[side];
@@ -209,6 +212,9 @@
       if (express) {
         message = t('Purchase sends rose from 83 to 100. Does each order appear exactly once? The counts alone cannot tell.',
           '購入の送信は83件から100件に増えました。全注文を1回ずつ計測できたかは件数だけでは判断できません。');
+      } else if (spec) {
+        message=t('The second capture restores eVar155 and sends event160 once. Check the QA panel for value changes that field counts miss.',
+          '修正後は eVar155 を追加し、event160 の送信を1回にしました。件数に表れない値の変更は上の仕様照合で確認できます。');
       } else if (example) {
         message = t('Sample checkout · One fewer repeat candidate. We detected eVar4 only before the fix and eVar9 only after. Was that switch intentional?',
           '購入サンプル · 重複候補は1件減りました。eVar4は修正前のみ、eVar9は修正後のみ検出しました。意図した変更か確認しましょう。');
@@ -246,6 +252,7 @@
   }
   function reset(source) {
     const pair = source==='express' ? expressExample(window.OrderSample)
+      : source==='spec' ? window.HarQA.sample()
       : source==='sample' ? repeatExample() : [];
     slots.forEach((side,i)=>{
       captures[side] = pair[i] ? fromHAR(pair[i],source) : {};
@@ -257,7 +264,7 @@
   async function load(side,files) {
     // Switching to a local capture invalidates both sides of a built-in example.
     const file = files?.[0], count = files?.length;
-    if (['sample','express'].includes(captures.before.source)) reset();
+    if (['sample','express','spec'].includes(captures.before.source)) reset();
     view = 'compare';
     const task = {source:'loading'};
     captures[side] = task;
@@ -310,8 +317,12 @@
   get('compare').addEventListener('click',()=>{view='compare';drawView();});
   get('demo').addEventListener('click',()=>reset('sample'));
   get('express').addEventListener('click',()=>reset('express'));
+  if (window.HarQA) get('spec').addEventListener('click',()=>{
+    document.getElementById('har-scope').value='auto';
+    reset('spec');
+  });
   get('clear').addEventListener('click',()=>reset());
   document.addEventListener('lab:language',render);
   window.addEventListener('pagehide',()=>reset());
-  reset(location.hash==='#express' ? 'express' : 'sample');
+  reset(location.hash==='#express' ? 'express' : location.hash==='#spec' && window.HarQA ? 'spec' : 'sample');
 })();

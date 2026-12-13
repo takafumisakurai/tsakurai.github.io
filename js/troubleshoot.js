@@ -193,8 +193,84 @@
     }
     return {current, choose, rewind, answers};
   }
+  // Both cases start with the same totals. Analytics and AEP receive parallel
+  // deliveries. Only the AEP branch supplies the simulated CJA connection.
+  function batch(sample, corrected=false) {
+    const fresh = sample==='A' && corrected;
+    return [1,2,3,4].map(i=>{
+      const express=i===3;
+      const signedIn='M'+i;
+      const member=express && sample==='A' && !corrected ? '' : signedIn;
+      const added=Boolean(member);
+      return {order:(fresh?'R':'T')+i, express, signedIn, member, added,
+        reported:added && !(sample==='B' && express && !corrected)};
+    });
+  }
+
+  function exercise(sample) {
+    const missing=sample==='A';
+    return [
+      {
+        title:['Why does CJA show one fewer order?', 'CJA の注文が1件少ないのはなぜ？'],
+        note:['Four test orders appear in Analytics and three in CJA. Dates and time zones match. Web SDK sends to Analytics and AEP in parallel. What should you check next?',
+          'テスト注文は Analytics で4件、CJA で3件です。集計期間とタイムゾーンは同じです。Web SDK から Analytics と AEP に並行して送信しています。次に何を確認しますか？'],
+        choices:[
+          ['edge','Conclude all four reached CJA from HTTP 200','HTTP 200 から CJA への到達を判断する'],
+          ['dataset','Match order IDs in the AEP event dataset','AEP のイベントデータセットで注文 ID を照合する']
+        ],
+        answer:'dataset',
+        tip:['An Edge response confirms the request. The Analytics count covers a separate destination. Look for each order on the route into CJA.',
+          'Edge の応答で確認できるのは通信までです。Analytics は別の送信先です。CJA につながる経路で各注文を探してみましょう。']
+      },
+      {
+        title:['What did AEP store?', 'AEP には何が保存されましたか？'],
+        note:['Each order has one row with a valid timestamp. This CJA connection uses _demo.memberId as its Person ID. Compare that field across the four orders.',
+          '各注文は有効なタイムスタンプを持つ1行として保存されています。この CJA 接続では _demo.memberId を Person ID に指定しています。4件の値を比較してください。'],
+        choices:[
+          ['empty','T3 is present but its member ID is empty','T3 の注文はあるが、会員 ID が空'],
+          ['complete','All four have a member ID','4件すべてに会員 ID がある']
+        ],
+        answer:missing?'empty':'complete',
+        tip:['Read the member ID column for the express order. An order ID and a member ID serve different purposes.',
+          '簡易購入の会員 ID 欄を確認してください。注文 ID と会員 ID は別の項目です。']
+      },
+      {
+        title:['Where does the count first drop?', '件数が最初に減るのはどこですか？'],
+        note:missing?
+          ['Processing is complete. The CJA connection reports one skipped record due to an empty Person ID. This panel has no filters.',
+            '処理は完了済みです。CJA 接続の詳細に Person ID の欠損によるスキップが1件あります。パネルにフィルターはありません。']:
+          ['Processing is complete. The CJA connection reports zero skipped records. The panel has a segment for standard checkout only.',
+            '処理は完了済みです。CJA 接続ではスキップが0件です。パネルには通常購入だけを対象にするセグメントがあります。'],
+        choices:[
+          ['panel','Between the CJA connection and the panel','CJA 接続からパネルまでの間'],
+          ['connection','Between AEP and the CJA connection','AEP から CJA 接続までの間']
+        ],
+        answer:missing?'connection':'panel',
+        tip:['Follow T3 across the two columns. A panel can only show records already added to the connection.',
+          'T3 の行を左から追いましょう。パネルの集計対象になるのは、接続で追加された行だけです。']
+      },
+      {
+        title:['Which change would isolate the cause?', 'どの変更で原因を確かめますか？'],
+        note:missing?
+          ['All members were signed in. The express checkout had the correct member ID in its data layer, but its outgoing XDM dropped the field. Test in a sandbox.',
+            '全員がログイン済みです。簡易購入のデータレイヤーには正しい会員 ID がありましたが、送信した XDM では空でした。検証環境で試します。']:
+          ['The panel should cover both checkout methods. The express order is already in the connection. Change one condition and keep the order IDs fixed.',
+            'パネルの集計対象は両方の決済方法です。簡易購入も接続に追加済みです。注文 ID を維持し、条件を1つだけ変えてください。'],
+        choices:[
+          ['mapping','Fix the member ID mapping and test four fresh orders','会員 ID のマッピングを修正し、新規注文4件で試す'],
+          ['segment','Remove the segment from a copy of the panel','パネルを複製してセグメントを外す']
+        ],
+        answer:missing?'mapping':'segment',
+        tip:missing?
+          ['Panel changes cannot recover a skipped row. Look for the first point where the member ID is absent.',
+            'パネルの変更ではスキップされた行は戻りません。会員 ID が最初に消えた箇所に注目してください。']:
+          ['The source IDs are already complete. Test the report with the existing rows. There is no reason to resend.',
+            '元の ID はそろっています。既存の行を使って集計を確認できます。再送は不要です。']
+      }
+    ];
+  }
   if (typeof document === 'undefined') {
-    module.exports = {tree,session,example};
+    module.exports = {tree,session,example,batch,exercise};
     return;
   }
   const run = session();
@@ -216,6 +292,7 @@
     get('controls').hidden=!count;
     get('reset').hidden=count<2;
     get('actions').hidden=!result;
+    get('practice-link').hidden=node!==tree.rows;
     get('print').hidden=!result;
     get('options').replaceChildren();
     if (result) {
@@ -263,7 +340,133 @@
   get('back').addEventListener('click',()=>{run.rewind(run.answers.length-1);render(true);});
   get('reset').addEventListener('click',()=>{run.rewind(0);render(true);});
   get('print').addEventListener('click',()=>window.print());
-  document.addEventListener('lab:language',()=>render());
-  get('grid').hidden=false;
-  render();
+  let sample='A', step=0, hint=false;
+  const element=(tag,value)=>{
+    const item=document.createElement(tag);
+    item.textContent=value;
+    return item;
+  };
+  function showEvidence(records) {
+    const express=text('Express','簡易'), standard=text('Standard','通常');
+    const none=text('Empty','空欄');
+    const added=value=>value ? text('Added','追加') : text('Skipped','スキップ');
+    const route=row=>row.express?express:standard;
+    const views=[
+      [text('Web SDK capture and Analytics','Web SDK の通信と Analytics'), 'Edge', 'Analytics', ()=>['HTTP 200',1]],
+      [text('AEP · Event dataset','AEP · イベントデータセット'), text('Checkout','購入方法'), text('Member ID','会員 ID'), row=>[route(row),row.member || none]],
+      [text('CJA · Original report','CJA · 元の集計'),text('Connection','接続'),text('Panel','パネル'),row=>[added(row.added),Number(row.reported)]],
+      sample==='A' ?
+        [text('Member ID during checkout','購入時の会員 ID'),text('Data layer','データレイヤー'),'XDM', row=>[row.signedIn,row.member || none]]:
+        [text('CJA · Segment applied','CJA · セグメント適用中'),text('Checkout','購入方法'),text('Panel','パネル'),row=>[route(row),Number(row.reported)]],
+      [sample==='A'?text('CJA · New orders','CJA · 新規注文'):text('CJA · Panel copy','CJA · 複製したパネル'),text('Connection','接続'),text('Panel','パネル'),row=>[added(row.added),Number(row.reported)]]
+    ];
+    const [caption,left,right,values]=views[step];
+    set('source',caption);
+    get('fields').replaceChildren();
+    for(const label of [text('Order','注文'),left,right]){
+      const th=element('th',label);
+      th.setAttribute('scope','col');
+      get('fields').append(th);
+    }
+    get('rows').replaceChildren();
+    records.forEach(row=>{
+      const tr=document.createElement('tr'), th=element('th',row.order);
+      th.setAttribute('scope','row');
+      tr.append(th);
+      for(const value of values(row))tr.append(element('td',value));
+      get('rows').append(tr);
+    });
+  }
+  function drawExercise(move=false) {
+    const steps=exercise(sample), task=steps[step], done=!task, missing=sample==='A';
+    const original=batch(sample), records=done?batch(sample,true):original;
+    const count=(rows,key)=>rows.filter(row=>row[key]).length;
+    const total=count(records,'reported');
+    set('progress',text('Practice ','演習 ')+sample+' · '+(done?text('Retest','再検証'):(step+1)+' / '+steps.length));
+    set('question',done?text(total+' of 4 orders reported','4件中'+total+'件が集計されました'):text(...task.title));
+    set('context',done?
+      (missing?text('The corrected mapping populated the ID for express checkout. All four new orders reached CJA. The original batch still has three.',
+        'マッピング修正後、簡易購入にも会員 ID が入り、新しい4件すべてが CJA に反映されました。元の集計は3件のままです。'):
+        text('The same four orders now appear in the copied panel. No events were resent. The original panel still shows three.',
+          '複製したパネルでは同じ注文4件が表示されました。イベントは再送していません。元のパネルは引き続き3件です。'))
+      :text(...task.note));
+    get('prev').hidden=!step;
+    get('retry').hidden=!step;
+    showEvidence(records);
+    get('choices').replaceChildren();
+    get('result').hidden=!done;
+    get('switch').hidden=done;
+    const nextLabel=missing?text('Try case B','事例 B を試す'):text('Try case A','事例 A を試す');
+    set('switch',nextLabel);
+    set('other',nextLabel);
+    set('tip',hint?text(...task.tip):'');
+    if(done) {
+      set('summary',missing?
+        text('One order was skipped because its member ID was missing. We confirmed the fix with new test orders. The original order still needs a separate recovery review.',
+          '会員 ID の欠損で1件がスキップされました。修正の効果は新規のテスト注文で確認できました。過去分の復旧可否は別途確認します。'):
+        text('A segment excluded express checkout. Removing it in a copy reconciled all four orders. You can keep the original panel for standard checkout only.',
+          'セグメントで簡易購入が除外されていました。複製したパネルで条件を外すと4件すべてが一致しました。通常購入のみの分析には元のパネルを使えます。'));
+    } else {
+      for(const [id,en,ja] of task.choices){
+        const choice=element('button',text(en,ja));
+        choice.type='button';
+        choice.dataset.choice=id;
+        choice.addEventListener('click',()=>{
+          if(id===task.answer) {changeStep(step+1);return;}
+          hint=true;
+          set('tip',text(...task.tip));
+          get('tip').scrollIntoView({block:'nearest',behavior:'instant'});
+        });
+        get('choices').append(choice);
+      }
+    }
+    const unknown=text('To check','未確認');
+    get('counts').replaceChildren();
+    for(const [key,value] of [
+      ['Web SDK',original.length],
+      ['Analytics',original.length],
+      ['AEP',step>=1 ? original.length : unknown],
+      [text('CJA connection','CJA 接続'),step>=2 ? count(original,'added') : unknown],
+      [text('Original CJA panel','CJA 元のパネル'),count(original,'reported')],
+      ...(done?[[text('Retest · CJA panel','再検証 · CJA パネル'),total]]:[])
+    ]){
+      const row=document.createElement('div');
+      row.append(element('dt',key),element('dd',value));
+      get('counts').append(row);
+    }
+    set('reason',step>=3 ? (missing?text('T3 was skipped at the connection.','T3 は接続でスキップされました。'):
+      text('The segment excludes T3 from the panel.','T3 はパネルのセグメントで除外されています。')):
+      text('Cases A and B have the same totals but different causes.','事例 A と B は同じ集計結果でも原因が異なります。'));
+    if(move){
+      get('question').focus({preventScroll:true});
+      get('cross').scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  function changeStep(next){
+    step=next;
+    hint=false;
+    drawExercise(true);
+  }
+  get('prev').addEventListener('click',()=>changeStep(Math.max(0,step-1)));
+  get('retry').addEventListener('click',()=>changeStep(0));
+  get('save').addEventListener('click',()=>window.print());
+  for(const id of ['switch','other'])get(id).addEventListener('click',()=>{
+    sample=sample==='A'?'B':'A';
+    changeStep(0);
+  });
+  function switchGuide(){
+    const cross=window.location.hash==='#cross';
+    get('grid').hidden=cross;
+    get('cross').hidden=!cross;
+    get('modes').setAttribute('aria-label',text('Choose an investigation','調査方法の選択'));
+    get('doc').href='https://experienceleague.adobe.com/'+text('en','ja')+'/docs/analytics-platform/using/cja-connections/manage-connections';
+    document.getElementById('guide').setAttribute('aria-current',cross?'false':'location');
+    document.getElementById('cross').setAttribute('aria-current',cross?'location':'false');
+    if(cross) drawExercise();
+    else render();
+  }
+  document.addEventListener('lab:language',switchGuide);
+  window.addEventListener('hashchange',switchGuide);
+  get('modes').hidden=false;
+  switchGuide();
 })();

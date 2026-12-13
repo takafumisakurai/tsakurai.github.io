@@ -16,6 +16,21 @@
   const text = (en, jp) => ja ? jp : en;
   window.LabUI = {text};
   const header = document.querySelector('[data-lab-header]');
+  // Skip the header without modifying simulation fragments in the URL.
+  const main = document.querySelector('.lab-main');
+  if (main && header.before) {
+    const skip = document.createElement('button');
+    skip.type = 'button';
+    skip.className = 'lab-skip';
+    skip.textContent = 'Skip to content';
+    skip.dataset.ja = '本文へ移動';
+    skip.addEventListener('click', () => {
+      main.tabIndex = -1;
+      main.focus({preventScroll:true});
+      main.scrollIntoView({block:'start'});
+    });
+    header.before(skip);
+  }
   const backLinks = {
     projects: '<a href="/#projects" data-ja="← 作品一覧">← Projects</a>',
     insights: '<a href="/#insights" data-ja="← ホーム">← Home</a>',
@@ -145,7 +160,6 @@
   }
   const sdkStatus = document.querySelector('#live-measurement #status');
   if (sdkStatus) localizeDiagnostics(sdkStatus);
-  const main = document.querySelector('.lab-main');
 
   // The monitor reads the existing adapters. It never starts an SDK, changes
   // consent, or inspects user input, request bodies or Target offers.

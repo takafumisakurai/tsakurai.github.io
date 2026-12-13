@@ -26,9 +26,11 @@
     return el;
   };
   const methodIds = ['time', 'priority'];
-  const journey = modelAPI.decode(location.hash);
-  const visit = journey && modelAPI.evaluate(journey);
-  const member = visit?.member ?? 0;
+  let journey = modelAPI.decode(location.hash);
+  let visit = journey && modelAPI.evaluate(journey);
+  let member = visit?.member ?? 0;
+  const intro = get('intro').textContent;
+  const original = [get('intro').dataset.en || intro,get('intro').dataset.ja || intro];
   let order = journey?.order || [...initial];
   if (journey) {
     get('time').checked = journey.method === 'time';
@@ -44,6 +46,8 @@
     const replay = {...settings, order, method, delayed:get('delay').checked};
     const link = '/lab/identity.html' + modelAPI.encode(replay);
     get('explore').href = link;
+    get('intro').textContent = t(...original);
+    get('id').textContent = 'CRMID M01';
     if (!journey) return;
     get('return').href = link;
     if (visit.status !== 'linked') {
@@ -209,6 +213,20 @@
     get('priority').checked = false;
     get('delay').checked = false;
     selected = 'tier';
+    render();
+  });
+  document.addEventListener('lab:profile-replay', ({detail}) => {
+    const state = modelAPI.decode(detail.journey);
+    if (!state || !keys.includes(detail.field)) return;
+    journey = detail.visit ? state : null;
+    visit = journey && modelAPI.evaluate(journey);
+    member = visit?.member ?? 0;
+    selected = detail.field;
+    order = state.order;
+    get('time').checked = state.method === 'time';
+    get('priority').checked = state.method === 'priority';
+    get('delay').checked = state.delayed;
+    get('journey').hidden = !journey;
     render();
   });
   document.addEventListener('lab:language', render);

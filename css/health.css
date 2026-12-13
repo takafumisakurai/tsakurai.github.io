@@ -55,3 +55,29 @@
 
 #health-ledger .health-live {margin:34px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .health [data-state="observed"] {--state:var(--passed)}
+
+.health-summary > a {display:inline-block;margin-top:16px}
+#history {margin-block:52px;scroll-margin-top:100px}
+#history h2 {margin-bottom:10px}
+#health-releases {display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 16px}
+#health-releases button {display:grid;flex:1 0 140px;gap:7px;text-align:left;padding:15px;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:var(--paper);font-size:16px}
+#health-releases button:is([aria-pressed="true"],:hover) {border-color:var(--accent)}
+#health-releases button[aria-pressed="true"] {background:var(--tint);color:var(--accent)}
+#health-releases span {font:12px var(--mono);color:var(--soft)}
+#health-releases small {font-size:14px;color:var(--state);font-variant-numeric:tabular-nums}
+#health-comparison h3 {line-height:1.55;margin-bottom:8px;overflow-wrap:anywhere}
+#health-detail {color:var(--soft)}
+#health-comparison table {width:100%;margin:20px 0 14px;border-collapse:collapse;font-size:15px;line-height:1.5;text-align:left}
+#health-comparison :is(td,th) {padding:10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#health-comparison th {font-weight:550}
+#health-matrix td {color:var(--state,var(--muted))}
+#health-matrix .changed {background:var(--tint)}
+#health-comparison .lab-actions {margin-top:16px}
+@media(max-width:540px) {
+  #health-releases {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #health-releases button {padding:12px}
+  #health-releases span {font-size:11px}
+  #health-comparison table {table-layout:fixed;font-size:14px}
+  #health-comparison th:first-child {width:40%}
+  #health-comparison :is(td,th) {padding:9px 4px}
+}

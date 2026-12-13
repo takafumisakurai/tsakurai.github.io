@@ -147,3 +147,6 @@ body #measurement-consent a {color: var(--accent) !important; padding: 6px 0; te
 .directory a {display:flex;justify-content:space-between;gap:10px;align-items:center;text-decoration:none;color:var(--ink);padding:10px 0}
 .directory a::after {content:"→";font-size:18px;color:var(--muted)}
 .directory a:hover,.directory a:hover::after {color:var(--accent)}
+
+.lab-skip {position:fixed;top:10px;left:10px;z-index:10000;padding:12px 20px;border:1px solid var(--accent);border-radius:8px;background:var(--paper);color:var(--accent);transform:translateY(-160%)}
+.lab-skip:focus {transform:translateY(0)}

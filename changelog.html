@@ -37,6 +37,13 @@
     </section>
     <article class="lab-panel">
       <p class="lab-kicker"><time datetime="2026-12-13">2026.12.13</time></p>
+      <h2 data-ja="通信から集計まで、検証を再開できるように">From a request to a reporting check</h2>
+      <p data-ja="「二重計上」などの言葉で事例を探せます。HARで計測仕様を照合し、元の通信内容を含めずに結果を出力できます。集計を待つ間はチェックリストをCSVに保存し、後で続きから確認できます。">Search by symptom, compare requests with the site’s test plan and export a summary without raw traffic. Save the checklist to CSV and reopen it when reporting results arrive.</p>
+      <p data-ja="Analytics、AEP、CJAで件数の差を追う演習と用語辞典を追加しました。シミュレーターで試した設定はリンクで共有できます。検証履歴ではリリース間の変化を確認できます。">Trace order counts across Analytics, AEP and CJA, look up terms, share simulator settings and review the checks behind each release.</p>
+      <div class="lab-actions"><a href="/lab/har.html#spec" data-ja="仕様と照合 →">Check a HAR →</a><a href="/lab/troubleshoot.html#cross" data-ja="件数差の演習 →">Trace orders →</a><a href="/health.html#history" data-ja="検証履歴 →">Release history →</a></div>
+    </article>
+    <article class="lab-panel">
+      <p class="lab-kicker"><time datetime="2026-12-13">2026.12.13</time></p>
       <h2 data-ja="どの段階まで計測を確認できたか">How far did the event travel?</h2>
       <p data-ja="模擬テスト、配信ライブラリの照合、実際の通信、集計結果を分けて記録するページを追加しました。Web SDKの検証用ページビューとクリックでHTTP 200を確認しました。">The new dashboard separates simulations, published library checks, browser delivery and processed reporting. The Web SDK test page view and click both returned HTTP 200.</p>
       <p data-ja="計測設計の参照、実装チェック、症状別の切り分け、クリック分析と日本語ガイドを追加しました。10種類のシミュレーターで、設定と結果をCSVや印刷用に出力できます。">The reference, QA checklist, troubleshooting guide, click analysis and Japanese guide are now available. Ten simulators export settings and results to CSV or print.</p>

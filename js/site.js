@@ -141,7 +141,7 @@
     const file = path.split('#')[0];
     const destination = fixed[path] || fixed[file] ||
       (file.startsWith('/pdf_embed/') ? 'pdf' : file.startsWith('/lab/target/') ? 'target' :
-      file.match(/^\/(?:lab\/)?(start|health|qa|reference|traffic|troubleshoot|changelog|cases|architecture|insights|privacy|incident|case-study|har|assistant|challenges|analyzer|reconcile|har-diff|evaluator|tags|migration|data-view|flow|evar|classification|attribution|profile|compare|xdm|identity|segments|web-sdk|media|shop)\.html$/)?.[1]);
+      file.match(/^\/(?:lab\/)?(start|health|qa|reference|glossary|traffic|troubleshoot|changelog|cases|architecture|insights|privacy|incident|case-study|har|assistant|challenges|analyzer|reconcile|har-diff|evaluator|tags|migration|data-view|flow|evar|classification|attribution|profile|compare|xdm|identity|segments|web-sdk|media|shop)\.html$/)?.[1]);
     if (typeof destination === 'string') navigation('search', destination);
   });
   for (const link of all('[data-lab]')) {

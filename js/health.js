@@ -11,17 +11,49 @@
     links: 'Internal links and local assets',
     browser: 'Browser E2E (desktop and mobile)'
   };
-  const snapshot = {
-    // PR #23, push run 48988029889, last verified CDN log entry in UTC.
-    stamp: '2026-12-12T14:53:27Z', run: 'passed',
-    checks: {routing:'passed', sdk:'passed', target:'passed', cdn:'passed', links:'unknown', browser:'unknown'}
+  // Archived master push jobs. Only explicitly recorded checks are counted.
+  // Timestamps are from the final job log line, not the Pages deployment time.
+  const initial = ['routing','sdk','target','cdn'];
+  const releases = [
+    [24,48991390421,'2026-12-12T15:26:45Z', [...initial,'links','browser'],
+      'Added link checks and two Chrome viewport sizes. Fixed Escape closing search only on the second press.',
+      'リンク検査とPC・スマホ幅のブラウザテストを追加。検索を閉じるのにEscが2回必要になる問題を修正しました。','/cases.html#search-ime'],
+    [23,48988029889,'2026-12-12T14:53:29Z', initial,
+      'Connected the missing orders investigation to the report and reply using the same sample orders.',
+      '同じ模擬注文で、欠損の調査から集計の突合、顧客への回答まで追えるようにしました。','/lab/incident.html'],
+    [22,48951077322,'2026-12-12T08:13:43Z', initial,
+      'Added a replay showing why an existing page was counted as a 404.',
+      '実在するページが計測上は404になった経緯を、修正前後の値で再現しました。','/cases.html#alias'],
+    [21,48948934913,'2026-12-12T07:49:16Z', initial,
+      'Unified navigation and measurement preferences across the site.',
+      'サイト内のナビゲーションと計測の同意設定を統一しました。','/privacy.html'],
+    [20,48944007958,'2026-12-12T06:53:58Z', initial,
+      'Added an exercise to investigate two cart events for one click.',
+      '1回のカート追加が2件に集計された原因を調べる演習を追加しました。','/lab/case-study.html']
+  ].map(([pr,id,stamp,verified,en,ja,url])=>({
+    id,stamp,run:'passed',title:'PR #'+pr,detail:[en,ja],url,
+    checks:Object.fromEntries(Object.keys(steps).map(key=>[key,verified.includes(key)?'passed':'absent']))
+  }));
+  const snapshot = releases[0];
+  const headings = {
+    routing:['Routing & consent','送信先と同意'], sdk:['Web SDK','Web SDK'], target:['Target','Target'],
+    cdn:['Launch files','Launch照合'], links:['Links','リンク'], browser:['Browser tests','ブラウザ']
   };
+  function timeline(latest) {
+    if (!latest || latest===snapshot) return releases;
+    const existing = releases.find(row=>row.id===latest.id);
+    if (existing) return releases.map(row=>row===existing ? {...row,...latest} : row);
+    return [latest,...releases];
+  }
+  function differences(base, current) {
+    return Object.keys(steps).filter(key=>base.checks[key]!==current.checks[key]);
+  }
   // Dated evidence is maintained in the manual review section of health.html.
   const manual = {transport:'observed', workspace:'manual', delivery:'observed'};
   const repo = 'takafumisakurai/tsakurai.github.io';
   const endpoint = 'https://api.github.com/repos/' + repo + '/actions/';
   const names = {
-    observed: ['Observed','確認済み'], passed: ['Passed','合格'], failed: ['Check failed','要調査'], unknown:['No result','記録なし'],
+    absent:['Not in CI','導入前'], observed: ['Observed','確認済み'], passed: ['Passed','合格'], failed: ['Check failed','要調査'], unknown:['No result','記録なし'],
     running: ['In progress','実行中'], manual:['Unverified','未確認'], skipped:['Not run','未実施']
   };
   function state(item) {
@@ -49,10 +81,10 @@
       checks[key] = state(job?.steps?.find(step => step.name === title));
     }
     // Never project commit messages, contributors or raw response fields into the DOM.
-    return {stamp:run.updated_at, run:state(run), checks};
+    return {id:run.id, stamp:run.updated_at, run:state(run), checks};
   }
   if (typeof document === 'undefined') {
-    module.exports = {steps, snapshot, manual, state, readRun};
+    module.exports = {steps, releases, timeline, differences, snapshot, manual, state, readRun};
     return;
   }
 
@@ -76,7 +108,7 @@
   function render() {
     const archive = report === snapshot;
     const label = key => text(...names[key]);
-    $('source').textContent = archive ? text('Recorded checks · PR #23','検証記録 · PR #23') :
+    $('source').textContent = archive ? text('Recorded checks','検証記録')+' · '+snapshot.title :
       (unavailable ? text('Last retrieved','前回の取得結果') : text('Latest push','直近の更新')) + ' · ' + label(report.run);
     $('stamp').textContent = format.format(new Date(report.stamp)) + ' JST';
     $('context').textContent = busy ? text('Checking for a newer run…','最新の実行結果を確認しています…') :
@@ -100,6 +132,66 @@
     }
     showOpen($('open').getAttribute('aria-pressed') === 'true');
     update.disabled = busy;
+    renderHistory();
+  }
+  // A newer run can be compared with the five dated releases even offline
+  // after a failed refresh. Never infer a pass from the overall job status.
+  const historyList = $('releases');
+  let selected;
+  function element(tag, value) {
+    const node = document.createElement(tag);
+    if (value !== undefined) node.textContent=value;
+    return node;
+  }
+  function renderHistory() {
+    const items=timeline(report);
+    const title=item=>item.title || text('Latest push','直近の更新');
+    const current=items.find(item=>item.id===selected) || items[0];
+    const previous=items[items.indexOf(current)+1];
+    const buttons=items.map((item,i)=>{
+      const button=element('button');
+      button.type='button';
+      button.setAttribute('aria-pressed',String(item===current));
+      button.setAttribute('aria-controls','health-comparison');
+      button.append(element('strong',title(item)),element('span',format.format(new Date(item.stamp)).slice(5)+' JST'));
+      const passed=Object.values(item.checks).filter(v=>v==='passed').length;
+      const total=Object.values(item.checks).filter(v=>v!=='absent').length;
+      const result=element('small',text(...names[item.run])+' · '+passed+' / '+total);
+      result.dataset.state=item.run;
+      button.append(result);
+      button.addEventListener('click',()=>{
+        selected=item.id;
+        renderHistory();
+        historyList.children[i].focus({preventScroll:true});
+      });
+      return button;
+    });
+    historyList.replaceChildren(...buttons);
+    const changes=previous ? differences(previous,current) : [];
+    $('change').textContent=previous ? (changes.length ?
+      text('Changes since ','前回の ')+title(previous)+text(' · ',' からの変化 · ')+changes.map(k=>text(...headings[k])).join(' / ') :
+      text('Same results as ','各項目の判定は ')+title(previous)+text('.',' と同じです。')) :
+      text('First release in this archive.','この履歴で最初の検証です。');
+    $('current').textContent=title(current);
+    $('prior').textContent=previous ? title(previous) : '—';
+    $('detail').textContent=current.detail ? text(...current.detail) :
+      text('Latest GitHub Actions result. Confirm deployment separately.','最新のGitHub Actionsの結果です。公開状況は別途確認してください。');
+    $('more').hidden=!current.url;
+    if(current.url) $('more').href=current.url;
+    $('run').href='https://github.com/'+repo+'/actions/runs/'+current.id;
+    $('matrix').replaceChildren(...Object.keys(steps).map(key=>{
+      const row=element('tr'), name=element('th',text(...headings[key]));
+      name.scope='row';
+      row.append(name);
+      for (const item of [previous,current]) {
+        const status=item?.checks[key];
+        const td=element('td',status ? text(...names[status]) : '—');
+        if (status) td.dataset.state=status;
+        row.append(td);
+      }
+      if(changes.includes(key)) row.className='changed';
+      return row;
+    }));
   }
   async function refresh() {
     if (busy || !published) return;
