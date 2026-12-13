@@ -131,6 +131,9 @@
     const path = e.detail;
     const fixed = {
       '/':'home','/ja/':'ja','/sitemap_with_titles.html':'sitemap',
+      '/about.html':'about','/insights/web-sdk-purchase.html':'insights',
+      '/insights/analytics-cja-visits.html':'insights','/insights/segment-containers.html':'insights',
+      '/insights/classification-history.html':'insights',
       '/#projects':'projects','/#lab':'lab','/#insights':'insights','/#about':'about',
       '/1.html':'browser','/2.html':'time','/4.html':'transitions',
       '/#trace-classifier':'classifier','/#event-inspector':'inspector',

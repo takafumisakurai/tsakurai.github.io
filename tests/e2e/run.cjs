@@ -197,7 +197,24 @@ async function dashboard(page) {
   }
 }
 
+async function reading(page) {
+  await visit(page, '/ja/');
+  await follow(page, 'main a[href="/ja/about.html"]', '/ja/about.html');
+  assert.equal(await page.locator('h1').innerText(), '櫻井崇史');
+  await follow(page, 'main a[href="/ja/insights/web-sdk-purchase.html"]', '/ja/insights/web-sdk-purchase.html');
+  await follow(page, '#lab-language', '/insights/web-sdk-purchase.html');
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  await follow(page, '#lab-language', '/ja/insights/web-sdk-purchase.html');
+  await follow(page, 'article a[href*="#sim1."]', '/ja/lab/migration.html');
+  assert.match(await page.locator('.lr-replay').innerText(), /適用しました/);
+  await page.goto(origin + '/insights.html?lang=ja#people');
+  await page.waitForURL(origin + '/ja/insights.html#people');
+  await page.locator('#people[open]').waitFor();
+  await layout(page);
+}
+
 async function japanese(page) {
+  await reading(page);
   const localized = () => page.locator('html[lang="ja"]').waitFor();
   await visit(page,'/ja/');
   await localized();

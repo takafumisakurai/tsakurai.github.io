@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-  <title>Takafumi Sakurai｜データ分析と技術サポートの実践ラボ</title>
-  <meta name="description" content="東京のテクニカルサポートエンジニア、Takafumi Sakuraiの個人サイト。Adobe Analytics、Web SDK、CJAの計測を題材に、注文の欠落や二重計上の原因をブラウザで調査できます。">
+  <title>櫻井崇史｜データ分析と技術サポートの実践ラボ</title>
+  <meta name="description" content="東京のテクニカルサポートエンジニア、櫻井崇史（Takafumi Sakurai）の個人サイト。Adobe Analytics、Web SDK、CJAの計測を題材に、注文の欠落や二重計上の原因をブラウザで調査できます。">
   <link rel="canonical" href="https://www.tsakurai.com/ja/">
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/">
   <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/">
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://www.tsakurai.com/ja/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:title" content="Takafumi Sakurai｜データ分析と技術サポートの実践ラボ">
+  <meta property="og:title" content="櫻井崇史｜データ分析と技術サポートの実践ラボ">
   <meta property="og:description" content="成立した注文は100件、レポートには83件。模擬データで原因究明から修正、顧客への報告までを体験できます。">
   <meta property="og:image" content="https://www.tsakurai.com/image/lab-cover.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,6 +26,9 @@
   <script defer src="/js/signals.js"></script>
   <script defer src="/js/guide-jp.js"></script>
   <script defer src="/js/discovery.js"></script>
+  <!-- public catalog -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://www.tsakurai.com/ja/","inLanguage":"ja","name":"櫻井崇史｜データ分析と技術サポートの実践ラボ","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"櫻井崇史","alternateName":"Takafumi Sakurai","url":"https://www.tsakurai.com/ja/about.html"}}</script>
+  <!-- end catalog -->
 </head>
 <body class="lab-page">
   <header data-lab-header="home"></header>
@@ -45,6 +48,9 @@
         <a href="/lab/troubleshoot.html?lang=ja">症状から調査手順を選ぶ</a>
         <a href="/lab/har.html?lang=ja">HARでAdobeのリクエストを調べる</a>
         <a href="/ja/lab/reconcile.html">注文IDで欠損と重複を突き止める</a>
+        <a href="/ja/lab/tags.html">Adobe Tagsの発火順を確認する</a>
+        <a href="/ja/lab/migration.html">Web SDKへの移行前後を照合する</a>
+        <a href="/ja/lab/flow.html">Web SDKからCJAまでのデータの流れを追う</a>
         <a href="/lab/evaluator.html?lang=ja">AIの回答と調査記録を照合する</a>
       </div>
     </section>
@@ -55,12 +61,16 @@
         <a href="/ja/lab/classification.html">分類ルールが過去の集計に与える影響を調べる</a>
         <a href="/ja/lab/data-view.html">CJAのセッション設定と売上の関係を見る</a>
         <a href="/ja/lab/profile.html">AEPのプロファイル統合を試す</a>
+        <a href="/ja/lab/compare.html">Analyticsの訪問数とCJAのセッション数を比べる</a>
+        <a href="/ja/lab/segments.html">セグメントの範囲を変える</a>
+        <a href="/ja/lab/attribution.html">5種類の売上配分を比較する</a>
         <a href="/?lang=ja#lab">計測ラボの一覧を開く</a>
       </div>
     </section>
     <section id="insights" class="jp-row">
       <div><p class="lab-kicker">03 &nbsp; / &nbsp; 実装</p><h2>このサイトの計測</h2></div>
       <div>
+        <a href="/ja/insights.html">技術解説と検証ノートを読む</a>
         <a href="/health.html?lang=ja">自動テストと実通信の検証記録</a>
         <a href="/reference.html?lang=ja">eVar、イベント、XDMの設計リファレンス</a>
         <a href="/glossary.html?lang=ja">分析用語を調べてデモで試す</a>
@@ -70,9 +80,10 @@
       </div>
     </section>
     <section id="about" class="jp-row">
-      <div><p class="lab-kicker">04 &nbsp; / &nbsp; 自己紹介</p><h2>Takafumi Sakurai</h2></div>
+      <div><p class="lab-kicker">04 &nbsp; / &nbsp; 自己紹介</p><h2>櫻井崇史<br><span lang="en">Takafumi Sakurai</span></h2></div>
       <div>
         <p>東京でテクニカルサポートエンジニアとして働いています。データ分析と技術支援の経験を生かし、クリックからレポートまでの流れを検証するツールを作っています。ここで扱う事例には架空のデータを使っています。</p>
+        <a href="/ja/about.html">プロフィールと検証記事を読む</a>
         <a href="/?lang=ja#projects">すべての作品を見る</a>
         <a href="https://www.linkedin.com/in/stakafumi" rel="noopener noreferrer" target="_blank">LinkedInで連絡する</a>
       </div>

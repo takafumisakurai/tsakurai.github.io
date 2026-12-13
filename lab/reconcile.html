@@ -34,7 +34,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/reconcile.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/reconcile.html">
   <link rel="canonical" href="https://www.tsakurai.com/lab/reconcile.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Data Reconciliation | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/reconcile.html","inLanguage":"en","description":"Match 100 fictional orders to purchase requests and report rows. Inspect missing and duplicate orders, then test a fix and check revenue.","image":"https://www.tsakurai.com/image/share/reconcile.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Data Reconciliation | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/reconcile.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Match 100 fictional orders to purchase requests and report rows. Inspect missing and duplicate orders, then test a fix and check revenue.","image":"https://www.tsakurai.com/image/share/reconcile.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"Takafumi Sakurai","alternateName":"櫻井崇史","url":"https://www.tsakurai.com/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -139,6 +139,12 @@
         <a id="rc-har" href="/lab/har-diff.html"></a>
       </div>
     </aside>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること">Worked example</h2>
+      <p data-ja="「注文100件、集計も100件」で注文IDを照合すると、欠損と重複が4件ずつ見つかります。件数は一致しても、レポートの売上は台帳より2,600円多くなります。">Choose “100 orders, 100 reported” and compare order IDs. Four missing orders and four duplicates cancel out in the count, but reported revenue exceeds the ledger by ¥2,600.</p>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
     <a href="/insights.html#offsets" data-ja="関連する検証ノート →">Read the field note →</a>

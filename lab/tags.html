@@ -34,7 +34,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/tags.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/tags.html">
   <link rel="canonical" href="https://www.tsakurai.com/lab/tags.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Adobe Tags Simulator | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/tags.html","inLanguage":"en","description":"Debug two fictional Adobe Tags rules. Change the event, condition, action and rule order, then test for missed or duplicate purchases.","image":"https://www.tsakurai.com/image/share/tags.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Adobe Tags Simulator | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/tags.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Debug two fictional Adobe Tags rules. Change the event, condition, action and rule order, then test for missed or duplicate purchases.","image":"https://www.tsakurai.com/image/share/tags.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"Takafumi Sakurai","alternateName":"櫻井崇史","url":"https://www.tsakurai.com/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -142,6 +142,12 @@
         <a href="https://experienceleague.adobe.com/en/docs/experience-platform/tags/ui/rules" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · ルール ↗">Adobe · Rules ↗</a>
       </div>
     </section>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること">Worked example</h2>
+      <p data-ja="「消えた17件」でルールAの条件を「両方の購入」に変更します。データ作成の後に送信すると100件を各1回計測できます。実行順を逆にすると送信時点でデータが空のため、1件も送信されません。">In “17 missing”, change Rule A to “Both paths”. Running Prepare before Send records all 100 orders once. Reverse the rule order and Send finds no purchase data, so it sends nothing.</p>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
     <a href="/#lab" data-ja="ラボ一覧">All labs</a>

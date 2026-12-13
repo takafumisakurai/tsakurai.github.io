@@ -32,7 +32,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/classification.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/classification.html">
   <link rel="canonical" href="https://www.tsakurai.com/lab/classification.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Classification Simulator | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/classification.html","inLanguage":"en","description":"Try a campaign classification rule on 100 fictional orders. Compare the keys selected for review and the orders included in a historical hit segment.","image":"https://www.tsakurai.com/image/share/classification.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Classification Simulator | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/classification.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Try a campaign classification rule on 100 fictional orders. Compare the keys selected for review and the orders included in a historical hit segment.","image":"https://www.tsakurai.com/image/share/classification.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"Takafumi Sakurai","alternateName":"櫻井崇史","url":"https://www.tsakurai.com/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -164,6 +164,13 @@
         <a href="https://experienceleague.adobe.com/en/docs/analytics/components/classifications/legacy-classifications/classifications-rulebuilder/classification-quickstart-rules" id="cl-doc-legacy" target="_blank" rel="noopener noreferrer" data-ja="Adobe · 従来のルールと過去の集計 ↗">Adobe · Legacy rules and historical reports ↗</a>
       </div>
     </aside>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること">Worked example</h2>
+      <p data-ja="11月に使われた「em-」で始まるコードの分類を「メール」に上書きすると、9月のメール経由の注文も5件から13件に増えます。9月の8件にも同じ「em-hello」というコードが使われていたためです。">Reclassify the em- codes seen in November as Email, replacing existing values. September’s Email segment grows from 5 to 13 orders because eight September orders used the same em-hello code.</p>
+      <a href="/insights/classification-history.html" data-ja="条件と結果の解説を読む →">Read the full investigation →</a>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
     <a href="/lab/segments.html" data-ja="Segment Visualizerで比較 →">Try Segment Visualizer →</a>

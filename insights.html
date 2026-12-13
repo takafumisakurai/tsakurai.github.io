@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-reader="/ja/insights.html">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ten practical notes on investigating analytics gaps with a sample data set and browser exercises.">
-  <title>Insights | Takafumi Sakurai</title>
+  <meta name="description" content="Trace missing orders, compare Adobe Analytics visits with CJA sessions and test Web SDK mappings with reproducible examples from Takafumi Sakurai.">
+  <title>Adobe Analytics, CJA &amp; Web SDK investigations | Takafumi Sakurai</title>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/insights.css">
@@ -17,26 +17,40 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/insights.html">
-  <meta property="og:title" content="Insights | Takafumi Sakurai">
-  <meta property="og:description" content="Ten practical notes on investigating analytics gaps with a sample data set and browser exercises.">
+  <meta property="og:title" content="Adobe Analytics, CJA &amp; Web SDK investigations | Takafumi Sakurai">
+  <meta property="og:description" content="Trace missing orders, compare Adobe Analytics visits with CJA sessions and test Web SDK mappings with reproducible examples from Takafumi Sakurai.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/insights.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Insights | Takafumi Sakurai">
+  <meta property="og:image:alt" content="Adobe Analytics, CJA &amp; Web SDK investigations | Takafumi Sakurai">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/insights.html">
+  <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/insights.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/insights.html">
   <link rel="canonical" href="https://www.tsakurai.com/insights.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Insights | Takafumi Sakurai","url":"https://www.tsakurai.com/insights.html","inLanguage":"en","description":"Ten practical notes on investigating analytics gaps with a sample data set and browser exercises.","image":"https://www.tsakurai.com/image/share/insights.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Adobe Analytics, CJA & Web SDK investigations | Takafumi Sakurai","url":"https://www.tsakurai.com/insights.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Trace missing orders, compare Adobe Analytics visits with CJA sessions and test Web SDK mappings with reproducible examples from Takafumi Sakurai.","image":"https://www.tsakurai.com/image/share/insights.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"Takafumi Sakurai","alternateName":"櫻井崇史","url":"https://www.tsakurai.com/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
   <header data-lab-header="insights"></header>
   <main class="lab-main">
     <section class="lab-intro">
-      <p class="lab-kicker">Takafumi Sakurai · Field notes</p>
+      <p class="lab-kicker"><a href="/about.html" rel="author">Takafumi Sakurai</a> · <span data-ja="調査記録">Field notes</span></p>
       <h1 data-ja="検証ノート">Insights</h1>
-      <p data-ja="計測のずれを見つけたとき、次に何を確認するか。架空データで試せる7つの例と、このサイトでの3つの調査記録をまとめました。">What should you check when the numbers disagree? Explore seven worked examples with synthetic data and three investigations from this site.</p>
+      <p data-ja="計測のずれを見つけたとき、次に何を確認するか。4本の技術解説、架空データで試せる7つの例、このサイトでの3つの調査記録をまとめました。">What should you check when the numbers disagree? Explore four in-depth guides, seven worked examples with synthetic data and three investigations from this site.</p>
     </section>
-    <div class="notebook">
+    <!-- public reading -->
+    <section class="investigations">
+      <h2>Detailed investigations</h2>
+      <ul class="directory">
+        <li><a href="/insights/web-sdk-purchase.html">Why did Adobe Analytics lose purchases after a Web SDK migration?</a></li>
+        <li><a href="/insights/analytics-cja-visits.html">Why do Adobe Analytics visits and CJA sessions differ?</a></li>
+        <li><a href="/insights/segment-containers.html">Why does an Adobe Analytics purchase segment include support pages?</a></li>
+        <li><a href="/insights/classification-history.html">Why can a November classification change September’s email orders?</a></li>
+      </ul>
+    </section>
+    <!-- end reading -->
+    <div class="notebook" id="notes">
       <aside class="subjects">
         <h2 class="lab-kicker" data-ja="テーマ">Topics</h2>
         <div id="topics" role="group" aria-label="Topics">

@@ -37,6 +37,9 @@ if (reference && fs.readFileSync(path.join(root, 'reference.html'),'utf8').inclu
 // These fragments select scripted scenarios, rather than HTML elements.
 function scenario(file,hash) {
   const lab = file.match(/^\/(?:ja\/)?lab\/([\w-]+)\.html$/)?.[1];
+  if (lab && hash.startsWith('sim1.')) {
+    return Boolean(require('../js/lab-share.js').decode(lab, '#'+hash));
+  }
   return (lab === 'analyzer' && hash === 'mixed') ||
     (lab === 'flow' && hash === 'person') ||
     (lab === 'challenges' && /^case-[1-5]$/.test(hash)) ||

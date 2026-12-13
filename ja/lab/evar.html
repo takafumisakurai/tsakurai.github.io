@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/evar.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/evar.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/evar.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"eVarの配分と有効期限 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/evar.html","inLanguage":"ja","description":"Adobe AnalyticsのeVarの配分と有効期限を切り替え、2回の訪問と3件の購入でどのプロモーションに売上が付くかを比較します。","image":"https://www.tsakurai.com/image/share/evar.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"eVarの配分と有効期限 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/evar.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Adobe AnalyticsのeVarの配分と有効期限を切り替え、2回の訪問と3件の購入でどのプロモーションに売上が付くかを比較します。","image":"https://www.tsakurai.com/image/share/evar.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"櫻井崇史","alternateName":"Takafumi Sakurai","url":"https://www.tsakurai.com/ja/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -126,13 +126,19 @@
       <p class="lab-note" data-ja="架空のデータを設定ごとにブラウザ内で再計算します。訪問者IDは共通で、訪問の区切りは固定です。「None」は有効な値がなくても注文が記録されたことを示します。既存レポートへの設定変更の影響は再現しません。" data-en="The simulator processes fictional hits in your browser for each setup. Both visits share one visitor ID and have fixed boundaries. None retains orders without an active value. The model omits the effects of changing a live report suite on historical reporting.">架空のデータを設定ごとにブラウザ内で再計算します。訪問者IDは共通で、訪問の区切りは固定です。「None」は有効な値がなくても注文が記録されたことを示します。既存レポートへの設定変更の影響は再現しません。</p>
       <p class="lab-note" data-ja="通常のテキストeVarを使用し、各値の送信は1回です。線形配分では、その訪問内で購入までに有効な値に均等配分します。この例では有効期限をヒットまたは訪問に限定し、複数の値を並べて表示します。マーチャンダイジングeVarは対象外です。" data-en="Each value of this standard text eVar is sent once. Linear shares credit equally across eligible values up to each order within the visit. This lab limits Linear to Hit and Visit and lists the contributing values together. Merchandising eVars are outside this example.">通常のテキストeVarを使用し、各値の送信は1回です。線形配分では、その訪問内で購入までに有効な値に均等配分します。この例では有効期限をヒットまたは訪問に限定し、複数の値を並べて表示します。マーチャンダイジングeVarは対象外です。</p>
       <div class="lab-actions">
-        <a id="ev-settings" href="https://experienceleague.adobe.com/en/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/conversion-var-admin" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · eVarの設定 ↗" data-en="Adobe · Conversion variables ↗">Adobe公式 · eVarの設定 ↗</a>
-        <a id="ev-docs" href="https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · 値の持続と集計 ↗" data-en="Adobe · eVar persistence ↗">Adobe公式 · 値の持続と集計 ↗</a>
+        <a id="ev-settings" href="https://experienceleague.adobe.com/ja/docs/analytics/admin/admin-tools/manage-report-suites/edit-report-suite/conversion-variables/conversion-var-admin" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · eVarの設定 ↗" data-en="Adobe · Conversion variables ↗">Adobe公式 · eVarの設定 ↗</a>
+        <a id="ev-docs" href="https://experienceleague.adobe.com/ja/docs/analytics/components/dimensions/evar" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · 値の持続と集計 ↗" data-en="Adobe · eVar persistence ↗">Adobe公式 · 値の持続と集計 ↗</a>
       </div>
     </aside>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
+      <p data-ja="配分を「最新の値」にして、有効期限を「訪問」と「購入」で比べます。「訪問」ではCartの値が訪問終了時に失効します。「購入」では次の訪問まで値が残り、Cartに6,000円の売上が付きます。" data-en="Keep Most Recent allocation and compare Visit and Purchase expiration. Cart was the last value set in the first visit. It expires at the visit boundary under Visit, but earns ¥6,000 on the next visit under Purchase.">配分を「最新の値」にして、有効期限を「訪問」と「購入」で比べます。「訪問」ではCartの値が訪問終了時に失効します。「購入」では次の訪問まで値が残り、Cartに6,000円の売上が付きます。</p>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
-    <a href="/lab/attribution.html" data-ja="Attribution Playgroundを試す →" data-en="Try Attribution Playground →">Attribution Playgroundを試す →</a>
+    <a href="/ja/lab/attribution.html" data-ja="Attribution Playgroundを試す →" data-en="Try Attribution Playground →">Attribution Playgroundを試す →</a>
     <a href="/sitemap_with_titles.html" data-ja="サイトマップ" data-en="Site map">サイトマップ</a>
     <a href="/privacy.html" data-ja="プライバシー・計測設定" data-en="Privacy &amp; measurement">プライバシー・計測設定</a>
   </footer>

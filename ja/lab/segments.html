@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/segments.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/segments.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/segments.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"セグメントの範囲を比較 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/segments.html","inLanguage":"ja","description":"ヒット、訪問、訪問者ごとに抽出されるデータを比較し、セグメントの範囲が集計に与える影響を確認します。","image":"https://www.tsakurai.com/image/share/segments.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"セグメントの範囲を比較 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/segments.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"ヒット、訪問、訪問者ごとに抽出されるデータを比較し、セグメントの範囲が集計に与える影響を確認します。","image":"https://www.tsakurai.com/image/share/segments.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"櫻井崇史","alternateName":"Takafumi Sakurai","url":"https://www.tsakurai.com/ja/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -135,11 +135,18 @@
     </section>
     <aside class="seg-method">
       <p class="lab-note" data-ja="各人が1日に1回訪問する架空のデータです。各ヒットには1つの操作を記録します。期間内のヒットに単一の包含条件を適用し、変数の持続や入れ子の条件は扱いません。計算はブラウザ内で完結します。" data-en="In this fictional data, each shopper visits once a day and each hit records one action. The model applies one inclusion rule within the selected period and omits variable persistence and nested conditions. All calculations run in your browser.">各人が1日に1回訪問する架空のデータです。各ヒットには1つの操作を記録します。期間内のヒットに単一の包含条件を適用し、変数の持続や入れ子の条件は扱いません。計算はブラウザ内で完結します。</p>
-      <a href="https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/seg-containers" id="seg-docs" data-ja="Adobe公式資料 · セグメントコンテナ ↗" target="_blank" rel="noopener noreferrer" data-en="Adobe documentation · Segment containers ↗">Adobe公式資料 · セグメントコンテナ ↗</a>
+      <a href="https://experienceleague.adobe.com/ja/docs/analytics/components/segmentation/seg-containers" id="seg-docs" data-ja="Adobe公式資料 · セグメントコンテナ ↗" target="_blank" rel="noopener noreferrer" data-en="Adobe documentation · Segment containers ↗">Adobe公式資料 · セグメントコンテナ ↗</a>
     </aside>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
+      <p data-ja="「購入」と「2日間」を選ぶと、対象はヒット単位で2ヒット、訪問単位で6ヒット、訪問者単位で11ヒットです。訪問者Bが購入の翌日に開いたサポートページは、訪問者単位でのみ含まれます。" data-en="Select Purchase and Both days. Hit includes 2 hits, Visit includes 6 and Visitor includes 11. Only Visitor includes the support page that B opened the day after buying.">「購入」と「2日間」を選ぶと、対象はヒット単位で2ヒット、訪問単位で6ヒット、訪問者単位で11ヒットです。訪問者Bが購入の翌日に開いたサポートページは、訪問者単位でのみ含まれます。</p>
+      <a href="/ja/insights/segment-containers.html" data-ja="条件と結果の解説を読む →" data-en="Read the full investigation →">条件と結果の解説を読む →</a>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
-    <a href="/insights.html#segments" data-ja="関連する検証ノート →" data-en="Read the field note →">関連する検証ノート →</a>
+    <a href="/ja/insights.html#segments" data-ja="関連する検証ノート →" data-en="Read the field note →">関連する検証ノート →</a>
     <a href="/sitemap_with_titles.html" data-ja="サイトマップ" data-en="Site map">サイトマップ</a>
     <a href="/privacy.html" data-ja="プライバシー・計測設定" data-en="Privacy &amp; measurement">プライバシー・計測設定</a>
   </footer>

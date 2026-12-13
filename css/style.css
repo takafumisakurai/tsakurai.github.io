@@ -137,6 +137,7 @@ details[open] summary svg {transform: rotate(45deg)}
 .prose p + p {margin-top: 14px}
 #contact p {font-size: clamp(21px,1.8vw,27px); letter-spacing: -.027em; line-height: 1.55; text-wrap: pretty}
 #contact p:lang(ja) {font-size: clamp(18px,1.45vw,23px); line-height: 1.85}
+#contact a + a {margin-inline-start: 1.5em}
 #contact a {margin-top: 20px; font-weight: 550; color: var(--accent)}
 footer {border-top: 1px solid var(--line); gap: 24px; padding-block: 30px; font-size: 14px; color: var(--soft)}
 footer .text-link {margin-left: auto}
@@ -248,6 +249,8 @@ body #measurement-consent a {color: var(--accent) !important; padding: 6px 0; te
   .project-title {font-size: 23px; margin: 16px 0 5px}
   .project-grid p {font-size: 16px; max-width: none}
   .split {grid-template-columns: 1fr; gap: 32px}
+  #contact a {display:flex}
+  #contact a + a {margin:4px 0 0}
   .section-info p {max-width: 52ch; margin-top: 12px}
   footer {flex-wrap: wrap; gap: 16px; font-size: 13px}
   footer > span {flex-basis: 100%}

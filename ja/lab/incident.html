@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/incident.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/incident.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/incident.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"消えた17件の注文 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/incident.html","inLanguage":"ja","description":"100件の注文のうち、レポートに載ったのは83件。Adobe Tagsの条件を調べ、注文IDと金額の再照合から顧客への回答までを体験できます。","image":"https://www.tsakurai.com/image/share/incident.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"消えた17件の注文 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/incident.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"100件の注文のうち、レポートに載ったのは83件。Adobe Tagsの条件を調べ、注文IDと金額の再照合から顧客への回答までを体験できます。","image":"https://www.tsakurai.com/image/share/incident.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"櫻井崇史","alternateName":"Takafumi Sakurai","url":"https://www.tsakurai.com/ja/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -83,6 +83,12 @@
       </div>
       <div id="ic-links"></div>
     </aside>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
+      <p data-ja="注文P-084を追うと、通常購入だけを対象にしたルールから簡易購入17件が漏れたことが分かります。両方の購入を対象にして注文IDごとに1回だけ数えると、完了画面を2回再読み込みしても集計は100件です。" data-en="Trace order P-084. It is the first of 17 express orders that the standard checkout rule skips. Include both checkout paths and count each order ID once to recover all 100 orders, even after two receipt reloads.">注文P-084を追うと、通常購入だけを対象にしたルールから簡易購入17件が漏れたことが分かります。両方の購入を対象にして注文IDごとに1回だけ数えると、完了画面を2回再読み込みしても集計は100件です。</p>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
     <a href="/lab/case-study.html#duplicate" data-ja="次の事例 · カート追加の重複 →" data-en="Next case · Double cart additions →">次の事例 · カート追加の重複 →</a>

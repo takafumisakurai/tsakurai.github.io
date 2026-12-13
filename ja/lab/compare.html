@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/compare.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/compare.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/compare.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Adobe AnalyticsとCJAの比較 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/compare.html","inLanguage":"ja","description":"同じ行動履歴を使い、ユーザーIDとセッション設定で訪問者や訪問の集計がどう変わるかを調べます。","image":"https://www.tsakurai.com/image/share/compare.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Adobe AnalyticsとCJAの比較 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/compare.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"同じ行動履歴を使い、ユーザーIDとセッション設定で訪問者や訪問の集計がどう変わるかを調べます。","image":"https://www.tsakurai.com/image/share/compare.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"櫻井崇史","alternateName":"Takafumi Sakurai","url":"https://www.tsakurai.com/ja/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -160,21 +160,28 @@
       <details>
         <summary data-ja="Adobe公式資料" data-en="Adobe documentation">Adobe公式資料</summary>
         <ul>
-          <li><a href="https://experienceleague.adobe.com/en/docs/analytics/components/metrics/unique-visitors" target="_blank" rel="noopener noreferrer" data-ja="Adobe Analytics · ユニーク訪問者 ↗" data-en="Adobe Analytics · Unique visitors ↗">Adobe Analytics · ユニーク訪問者 ↗</a></li>
-          <li><a href="https://experienceleague.adobe.com/en/docs/analytics/components/metrics/visits" target="_blank" rel="noopener noreferrer" data-ja="Adobe Analytics · 訪問回数 ↗" data-en="Adobe Analytics · Visits ↗">Adobe Analytics · 訪問回数 ↗</a></li>
-          <li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/combined-dataset" target="_blank" rel="noopener noreferrer" data-ja="CJA · 組み合わせイベントデータセット ↗" data-en="CJA · Combined event datasets ↗">CJA · 組み合わせイベントデータセット ↗</a></li>
-          <li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview" target="_blank" rel="noopener noreferrer" data-ja="CJA · データビューの設定 ↗" data-en="CJA · Data view settings ↗">CJA · データビューの設定 ↗</a></li>
+          <li><a href="https://experienceleague.adobe.com/ja/docs/analytics/components/metrics/unique-visitors" target="_blank" rel="noopener noreferrer" data-ja="Adobe Analytics · ユニーク訪問者 ↗" data-en="Adobe Analytics · Unique visitors ↗">Adobe Analytics · ユニーク訪問者 ↗</a></li>
+          <li><a href="https://experienceleague.adobe.com/ja/docs/analytics/components/metrics/visits" target="_blank" rel="noopener noreferrer" data-ja="Adobe Analytics · 訪問回数 ↗" data-en="Adobe Analytics · Visits ↗">Adobe Analytics · 訪問回数 ↗</a></li>
+          <li><a href="https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-connections/combined-dataset" target="_blank" rel="noopener noreferrer" data-ja="CJA · 組み合わせイベントデータセット ↗" data-en="CJA · Combined event datasets ↗">CJA · 組み合わせイベントデータセット ↗</a></li>
+          <li><a href="https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-dataviews/create-dataview" target="_blank" rel="noopener noreferrer" data-ja="CJA · データビューの設定 ↗" data-en="CJA · Data view settings ↗">CJA · データビューの設定 ↗</a></li>
         </ul>
       </details>
       <div class="lab-actions">
         <a class="lab-button secondary" href="/lab/identity.html">Identity Playground →</a>
-        <a class="lab-button secondary" href="/lab/segments.html">Segment Visualizer →</a>
+        <a class="lab-button secondary" href="/ja/lab/segments.html">Segment Visualizer →</a>
       </div>
     </section>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
+      <p data-ja="Webとアプリの全12イベントを対象にします。無操作時間を30分にそろえると、端末IDでは7訪問、会員IDでは6セッションです。会員IDのまま60分に延ばすと、3セッションにまとまります。" data-en="Use all 12 web and app events. At a 30-minute timeout, grouping by device yields seven visits and grouping by member yields six sessions. Keep Member ID and extend the timeout to 60 minutes to see those six sessions merge into three.">Webとアプリの全12イベントを対象にします。無操作時間を30分にそろえると、端末IDでは7訪問、会員IDでは6セッションです。会員IDのまま60分に延ばすと、3セッションにまとまります。</p>
+      <a href="/ja/insights/analytics-cja-visits.html" data-ja="条件と結果の解説を読む →" data-en="Read the full investigation →">条件と結果の解説を読む →</a>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
-    <a href="/lab/data-view.html">CJA Data View Simulator →</a>
-    <a href="/insights.html#people" data-ja="関連する検証ノート →" data-en="Read the field note →">関連する検証ノート →</a>
+    <a href="/ja/lab/data-view.html">CJA Data View Simulator →</a>
+    <a href="/ja/insights.html#people" data-ja="関連する検証ノート →" data-en="Read the field note →">関連する検証ノート →</a>
     <a href="/sitemap_with_titles.html" data-ja="サイトマップ" data-en="Site map">サイトマップ</a>
     <a href="/privacy.html" data-ja="プライバシー・計測設定" data-en="Privacy &amp; measurement">プライバシー・計測設定</a>
   </footer>

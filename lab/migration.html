@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/migration.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/migration.html">
   <link rel="canonical" href="https://www.tsakurai.com/lab/migration.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Web SDK Migration Lab | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/migration.html","inLanguage":"en","description":"Replay three checkouts before and after a Web SDK migration. Find an event override, a revenue discrepancy and an incorrect eVar, then test your fixes.","image":"https://www.tsakurai.com/image/share/migration.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Web SDK Migration Lab | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/migration.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Replay three checkouts before and after a Web SDK migration. Find an event override, a revenue discrepancy and an incorrect eVar, then test your fixes.","image":"https://www.tsakurai.com/image/share/migration.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"Takafumi Sakurai","alternateName":"櫻井崇史","url":"https://www.tsakurai.com/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -142,6 +142,13 @@
         <a href="/insights.html#xdm-events" data-ja="購入イベントが消えた理由 →">Why the purchase disappeared →</a>
       </div>
     </section>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること">Worked example</h2>
+      <p data-ja="簡易購入のイベントをdataでevent7だけに上書きすると、2件のpurchaseが消えます。「XDMだけを使用」で再検証すると注文は3件に戻ります。さらにpriceTotalを行合計にすると、売上も8,180円に戻ります。">With only event7 in data, the override drops purchase from both express orders. Select “Use XDM alone” for express events and replay to recover all three purchases. Use line totals for priceTotal to bring revenue back to ¥8,180.</p>
+      <a href="/insights/web-sdk-purchase.html" data-ja="条件と結果の解説を読む →">Read the full investigation →</a>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
     <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>
