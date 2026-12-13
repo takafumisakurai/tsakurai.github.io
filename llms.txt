@@ -1,14 +1,12 @@
-# Takafumi Sakurai (櫻井崇史)
+# Takafumi Sakurai
 
-Personal technology lab by a technical support engineer in Tokyo. The portfolio covers Adobe Analytics, Customer Journey Analytics, Adobe Experience Platform and Web SDK. The exercises use synthetic data. The engineering notes distinguish simulations from observations on this site.
+Interactive labs and technical notes on Adobe Analytics, Customer Journey Analytics, Adobe Experience Platform and Web SDK. The exercises use synthetic data. The engineering notes distinguish simulations from observations on this site.
 
-## Author and guides
+## Home and guides
 
 - [Home](https://www.tsakurai.com/)
-- [About Takafumi Sakurai](https://www.tsakurai.com/about.html)
 - [Field notes](https://www.tsakurai.com/insights.html)
 - [日本語版](https://www.tsakurai.com/ja/)
-- [櫻井崇史のプロフィール](https://www.tsakurai.com/ja/about.html)
 - [検証ノート](https://www.tsakurai.com/ja/insights.html)
 
 ## Investigations

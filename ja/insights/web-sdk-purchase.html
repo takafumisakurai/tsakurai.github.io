@@ -6,9 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-  <title>Web SDK移行後にAdobe Analyticsの購入件数が減るのはなぜ？｜櫻井崇史</title>
+  <title>Web SDK移行後にAdobe Analyticsの購入件数が減るのはなぜ？ | Takafumi Sakurai</title>
   <meta name="description" content="まず data.__adobe.analytics.events を確認します。この値がXDM由来のイベント一式を置き換えるため、指定した一覧から purchase が抜けると購入を集計できません。">
-  <meta name="author" content="櫻井崇史">
   <link rel="canonical" href="https://www.tsakurai.com/ja/insights/web-sdk-purchase.html">
   <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/insights/web-sdk-purchase.html">
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/insights/web-sdk-purchase.html">
@@ -16,11 +15,11 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://www.tsakurai.com/ja/insights/web-sdk-purchase.html">
-  <meta property="og:title" content="Web SDK移行後にAdobe Analyticsの購入件数が減るのはなぜ？｜櫻井崇史">
+  <meta property="og:title" content="Web SDK移行後にAdobe Analyticsの購入件数が減るのはなぜ？ | Takafumi Sakurai">
   <meta property="og:description" content="まず data.__adobe.analytics.events を確認します。この値がXDM由来のイベント一式を置き換えるため、指定した一覧から purchase が抜けると購入を集計できません。">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/migration.png">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Web SDK移行後にAdobe Analyticsの購入件数が減るのはなぜ？","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"櫻井崇史","alternateName":"Takafumi Sakurai","url":"https://www.tsakurai.com/ja/about.html"},"datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/ja/docs/analytics/implementation/aep-edge/data-var-mapping","https://experienceleague.adobe.com/ja/docs/analytics/implementation/vars/page-vars/products"],"url":"https://www.tsakurai.com/ja/insights/web-sdk-purchase.html","name":"Web SDK移行後にAdobe Analyticsの購入件数が減るのはなぜ？｜櫻井崇史","inLanguage":"ja","description":"まず data.__adobe.analytics.events を確認します。この値がXDM由来のイベント一式を置き換えるため、指定した一覧から purchase が抜けると購入を集計できません。","image":"https://www.tsakurai.com/image/share/migration.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Web SDK移行後にAdobe Analyticsの購入件数が減るのはなぜ？","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/ja/docs/analytics/implementation/aep-edge/data-var-mapping","https://experienceleague.adobe.com/ja/docs/analytics/implementation/vars/page-vars/products"],"url":"https://www.tsakurai.com/ja/insights/web-sdk-purchase.html","name":"Web SDK移行後にAdobe Analyticsの購入件数が減るのはなぜ？ | Takafumi Sakurai","inLanguage":"ja","description":"まず data.__adobe.analytics.events を確認します。この値がXDM由来のイベント一式を置き換えるため、指定した一覧から purchase が抜けると購入を集計できません。","image":"https://www.tsakurai.com/image/share/migration.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/discovery.css">
@@ -37,8 +36,7 @@
         <a class="lab-kicker" href="/ja/insights.html">検証ノート / 技術解説</a>
         <h1>Web SDK移行後にAdobe Analyticsの購入件数が減るのはなぜ？</h1>
         <p class="lede">まず data.__adobe.analytics.events を確認します。この値がXDM由来のイベント一式を置き換えるため、指定した一覧から purchase が抜けると購入を集計できません。</p>
-        <p class="byline"><a href="/ja/about.html" rel="author">櫻井崇史</a>
-          <time datetime="2026-12-13">2026年12月13日</time></p>
+        <time class="published" datetime="2026-12-13">2026年12月13日</time>
       </header>
       <div class="reading">
         <section><h2>簡易購入の注文を1件追う</h2><p>注文M102の移行前後の送信内容を比べます。この店では購入完了画面の表示をevent7で記録します。Web SDKでは xdm.commerce.purchases.value が1でも、別のルールがdata側にevent7だけを指定しています。その結果、簡易購入2件から purchase が消え、通常購入1件だけが残ります。</p></section>

@@ -199,8 +199,10 @@ async function dashboard(page) {
 
 async function reading(page) {
   await visit(page, '/ja/');
-  await follow(page, 'main a[href="/ja/about.html"]', '/ja/about.html');
-  assert.equal(await page.locator('h1').innerText(), '櫻井崇史');
+  const contact = page.locator('#about a');
+  assert.equal(await contact.count(),1);
+  assert.equal(await contact.getAttribute('href'),'https://www.linkedin.com/in/stakafumi');
+  await follow(page, 'main a[href="/ja/insights.html"]', '/ja/insights.html');
   await follow(page, 'main a[href="/ja/insights/web-sdk-purchase.html"]', '/ja/insights/web-sdk-purchase.html');
   await follow(page, '#lab-language', '/insights/web-sdk-purchase.html');
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');

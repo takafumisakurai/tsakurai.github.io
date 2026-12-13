@@ -8,7 +8,6 @@
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>Why did Adobe Analytics lose purchases after a Web SDK migration? | Takafumi Sakurai</title>
   <meta name="description" content="Check data.__adobe.analytics.events. This field replaces the full set of events derived from XDM, so a partial list can drop purchase.">
-  <meta name="author" content="Takafumi Sakurai">
   <link rel="canonical" href="https://www.tsakurai.com/insights/web-sdk-purchase.html">
   <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/insights/web-sdk-purchase.html">
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/insights/web-sdk-purchase.html">
@@ -20,7 +19,7 @@
   <meta property="og:description" content="Check data.__adobe.analytics.events. This field replaces the full set of events derived from XDM, so a partial list can drop purchase.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/migration.png">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why did Adobe Analytics lose purchases after a Web SDK migration?","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"Takafumi Sakurai","alternateName":"櫻井崇史","url":"https://www.tsakurai.com/about.html"},"datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping","https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/products"],"url":"https://www.tsakurai.com/insights/web-sdk-purchase.html","name":"Why did Adobe Analytics lose purchases after a Web SDK migration? | Takafumi Sakurai","inLanguage":"en","description":"Check data.__adobe.analytics.events. This field replaces the full set of events derived from XDM, so a partial list can drop purchase.","image":"https://www.tsakurai.com/image/share/migration.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why did Adobe Analytics lose purchases after a Web SDK migration?","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping","https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/products"],"url":"https://www.tsakurai.com/insights/web-sdk-purchase.html","name":"Why did Adobe Analytics lose purchases after a Web SDK migration? | Takafumi Sakurai","inLanguage":"en","description":"Check data.__adobe.analytics.events. This field replaces the full set of events derived from XDM, so a partial list can drop purchase.","image":"https://www.tsakurai.com/image/share/migration.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/discovery.css">
@@ -37,8 +36,7 @@
         <a class="lab-kicker" href="/insights.html">Insights / Investigation</a>
         <h1>Why did Adobe Analytics lose purchases after a Web SDK migration?</h1>
         <p class="lede">Check data.__adobe.analytics.events. This field replaces the full set of events derived from XDM, so a partial list can drop purchase.</p>
-        <p class="byline"><a href="/about.html" rel="author">Takafumi Sakurai</a>
-          <time datetime="2026-12-13">13 December 2026</time></p>
+        <time class="published" datetime="2026-12-13">13 December 2026</time>
       </header>
       <div class="reading">
         <section><h2>Inspect one express checkout</h2><p>Open receipt M102 and compare the two payloads. The store uses event7 for a receipt view. The Web SDK sends xdm.commerce.purchases.value = 1, but a second rule supplies only event7 in the data object. Both express checkouts lose purchase. The standard checkout still counts.</p></section>

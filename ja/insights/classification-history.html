@@ -6,9 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-  <title>11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？｜櫻井崇史</title>
+  <title>11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？ | Takafumi Sakurai</title>
   <meta name="description" content="同じキーを使った過去の注文にも新しい分類値が適用されます。11月に分類を変更すると、9月の総注文数が変わらなくても、メール経由のセグメントに入る注文は増減します。">
-  <meta name="author" content="櫻井崇史">
   <link rel="canonical" href="https://www.tsakurai.com/ja/insights/classification-history.html">
   <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/insights/classification-history.html">
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/insights/classification-history.html">
@@ -16,11 +15,11 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://www.tsakurai.com/ja/insights/classification-history.html">
-  <meta property="og:title" content="11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？｜櫻井崇史">
+  <meta property="og:title" content="11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？ | Takafumi Sakurai">
   <meta property="og:description" content="同じキーを使った過去の注文にも新しい分類値が適用されます。11月に分類を変更すると、9月の総注文数が変わらなくても、メール経由のセグメントに入る注文は増減します。">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/classification.png">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"櫻井崇史","alternateName":"Takafumi Sakurai","url":"https://www.tsakurai.com/ja/about.html"},"datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/ja/docs/analytics/components/classifications/sets/set/rules","https://experienceleague.adobe.com/ja/docs/analytics/components/classifications/legacy-classifications/classifications-rulebuilder/classification-quickstart-rules"],"url":"https://www.tsakurai.com/ja/insights/classification-history.html","name":"11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？｜櫻井崇史","inLanguage":"ja","description":"同じキーを使った過去の注文にも新しい分類値が適用されます。11月に分類を変更すると、9月の総注文数が変わらなくても、メール経由のセグメントに入る注文は増減します。","image":"https://www.tsakurai.com/image/share/classification.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/ja/docs/analytics/components/classifications/sets/set/rules","https://experienceleague.adobe.com/ja/docs/analytics/components/classifications/legacy-classifications/classifications-rulebuilder/classification-quickstart-rules"],"url":"https://www.tsakurai.com/ja/insights/classification-history.html","name":"11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？ | Takafumi Sakurai","inLanguage":"ja","description":"同じキーを使った過去の注文にも新しい分類値が適用されます。11月に分類を変更すると、9月の総注文数が変わらなくても、メール経由のセグメントに入る注文は増減します。","image":"https://www.tsakurai.com/image/share/classification.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/discovery.css">
@@ -37,8 +36,7 @@
         <a class="lab-kicker" href="/ja/insights.html">検証ノート / 技術解説</a>
         <h1>11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？</h1>
         <p class="lede">同じキーを使った過去の注文にも新しい分類値が適用されます。11月に分類を変更すると、9月の総注文数が変わらなくても、メール経由のセグメントに入る注文は増減します。</p>
-        <p class="byline"><a href="/ja/about.html" rel="author">櫻井崇史</a>
-          <time datetime="2026-12-13">2026年12月13日</time></p>
+        <time class="published" datetime="2026-12-13">2026年12月13日</time>
       </header>
       <div class="reading">
         <section><h2>キーの抽出期間とレポート期間を分ける</h2><p>ラボでは、11月に登場した em- で始まるコードを「メール」に分類します。em-hello は11月の5件と9月の8件で使われています。このコードの分類が「ソーシャル」から「メール」に変わると、9月の8件もセグメントに加わります。9月の総注文数は35件のままです。</p></section>

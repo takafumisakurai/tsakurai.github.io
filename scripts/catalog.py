@@ -8,8 +8,8 @@ import sys
 
 sys.dont_write_bytecode = True
 from lab_outcomes import OUTCOMES
-from reader import (ARTICLES, BASE, PROFILE, SITE_ID, article_links, article_path,
-                    author, home_schema, localized, reader, structured)
+from reader import (ARTICLES, BASE, SITE_ID, article_links, article_path,
+                    home_schema, localized, reader, structured)
 
 ROOT = Path(__file__).resolve().parents[1]
 # Live sending fixtures, sample storefronts and file-comparison utilities stay out of search.
@@ -63,7 +63,7 @@ def add_meta(s,slug,path,lang='en'):
         extra.append(f'<link rel="canonical" href="{url}">')
         page={'@type': 'CollectionPage' if slug == 'insights' else 'WebPage',
               'name':title, 'url':url, 'inLanguage':lang, 'isPartOf':{'@id':SITE_ID},
-              'description':desc,'image':props['image'],'author':author(lang)}
+              'description':desc,'image':props['image']}
         extra.append(structured(page))
     return header(s,extra)
 
@@ -103,8 +103,7 @@ def japanese_links(s):
         prefix = '/' if key == 'insights' else '/lab/'
         path = prefix+key+'.html'
         s = s.replace('href="'+path, 'href="/ja'+path)
-    return s.replace('href="/about.html"', 'href="/ja/about.html"').replace(
-        'https://experienceleague.adobe.com/en/docs/', 'https://experienceleague.adobe.com/ja/docs/')
+    return s.replace('https://experienceleague.adobe.com/en/docs/', 'https://experienceleague.adobe.com/ja/docs/')
 
 
 urls=['/','/ja/']
@@ -113,9 +112,6 @@ save(home,header(clean(home.read_text()),locales('/') + [home_schema('en')]))
 jp_home=ROOT/'ja/index.html'
 save(jp_home,header(clean(jp_home.read_text()),[home_schema('ja')]))
 for lang in ('en','ja'):
-    path=localized(PROFILE,lang)
-    save(ROOT/path[1:], reader(PROFILE,lang))
-    urls.append(path)
     for slug,entry in ARTICLES.items():
         path=localized(article_path(slug),lang)
         save(ROOT/path[1:], reader(article_path(slug),lang,entry))
@@ -152,19 +148,17 @@ for card in sorted((ROOT/'image/share').glob('*.png')):
         lang=re.sub('<meta name="description" content="[^"]+">',f'<meta name="description" content="{description}">',lang)
         if slug == 'insights':
             lang=lang.replace('lang="en" data-reader="/ja/insights.html"', 'lang="ja" data-reader="/insights.html"')
-            lang=lang.replace('>Takafumi Sakurai</a>', '>櫻井崇史</a>')
-            lang=re.sub('<title[^>]*>.*?</title>', '<title>Adobe Analytics・CJA・Web SDKの検証ノート｜櫻井崇史</title>', lang)
+            lang=re.sub('<title[^>]*>.*?</title>', '<title>Adobe Analytics・CJA・Web SDKの検証ノート | Takafumi Sakurai</title>', lang)
         lang=reading(japanese_links(lang),slug,'ja')
         lang=lang.replace('<head>','<head>\n  <!-- Generated from '+path+' by scripts/catalog.py -->',1)
         save(ROOT/'ja'/source.relative_to(ROOT),add_meta(lang,slug,path,'ja'))
         urls.append('/ja'+path)
 # This index only points at canonical, publicly searchable HTML pages.
-guide = ['# Takafumi Sakurai (櫻井崇史)', '',
-         'Personal technology lab by a technical support engineer in Tokyo. The portfolio covers Adobe Analytics, Customer Journey Analytics, Adobe Experience Platform and Web SDK. The exercises use synthetic data. The engineering notes distinguish simulations from observations on this site.', '',
-         '## Author and guides', '']
+guide = ['# Takafumi Sakurai', '',
+         'Interactive labs and technical notes on Adobe Analytics, Customer Journey Analytics, Adobe Experience Platform and Web SDK. The exercises use synthetic data. The engineering notes distinguish simulations from observations on this site.', '',
+         '## Home and guides', '']
 for lang in ('en', 'ja'):
     for path,label in [('/', '日本語版' if lang == 'ja' else 'Home'),
-                       (PROFILE, '櫻井崇史のプロフィール' if lang == 'ja' else 'About Takafumi Sakurai'),
                        ('/insights.html', '検証ノート' if lang == 'ja' else 'Field notes')]:
         guide.append(f'- [{label}]({BASE+localized(path,lang)})')
 guide += ['', '## Investigations', '']
@@ -178,7 +172,7 @@ for heading, matches in [('Engineering and projects', lambda p: not p.startswith
                          ('日本語のラボ', lambda p: p.startswith('/ja/lab/'))]:
     guide += ['', '## '+heading, '']
     for path in sorted(filter(matches, urls)):
-        if path in ('/',PROFILE,'/insights.html') or path.startswith('/insights/'):
+        if path in ('/','/insights.html') or path.startswith('/insights/'):
             continue
         page=(ROOT/path[1:]).read_text()
         title=unescape(re.search(r'<title[^>]*>(.*?)</title>', page)[1]).split(' | ')[0]

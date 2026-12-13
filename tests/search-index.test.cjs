@@ -7,15 +7,18 @@ const {find,localeHref} = require('../js/discovery.js');
 const {decode} = require('../js/lab-share.js');
 const host = 'https://www.tsakurai.com';
 const site = host+'/#website';
-const person = host+'/about.html#person';
+const linkedin = 'https://www.linkedin.com/in/stakafumi';
 const indexed = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const summary = [...read('llms.txt').matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(m => m[1]);
 const blocked = [...read('robots.txt').matchAll(/^Disallow:\s*(\S+)/gm)].map(m => m[1]);
 assert.deepEqual(summary.sort(), [...indexed].sort(), 'llms.txt must reference each public canonical once');
 assert.match(read('5.html'),/name="robots" content="noindex/);
-assert.equal(find('櫻井崇史 Adobe')[0].path,'/about.html');
-assert.equal(find('Takafumi Sakurai')[0].path,'/about.html');
-for (const path of ['/about.html', '/insights.html#people', '/insights/web-sdk-purchase.html']) {
+assert.equal(find('LinkedIn')[0].path,'/#about');
+for (const file of ['about.html', 'ja/about.html']) {
+  assert.ok(!fs.existsSync(file),file+' must stay unpublished');
+  assert.ok(!indexed.includes(host+'/'+file));
+}
+for (const path of ['/insights.html#people', '/insights/web-sdk-purchase.html']) {
   const base = host+'/lab/incident.html?cid=test&lang=ja';
   assert.equal(localeHref(path,base,'ja'),'/ja'+path);
   assert.equal(localeHref('/ja'+path,base,'en'),path);
@@ -74,23 +77,19 @@ for (const url of indexed) {
     assert.equal(json.inLanguage,lang);
     assert.equal(json.isPartOf['@id'],site);
   }
-  const identity = json.author || json.mainEntity || json.creator;
-  assert.equal(identity['@id'], person);
-  assert.equal(identity.url,host+prefix+'/about.html');
-  assert.deepEqual([identity.name,identity.alternateName].sort(),['Takafumi Sakurai','櫻井崇史']);
-  if (base === '/about.html') {
-    assert.equal(json['@type'],'ProfilePage');
-    assert.ok(identity.sameAs.every(link => body.includes('href="'+link+'"')));
-    assert.match(body,/>櫻井崇史</);
-    assert.match(body,/>Takafumi Sakurai</);
-    assert.ok(!identity.worksFor);
+  assert.doesNotMatch(source, /about\.html|(?:rel|name)="author"/,path);
+  assert.doesNotMatch(JSON.stringify(json), /"(?:Person|ProfilePage|jobTitle|worksFor|knowsAbout|alternateName|author|creator)"/,path);
+  if (base === '/') {
+    const contact = extract(/<section[^>]*id="about"[^>]*>([\s\S]*?)<\/section>/g);
+    assert.deepEqual([...contact.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m=>m[1]),[linkedin]);
+    assert.doesNotMatch(contact,/<p(?![^>]*class="lab-kicker")/);
+    assert.match(contact,/>LinkedIn</);
   }
   if (base.startsWith('/insights/')) {
     articles.add(path);
     assert.equal(json['@type'],'Article');
     assert.equal(json.headline,extract(/<h1>([^<]+)<\/h1>/g));
     assert.ok(body.includes('datetime="'+json.datePublished+'"'));
-    assert.ok(links.some(link=>link.href===identity.url));
     assert.equal(json.citation.length,2);
     for (const ref of json.citation) {
       assert.ok(ref.startsWith('https://experienceleague.adobe.com/'+lang+'/docs/'));
@@ -117,4 +116,4 @@ for (const page of reached) {
 }
 assert.deepEqual(reached,new Set(indexed));
 assert.equal(articles.size,8);
-console.log('PASS search discovery:',reached.size,'pages,',localized.size,'locale pairs,',articles.size,'article replays, static links, authors and sources');
+console.log('PASS search discovery:',reached.size,'pages,',localized.size,'locale pairs,',articles.size,'article replays, static links, contact privacy and sources');
