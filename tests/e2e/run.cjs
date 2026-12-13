@@ -11,7 +11,7 @@ const fs = require('node:fs');
 const accessibility = require('./accessibility.cjs');
 const path = require('node:path');
 const root = fs.realpathSync(path.resolve(__dirname, '../..'));
-const origin = 'http://127.0.0.1:4173';
+let origin = 'http://127.0.0.1:4173';
 const extraReports = ['evar','classification','compare','profile','attribution','tags','migration','data-view','segments']
   .map(id => '/lab/' + id + '.html');
 const deferredPages = ['/1.html','/2.html','/3.html','/4.html','/Cookie/index.html'];
@@ -354,13 +354,38 @@ async function investigations(page) {
   await layout(page);
 }
 
+// Chrome can start a Ctrl+click navigation before the new target is attached
+// to Playwright. Serve only this local landing page and its static assets for
+// that first request. Keep the normal route guard on the full browser context.
+function incidentServer() {
+  const landing='/lab/incident.html?lang=ja';
+  const html=fs.readFileSync(fixture(new URL(landing,origin)),'utf8');
+  const files=new Map([[landing,['text/html',html]]]);
+  const types={js:'text/javascript',css:'text/css',svg:'image/svg+xml'};
+  for(const [,url,extension] of html.matchAll(/(?:src|href)="(\/(?:js|css|image)\/[\w.-]+\.(js|css|svg)(?:\?[^"]*)?)"/g)) {
+    files.set(url,[types[extension],fs.readFileSync(fixture(new URL(url,origin)))]);
+  }
+  return require('node:http').createServer((req,res)=>{
+    const entry=files.get(req.url);
+    if (req.method!=='GET' || !entry) return res.writeHead(404).end();
+    res.writeHead(200,{'Content-Type':entry[0]+'; charset=utf-8','Cache-Control':'no-store'});
+    res.end(entry[1]);
+  });
+}
+
 async function main() {
   checkFixtures();
   if (process.argv.includes('--fixtures')) return;
   const {chromium} = require('playwright-core');
   const browser = await chromium.launch({channel:'chrome', headless:true, chromiumSandbox:true});
   const failures = [];
+  const server=incidentServer();
   try {
+    await new Promise((resolve,reject)=>{
+      server.once('error',reject);
+      server.listen(0,'127.0.0.1',resolve);
+    });
+    origin='http://127.0.0.1:'+server.address().port;
     for (const viewport of [{width:1366,height:850},{width:390,height:844}]) {
       const context = await browser.newContext({viewport, locale:'en-US', reducedMotion:'reduce', serviceWorkers:'block'});
       const problems = [];
@@ -407,6 +432,7 @@ async function main() {
     assert.deepEqual(failures, [],'Review failed browser journeys above');
     console.log('PASS Chrome desktop and mobile viewport flows, no external traffic.');
   } finally {
+    server.close();
     await browser.close();
   }
 }
