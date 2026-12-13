@@ -1,3 +1,4 @@
+const {measurement} = require('./adapter-sources.cjs');
 const {readFileSync}=require('node:fs');
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
@@ -5,7 +6,7 @@ const load=path=>readFileSync(path,'utf-8');
 
 function setup(name, search='', failure='') {
   const html=load('pdf_embed/'+name+'.html');
-  for(const script of ['/js/measurement.js?v=a68d4cface4b','/js/pdf-measurement.js','/js/lab-shell.js','/pdf_embed/viewer.js']) {
+  for(const script of [measurement,'/js/pdf-measurement.js','/js/lab-shell.js','/pdf_embed/viewer.js']) {
     assert.equal(html.split('src="'+script+'"').length-1, 1, script);
   }
   const nodes={};

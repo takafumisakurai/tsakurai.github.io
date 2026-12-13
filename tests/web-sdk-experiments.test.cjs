@@ -1,3 +1,4 @@
+const {webSDK} = require('./adapter-sources.cjs');
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const fs = require('node:fs');
@@ -68,7 +69,7 @@ function setup(hash="") {
 test('the dedicated adapter and diagnostics stay isolated and precede the preview', () => {
   const scripts = Array.from(html.matchAll(/<script [^>]*src="([^"]+)"/g), m => m[1]);
   assert.deepEqual(scripts, [
-    '/js/web-sdk-lab.js?v=a541a565b5be', '/js/lab-status.js?v=20260913-1',
+    webSDK, '/js/lab-status.js?v=20260913-1',
     '/js/lab-shell.js', '/js/receipt-sample.js', '/js/web-sdk-experiments.js', '/js/discovery.js'
   ]);
   assert.doesNotMatch(experiments, /\b(?:alloy|fetch|XMLHttpRequest|sendBeacon|cookie|localStorage|sessionStorage|innerHTML|location)\b/);

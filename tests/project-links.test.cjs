@@ -40,7 +40,9 @@ const buttons = Object.entries(locations).map(([id,open]) =>
 const dialogs = Object.values(locations).map(k => items[k]);
 const entries = [...home.matchAll(/data-entry="([^"]+)" data-to="([^"]+)"/g)]
   .map(([,entry,to])=>element({dataset:{entry,to}}));
-const groups = {'[data-entry][data-to]':entries,'[data-open]':buttons, dialog:dialogs, '[data-filter]':[element({dataset:{filter:'all'}})],
+const projects = [...home.matchAll(/<a [^>]*data-project="([^"]+)"/g)]
+  .map(([,project])=>element({dataset:{project}}));
+const groups = {'[data-project]':projects,'[data-entry][data-to]':entries,'[data-open]':buttons, dialog:dialogs, '[data-filter]':[element({dataset:{filter:'all'}})],
   '[data-category]':buttons.map(b => b.article)};
 const document = element({
   documentElement:element(), readyState:'interactive', dispatchEvent(){},
@@ -75,6 +77,16 @@ window.fire('hashchange');
 assert.ok(dialogs.every(d=>!d.open));
 assert.equal(location.hash,'#about');
 console.log('PASS four home dialog links, focus, close, history and fixed navigation labels');
+
+// The same destination appears in two places. Confirm A3 measures exactly
+// one click on the card and cannot be mistaken for the hero action.
+const labCard=projects.find(link=>link.dataset.project==='incident');
+const hero=entries.find(link=>link.dataset.entry==='hero' && link.dataset.to==='incident');
+const offset=hits.length;
+hero.click();
+labCard.click();
+assert.deepEqual(hits.slice(offset),[['navigation_click','incident'],['navigation_click','incident']]);
+assert.deepEqual(positions.slice(offset),['hero','projects']);
 
 const traffic = require('../js/traffic.js');
 for (const link of entries) {

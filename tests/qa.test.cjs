@@ -17,6 +17,7 @@ assert.equal(card,'Technical Support Lab');
 for(const [lang,section] of [enSection,jpSection].entries()){
   assert.ok(steps('A3')[lang].includes(section));
   assert.ok(steps('A3')[lang].includes(card));
+  assert.match(steps('A3')[lang],/⌘.*Ctrl.*C4/);
   assert.doesNotMatch(steps('A3')[lang],/17件|17 missing/);
   assert.ok(steps('A1')[lang].includes('/?ts_qa=1&ts_debug=1&lang='+['en','ja'][lang]));
   assert.ok(steps('W1')[lang].includes('/lab/web-sdk.html?ts_debug=1&lang='+['en','ja'][lang]));
@@ -67,12 +68,14 @@ data[9].note='='.repeat(500);
 const templates=[
   ['74adeb7bb9fd32be61c27f8e508eeda538402ea642593efc365cc61a5e4f0ca7',
    'da474554e70457880b46a3e0d2700706895e5f2780c32409ce200388b7b80703'],
-  ['7f888c9fc4cfb710470205255b1d72d65baa05ddbfed085e251c46c473672a61',
-   '1d549ff66d5ac8c8cedc9e9b86ee6fd7fb4a806a928759af658c1aecd940b40c']
+  ['9168db40f4ad2cb89d59324f68fc772b0663f7e2d6a7518eeb5126fb15fea60f',
+   '47ff2655c62a166a57dbeacef84299add30fec164483a9363e332c12489fa209']
 ];
 assert.equal(editions.length,templates.length);
 for(const lang of [0,1]){
   const saved=csv(data,lang,stamp);
+  const oldA3=editions[0].find(item=>item.id==='A3').steps[lang];
+  assert.equal(parseCSV(saved.replace(steps('A3')[lang],oldA3)).error,'invalid');
   for(const [version,edition] of editions.entries()){
     const template=csv(blank(),lang,stamp,edition);
     assert.equal(createHash('sha256').update(template).digest('hex'),templates[version][lang]);

@@ -51,8 +51,8 @@
       'In a fresh session with no saved choice, open /?ts_qa=1&ts_debug=1&lang=en directly. Allow measurement and verify the Lab suite, eVar151=portfolio, eVar158=true and eVar161=qa.',
       '同意履歴のない環境で /?ts_qa=1&ts_debug=1&lang=ja を直接開きます。計測を許可し、送信先が Lab で、eVar151=portfolio、eVar158=true、eVar161=qa か確認します。']},
     A3:{steps:[
-      'Scroll to “Selected projects” and click “Technical Support Lab” once. Check for one event152 with eVar152=navigation_click, eVar154=projects and eVar155=incident. A queued request still needs delivery confirmation.',
-      '「主な作品」までスクロールし、「Technical Support Lab」を1回押します。event152 が1件で、eVar152=navigation_click、eVar154=projects、eVar155=incident か確認します。送信待ちの場合は通信結果が未確認です。']},
+      'Under “Selected projects”, hold ⌘ on Mac or Ctrl on Windows and click “Technical Support Lab” once. Keep the QA home tab open for C4. Verify one event152 with eVar152=navigation_click, eVar154=projects and eVar155=incident. Check delivery separately.',
+      '「主な作品」の「Technical Support Lab」を、Mac は ⌘、Windows は Ctrl を押しながら1回クリックします。C4 まで QA ホームのタブを残します。event152 が1件で、eVar152=navigation_click、eVar154=projects、eVar155=incident か確認し、通信結果も確認します。']},
     W1:{steps:[
       'Open /lab/web-sdk.html?ts_debug=1&lang=en in a separate tab. With consent, verify the Lab datastream. Launch and AppMeasurement should stay unloaded.',
       '別タブで /lab/web-sdk.html?ts_debug=1&lang=ja を開き、同意後に検証用データストリームを確認します。Launch と AppMeasurement が読み込まれていないことも確認します。']},
@@ -63,8 +63,8 @@
       'Check that a direct visit has an empty or absent referrer. Page URLs and referrers should omit queries and fragments. Confirm no form text or search terms appear in mapped fields.',
       '直接訪問時に参照元が空か省略されていることを確認します。ページ URL と参照元にクエリやフラグメントがなく、計測項目に入力文や検索語がないか確認します。']},
     C4:{steps:[
-      'Select “Decline or withdraw consent” on the Web SDK page. Check that new measurement hits stop on both test pages, including after reloading. Close the test tabs.',
-      'Web SDK ページの「計測を拒否・同意を撤回」を押します。両テストページで新しい計測ヒットが止まり、再読み込み後も停止が続くか確認し、テスト用タブを閉じます。']}
+      'Select “Decline or withdraw consent” on the Web SDK page. Check that new measurement hits stop on both the QA home and Web SDK tabs, including after reloading. Close the test tabs.',
+      'Web SDK ページの「計測を拒否・同意を撤回」を押します。QA ホームと Web SDK の両タブで新しい計測ヒットが止まり、再読み込み後も停止が続くか確認し、テスト用タブを閉じます。']}
   }];
   const editions=[original];
   for(const changes of revisions){
@@ -127,12 +127,15 @@
     const stamp=rows[0][0], when=new Date(stamp);
     if(!Number.isFinite(when.getTime()) || when.toISOString()!==stamp.replace(/(:\d\d)Z$/,'$1.000Z'))return invalid;
     const data=[];
+    let matching=editions;
     for(const [time,id,group,title,steps,label,raw] of rows){
       const index=checks.findIndex(item=>item.id===id);
       const item=checks[index];
       if(time!==stamp || !item || data[index] || group!==groups[item.scope][n])return invalid;
-      // Match a published title/procedure pair for this ID and language only.
-      if(!editions.some(list=>list[index].title[n]===title && list[index].steps[n]===steps))return invalid;
+      // Require one published edition across the entire file. Accept reordered
+      // rows without mixing an old instruction with a new one.
+      matching=matching.filter(list=>list[index].title[n]===title && list[index].steps[n]===steps);
+      if(!matching.length)return invalid;
       const result=Object.keys(labels).find(key=>labels[key][n]===label);
       if(!result || (protect.test(raw) && !raw.startsWith("'")))return invalid;
       const note=protect.test(raw) ? raw.slice(1) : raw;

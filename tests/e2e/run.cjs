@@ -251,6 +251,31 @@ async function navigation(page) {
   assert.equal(new URL(page.url()).hash,'#M103');
 }
 
+async function qaProject(page) {
+  // Test A3 in its own tab to keep the QA routing flag out of other journeys.
+  // The context already declined measurement. No Adobe SDK is needed.
+  const qa=await page.context().newPage();
+  qa.setDefaultTimeout(7000);
+  try {
+    await visit(qa,'/?ts_qa=1&lang=ja');
+    const work=qa.getByRole('region',{name:'主な作品'});
+    const card=work.getByRole('link',{name:'Technical Support Lab',exact:true});
+    assert.equal(await card.getAttribute('data-project'),'incident');
+    const [lab]=await Promise.all([
+      qa.waitForEvent('popup'),
+      card.click({modifiers:['ControlOrMeta']})
+    ]);
+    try {
+      await lab.waitForLoadState('domcontentloaded');
+      assert.equal(new URL(lab.url()).pathname,'/lab/incident.html');
+      assert.equal(new URL(lab.url()).search,'?lang=ja');
+      assert.equal(await lab.locator('html').getAttribute('lang'),'ja');
+      assert.equal(new URL(qa.url()).pathname,'/');
+      assert.equal(await qa.locator('html').getAttribute('data-measurement-consent'),'denied');
+    } finally { await lab.close(); }
+  } finally { await qa.close(); }
+}
+
 async function replayLinks(page) {
   const hash='#sim1.evar.first.never.last.visit.next.1';
   await visit(page,'/lab/evar.html?lang=ja&cid=private'+hash);
@@ -356,7 +381,7 @@ async function main() {
       const page = await context.newPage();
       page.setDefaultTimeout(7000);
       page.on('pageerror',error=>problems.push(error.message));
-      for (const test of [caseStudy, exportReport, dashboard, japanese, navigation, investigations, accessibility, replayLinks]) {
+      for (const test of [caseStudy, exportReport, dashboard, japanese, navigation, qaProject, investigations, accessibility, replayLinks]) {
         console.log('Checking', viewport.width, test.name);
         try {
           await test(page);
