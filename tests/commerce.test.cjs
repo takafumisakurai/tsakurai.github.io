@@ -1,3 +1,4 @@
+const {measurement} = require('./adapter-sources.cjs');
 const {readFileSync} = require('node:fs');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
@@ -42,7 +43,7 @@ function openShop(consent, session = {}) {
   return {...lab, elements, purchase, switchLanguage() {ja = true; lab.callbacks['lab:language']();}};
 }
 
-assert.equal((html.match(/src="\/js\/measurement\.js\?v=809467384310"/g) || []).length, 1);
+assert.equal(html.split('src="'+measurement+'"').length-1, 1);
 assert.match(html, /href="\/#lab"/);
 assert.match(html, /id="commerce"/);
 assert.match(html, /id="catalog"/);

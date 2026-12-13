@@ -78,13 +78,16 @@ for card in sorted((ROOT/'image/share').glob('*.png')):
         description={'shop':'Compare sample products and inspect a simulated checkout in your browser.',
                      'web-sdk':'Preview XDM events locally or test a consented Web SDK request in the lab.'}[slug]
         s=s.replace('</title>',f'</title>\n  <meta name="description" content="{description}">',1)
+    if slug in JP:
+        # Use the same localized names for static pages, old ?lang=ja links
+        # and manual switches without reloading a simulator in progress.
+        title,description=JP[slug]
+        for tag,label in [('title',title+' | Takafumi Sakurai'), ('h1',title)]:
+            s=re.sub(fr'<{tag}(?: data-ja="[^"]*")?>', f'<{tag} data-ja="{escape(label)}">',s,count=1)
     save(source,add_meta(s,slug,path))
     if slug in JP:
-        title,description=JP[slug]
         lang=translate(s.replace('<html lang="en">','<html lang="ja" data-locale="ja">'))
-        lang=re.sub('<title[^>]*>.*?</title>',f'<title>{title} | Takafumi Sakurai</title>',lang)
         lang=re.sub('<meta name="description" content="[^"]+">',f'<meta name="description" content="{description}">',lang)
-        lang=re.sub(r'<h1>([^<]+)</h1>',f'<h1 data-ja="{title}" data-en="\\1">{title}</h1>',lang)
         lang=lang.replace('<head>','<head>\n  <!-- Generated from '+path+' by scripts/catalog.py -->',1)
         save(ROOT/'ja'/'lab'/source.name,add_meta(lang,slug,path,'ja'))
         urls.append('/ja'+path)

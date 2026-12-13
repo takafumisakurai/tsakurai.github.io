@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src https://api.github.com; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>Measurement Health Dashboard | Takafumi Sakurai</title>
-  <meta name="description" content="Inspect the release checks behind this portfolio. Compare simulated Adobe Analytics routes, published Launch library checksums and outstanding live tests.">
+  <meta name="description" content="Compare automated checks for analytics routes and Adobe Launch files with dated manual checks of requests, reporting and Adobe Target delivery.">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/health.css">
@@ -19,14 +19,14 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/health.html">
   <meta property="og:title" content="Measurement Health Dashboard | Takafumi Sakurai">
-  <meta property="og:description" content="Inspect the release checks behind this portfolio. Compare simulated Adobe Analytics routes, published Launch library checksums and outstanding live tests.">
+  <meta property="og:description" content="Compare automated checks for analytics routes and Adobe Launch files with dated manual checks of requests, reporting and Adobe Target delivery.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/health.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Measurement Health Dashboard | Takafumi Sakurai">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.tsakurai.com/health.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Measurement Health Dashboard | Takafumi Sakurai","url":"https://www.tsakurai.com/health.html","inLanguage":"en","description":"Inspect the release checks behind this portfolio. Compare simulated Adobe Analytics routes, published Launch library checksums and outstanding live tests.","image":"https://www.tsakurai.com/image/share/health.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Measurement Health Dashboard | Takafumi Sakurai","url":"https://www.tsakurai.com/health.html","inLanguage":"en","description":"Compare automated checks for analytics routes and Adobe Launch files with dated manual checks of requests, reporting and Adobe Target delivery.","image":"https://www.tsakurai.com/image/share/health.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -35,14 +35,14 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="このサイトの計測品質">Release dashboard</p>
       <h1 data-ja="計測の検証状況">Measurement health</h1>
-      <p data-ja="このサイトの計測は、どこまで確認できたのか。自動テストの結果と、実際の通信やレポートで確認が必要な項目を分けて表示します。">How far can I trace a visit on this site? Compare release tests with the evidence still needed from a browser and a report.</p>
+      <p data-ja="このサイトの計測について、リリースごとの自動テストと、実際の通信・集計・配信を手動で確認した記録を分けて表示します。">Compare automated release tests with dated manual checks of network requests, reported events and offer delivery.</p>
     </section>
-    <noscript>On 12 Dec 2026 the mock route tests and three Launch file checks passed. Enable JavaScript to load newer results. 2026年12月12日の模擬テストとLaunchの3ファイル照合は合格です。更新にはJavaScriptが必要です。</noscript>
+    <noscript>The archived checks for PR #25 passed on 13 Dec 2026 JST. Enable JavaScript for newer results. PR #25の自動テストは2026年12月13日（日本時間）に合格しました。最新結果の取得にはJavaScriptが必要です。</noscript>
     <section class="lab-panel health-summary" aria-labelledby="health-source">
       <div class="health-heading">
         <div role="status">
-          <h2 id="health-source" data-ja="検証記録 · PR #24">Recorded checks · PR #24</h2>
-          <p class="lab-note" id="health-stamp">2026-12-13 00:26 JST</p>
+          <h2 id="health-source" data-ja="検証記録 · PR #25">Recorded checks · PR #25</h2>
+          <p class="lab-note" id="health-stamp">2026-12-13 12:53 JST</p>
         </div>
         <button id="health-update" class="lab-button secondary" type="button" hidden data-ja="再取得">Refresh</button>
       </div>
@@ -60,10 +60,10 @@
           <p class="lab-note" data-ja="開発・ステージング・本番">Development, staging and production</p>
         </div>
         <div data-stat="manual">
-          <h3 data-ja="実環境での確認待ち">Open live checks</h3>
-          <div class="health-count">1</div>
+          <h3 data-ja="手動確認 · PR #23">Manual checks · PR #23</h3>
+          <div class="health-count">0<span data-ja="件の確認待ち">pending</span></div>
           <div class="health-strip" aria-hidden="true"></div>
-          <p class="lab-note" data-ja="12月13日 · QAイベントの集計">13 Dec · QA event counts</p>
+          <p class="lab-note" data-ja="2026年12月13日 JST · 通信・集計・配信">13 Dec 2026 JST · Requests, reports and delivery</p>
         </div>
       </div>
       <p class="lab-note" id="health-context" data-ja="表示しているのは過去の実行記録です。">These results come from a previous release.</p>
@@ -78,6 +78,7 @@
         </div>
       </div>
       <div id="health-ledger">
+        <p id="health-empty" class="lab-note" role="status" hidden data-ja="表示中の記録に要確認の項目はありません。">No checks need review in these records.</p>
         <details data-check="routing">
           <summary><strong data-ja="ページビューと同意の制御">Page views and consent</strong><span class="check-result"></span></summary>
           <p data-ja="模擬SDKで、各URLの初回ページビューが1件だけ発生するか確認します。同意前と拒否時は送信0件、QAアクセスは検証用に振り分けます。">A mock SDK checks for one initial page view per route, zero sends before consent or after refusal, and a separate destination for QA visits.</p>
@@ -108,16 +109,16 @@
           <p data-ja="テスト用のブラウザで主要な操作と画面遷移を確認します。表示と操作の検証に実際の顧客データは使いません。">Automated browser tests follow key interactions at desktop and mobile sizes using sample data.</p>
           <a href="/lab/incident.html" data-ja="注文の調査を試す →">Try the investigation →</a>
         </details>
-        <h3 class="lab-kicker health-live" data-ja="手動確認 · 2026年12月13日 JST · PR #23">Manual review · 13 Dec 2026 JST · PR #23</h3>
+        <h3 id="health-live" class="lab-kicker health-live" data-ja="手動確認 · 2026年12月13日 JST · PR #23">Manual review · 13 Dec 2026 JST · PR #23</h3>
         <details data-check="transport">
           <summary><strong data-ja="Adobe Analyticsの実通信">Analytics network request</strong><span class="check-result"></span></summary>
           <p data-ja="同意済みのQA環境で、Web SDKのページビュー（event151）とクリック（event160）は、どちらもEdgeからHTTP 200を受け取りました。">In a consented QA test, Edge returned HTTP 200 for both a Web SDK page view (event151) and a click (event160).</p>
-          <p data-ja="AppMeasurementでは検証用のページビュー（event151）とナビゲーション（event152）で画像リクエストの読み込み成功を確認しました。集計結果は別に照合します。">AppMeasurement reported successful image loads for the QA page view (event151) and navigation (event152). Processed counts require a separate check.</p>
+          <p data-ja="AppMeasurementでは検証用のページビュー（event151）とナビゲーション（event152）で画像リクエストの読み込み成功を確認しました。集計結果は次の項目に記載しています。">AppMeasurement reported successful image loads for the QA page view (event151) and navigation (event152). The next entry covers the reported counts.</p>
           <a href="/lab/qa.html" data-ja="実装チェックリストを開く →">Open the QA checklist →</a>
         </details>
         <details data-check="workspace">
           <summary><strong data-ja="Analysis Workspaceの集計">Analysis Workspace reporting</strong><span class="check-result"></span></summary>
-          <p data-ja="本番・検証用の両レポートスイートで2026年12月分の集計を確認しました。今回送ったQAイベントが反映されたかは、送信時刻とイベント別の件数を照合するまで未確認です。">Both the portfolio and lab suites showed December 2026 activity. The individual QA events still need to be matched by time and event count.</p>
+          <p data-ja="2026年12月13日（日本時間）に、PR #23 のQA実施時間帯に絞って集計を照合しました。page_view、navigation_click、web_sdk_page_view、web_sdk_click は各1件で、送信件数と一致しました。">On 13 Dec 2026 JST, I filtered Workspace to the PR #23 QA window. The report matched the four test sends, with one event each for page_view, navigation_click, web_sdk_page_view and web_sdk_click.</p>
           <a href="/traffic.html" data-ja="クリックの集計を試す →">Explore click totals →</a>
         </details>
         <details data-check="delivery">
@@ -129,7 +130,7 @@
     </section>
     <section id="history" aria-labelledby="health-history-title">
       <h2 id="health-history-title" data-ja="リリース別の検証履歴">Release history</h2>
-      <p class="lab-note" data-ja="比較したい回を選んでください。2026年の5回の記録に、公開版では取得できた最新の実行結果を加えます。数字は自動検証の合格数と対象数です。">Select a run to compare it with the previous record. The five archived runs from 2026 are shown alongside the latest available push. Counts show passed checks out of those included.</p>
+      <p class="lab-note" data-ja="比較したい回を選んでください。公開版では過去の記録に、取得できた最新の実行結果を加えます。数字は自動検証の合格数と対象数です。">Select a run to compare it with the previous record. The published page shows archived runs alongside the latest available push. Counts show passed checks out of those included.</p>
       <div id="health-releases"></div>
       <div id="health-comparison" class="lab-panel">
         <div role="status" aria-atomic="true">

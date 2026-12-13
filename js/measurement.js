@@ -49,9 +49,21 @@
   w.addEventListener('focus', syncConsent);
   d.addEventListener('visibilitychange', syncConsent);
   function token(value) { return typeof value === 'string' && /^[a-zA-Z0-9_./:-]{1,100}$/.test(value) ? value : ''; }
+  // These guides can refer visitors without loading Analytics themselves.
+  // Keep this separate from the routes that select an Analytics page ID.
+  var referrerPaths = knownPaths.concat(['architecture.html','cases.html','insights.html','start.html']);
   function cleanURL(value) {
-    try { var url = new URL(value, location.href); return /^https?:$/.test(url.protocol) ? url.origin + url.pathname : ''; }
-    catch (_) { return ''; }
+    // document.referrer is absolute or empty. A base URL would turn a direct
+    // visit into a self-referral and could expose the original path on 404s.
+    if (typeof value !== 'string' || !/^https?:\/\/[^/\\\s]/i.test(value)) return '';
+    var url;
+    try { url = new URL(value); } catch (_) { return ''; }
+    if (url.username || url.password) return '';
+    if (url.origin !== location.origin) return url.origin + '/';
+    var path = url.pathname.slice(1);
+    if (!path || path === 'index.html') return url.origin + '/';
+    if (path.endsWith('/')) path += 'index.html';
+    return url.origin + '/' + (referrerPaths.indexOf(path) >= 0 ? path : 'not-found');
   }
   function base() {
     return { 'ts.page_id': pageId, 'ts.page_group': portfolio ? 'portfolio' : 'lab',
@@ -146,7 +158,6 @@
     tracker = s;
     tracker.contextData = Object.assign(base(), {'ts.event_name':'page_view'});
     mapVariables('page_view');
-    // Referrer query strings can contain entered search terms or identifiers.
     tracker.referrer = cleanURL(d.referrer);
     var campaign = new URLSearchParams(location.search).get('cid');
     if (portfolio && token(campaign)) tracker.campaign = campaign;

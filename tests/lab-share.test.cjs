@@ -113,33 +113,63 @@ for(const hash of ['#express','#express-fixed','#audit-101','#audit-001','#audit
   assert.equal(capture('reconcile',controls.reconcile,doc),['#audit-111.revenue','#secret'].includes(hash) ? null : hash);
 }
 
-async function exerciseCopy() {
+function shareFixture(id) {
   const {get,doc,element} = fixture();
-  const hash = '#sim1.evar.'+samples.evar;
-  let ja = true, copied;
-  const window = Object.assign(element(),{LabUI:{text:(en,jp)=>ja ? jp : en},
-    location:{hash,origin:'https://www.tsakurai.com',search:'?lang=ja&hidden=secret'}});
+  const hash = id === 'reconcile' ? '#audit-101' : '#sim1.'+id+'.'+samples[id];
+  if (id === 'reconcile') get('rc-counts').hash = hash;
+  let lang = 'ja', copied;
+  const window = Object.assign(element(),{LabUI:{text:(en,jp)=>lang === 'ja' ? jp : en},
+    location:{hash,origin:'https://www.tsakurai.com',pathname:'/lab/'+id+'.html',search:'?lang=ja&ts_qa=1&hidden=secret'}});
   const navigator = {clipboard:{writeText:async url=>{copied=url;}}};
   vm.runInNewContext(source,{window,navigator,document:doc,Event,CustomEvent});
-  const ui = window.LabShare.mount('evar',controls.evar,doc);
+  const ui = window.LabShare.mount(id,controls[id],doc);
   assert.equal(copied,undefined);
+  return {get,window,navigator,hash,ui,
+    switchTo(language){lang = language; doc.events['lab:language']();},
+    async copy(){await get('lab-share').events.click(); return copied;}
+  };
+}
+async function exerciseCopy() {
+  // Open a legacy settings URL, then share in both languages. Verify that the
+  // actual landing page and unfurled title match the chosen language even when
+  // the sender's address still has unrelated query parameters.
+  for (const id of Object.keys(controls)) {
+    const lab = shareFixture(id);
+    for (const lang of ['ja','en']) {
+      lab.switchTo(lang);
+      const path = (lang === 'ja' ? '/ja/lab/' : '/lab/') + id + '.html';
+      const canonical = 'https://www.tsakurai.com'+path;
+      assert.equal(await lab.copy(),canonical+(lang === 'ja' ? '' : '?lang=en')+lab.hash);
+      const page = fs.readFileSync(path.slice(1),'utf8');
+      assert.ok(page.includes('<html lang="'+lang+'"'));
+      assert.ok(page.includes('<link rel="canonical" href="'+canonical+'">'));
+      assert.ok(page.includes('<meta property="og:url" content="'+canonical+'">'));
+      const title = page.match(/<title[^>]*>([^<]+)<\/title>/)[1];
+      if (lang === 'ja') assert.match(title,/[ぁ-んァ-ン一-龯]/);
+      assert.ok(page.includes('<meta property="og:title" content="'+title+'">'));
+    }
+  }
+
+  const {get,window,navigator,hash,ui,switchTo,copy} = shareFixture('evar');
   assert.equal(get('ev-a-expiry').value,'never');
   assert.equal(get('ev-coupon').checked,true);
   assert.match(get('note').textContent,/適用しました/);
-  await get('lab-share').events.click();
-  assert.equal(copied,'https://www.tsakurai.com/lab/evar.html?lang=ja'+hash);
+  await copy();
   assert.match(get('lr-notice').textContent,/コピーしました/);
-  ja=false;
-  doc.events['lab:language']();
+  switchTo('en');
   assert.match(get('note').textContent,/Shared settings/);
   navigator.clipboard.writeText = async () => {throw new Error('denied');};
-  await get('lab-share').events.click();
+  await copy();
   const input = get('lr-link');
   assert.ok(!input.hidden && input.focused && input.selected);
   assert.equal(input.value,'https://www.tsakurai.com/lab/evar.html?lang=en'+hash);
   ui.clear();
   assert.equal(input.value,'');
   assert.ok(input.hidden);
+  switchTo('ja');
+  await copy();
+  assert.equal(input.value,'https://www.tsakurai.com/ja/lab/evar.html'+hash);
+  switchTo('en');
   window.location.hash = '#sim1.evar.unknown';
   window.events.hashchange();
   assert.match(get('note').textContent,/invalid/);

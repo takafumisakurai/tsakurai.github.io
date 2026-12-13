@@ -2,6 +2,7 @@
 'use strict';
 var KEY='tsakurai.measurement-consent.v1', state='pending', expires=0, configured=false, started=false, ready=false, logs=[];
 var stream='e7f579e5-810e-4ca5-916d-2b9010378329';
+var pageURL=location.origin+'/lab/web-sdk.html';
 function readConsent(){var raw;try{raw=localStorage.getItem(KEY);}catch(_){return null;}try{var saved=JSON.parse(raw||'null');return saved&&saved.expires>Date.now()&&/^(granted|denied)$/.test(saved.value)?saved:{value:'pending',expires:0};}catch(_){return {value:'pending',expires:0};}}
 var saved=readConsent();if(saved){state=saved.value;expires=saved.expires;}
 function syncConsent(){var current=readConsent();if(!current&&expires&&expires<=Date.now())current={value:'pending',expires:0};if(current&&(current.value!==state||current.expires!==expires))applyConsent(current.value,current.expires);}
@@ -10,7 +11,16 @@ w.addEventListener('storage',function(event){if(event.key===KEY||event.key===nul
 w.addEventListener('pageshow',syncConsent);w.addEventListener('focus',syncConsent);d.addEventListener('visibilitychange',syncConsent);
 function status(text){d.getElementById('status').textContent=text; d.getElementById('test').disabled=!ready||state!=='granted';}
 function log(row){logs.push(row); d.getElementById('results').textContent=JSON.stringify(logs.slice(-20),null,2);}
-function clean(value){try{var u=new URL(value,location.href);return /^https?:$/.test(u.protocol)?u.origin+u.pathname:'';}catch(_){return '';}}
+// This standalone fixture never needs arbitrary paths. Do not resolve a
+// missing referrer relative to the current page or add fields to empty XDM.
+function clean(value,referrer){
+  if(typeof value!=='string'||!/^https?:\/\/[^/\\\s]/i.test(value))return '';
+  var url;
+  try{url=new URL(value);}catch(_){return '';}
+  if(url.username||url.password)return '';
+  if(referrer)return url.origin+'/';
+  return url.origin+url.pathname===pageURL?pageURL:'';
+}
 function save(value){var until=Date.now()+180*86400000;try{localStorage.setItem(KEY,JSON.stringify({value:value,expires:until}));}catch(_){}applyConsent(value,until);}
 function applyConsent(value,until){
   state=value;expires=until;
@@ -22,13 +32,13 @@ function consent(value){return w.alloy('setConsent',{consent:[{standard:'Adobe',
 function sanitize(content){
   if(!allowed()) return false;
   var web=content.xdm && content.xdm.web;
-  if(web && web.webPageDetails) web.webPageDetails.URL=clean(web.webPageDetails.URL);
-  if(web && web.webReferrer) web.webReferrer.URL=clean(web.webReferrer.URL);
+  if(web && web.webPageDetails && web.webPageDetails.URL!==undefined) web.webPageDetails.URL=clean(web.webPageDetails.URL,false);
+  if(web && web.webReferrer && web.webReferrer.URL!==undefined) web.webReferrer.URL=clean(web.webReferrer.URL,true);
   return true;
 }
 function send(click){
   if(!allowed()||!ready) return Promise.resolve();
-  var fields={pageName:'tsakurai:lab:web-sdk',pageURL:location.origin+'/lab/web-sdk.html',referrer:'',channel:'lab',events:click?'event160':'event151',eVar151:'lab',eVar152:click?'web_sdk_click':'web_sdk_page_view',eVar154:click?'web-sdk-lab-button':'',eVar157:'2026-09-13.1',eVar158:'true',eVar161:'qa'};
+  var fields={pageName:'tsakurai:lab:web-sdk',pageURL:pageURL,referrer:'',channel:'lab',events:click?'event160':'event151',eVar151:'lab',eVar152:click?'web_sdk_click':'web_sdk_page_view',eVar154:click?'web-sdk-lab-button':'',eVar157:'2026-09-13.1',eVar158:'true',eVar161:'qa'};
   if(click){fields.linkType='o';fields.linkName='ts:web_sdk_click:web-sdk-lab-button';}
   return w.alloy('sendEvent',{data:{__adobe:{analytics:fields}},renderDecisions:false}).then(function(){log({status:'edge-response-success',fields:fields});},function(){log({status:'edge-response-error',event:fields.eVar152});});
 }

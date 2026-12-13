@@ -24,12 +24,26 @@ test('The dashboard lists real CI steps separately from dated manual checks', ()
   assert.equal(snapshot.checks.browser,'passed');
   assert.equal(snapshot.checks.cdn,'passed');
   assert.equal(manual.transport,'observed');
+  assert.equal(manual.workspace,'observed');
   assert.equal(manual.delivery,'observed');
   assert.match(html,/rendered variation B/);
   assert.ok(html.includes('HTTP 200'));
   assert.equal(state({status:'completed', conclusion:'cancelled'}),'skipped');
   assert.equal(state({status:'in_progress', conclusion:null}),'running');
   assert.equal(state({conclusion:'success'}),'unknown');
+});
+
+test('The Workspace record identifies the historical QA window and the count for each event in both languages', () => {
+  const record = html.match(/<details data-check="workspace">([\s\S]*?)<\/details>/)[1];
+  const [,ja,en] = record.match(/<p data-ja="([^"]+)">([^<]+)<\/p>/);
+  assert.match(ja,/2026年12月13日.*PR #23.*QA実施時間帯.*各1件/);
+  assert.match(en,/13 Dec 2026 JST.*PR #23 QA window.*one event each/);
+  for (const description of [ja,en]) {
+    assert.deepEqual(description.match(/\b(?:web_sdk_)?page_view\b|\bnavigation_click\b|\bweb_sdk_click\b/g),
+      ['page_view','navigation_click','web_sdk_page_view','web_sdk_click']);
+  }
+  assert.match(html,/data-stat="manual">[\s\S]*?class="health-count">0<span/);
+  assert.doesNotMatch(html,/outstanding live tests|集計.*未確認|still need to be matched/);
 });
 const run = {
   id:123, head_sha:'123abc', run_attempt:1, repository:{full_name:'takafumisakurai/tsakurai.github.io'},
@@ -99,38 +113,66 @@ test('Offline preview keeps the dated result and only filters confirmed checks',
   });
   const script = fs.readFileSync('js/health.js','utf8');
   require('node:vm').runInNewContext(script,{document:doc, window:{location:{origin:'null'}}});
-  assert.match(nodes['health-source'].textContent,/PR #24/);
-  assert.match(nodes['health-stamp'].textContent,/2026-12-13 00:26 JST/);
-  assert.equal(stats[2].querySelector().children[0],String(Object.values(manual).filter(v=>v === 'manual').length));
+  assert.match(nodes['health-source'].textContent,/PR #25/);
+  assert.match(nodes['health-stamp'].textContent,/2026-12-13 12:53 JST/);
+  assert.ok(html.includes(nodes['health-source'].textContent));
+  assert.ok(html.includes(nodes['health-stamp'].textContent));
+  assert.equal(stats[2].querySelector().children[0],'0');
+  assert.equal(stats[2].querySelector().children[1].textContent,'pending');
+  assert.equal(stats[2].dataset.state,'observed');
+  assert.equal(nodes['health-live'].hidden,false);
+  assert.equal(nodes['health-empty'].hidden,true);
   nodes['health-open'].listeners.click();
   const item = key => rows.find(row => row.dataset.check === key);
   assert.equal(item('routing').hidden,true);
   assert.equal(item('transport').hidden,true);
   assert.equal(item('browser').hidden,true);
-  assert.equal(nodes['health-releases'].children.length,5);
+  assert.equal(item('workspace').querySelector().textContent,'Observed');
+  assert.ok(rows.every(row=>row.hidden));
+  assert.equal(nodes['health-live'].hidden,true);
+  assert.equal(nodes['health-empty'].hidden,false);
+  // An incomplete CI check should still appear even with no open manual items.
+  item('routing').querySelector().dataset.state='unknown';
+  nodes['health-open'].listeners.click();
+  assert.equal(item('routing').hidden,false);
+  assert.equal(nodes['health-live'].hidden,true);
+  assert.equal(nodes['health-empty'].hidden,true);
+  assert.equal(nodes['health-releases'].children.length,releases.length);
   assert.equal(nodes['health-matrix'].children.length,6);
+  assert.match(nodes['health-change'].textContent,/Same results as PR #24/);
+  assert.match(nodes['health-detail'].textContent,/HAR checks/);
+  assert.ok(nodes['health-run'].href.endsWith('/49063762578'));
+  const selectRun = title => nodes['health-releases'].children.find(button => button.children[0].textContent === title).listeners.click();
+  selectRun('PR #24');
   assert.match(nodes['health-change'].textContent,/Links.*Browser tests/);
   assert.ok(nodes['health-run'].href.endsWith('/48991390421'));
   doc.documentElement.lang='ja';
   doc.listeners['lab:language']();
   assert.equal(item('cdn').querySelector().textContent,'合格');
+  assert.equal(item('workspace').querySelector().textContent,'確認済み');
+  assert.equal(stats[2].querySelector().children[1].textContent,'件の確認待ち');
+  assert.equal(nodes['health-empty'].hidden,false);
   assert.equal(item('routing').hidden,true);
-  nodes['health-releases'].children[1].listeners.click();
+  selectRun('PR #23');
   assert.equal(nodes['health-current'].textContent,'PR #23');
   assert.equal(nodes['health-prior'].textContent,'PR #22');
   assert.equal(nodes['health-matrix'].children[5].children[2].textContent,'導入前');
   nodes['health-all'].listeners.click();
   assert.ok(rows.every(row=>!row.hidden));
+  assert.equal(nodes['health-live'].hidden,false);
+  assert.equal(nodes['health-empty'].hidden,true);
 });
 test('Release history compares only observed CI steps and never duplicates the same run', async()=>{
-  assert.equal(releases.length,5);
-  assert.equal(new Set(releases.map(r=>r.id)).size,5);
-  assert.deepEqual(differences(releases[1],snapshot),['links','browser']);
-  assert.equal(timeline(snapshot).length,5);
+  assert.deepEqual(releases.map(r=>r.title),[25,24,23,22,21,20].map(n=>'PR #'+n));
+  assert.equal(new Set(releases.map(r=>r.id)).size,releases.length);
+  assert.deepEqual(Object.values(snapshot.checks),Array(6).fill('passed'));
+  assert.deepEqual(differences(releases[1],snapshot),[]);
+  assert.deepEqual(differences(releases[2],releases[1]),['links','browser']);
+  assert.equal(timeline(snapshot).length,releases.length);
   assert.equal(timeline({...snapshot,run:'running'})[0].run,'running');
   const live=await readRun(mock());
   const list=timeline(live);
-  assert.equal(list.length,6);
+  assert.equal(list.length,releases.length+1);
   assert.equal(list[0].checks.cdn,'failed');
   assert.equal(list[1].checks.cdn,'passed');
   assert.ok(differences(snapshot,live).includes('cdn'));

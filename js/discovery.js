@@ -179,7 +179,19 @@
     '5':['/lab/case-study.html','/lab/evaluator.html'],
     '15':['/lab/tags.html','/lab/har-diff.html','/lab/migration.html','/lab/reconcile.html','/lab/data-view.html']
   };
-  if (typeof document==='undefined') { module.exports={find,entries,tours,symptoms}; return; }
+  // Carry only the UI language, never the source query (QA tokens, campaigns,
+  // search terms). Keep relative links relative for the Analytics nav examples.
+  function localeHref(href, base, language) {
+    if (!['ja','en'].includes(language) || !href || /^(?:[#?]|[a-z][a-z0-9+.-]*:|\/\/)/i.test(href)) return href;
+    let dest;
+    try { dest = new URL(href, base); } catch { return href; }
+    if (dest.origin !== new URL(base).origin || dest.pathname === '/ja/' ||
+        !/^\/(?:$|lab\/target\/$|(?:(?:ja\/lab|lab(?:\/target)?|projects|Cookie|customlink|pdf_embed|docs)\/)?[\w-]+\.html$)/.test(dest.pathname)) return href;
+    if (dest.pathname.startsWith('/ja/') && language === 'ja') dest.searchParams.delete('lang');
+    else dest.searchParams.set('lang', language);
+    return href.split(/[?#]/, 1)[0] + dest.search + dest.hash;
+  }
+  if (typeof document==='undefined') { module.exports={find,entries,tours,symptoms,localeHref}; return; }
   const t = (en,ja)=>document.documentElement.lang==='ja' ? ja : en;
   const node = (tag,cls,txt) => {
     const el=document.createElement(tag);
@@ -223,20 +235,27 @@
     const mount=home || document.querySelector('header[data-lab-header] .lab-nav');
     if (!mount) return;
     showTour();
-    const explicit = document.documentElement.dataset?.locale || document.documentElement.dataset?.guide || new URLSearchParams(location.search).get('lang');
-    if (explicit === 'ja' || explicit === 'en') {
-      const localizeLink = event => {
-        const link = event.target.closest?.('a[href^="/"]');
-        const href = link?.getAttribute('href');
-        if (!href || href.startsWith('//') || href === '/ja/' || link.hasAttribute('download') || link.lang === 'en') return;
-        const dest = new URL(href, location.href);
-        if (!/^\/(?:ja\/)?(?:$|(?:(?:lab|projects)\/)?[a-z-]+\.html$)/.test(dest.pathname) || /^\/lab\/web-sdk/.test(dest.pathname)) return;
-        if (dest.pathname.startsWith('/ja/') && document.documentElement.lang === 'ja') dest.searchParams.delete('lang');
-        else dest.searchParams.set('lang',document.documentElement.lang);
-        link.setAttribute('href',dest.pathname+dest.search+dest.hash);
-      };
-      document.addEventListener('click',localizeLink,true);
-      document.addEventListener('auxclick',localizeLink,true);
+    const root = document.documentElement;
+    const requested = root.dataset?.locale || root.dataset?.guide || new URLSearchParams(location.search).get('lang');
+    let carry = ['ja','en'].includes(requested) || root.lang === 'ja';
+    let lastLanguage = root.lang;
+    function localizeLink(link) {
+      if (!carry || !link || link.lang || link.hasAttribute('download')) return;
+      const href = link.getAttribute('href');
+      const localized = localeHref(href, location.href, root.lang);
+      if (localized !== href) link.setAttribute('href', localized);
+    }
+    function localizeLinks() {
+      // A manual switch must also work when storage is unavailable. Do not
+      // add query strings to default English links on an untouched visit.
+      if (lastLanguage !== root.lang) carry = true;
+      lastLanguage = root.lang;
+      if (carry) document.querySelectorAll('a[href]').forEach(localizeLink);
+    }
+    // Static links also work with copy/open in a new tab. Refresh dynamic
+    // links at activation after a simulator changes its selected order.
+    for (const type of ['click','auxclick','contextmenu']) {
+      document.addEventListener(type, event => localizeLink(event.target.closest?.('a[href]')), true);
     }
     const button=node('button','site-find');
     button.type='button';
@@ -284,6 +303,7 @@
       for(const item of items.length ? items : fallback){
         const a=node('a','find-match');
         a.href=item.path;
+        localizeLink(a);
         a.append(node('span',null,t(item.en,item.ja)),node('small',null,t(...groups[item.group])));
         a.addEventListener('click',()=>{
           if (home) document.dispatchEvent(new CustomEvent('portfolio:result',{detail:item.path}));
@@ -296,6 +316,7 @@
       results.scrollTop=0;
     }
     function translate(){
+      localizeLinks();
       const name=t('Search this site','サイト内検索');
       button.title=name+' (⌘K / Ctrl+K)';
       button.setAttribute('aria-label',name);
@@ -345,6 +366,8 @@
     document.addEventListener('portfolio:language',translate);
     translate();
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});
+  // During deferred execution readyState can already be interactive, even
+  // when the lab shell that creates the navigation has not run yet.
+  if (['loading','interactive'].includes(document.readyState)) document.addEventListener('DOMContentLoaded',setup,{once:true});
   else setup();
 })();

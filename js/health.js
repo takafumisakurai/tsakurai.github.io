@@ -14,8 +14,12 @@
   // Archived master push jobs. Only explicitly recorded checks are counted.
   // Timestamps are from the final job log line, not the Pages deployment time.
   const initial = ['routing','sdk','target','cdn'];
+  const withBrowser = [...initial,'links','browser'];
   const releases = [
-    [24,48991390421,'2026-12-12T15:26:45Z', [...initial,'links','browser'],
+    [25,49063762578,'2026-12-13T03:53:28Z', withBrowser,
+      'Added symptom search, local HAR checks, QA checklist replay and an investigation across Analytics, AEP and CJA.',
+      '症状からの検索、ブラウザ内でのHAR検証、QA記録の復元、Analytics・AEP・CJAを横断して件数差を調べる演習を追加しました。','/lab/troubleshoot.html#cross'],
+    [24,48991390421,'2026-12-12T15:26:45Z', withBrowser,
       'Added link checks and two Chrome viewport sizes. Fixed Escape closing search only on the second press.',
       'リンク検査とPC・スマホ幅のブラウザテストを追加。検索を閉じるのにEscが2回必要になる問題を修正しました。','/cases.html#search-ime'],
     [23,48988029889,'2026-12-12T14:53:29Z', initial,
@@ -49,7 +53,7 @@
     return Object.keys(steps).filter(key=>base.checks[key]!==current.checks[key]);
   }
   // Dated evidence is maintained in the manual review section of health.html.
-  const manual = {transport:'observed', workspace:'manual', delivery:'observed'};
+  const manual = {transport:'observed', workspace:'observed', delivery:'observed'};
   const repo = 'takafumisakurai/tsakurai.github.io';
   const endpoint = 'https://api.github.com/repos/' + repo + '/actions/';
   const names = {
@@ -92,7 +96,7 @@
   const $ = id => document.getElementById('health-' + id);
   const update = $('update');
   const rows = [...$('ledger').querySelectorAll('details[data-check]')];
-  const totals = {routing:20,cdn:3,manual:Object.values(manual).filter(state=>state === 'manual').length};
+  const totals = {routing:20,cdn:3,manual:Object.values(manual).filter(status=>status !== 'observed').length};
   const text = (en, ja) => document.documentElement.lang === 'ja' ? ja : en;
   const format = new Intl.DateTimeFormat('sv-SE', {dateStyle:'short',timeStyle:'short',timeZone:'Asia/Tokyo'});
   for (const key of Object.keys(totals)) {
@@ -104,6 +108,8 @@
     $('open').setAttribute('aria-pressed',String(only));
     $('all').setAttribute('aria-pressed',String(!only));
     for (const row of rows) row.hidden = only && ['passed','observed'].includes(row.querySelector('.check-result').dataset.state);
+    $('live').hidden = only && !totals.manual;
+    $('empty').hidden = !only || rows.some(row=>!row.hidden);
   }
   function render() {
     const archive = report === snapshot;
@@ -118,10 +124,10 @@
         'GitHub Actions · master更新時の結果です。サイトの公開より先に更新される場合があります。');
     for (const el of document.querySelectorAll('[data-stat]')) {
       const key = el.dataset.stat;
-      const status = report.checks[key] || 'manual';
-      el.dataset.state = status;
+      const isManual = key === 'manual';
+      el.dataset.state = isManual ? (totals.manual ? 'manual' : 'observed') : report.checks[key];
       const note = document.createElement('span');
-      note.textContent = label(status);
+      note.textContent = isManual ? text('pending','件の確認待ち') : label(report.checks[key]);
       el.querySelector('.health-count').replaceChildren(String(totals[key]),note);
     }
     for (const row of rows) {
@@ -134,7 +140,7 @@
     update.disabled = busy;
     renderHistory();
   }
-  // A newer run can be compared with the five dated releases even offline
+  // A newer run can be compared with the dated releases even offline
   // after a failed refresh. Never infer a pass from the overall job status.
   const historyList = $('releases');
   let selected;

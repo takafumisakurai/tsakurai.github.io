@@ -26,9 +26,9 @@
     "/404.html"
   ],
   "sourceSHA256": {
-    "js/measurement.js": "809467384310b7e0565996da8a1a9434e17c595a0a27aa9cd882c0e0fdedfc88",
+    "js/measurement.js": "a68d4cface4be9da43bd6618f9723111ef82f3e9fdd453bd866e0a6304cf1505",
     "js/lab-status.js": "d2bf837088e6b758d375d4033cc301ab2cefa2f00cc05159cf41d876536a3f8a",
-    "js/web-sdk-lab.js": "6fc9e078117cc997d035d9c80227f09d29a264fbdb01d10a81fc753a2489a25d",
+    "js/web-sdk-lab.js": "a541a565b5be761b24236924d64acf68159977951c9bfe158a90712f670f38ce",
     "adobe/analytics-tracker.js": "811a43b6c083a82629b7fa312a417d66713461a478a1a7f79142cb5a6ad28a42"
   },
   "launchLibraries": [

@@ -65,6 +65,11 @@
   }
   const langButton = header.querySelector('#lab-language');
   const themeButton = header.querySelector('#lab-theme');
+  // The catalog generates bilingual titles for shared simulations. For
+  // other translated guides, use their heading when the tab is in Japanese.
+  const heading = document.querySelector('h1[data-ja]');
+  const pageTitle = document.title;
+  const useHeading = heading && !document.querySelector('title[data-ja]');
   const strings = Array.from(document.querySelectorAll('[data-ja]'), el => [el, el.dataset.en ?? el.textContent]);
   function theme() {
     root.dataset.theme = dark ? 'dark' : 'light';
@@ -75,6 +80,7 @@
   function language() {
     root.lang = ja ? 'ja' : 'en';
     for (const [el, en] of strings) el.textContent = text(en, el.dataset.ja);
+    if (useHeading) document.title = text(pageTitle, heading.dataset.ja + ' | Takafumi Sakurai');
     langButton.textContent = text('日本語', 'EN');
     langButton.setAttribute('aria-label',text('日本語に切り替え','Switch to English'));
     themeButton.setAttribute('aria-label',text('Dark mode','ダークモード'));
