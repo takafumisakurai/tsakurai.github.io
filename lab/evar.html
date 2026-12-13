@@ -32,7 +32,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/evar.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/evar.html">
   <link rel="canonical" href="https://www.tsakurai.com/lab/evar.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Analytics Simulator | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/evar.html","inLanguage":"en","description":"Compare two Adobe Analytics eVar setups hit by hit. Change allocation and expiration to see which promotion receives each order.","image":"https://www.tsakurai.com/image/share/evar.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Analytics Simulator | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/evar.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Compare two Adobe Analytics eVar setups hit by hit. Change allocation and expiration to see which promotion receives each order.","image":"https://www.tsakurai.com/image/share/evar.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"Takafumi Sakurai","alternateName":"櫻井崇史","url":"https://www.tsakurai.com/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -129,6 +129,12 @@
         <a id="ev-docs" href="https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · 値の持続と集計 ↗">Adobe · eVar persistence ↗</a>
       </div>
     </aside>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること">Worked example</h2>
+      <p data-ja="配分を「最新の値」にして、有効期限を「訪問」と「購入」で比べます。「訪問」ではCartの値が訪問終了時に失効します。「購入」では次の訪問まで値が残り、Cartに6,000円の売上が付きます。">Keep Most Recent allocation and compare Visit and Purchase expiration. Cart was the last value set in the first visit. It expires at the visit boundary under Visit, but earns ¥6,000 on the next visit under Purchase.</p>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
     <a href="/lab/attribution.html" data-ja="Attribution Playgroundを試す →">Try Attribution Playground →</a>

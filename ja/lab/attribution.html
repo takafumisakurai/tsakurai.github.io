@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/attribution.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/attribution.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/attribution.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"アトリビューションの比較 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/attribution.html","inLanguage":"ja","description":"購入前の接点と集計対象期間を変え、初回接触や最終接触など5種類のモデルで売上の配分を比較します。","image":"https://www.tsakurai.com/image/share/attribution.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"アトリビューションの比較 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/attribution.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"購入前の接点と集計対象期間を変え、初回接触や最終接触など5種類のモデルで売上の配分を比較します。","image":"https://www.tsakurai.com/image/share/attribution.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"櫻井崇史","alternateName":"Takafumi Sakurai","url":"https://www.tsakurai.com/ja/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -118,10 +118,16 @@
       <p data-ja="架空の訪問者1人の注文を対象に、購入までの経過時間で判定します。期間の境界を含め、対象の接点に配分した後でチャネルごとに合算します。接点がなければ全額が未割り当てになります。" data-en="The example uses one fictional visitor and includes touches at the exact window boundary. Each eligible interaction gets a weight before repeated channels are combined. If nothing qualifies, the full amount is unassigned.">架空の訪問者1人の注文を対象に、購入までの経過時間で判定します。期間の境界を含め、対象の接点に配分した後でチャネルごとに合算します。接点がなければ全額が未割り当てになります。</p>
       <p class="lab-note" data-ja="表示額は各チャネルの小数部分が大きい順に端数を配り、円単位で合計を合わせています。レポート時の配分を学ぶための簡易モデルです。" data-en="The display assigns leftover yen to the largest fractional remainders to preserve the order total. This is a simplified reporting example.">表示額は各チャネルの小数部分が大きい順に端数を配り、円単位で合計を合わせています。レポート時の配分を学ぶための簡易モデルです。</p>
       <div class="lab-actions">
-        <a href="/lab/evar.html" data-ja="eVarの有効期限と配分も試す →" data-en="Explore eVar expiration and allocation →">eVarの有効期限と配分も試す →</a>
-        <a href="https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/models" data-ja="Adobe公式資料 · アトリビューション ↗" target="_blank" rel="noopener noreferrer" data-en="Adobe documentation on attribution ↗">Adobe公式資料 · アトリビューション ↗</a>
+        <a href="/ja/lab/evar.html" data-ja="eVarの有効期限と配分も試す →" data-en="Explore eVar expiration and allocation →">eVarの有効期限と配分も試す →</a>
+        <a href="https://experienceleague.adobe.com/ja/docs/analytics/analyze/analysis-workspace/attribution/models" data-ja="Adobe公式資料 · アトリビューション ↗" target="_blank" rel="noopener noreferrer" data-en="Adobe documentation on attribution ↗">Adobe公式資料 · アトリビューション ↗</a>
       </div>
     </section>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
+      <p data-ja="「メールから再訪する例」で30日間の線形配分を確認します。12,000円の注文を5回の接点に均等配分すると、1回あたり2,400円です。メールは3回登場するので7,200円が割り当てられます。" data-en="Choose “Repeat email visits” and inspect Linear attribution over 30 days. Each of the five touches earns ¥2,400 of the ¥12,000 order. Email accounts for three touches, so it receives ¥7,200.">「メールから再訪する例」で30日間の線形配分を確認します。12,000円の注文を5回の接点に均等配分すると、1回あたり2,400円です。メールは3回登場するので7,200円が割り当てられます。</p>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
     <a href="/sitemap_with_titles.html" data-ja="サイトマップ" data-en="Site map">サイトマップ</a>

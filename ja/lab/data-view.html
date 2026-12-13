@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/data-view.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/data-view.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/data-view.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CJAのデータビュー | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/data-view.html","inLanguage":"ja","description":"Customer Journey Analyticsのセッションの区切り方を変え、チャネル別の売上がどう変わるかを比べます。","image":"https://www.tsakurai.com/image/share/data-view.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CJAのデータビュー | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/data-view.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Customer Journey Analyticsのセッションの区切り方を変え、チャネル別の売上がどう変わるかを比べます。","image":"https://www.tsakurai.com/image/share/data-view.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"櫻井崇史","alternateName":"Takafumi Sakurai","url":"https://www.tsakurai.com/ja/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -175,9 +175,9 @@
       <p class="lab-note" data-ja="金額条件は購入指標だけに適用します。流入元別の表では、変更後の集計対象に対して永続性設定と別の配分モデルを比較します。接点は購入時点までの同一セッションに記録された流入元です。均等配分では同じ流入元の再登場も1接点とし、小数は表示時に丸めます。" data-en="The amount filter affects the purchase metric only. For orders in the edited segment, compare the view’s persistence rule with a separate attribution model. Each recorded channel up to and including the purchase in the same session counts as one touch, including repeat channels. Linear splits credit equally. Figures are rounded for display.">金額条件は購入指標だけに適用します。流入元別の表では、変更後の集計対象に対して永続性設定と別の配分モデルを比較します。接点は購入時点までの同一セッションに記録された流入元です。均等配分では同じ流入元の再登場も1接点とし、小数は表示時に丸めます。</p>
       <nav class="lab-actions" aria-labelledby="dv-lessons">
         <span class="lab-note" id="dv-lessons" data-ja="別の例で試す" data-en="Explore other samples">別の例で試す</span>
-        <a href="/lab/compare.html">Analytics vs CJA →</a>
-        <a href="/lab/segments.html">Segment Visualizer →</a>
-        <a href="/lab/attribution.html">Attribution Playground →</a>
+        <a href="/ja/lab/compare.html">Analytics vs CJA →</a>
+        <a href="/ja/lab/segments.html">Segment Visualizer →</a>
+        <a href="/ja/lab/attribution.html">Attribution Playground →</a>
       </nav>
     </section>
     <section id="lab-report" data-report="data-view" aria-labelledby="lab-report-title" hidden>
@@ -206,18 +206,24 @@
       <details>
         <summary data-ja="Adobe公式資料" data-en="Adobe documentation">Adobe公式資料</summary>
         <ul>
-          <li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/persistence" target="_blank" rel="noopener noreferrer" data-ja="ディメンションの永続性 ↗" data-en="Dimension persistence ↗">ディメンションの永続性 ↗</a></li>
-          <li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/session-settings" target="_blank" rel="noopener noreferrer" data-ja="セッション設定 ↗" data-en="Session settings ↗">セッション設定 ↗</a></li>
-          <li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/component-settings/include-exclude-values" target="_blank" rel="noopener noreferrer" data-ja="値を含める／除外 ↗" data-en="Include and exclude values ↗">値を含める／除外 ↗</a></li>
+          <li><a href="https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-dataviews/component-settings/persistence" target="_blank" rel="noopener noreferrer" data-ja="ディメンションの永続性 ↗" data-en="Dimension persistence ↗">ディメンションの永続性 ↗</a></li>
+          <li><a href="https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-dataviews/session-settings" target="_blank" rel="noopener noreferrer" data-ja="セッション設定 ↗" data-en="Session settings ↗">セッション設定 ↗</a></li>
+          <li><a href="https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-dataviews/component-settings/include-exclude-values" target="_blank" rel="noopener noreferrer" data-ja="値を含める／除外 ↗" data-en="Include and exclude values ↗">値を含める／除外 ↗</a></li>
         </ul>
       </details>
       <div class="lab-actions">
-        <a class="lab-button secondary" href="/lab/flow.html">Data Flow Visualizer →</a>
+        <a class="lab-button secondary" href="/ja/lab/flow.html">Data Flow Visualizer →</a>
       </div>
     </section>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
+      <p data-ja="セッション内で最新のチャネルを使い、タイムアウトを30分から60分に延ばします。36分の空白を挟んだ購入#09がメール経由のセッションに含まれ、メールの売上は12,000円から20,000円に増えます。総売上は44,000円のままです。" data-en="Use the most recent channel in each session and extend the timeout from 30 to 60 minutes. After 36 minutes of inactivity, purchase #09 now falls in the earlier Email session. Email revenue rises from ¥12,000 to ¥20,000 while total revenue stays at ¥44,000.">セッション内で最新のチャネルを使い、タイムアウトを30分から60分に延ばします。36分の空白を挟んだ購入#09がメール経由のセッションに含まれ、メールの売上は12,000円から20,000円に増えます。総売上は44,000円のままです。</p>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
-    <a href="/insights.html#people" data-ja="関連する検証ノート →" data-en="Read the field note →">関連する検証ノート →</a>
+    <a href="/ja/insights.html#people" data-ja="関連する検証ノート →" data-en="Read the field note →">関連する検証ノート →</a>
     <a href="/sitemap_with_titles.html" data-ja="サイトマップ" data-en="Site map">サイトマップ</a>
     <a href="/privacy.html" data-ja="プライバシー・計測設定" data-en="Privacy &amp; measurement">プライバシー・計測設定</a>
   </footer>

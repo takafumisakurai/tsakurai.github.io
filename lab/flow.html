@@ -29,7 +29,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/flow.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/flow.html">
   <link rel="canonical" href="https://www.tsakurai.com/lab/flow.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Data Flow Visualizer | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/flow.html","inLanguage":"en","description":"Follow one synthetic event from the Web SDK through Adobe Experience Platform Edge Network to a CJA report. Inspect the data at each step and try four failure scenarios.","image":"https://www.tsakurai.com/image/share/flow.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Data Flow Visualizer | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/flow.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Follow one synthetic event from the Web SDK through Adobe Experience Platform Edge Network to a CJA report. Inspect the data at each step and try four failure scenarios.","image":"https://www.tsakurai.com/image/share/flow.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"Takafumi Sakurai","alternateName":"櫻井崇史","url":"https://www.tsakurai.com/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -126,6 +126,12 @@
         <a class="lab-button secondary" href="/lab/compare.html">Analytics vs CJA →</a>
       </div>
     </section>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること">Worked example</h2>
+      <p data-ja="「購入」で「AEPへの転送が無効」を選ぶと、EdgeがHTTP 200を返しても、イベントはAEPのデータセットに届きません。CJAで購入を探す前に、データストリームの転送先を確認します。">Select Purchase and switch to “AEP routing off”. Edge still returns HTTP 200, but the event never reaches the AEP dataset. Check the datastream destination before looking for the purchase in CJA.</p>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
     <a href="/insights.html#edge" data-ja="関連する検証ノート →">Read the field note →</a>

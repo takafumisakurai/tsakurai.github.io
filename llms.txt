@@ -1,51 +1,77 @@
-# Takafumi Sakurai
+# Takafumi Sakurai (櫻井崇史)
 
-Personal portfolio and technology lab in Tokyo, Japan. Nine projects and twenty-three labs explore analytics, support engineering, machine learning and generative design. The exercises use synthetic data. The QA notes distinguish simulated checks from website measurements. A click opens a tool and does not establish that the visitor finished it.
+Personal technology lab by a technical support engineer in Tokyo. The portfolio covers Adobe Analytics, Customer Journey Analytics, Adobe Experience Platform and Web SDK. The exercises use synthetic data. The engineering notes distinguish simulations from observations on this site.
 
-## Measurement and troubleshooting
+## Author and guides
 
-- [Japanese guide](https://www.tsakurai.com/ja/) — 日本語で読む。注文の欠落、集計設定、計測設計の検証。
-- [消えた17件の注文](https://www.tsakurai.com/ja/lab/incident.html) — 模擬注文の照合から顧客への回答まで。
-- [Measurement health](https://www.tsakurai.com/health.html) — Compare automated checks with dated evidence for the site’s collection and reporting.
-- [Solution Design Reference](https://www.tsakurai.com/reference.html) — Inspect the portfolio’s implementation mappings and sample XDM fields.
-- [Analytics glossary](https://www.tsakurai.com/glossary.html) — Bilingual definitions linked to working examples.
-- [HAR specification check](https://www.tsakurai.com/lab/har.html#spec) — Compare sample or local requests with the site’s test plan and export a summary.
-- [QA checklist](https://www.tsakurai.com/lab/qa.html) — Record test evidence locally and resume the review from an exported CSV.
-- [Troubleshooting guide](https://www.tsakurai.com/lab/troubleshoot.html) — Narrow the investigation by symptom and evidence.
-- [Portfolio clicks](https://www.tsakurai.com/traffic.html) — Compare sample navigation data or load aggregate counts locally.
-- [Changelog](https://www.tsakurai.com/changelog.html) — Review engineering changes and their verification.
+- [Home](https://www.tsakurai.com/)
+- [About Takafumi Sakurai](https://www.tsakurai.com/about.html)
+- [Field notes](https://www.tsakurai.com/insights.html)
+- [日本語版](https://www.tsakurai.com/ja/)
+- [櫻井崇史のプロフィール](https://www.tsakurai.com/ja/about.html)
+- [検証ノート](https://www.tsakurai.com/ja/insights.html)
 
-## Projects and labs
+## Investigations
 
-- [Start Here](https://www.tsakurai.com/start.html) — Choose a three, five or fifteen minute tour.
-- [Technical Support Lab](https://www.tsakurai.com/lab/incident.html) — Follow the same 100 orders from a missing purchase request to a verified reply.
-- [Sample shop](https://www.tsakurai.com/lab/shop.html) — Compare sample merchandise, checkout events and a receipt without paying.
-- [Media Analytics Lab](https://www.tsakurai.com/lab/media.html) — Compare playback position and listening time with an original audio sample.
-- [Customer identity](https://www.tsakurai.com/lab/identity.html#journey) — Explore repeat visits, shared devices and merge policies.
-- [Implementation catalog](https://www.tsakurai.com/5.html#catalog) — Browse simulated form, search, account, media and data layer events.
-- [Engineering Case Studies](https://www.tsakurai.com/cases.html) — Read the evidence behind the page name fix, traffic separation and release checks.
-- [How This Site Works](https://www.tsakurai.com/architecture.html) — Explore the routes for local tools and consented measurement.
-- [Data Reconciliation](https://www.tsakurai.com/lab/reconcile.html) — Find missing and duplicate orders hidden by matching totals.
-- [HAR Diff Analyzer](https://www.tsakurai.com/lab/har-diff.html) — Compare two captures for repeated sends and missing fields.
-- [AI Answer Evaluator](https://www.tsakurai.com/lab/evaluator.html) — Check each claim in an AI draft against the evidence.
-- [Adobe Tags Simulator](https://www.tsakurai.com/lab/tags.html) — Change rule order and conditions to recover 17 orders.
-- [Web SDK Migration Lab](https://www.tsakurai.com/lab/migration.html) — Fix purchase, price and eVar differences after migration.
-- [CJA Data View Simulator](https://www.tsakurai.com/lab/data-view.html) — See why a longer session shifts ¥8,000 to Email.
-- [Trace Classifier](https://www.tsakurai.com/projects/trace-classifier.html) — Compare four stages with synthetic examples.
-- [Event Inspector](https://www.tsakurai.com/projects/event-inspector.html) — Turn cart actions into sample payloads.
-- [Signal Studio](https://www.tsakurai.com/projects/signal-studio.html) — Draw and export the homepage illustration.
-- [Target Feed Validator](https://www.tsakurai.com/projects/target-feed-validator.html) — Check sample CSV data locally.
-- [Projects](https://www.tsakurai.com/#projects) — Open Trace Classifier, Event Inspector, Signal Studio and Target Feed Validator directly on the home page.
-- [Interactive Case Study](https://www.tsakurai.com/lab/case-study.html) — Diagnose missing purchases or double-counted cart additions, test a rule change and draft a customer report.
-- [Network Request Analyzer](https://www.tsakurai.com/lab/har.html) — Inspect a sample or a sanitized local HAR file in the browser for Analytics, Web SDK and Target requests.
-- [AI Support Assistant](https://www.tsakurai.com/lab/assistant.html) — Review sample investigation plans and replies. Supported browsers can generate new drafts on the device.
-- [Debugging Challenge](https://www.tsakurai.com/lab/challenges.html) — Five fictional investigations with evidence and explanations.
-- [AI Log Analyzer](https://www.tsakurai.com/lab/analyzer.html) — Local event-count classification and bilingual response drafts.
-- [Analytics lab](https://www.tsakurai.com/#lab) — Analytics vs CJA, XDM Mapper, Identity Playground, Segment Visualizer, Web SDK, Adobe Analytics, Adobe Target, PDF Embed, scroll and link tracking, cookie consent and a simulated checkout.
-- [Data Flow Visualizer](https://www.tsakurai.com/lab/flow.html) — Follow an order from Web SDK through Edge and AEP to a CJA report.
-- [Analytics Simulator](https://www.tsakurai.com/lab/evar.html) — See how eVar settings assign sales to promotions.
-- [Classification Simulator](https://www.tsakurai.com/lab/classification.html) — See which past orders enter a segment when a rule changes.
-- [Attribution Playground](https://www.tsakurai.com/lab/attribution.html) — Compare how five models split revenue across channels.
-- [AEP Profile Simulator](https://www.tsakurai.com/lab/profile.html) — Resolve conflicting member records with two merge policies.
-- [Insights](https://www.tsakurai.com/insights.html) — Ten notes on debugging measurement and interpreting results.
-- [About and contact](https://www.tsakurai.com/#about)
+- [Why did Adobe Analytics lose purchases after a Web SDK migration?](https://www.tsakurai.com/insights/web-sdk-purchase.html)
+- [Web SDK移行後にAdobe Analyticsの購入件数が減るのはなぜ？](https://www.tsakurai.com/ja/insights/web-sdk-purchase.html)
+- [Why do Adobe Analytics visits and CJA sessions differ?](https://www.tsakurai.com/insights/analytics-cja-visits.html)
+- [Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？](https://www.tsakurai.com/ja/insights/analytics-cja-visits.html)
+- [Why does an Adobe Analytics purchase segment include support pages?](https://www.tsakurai.com/insights/segment-containers.html)
+- [Adobe Analyticsの購入セグメントにサポートページが入るのはなぜ？](https://www.tsakurai.com/ja/insights/segment-containers.html)
+- [Why can a November classification change September’s email orders?](https://www.tsakurai.com/insights/classification-history.html)
+- [11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？](https://www.tsakurai.com/ja/insights/classification-history.html)
+
+## Engineering and projects
+
+- [How This Site Works](https://www.tsakurai.com/architecture.html) — Trace the routing of a page view, a test order and a local analysis through this GitHub Pages portfolio.
+- [Engineering Case Studies](https://www.tsakurai.com/cases.html) — Five engineering investigations on this site, from incorrect page names to a search dialog that took two presses of Escape to close.
+- [Changelog](https://www.tsakurai.com/changelog.html) — Follow changes to this portfolio, from reproducing missing purchases to validating Analytics collection and reporting.
+- [Analytics Glossary](https://www.tsakurai.com/glossary.html) — Explore Adobe Analytics, Web SDK, AEP and CJA terms in English and Japanese. Follow each definition to a hands-on example with sample data.
+- [Measurement Health Dashboard](https://www.tsakurai.com/health.html) — Compare automated checks for analytics routes and Adobe Launch files with dated manual checks of requests, reporting and Adobe Target delivery.
+- [Event Inspector](https://www.tsakurai.com/projects/event-inspector.html) — See how a click on a cart button becomes an analytics event. Compare the original action with the payload a site might send.
+- [Signal Studio](https://www.tsakurai.com/projects/signal-studio.html) — Draw the line sculpture on the homepage. Control the twist, viewing angle and number of lines, then export your own image.
+- [Target Feed Validator](https://www.tsakurai.com/projects/target-feed-validator.html) — Check a Recommendations catalog for duplicate product IDs and price errors before importing it. Use a built-in sample or a non-sensitive test CSV.
+- [Trace Classifier](https://www.tsakurai.com/projects/trace-classifier.html) — Start with 50 actions and 31 reported events. Identify which stage to investigate by comparing the four counts with synthetic examples.
+- [Solution Design Reference](https://www.tsakurai.com/reference.html) — Look up the Adobe Analytics events and eVars used by this portfolio. Compare the Web SDK data object with local prop and XDM examples.
+- [Start Here](https://www.tsakurai.com/start.html) — Choose a three, five or fifteen minute tour of the site, an analytics support case or five measurement labs.
+- [Portfolio clicks](https://www.tsakurai.com/traffic.html) — Compare homepage clicks by destination and link placement. Explore a synthetic sample or open aggregated Adobe Analytics counts locally.
+
+## Labs
+
+- [AI Log Analyzer](https://www.tsakurai.com/lab/analyzer.html) — Trace synthetic analytics events from action to report, compare possible causes and draft a customer update in English or Japanese.
+- [AI Support Assistant](https://www.tsakurai.com/lab/assistant.html) — Work through a fictional analytics ticket. Draft investigation plans and customer updates using evidence and a browser language model.
+- [Attribution Playground](https://www.tsakurai.com/lab/attribution.html) — Compare five ways of crediting a single order. Change the touchpoints, window and half-life to see what each channel earns.
+- [Interactive Case Study](https://www.tsakurai.com/lab/case-study.html) — Investigate two fictional analytics incidents. Edit a test rule, replay the evidence, check for regressions and draft a customer update in English or Japanese.
+- [Debugging Challenge](https://www.tsakurai.com/lab/challenges.html) — Solve five fictional Adobe Analytics support cases. Compare requests, data layers, tag rules, consent and reports in your browser.
+- [Classification Simulator](https://www.tsakurai.com/lab/classification.html) — Try a campaign classification rule on 100 fictional orders. Compare the keys selected for review and the orders included in a historical hit segment.
+- [Analytics vs CJA](https://www.tsakurai.com/lab/compare.html) — Compare visits and sessions across the same sample events by changing the ID and inactivity threshold.
+- [CJA Data View Simulator](https://www.tsakurai.com/lab/data-view.html) — Change a CJA data view over 14 sample events. Compare channel totals, session boundaries and the exact events that get credit for each order.
+- [AI Answer Evaluator](https://www.tsakurai.com/lab/evaluator.html) — Check a sample AI reply against the evidence in four fictional support cases. Find unsupported claims and compare a revised customer update.
+- [Analytics Simulator](https://www.tsakurai.com/lab/evar.html) — Compare two Adobe Analytics eVar setups hit by hit. Change allocation and expiration to see which promotion receives each order.
+- [Data Flow Visualizer](https://www.tsakurai.com/lab/flow.html) — Follow one synthetic event from the Web SDK through Adobe Experience Platform Edge Network to a CJA report. Inspect the data at each step and try four failure scenarios.
+- [Network Request Analyzer](https://www.tsakurai.com/lab/har.html) — Read a sanitized HAR in your browser. Inspect Adobe Analytics, Web SDK and Target requests, their timing, field names and possible repeat sends.
+- [Identity Playground](https://www.tsakurai.com/lab/identity.html) — Explore how two members sharing a browser can become linked through a single ECID. Compare two rules on the same sample sign-ins.
+- [Technical Support Lab](https://www.tsakurai.com/lab/incident.html) — Investigate 17 missing purchases, test an Adobe Tags rule, reconcile the same 100 synthetic orders and review a customer reply.
+- [Web SDK Migration Lab](https://www.tsakurai.com/lab/migration.html) — Replay three checkouts before and after a Web SDK migration. Find an event override, a revenue discrepancy and an incorrect eVar, then test your fixes.
+- [AEP Profile Simulator](https://www.tsakurai.com/lab/profile.html) — Compare two Adobe Experience Platform merge methods for one fictional customer. Reorder datasets and trace each attribute to its source.
+- [Implementation QA Checklist](https://www.tsakurai.com/lab/qa.html) — Check Analytics and Web SDK consent, requests, fields, routing and Workspace results. Record your observations and export a local QA report.
+- [Data Reconciliation](https://www.tsakurai.com/lab/reconcile.html) — Match 100 fictional orders to purchase requests and report rows. Inspect missing and duplicate orders, then test a fix and check revenue.
+- [Segment Visualizer](https://www.tsakurai.com/lab/segments.html) — Compare Hit, Visit and Visitor segments in Adobe Analytics with an interactive two-day shopping journey.
+- [Adobe Tags Simulator](https://www.tsakurai.com/lab/tags.html) — Debug two fictional Adobe Tags rules. Change the event, condition, action and rule order, then test for missed or duplicate purchases.
+- [Troubleshooting Decision Tree](https://www.tsakurai.com/lab/troubleshoot.html) — Narrow down missing purchases, duplicate events, differences between Analytics and CJA, attribution changes and missing Target offers. Pick the next test from the evidence.
+
+## 日本語のラボ
+
+- [アトリビューションの比較](https://www.tsakurai.com/ja/lab/attribution.html) — 購入前の接点と集計対象期間を変え、初回接触や最終接触など5種類のモデルで売上の配分を比較します。
+- [分類ルールと過去の集計](https://www.tsakurai.com/ja/lab/classification.html) — Adobe Analyticsの分類ルールを変更し、過去100件の注文からセグメントに含まれる対象がどう変わるかを確かめます。
+- [Adobe AnalyticsとCJAの比較](https://www.tsakurai.com/ja/lab/compare.html) — 同じ行動履歴を使い、ユーザーIDとセッション設定で訪問者や訪問の集計がどう変わるかを調べます。
+- [CJAのデータビュー](https://www.tsakurai.com/ja/lab/data-view.html) — Customer Journey Analyticsのセッションの区切り方を変え、チャネル別の売上がどう変わるかを比べます。
+- [eVarの配分と有効期限](https://www.tsakurai.com/ja/lab/evar.html) — Adobe AnalyticsのeVarの配分と有効期限を切り替え、2回の訪問と3件の購入でどのプロモーションに売上が付くかを比較します。
+- [Web SDKからCJAまでのデータの流れ](https://www.tsakurai.com/ja/lab/flow.html) — Web SDK、Edge、AEP、CJAを通る購入データを段階ごとに追跡し、どこでレポートとの差が生じるかを試せます。
+- [消えた17件の注文](https://www.tsakurai.com/ja/lab/incident.html) — 100件の注文のうち、レポートに載ったのは83件。Adobe Tagsの条件を調べ、注文IDと金額の再照合から顧客への回答までを体験できます。
+- [Web SDK移行の検証](https://www.tsakurai.com/ja/lab/migration.html) — AppMeasurementとWeb SDKの記録を模擬注文で照合し、件数や金額、購入経路のずれを修正します。
+- [AEPのプロファイル統合](https://www.tsakurai.com/ja/lab/profile.html) — Adobe Experience Platformのマージポリシーを切り替えて、重複する会員情報で採用される値を比較します。
+- [注文IDの突合](https://www.tsakurai.com/ja/lab/reconcile.html) — 合計件数が一致しても、欠損と重複は相殺されます。模擬注文の台帳と送信記録、レポートをIDごとに照合できます。
+- [セグメントの範囲を比較](https://www.tsakurai.com/ja/lab/segments.html) — ヒット、訪問、訪問者ごとに抽出されるデータを比較し、セグメントの範囲が集計に与える影響を確認します。
+- [Adobe Tagsの発火条件](https://www.tsakurai.com/ja/lab/tags.html) — Adobe Tagsの条件と実行順を変更して、簡易購入の欠落と二重送信の原因を調べます。

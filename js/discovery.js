@@ -122,6 +122,11 @@
     [4,'/#lab','Analytics lab','計測ラボ','一覧'],
     [4,'/#insights','Featured notes','ホームの検証ノート','記事 事例'],
     [4,'/insights.html','Insights','検証ノート','field notes 技術記事'],
+    [4,'/about.html','About Takafumi Sakurai','櫻井崇史のプロフィール','たかふみ 櫻井 崇史 Adobe Analytics CJA AEP Web SDK support engineer 東京 技術サポート'],
+    [3,'/insights/web-sdk-purchase.html','Missing purchases after migration','移行後の購入件数の減少','Web SDK data XDM purchase events event7 購入 計測漏れ'],
+    [3,'/insights/analytics-cja-visits.html','Comparing visit and session counts','訪問数とセッション数の違い','Adobe Analytics CJA IDs timeout 会員ID 端末ID'],
+    [3,'/insights/segment-containers.html','Purchase segment containers','購入セグメントの範囲','Adobe Analytics Hit Visit Visitor ヒット 訪問 訪問者'],
+    [3,'/insights/classification-history.html','Reclassifying past orders','過去の注文と分類の変更','Adobe Analytics lookback classification data 遡及 ルックバック'],
     [4,'/#about','About & contact','自己紹介・連絡先','linkedin Takafumi Sakurai'],
     [4,'/privacy.html','Privacy & measurement','プライバシー・計測設定','consent 同意 変更 拒否 許可'],
     [4,'/sitemap_with_titles.html','Site map','サイトマップ','一覧']
@@ -185,8 +190,14 @@
     if (!['ja','en'].includes(language) || !href || /^(?:[#?]|[a-z][a-z0-9+.-]*:|\/\/)/i.test(href)) return href;
     let dest;
     try { dest = new URL(href, base); } catch { return href; }
-    if (dest.origin !== new URL(base).origin || dest.pathname === '/ja/' ||
-        !/^\/(?:$|lab\/target\/$|(?:(?:ja\/lab|lab(?:\/target)?|projects|Cookie|customlink|pdf_embed|docs)\/)?[\w-]+\.html$)/.test(dest.pathname)) return href;
+    if (dest.origin !== new URL(base).origin || dest.pathname === '/ja/') return href;
+    // The profile and articles have dedicated URLs. Keep the linked section
+    // and any navigation parameters when switching between the two editions.
+    if (/^\/(?:ja\/)?(?:about|insights(?:\/[a-z-]+)?)\.html$/.test(dest.pathname)) {
+      dest.searchParams.delete('lang');
+      return (language === 'ja' ? '/ja' : '') + dest.pathname.replace(/^\/ja\//, '/') + dest.search + dest.hash;
+    }
+    if (!/^\/(?:$|lab\/target\/$|(?:(?:ja\/lab|lab(?:\/target)?|projects|Cookie|customlink|pdf_embed|docs)\/)?[\w-]+\.html$)/.test(dest.pathname)) return href;
     if (dest.pathname.startsWith('/ja/') && language === 'ja') dest.searchParams.delete('lang');
     else dest.searchParams.set('lang', language);
     return href.split(/[?#]/, 1)[0] + dest.search + dest.hash;
@@ -236,11 +247,11 @@
     if (!mount) return;
     showTour();
     const root = document.documentElement;
-    const requested = root.dataset?.locale || root.dataset?.guide || new URLSearchParams(location.search).get('lang');
+    const requested = (root.dataset?.reader && root.lang) || root.dataset?.locale || root.dataset?.guide || new URLSearchParams(location.search).get('lang');
     let carry = ['ja','en'].includes(requested) || root.lang === 'ja';
     let lastLanguage = root.lang;
     function localizeLink(link) {
-      if (!carry || !link || link.lang || link.hasAttribute('download')) return;
+      if (!carry || !link || link.lang || link.hreflang || link.hasAttribute('download')) return;
       const href = link.getAttribute('href');
       const localized = localeHref(href, location.href, root.lang);
       if (localized !== href) link.setAttribute('href', localized);

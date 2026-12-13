@@ -2,6 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.tsakurai.com/</loc></url>
   <url><loc>https://www.tsakurai.com/ja/</loc></url>
+  <url><loc>https://www.tsakurai.com/about.html</loc></url>
+  <url><loc>https://www.tsakurai.com/insights/web-sdk-purchase.html</loc></url>
+  <url><loc>https://www.tsakurai.com/insights/analytics-cja-visits.html</loc></url>
+  <url><loc>https://www.tsakurai.com/insights/segment-containers.html</loc></url>
+  <url><loc>https://www.tsakurai.com/insights/classification-history.html</loc></url>
+  <url><loc>https://www.tsakurai.com/ja/about.html</loc></url>
+  <url><loc>https://www.tsakurai.com/ja/insights/web-sdk-purchase.html</loc></url>
+  <url><loc>https://www.tsakurai.com/ja/insights/analytics-cja-visits.html</loc></url>
+  <url><loc>https://www.tsakurai.com/ja/insights/segment-containers.html</loc></url>
+  <url><loc>https://www.tsakurai.com/ja/insights/classification-history.html</loc></url>
   <url><loc>https://www.tsakurai.com/lab/analyzer.html</loc></url>
   <url><loc>https://www.tsakurai.com/architecture.html</loc></url>
   <url><loc>https://www.tsakurai.com/lab/assistant.html</loc></url>
@@ -30,6 +40,7 @@
   <url><loc>https://www.tsakurai.com/lab/incident.html</loc></url>
   <url><loc>https://www.tsakurai.com/ja/lab/incident.html</loc></url>
   <url><loc>https://www.tsakurai.com/insights.html</loc></url>
+  <url><loc>https://www.tsakurai.com/ja/insights.html</loc></url>
   <url><loc>https://www.tsakurai.com/lab/migration.html</loc></url>
   <url><loc>https://www.tsakurai.com/ja/lab/migration.html</loc></url>
   <url><loc>https://www.tsakurai.com/lab/profile.html</loc></url>

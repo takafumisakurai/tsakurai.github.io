@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/profile.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/profile.html">
   <link rel="canonical" href="https://www.tsakurai.com/lab/profile.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AEP Profile Simulator | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/profile.html","inLanguage":"en","description":"Compare two Adobe Experience Platform merge methods for one fictional customer. Reorder datasets and trace each attribute to its source.","image":"https://www.tsakurai.com/image/share/profile.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AEP Profile Simulator | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/profile.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Compare two Adobe Experience Platform merge methods for one fictional customer. Reorder datasets and trace each attribute to its source.","image":"https://www.tsakurai.com/image/share/profile.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"Takafumi Sakurai","alternateName":"櫻井崇史","url":"https://www.tsakurai.com/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -132,6 +132,12 @@
         <a href="https://experienceleague.adobe.com/en/docs/experience-platform/profile/merge-policies/ui-guide" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · 結合ポリシーの設定 ↗">Adobe · Merge policies UI guide ↗</a>
       </div>
     </section>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること">Worked example</h2>
+      <p data-ja="会員M01のCRMデータの取り込みを10時に遅らせると、更新時刻は9時5分のままでも、取り込み時刻順のランクはシルバーからゴールドに変わります。データセット優先順でCRMを最優先にすると、ランクはゴールドのままです。">For member M01, delay CRM ingestion until 10:00. The timestamp-ordered tier changes from Silver to Gold even though the CRM update time stays at 09:05. With CRM first in dataset precedence, the tier stays Gold.</p>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
     <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>

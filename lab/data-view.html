@@ -32,7 +32,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/data-view.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/data-view.html">
   <link rel="canonical" href="https://www.tsakurai.com/lab/data-view.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CJA Data View Simulator | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/data-view.html","inLanguage":"en","description":"Change a CJA data view over 14 sample events. Compare channel totals, session boundaries and the exact events that get credit for each order.","image":"https://www.tsakurai.com/image/share/data-view.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CJA Data View Simulator | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/data-view.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Change a CJA data view over 14 sample events. Compare channel totals, session boundaries and the exact events that get credit for each order.","image":"https://www.tsakurai.com/image/share/data-view.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"Takafumi Sakurai","alternateName":"櫻井崇史","url":"https://www.tsakurai.com/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -214,6 +214,12 @@
         <a class="lab-button secondary" href="/lab/flow.html">Data Flow Visualizer →</a>
       </div>
     </section>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること">Worked example</h2>
+      <p data-ja="セッション内で最新のチャネルを使い、タイムアウトを30分から60分に延ばします。36分の空白を挟んだ購入#09がメール経由のセッションに含まれ、メールの売上は12,000円から20,000円に増えます。総売上は44,000円のままです。">Use the most recent channel in each session and extend the timeout from 30 to 60 minutes. After 36 minutes of inactivity, purchase #09 now falls in the earlier Email session. Email revenue rises from ¥12,000 to ¥20,000 while total revenue stays at ¥44,000.</p>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
     <a href="/insights.html#people" data-ja="関連する検証ノート →">Read the field note →</a>

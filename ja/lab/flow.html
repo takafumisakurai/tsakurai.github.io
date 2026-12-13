@@ -30,7 +30,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/flow.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/flow.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/flow.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Web SDKからCJAまでのデータの流れ | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/flow.html","inLanguage":"ja","description":"Web SDK、Edge、AEP、CJAを通る購入データを段階ごとに追跡し、どこでレポートとの差が生じるかを試せます。","image":"https://www.tsakurai.com/image/share/flow.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Web SDKからCJAまでのデータの流れ | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/flow.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Web SDK、Edge、AEP、CJAを通る購入データを段階ごとに追跡し、どこでレポートとの差が生じるかを試せます。","image":"https://www.tsakurai.com/image/share/flow.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"櫻井崇史","alternateName":"Takafumi Sakurai","url":"https://www.tsakurai.com/ja/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -116,20 +116,26 @@
       <details>
         <summary data-ja="Adobe公式資料" data-en="Adobe documentation">Adobe公式資料</summary>
         <ul>
-          <li><a href="https://experienceleague.adobe.com/en/docs/experience-platform/collection/js/commands/sendevent/overview" target="_blank" rel="noopener noreferrer" data-ja="Web SDK · sendEvent ↗" data-en="Web SDK · sendEvent ↗">Web SDK · sendEvent ↗</a></li>
-          <li><a href="https://experienceleague.adobe.com/en/docs/experience-platform/datastreams/configure" target="_blank" rel="noopener noreferrer" data-ja="Edge Network · データストリームの設定 ↗" data-en="Edge Network · Configure datastreams ↗">Edge Network · データストリームの設定 ↗</a></li>
-          <li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk" target="_blank" rel="noopener noreferrer" data-ja="CJA · Web SDKでの取り込み ↗" data-en="CJA · Ingest data via the Web SDK ↗">CJA · Web SDKでの取り込み ↗</a></li>
-          <li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/manage-connections" target="_blank" rel="noopener noreferrer" data-ja="CJA · 接続とスキップされたレコード ↗" data-en="CJA · Manage connections and skipped records ↗">CJA · 接続とスキップされたレコード ↗</a></li>
+          <li><a href="https://experienceleague.adobe.com/ja/docs/experience-platform/collection/js/commands/sendevent/overview" target="_blank" rel="noopener noreferrer" data-ja="Web SDK · sendEvent ↗" data-en="Web SDK · sendEvent ↗">Web SDK · sendEvent ↗</a></li>
+          <li><a href="https://experienceleague.adobe.com/ja/docs/experience-platform/datastreams/configure" target="_blank" rel="noopener noreferrer" data-ja="Edge Network · データストリームの設定 ↗" data-en="Edge Network · Configure datastreams ↗">Edge Network · データストリームの設定 ↗</a></li>
+          <li><a href="https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-data-ingestion/ingest-use-guides/edge-network/aepwebsdk" target="_blank" rel="noopener noreferrer" data-ja="CJA · Web SDKでの取り込み ↗" data-en="CJA · Ingest data via the Web SDK ↗">CJA · Web SDKでの取り込み ↗</a></li>
+          <li><a href="https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-connections/manage-connections" target="_blank" rel="noopener noreferrer" data-ja="CJA · 接続とスキップされたレコード ↗" data-en="CJA · Manage connections and skipped records ↗">CJA · 接続とスキップされたレコード ↗</a></li>
         </ul>
       </details>
       <div class="lab-actions">
         <a class="lab-button secondary" href="/lab/xdm.html">XDM Mapper →</a>
-        <a class="lab-button secondary" href="/lab/compare.html">Analytics vs CJA →</a>
+        <a class="lab-button secondary" href="/ja/lab/compare.html">Analytics vs CJA →</a>
       </div>
     </section>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
+      <p data-ja="「購入」で「AEPへの転送が無効」を選ぶと、EdgeがHTTP 200を返しても、イベントはAEPのデータセットに届きません。CJAで購入を探す前に、データストリームの転送先を確認します。" data-en="Select Purchase and switch to “AEP routing off”. Edge still returns HTTP 200, but the event never reaches the AEP dataset. Check the datastream destination before looking for the purchase in CJA.">「購入」で「AEPへの転送が無効」を選ぶと、EdgeがHTTP 200を返しても、イベントはAEPのデータセットに届きません。CJAで購入を探す前に、データストリームの転送先を確認します。</p>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
-    <a href="/insights.html#edge" data-ja="関連する検証ノート →" data-en="Read the field note →">関連する検証ノート →</a>
+    <a href="/ja/insights.html#edge" data-ja="関連する検証ノート →" data-en="Read the field note →">関連する検証ノート →</a>
     <a href="/sitemap_with_titles.html" data-ja="サイトマップ" data-en="Site map">サイトマップ</a>
     <a href="/privacy.html" data-ja="プライバシー・計測設定" data-en="Privacy &amp; measurement">プライバシー・計測設定</a>
   </footer>

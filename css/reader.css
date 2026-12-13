@@ -1,0 +1,42 @@
+.bio-hero,.reader-row {display:grid;align-items:center;grid-template-columns:1.2fr 1fr;gap:5%;padding:clamp(38px,5vw,72px) 0}
+.bio-hero h1 {font-size:clamp(40px,5.2vw,72px);font-weight:600;line-height:1.12}
+.bio-hero h1:lang(ja) {letter-spacing:.04em}
+.bio-hero canvas {width:100%;height:auto}
+.other-name {font-size:clamp(18px,2vw,25px);line-height:1.4;color:var(--soft);margin:12px 0 24px}
+.lede {font-size:clamp(17px,1.48vw,21px);color:var(--soft);line-height:1.65;text-wrap:pretty}
+.lede:lang(ja),.reader-row p:lang(ja),.reading p:lang(ja) {line-height:1.95;line-break:strict}
+.bio-hero .lab-actions {margin-top:28px;gap:22px}
+.reader-row {align-items:start;grid-template-columns:1fr 2fr;border-top:1px solid var(--line)}
+.reader-row p,.reading p {font-size:clamp(16px,1.36vw,18px);line-height:1.8}
+.reader-row p+p {margin-top:1em}
+.reader-row .directory a {padding:16px 0}
+.reader-row .directory li:first-child a {padding-top:0}
+.investigation {max-width:940px;margin:auto}
+.investigation header {border-bottom:1px solid var(--line);padding:clamp(32px,6vw,72px) 0 30px}
+.investigation .lab-kicker {display:inline-block;text-decoration:none}
+.investigation .lab-kicker:hover {text-decoration:underline}
+.investigation h1 {font-size:clamp(34px,4.4vw,60px);line-height:1.09;letter-spacing:-.045em;margin:8px 0 22px}
+.investigation h1:lang(ja) {font-size:clamp(29px,3.7vw,49px);line-height:1.38;letter-spacing:-.025em;word-break:auto-phrase}
+.byline {display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;color:var(--muted);font-size:14px;padding-top:12px}
+.byline a {color:var(--ink)}
+.reading {max-width:736px;margin:auto}
+.reading section {margin:clamp(32px,4vw,50px) 0 18px}
+.reading section h2:lang(ja) {letter-spacing:-.02em;line-height:1.45}
+.reading table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;line-height:1.5;margin:28px 0 20px;font-size:clamp(14px,1.2vw,16px)}
+.reading caption {text-align:left;font-weight:550;margin-bottom:12px}
+.reading th,.reading td {border-bottom:1px solid var(--line);padding:13px 14px;text-align:left}
+.reading th {font-weight:550}
+.reading thead {background:var(--tint)}
+.reading .references {border-top:1px solid var(--line);padding-top:28px}
+.references h2 {font-size:20px}
+.references a {font-size:15px}
+.references a::after {display:none}
+.return {display:inline-block;margin-top:24px}
+@media(max-width:740px) {
+  .bio-hero,.reader-row {grid-template-columns:1fr;gap:20px}
+  .bio-hero canvas {max-width:265px;justify-self:center}
+  .reader-row h2 {margin:0}
+  .reading td,.reading th {padding:10px 7px}
+  .reading table {table-layout:fixed}
+  .reading th:first-child {width:40%}
+}

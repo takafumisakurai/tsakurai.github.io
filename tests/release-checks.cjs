@@ -52,6 +52,7 @@ require('./glossary.test.cjs');
 require('./har-qa.test.cjs');
 require('./lab-share.test.cjs');
 require('./catalog.test.cjs');
+require('./search-index.test.cjs');
 const manifest = JSON.parse(fs.readFileSync('adobe/release-manifest.json','utf8'));
 let checks = 0;
 function check(name, run) { run(); checks++; console.log('PASS ' + name); }

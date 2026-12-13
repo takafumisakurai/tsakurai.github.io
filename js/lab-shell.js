@@ -9,9 +9,18 @@
   };
   const requestedLanguage = typeof location !== 'undefined' && location.search
     ? new URLSearchParams(location.search).get('lang') : null;
+  // Preserve linked sections and other parameters in old ?lang= links.
+  if (root.dataset.reader && (requestedLanguage === 'ja' || requestedLanguage === 'en') && requestedLanguage !== root.lang) {
+    const peer = new URL(location.href);
+    peer.pathname = root.dataset.reader;
+    peer.searchParams.delete('lang');
+    location.replace(peer.pathname + peer.search + peer.hash);
+    return;
+  }
   const guide = root.dataset.guide === 'ja';
   const defaultJapanese = root.lang === 'ja' || preference('language') === 'ja';
-  let ja = guide || requestedLanguage === 'ja' || (requestedLanguage !== 'en' && defaultJapanese);
+  // Paired articles and profiles have separate, complete documents in each language.
+  let ja = root.dataset.reader ? root.lang === 'ja' : guide || requestedLanguage === 'ja' || (requestedLanguage !== 'en' && defaultJapanese);
   let dark = preference('theme') === 'dark';
   const text = (en, jp) => ja ? jp : en;
   window.LabUI = {text};
@@ -63,13 +72,17 @@
     back.setAttribute('href','/?lang=ja#projects');
     back.dataset.ja = '← 全作品';
   }
+  if (root.dataset.reader && ja) {
+    header.querySelector('.lab-brand').href = '/ja/';
+    header.querySelector('nav a').href = '/ja/';
+  }
   const langButton = header.querySelector('#lab-language');
   const themeButton = header.querySelector('#lab-theme');
   // The catalog generates bilingual titles for shared simulations. For
   // other translated guides, use their heading when the tab is in Japanese.
   const heading = document.querySelector('h1[data-ja]');
   const pageTitle = document.title;
-  const useHeading = heading && !document.querySelector('title[data-ja]');
+  const useHeading = !root.dataset.reader && heading && !document.querySelector('title[data-ja]');
   const strings = Array.from(document.querySelectorAll('[data-ja]'), el => [el, el.dataset.en ?? el.textContent]);
   function theme() {
     root.dataset.theme = dark ? 'dark' : 'light';
@@ -101,6 +114,10 @@
     preference('theme', root.dataset.theme);
   });
   langButton.addEventListener('click', () => {
+    if (root.dataset.reader) {
+      location.assign(root.dataset.reader + location.hash);
+      return;
+    }
     if (guide) { location.assign('/?lang=en'); return; }
     ja = !ja;
     if (requestedLanguage || root.dataset.locale) {

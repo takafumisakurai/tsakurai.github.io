@@ -150,3 +150,8 @@ body #measurement-consent a {color: var(--accent) !important; padding: 6px 0; te
 
 .lab-skip {position:fixed;top:10px;left:10px;z-index:10000;padding:12px 20px;border:1px solid var(--accent);border-radius:8px;background:var(--paper);color:var(--accent);transform:translateY(-160%)}
 .lab-skip:focus {transform:translateY(0)}
+
+.worked-example {margin:40px 0 0;padding-top:26px;border-top:1px solid var(--line)}
+.worked-example h2 {font-size:20px}
+.worked-example p {color:var(--soft);max-width:74ch;line-height:1.8}
+.worked-example a {display:inline-block;margin-top:12px}

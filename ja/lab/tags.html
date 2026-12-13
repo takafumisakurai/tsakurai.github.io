@@ -35,7 +35,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/tags.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/tags.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/tags.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Adobe Tagsの発火条件 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/tags.html","inLanguage":"ja","description":"Adobe Tagsの条件と実行順を変更して、簡易購入の欠落と二重送信の原因を調べます。","image":"https://www.tsakurai.com/image/share/tags.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Adobe Tagsの発火条件 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/tags.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Adobe Tagsの条件と実行順を変更して、簡易購入の欠落と二重送信の原因を調べます。","image":"https://www.tsakurai.com/image/share/tags.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"櫻井崇史","alternateName":"Takafumi Sakurai","url":"https://www.tsakurai.com/ja/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -94,7 +94,7 @@
         <div class="tag-meter" aria-hidden="true" id="tag-meter"></div>
         <div class="tag-legend"><span data-ja="通常 83" data-en="Standard 83">通常 83</span><span data-ja="簡易 17" data-en="Express 17">簡易 17</span></div>
         <p id="tag-hint"></p>
-        <a id="tag-match" href="/lab/reconcile.html#express" data-ja="同じ注文をIDで照合する →" data-en="Match these orders by ID →">同じ注文をIDで照合する →</a>
+        <a id="tag-match" href="/ja/lab/reconcile.html#express" data-ja="同じ注文をIDで照合する →" data-en="Match these orders by ID →">同じ注文をIDで照合する →</a>
         <div class="tag-pick">
           <h3 id="tag-trace-title" data-ja="実行の流れ" data-en="Rule trace">実行の流れ</h3>
           <select id="tag-example" aria-labelledby="tag-trace-title">
@@ -138,11 +138,17 @@
       <p data-ja="確定した100件はすべて同意ありとします。別に、通常購入と簡易購入のそれぞれで「購入開始時」と「同意なしでの購入確定時」に送信がないか、合計4件を検証します。" data-en="All 100 completed orders have consent. Four separate checks test that neither checkout path sends at checkout start or at completion without consent.">確定した100件はすべて同意ありとします。別に、通常購入と簡易購入のそれぞれで「購入開始時」と「同意なしでの購入確定時」に送信がないか、合計4件を検証します。</p>
       <div class="lab-actions">
         <a href="/lab/case-study.html#purchase" data-ja="消えた購入を調査 →" data-en="Investigate missing purchases →">消えた購入を調査 →</a>
-        <a href="/lab/incident.html" data-ja="欠損17件の調査と報告 →" data-en="Investigate and report the 17 missing orders →">欠損17件の調査と報告 →</a>
-        <a href="/lab/migration.html" data-ja="Web SDK 移行を検証 →" data-en="Test a Web SDK migration →">Web SDK 移行を検証 →</a>
-        <a href="https://experienceleague.adobe.com/en/docs/experience-platform/tags/ui/rules" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · ルール ↗" data-en="Adobe · Rules ↗">Adobe公式 · ルール ↗</a>
+        <a href="/ja/lab/incident.html" data-ja="欠損17件の調査と報告 →" data-en="Investigate and report the 17 missing orders →">欠損17件の調査と報告 →</a>
+        <a href="/ja/lab/migration.html" data-ja="Web SDK 移行を検証 →" data-en="Test a Web SDK migration →">Web SDK 移行を検証 →</a>
+        <a href="https://experienceleague.adobe.com/ja/docs/experience-platform/tags/ui/rules" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · ルール ↗" data-en="Adobe · Rules ↗">Adobe公式 · ルール ↗</a>
       </div>
     </section>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
+      <p data-ja="「消えた17件」でルールAの条件を「両方の購入」に変更します。データ作成の後に送信すると100件を各1回計測できます。実行順を逆にすると送信時点でデータが空のため、1件も送信されません。" data-en="In “17 missing”, change Rule A to “Both paths”. Running Prepare before Send records all 100 orders once. Reverse the rule order and Send finds no purchase data, so it sends nothing.">「消えた17件」でルールAの条件を「両方の購入」に変更します。データ作成の後に送信すると100件を各1回計測できます。実行順を逆にすると送信時点でデータが空のため、1件も送信されません。</p>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
     <a href="/#lab" data-ja="ラボ一覧" data-en="All labs">ラボ一覧</a>

@@ -34,7 +34,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/profile.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/profile.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/profile.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AEPのプロファイル統合 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/profile.html","inLanguage":"ja","description":"Adobe Experience Platformのマージポリシーを切り替えて、重複する会員情報で採用される値を比較します。","image":"https://www.tsakurai.com/image/share/profile.png","author":{"@type":"Person","name":"Takafumi Sakurai","url":"https://www.tsakurai.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AEPのプロファイル統合 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/profile.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Adobe Experience Platformのマージポリシーを切り替えて、重複する会員情報で採用される値を比較します。","image":"https://www.tsakurai.com/image/share/profile.png","author":{"@type":"Person","@id":"https://www.tsakurai.com/about.html#person","name":"櫻井崇史","alternateName":"Takafumi Sakurai","url":"https://www.tsakurai.com/ja/about.html"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -129,10 +129,16 @@
       <p data-ja="これは同じCRMIDを持つ3件のレコードを、同日・同一タイムゾーンで比較する簡易モデルです。IDの連結、同時刻の取り込み、配列、明示的な空値、イベントは扱いません。オーディエンス判定はこの画面だけの試算です。" data-en="This model uses three records with one CRMID on the same day in one time zone. It omits identity stitching, ties, arrays, explicit nulls and events. The audience result is a local illustration.">これは同じCRMIDを持つ3件のレコードを、同日・同一タイムゾーンで比較する簡易モデルです。IDの連結、同時刻の取り込み、配列、明示的な空値、イベントは扱いません。オーディエンス判定はこの画面だけの試算です。</p>
       <div class="lab-actions">
         <a id="pf-explore" href="/lab/identity.html" data-ja="この設定でタブレットの再訪を試す →" data-en="Try these settings on a tablet visit →">この設定でタブレットの再訪を試す →</a>
-        <a href="https://experienceleague.adobe.com/en/docs/experience-platform/profile/merge-policies/overview" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · 結合ポリシーの概要 ↗" data-en="Adobe · Merge policies overview ↗">Adobe公式 · 結合ポリシーの概要 ↗</a>
-        <a href="https://experienceleague.adobe.com/en/docs/experience-platform/profile/merge-policies/ui-guide" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · 結合ポリシーの設定 ↗" data-en="Adobe · Merge policies UI guide ↗">Adobe公式 · 結合ポリシーの設定 ↗</a>
+        <a href="https://experienceleague.adobe.com/ja/docs/experience-platform/profile/merge-policies/overview" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · 結合ポリシーの概要 ↗" data-en="Adobe · Merge policies overview ↗">Adobe公式 · 結合ポリシーの概要 ↗</a>
+        <a href="https://experienceleague.adobe.com/ja/docs/experience-platform/profile/merge-policies/ui-guide" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · 結合ポリシーの設定 ↗" data-en="Adobe · Merge policies UI guide ↗">Adobe公式 · 結合ポリシーの設定 ↗</a>
       </div>
     </section>
+    <!-- public reading -->
+    <section class="worked-example">
+      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
+      <p data-ja="会員M01のCRMデータの取り込みを10時に遅らせると、更新時刻は9時5分のままでも、取り込み時刻順のランクはシルバーからゴールドに変わります。データセット優先順でCRMを最優先にすると、ランクはゴールドのままです。" data-en="For member M01, delay CRM ingestion until 10:00. The timestamp-ordered tier changes from Silver to Gold even though the CRM update time stays at 09:05. With CRM first in dataset precedence, the tier stays Gold.">会員M01のCRMデータの取り込みを10時に遅らせると、更新時刻は9時5分のままでも、取り込み時刻順のランクはシルバーからゴールドに変わります。データセット優先順でCRMを最優先にすると、ランクはゴールドのままです。</p>
+    </section>
+    <!-- end reading -->
   </main>
   <footer class="lab-footer">
     <a href="/sitemap_with_titles.html" data-ja="サイトマップ" data-en="Site map">サイトマップ</a>

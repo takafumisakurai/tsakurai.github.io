@@ -1,0 +1,120 @@
+'use strict';
+// Follow only HTML anchors during discovery. XML, JS, and alternate tags must not hide an orphan.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const read = path => fs.readFileSync(path,'utf8');
+const {find,localeHref} = require('../js/discovery.js');
+const {decode} = require('../js/lab-share.js');
+const host = 'https://www.tsakurai.com';
+const site = host+'/#website';
+const person = host+'/about.html#person';
+const indexed = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+const summary = [...read('llms.txt').matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(m => m[1]);
+const blocked = [...read('robots.txt').matchAll(/^Disallow:\s*(\S+)/gm)].map(m => m[1]);
+assert.deepEqual(summary.sort(), [...indexed].sort(), 'llms.txt must reference each public canonical once');
+assert.match(read('5.html'),/name="robots" content="noindex/);
+assert.equal(find('櫻井崇史 Adobe')[0].path,'/about.html');
+assert.equal(find('Takafumi Sakurai')[0].path,'/about.html');
+for (const path of ['/about.html', '/insights.html#people', '/insights/web-sdk-purchase.html']) {
+  const base = host+'/lab/incident.html?cid=test&lang=ja';
+  assert.equal(localeHref(path,base,'ja'),'/ja'+path);
+  assert.equal(localeHref('/ja'+path,base,'en'),path);
+}
+assert.equal(localeHref('/insights.html?tour=3&lang=en#people',host,'ja'),'/ja/insights.html?tour=3#people');
+const titles = new Set(), descriptions = new Set(), outgoing = new Map();
+const localized = new Set(), articles = new Set();
+for (const url of indexed) {
+  const {origin,pathname:path,search,hash} = new URL(url);
+  assert.equal(origin,host);
+  assert.equal(search+hash,'');
+  assert.ok(!blocked.some(prefix => path.startsWith(prefix)),path);
+  const file = path.slice(1)+(path.endsWith('/') ? 'index.html' : '');
+  const source = read(file);
+  const ja = path.startsWith('/ja/');
+  const lang = ja ? 'ja' : 'en';
+  const prefix = ja ? '/ja' : '';
+  assert.ok(source.includes('<html lang="'+lang+'"'),path);
+  const extract = pattern => {
+    const matches = [...source.matchAll(pattern)];
+    assert.equal(matches.length,1,path+' '+pattern);
+    assert.ok(matches[0][1].trim(),path);
+    return matches[0][1];
+  };
+  const title = extract(/<title[^>]*>([^<]+)<\/title>/g);
+  const desc = extract(/<meta name="description" content="([^"]+)"/g);
+  assert.ok(!titles.has(title) && !descriptions.has(desc),path);
+  titles.add(title); descriptions.add(desc);
+  assert.equal(extract(/rel="canonical" href="([^"]+)"/g),url);
+  assert.equal(extract(/property="og:url" content="([^"]+)"/g),url);
+  const json = JSON.parse(extract(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g));
+  assert.equal(json.url,url);
+  const body = source.split(/<body[^>]*>/)[1].replace(/<script[^>]*>[\s\S]*?<\/script>/g,'');
+  assert.equal((body.match(/<h1\b/g)||[]).length,1,path);
+  const links = [...body.matchAll(/<a\s[^>]*?href="([^"]+)"/g)].map(m => new URL(m[1],url));
+  outgoing.set(url,links.map(u=>u.origin+u.pathname));
+  const base = path.slice(prefix.length);
+  const paired = indexed.includes(host+'/ja'+base);
+  const alternatives = [...source.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
+  if (paired || ja) {
+    assert.ok(paired && indexed.includes(host+base),path);
+    assert.equal(alternatives.length,3,path);
+    assert.deepEqual(Object.fromEntries(alternatives.map(m=>m.slice(1))),{
+      en:host+base, ja:host+'/ja'+base,'x-default':host+base
+    },path);
+    localized.add(base);
+    if (base.startsWith('/lab/')) {
+      assert.match(body,/<section class="worked-example">/);
+    }
+  }
+  assert.equal(json['@context'],'https://schema.org');
+  if (path === '/') {
+    assert.equal(json['@id'],site);
+    assert.equal(json['@type'],'WebSite');
+  } else {
+    assert.equal(json.inLanguage,lang);
+    assert.equal(json.isPartOf['@id'],site);
+  }
+  const identity = json.author || json.mainEntity || json.creator;
+  assert.equal(identity['@id'], person);
+  assert.equal(identity.url,host+prefix+'/about.html');
+  assert.deepEqual([identity.name,identity.alternateName].sort(),['Takafumi Sakurai','櫻井崇史']);
+  if (base === '/about.html') {
+    assert.equal(json['@type'],'ProfilePage');
+    assert.ok(identity.sameAs.every(link => body.includes('href="'+link+'"')));
+    assert.match(body,/>櫻井崇史</);
+    assert.match(body,/>Takafumi Sakurai</);
+    assert.ok(!identity.worksFor);
+  }
+  if (base.startsWith('/insights/')) {
+    articles.add(path);
+    assert.equal(json['@type'],'Article');
+    assert.equal(json.headline,extract(/<h1>([^<]+)<\/h1>/g));
+    assert.ok(body.includes('datetime="'+json.datePublished+'"'));
+    assert.ok(links.some(link=>link.href===identity.url));
+    assert.equal(json.citation.length,2);
+    for (const ref of json.citation) {
+      assert.ok(ref.startsWith('https://experienceleague.adobe.com/'+lang+'/docs/'));
+      assert.ok(links.some(link => link.href===ref));
+    }
+    assert.match(body,/<table>/);
+    const target = links.find(link=>link.hash.startsWith('#sim1.'));
+    const id = target.pathname.match(/\/lab\/([a-z-]+)\.html$/)[1];
+    assert.ok(decode(id,target.hash),path);
+    assert.equal(target.pathname,prefix+'/lab/'+id+'.html');
+    assert.ok(read(target.pathname.slice(1)).includes('href="'+path+'"'));
+    assert.ok(read(prefix.slice(1)+(ja?'/':'')+'insights.html').includes('href="'+path+'"'));
+    assert.doesNotMatch(source,/measurement\.js|adobedtm\.com/);
+  }
+}
+for (const route of localized) {
+  if (route.startsWith('/lab/')) for (const home of [host, host+'/ja']) {
+    assert.ok(outgoing.get(home+'/').includes(home+route),route+' needs a direct link on '+home);
+  }
+}
+const reached = new Set([host+'/']);
+for (const page of reached) {
+  for (const url of outgoing.get(page)) if (outgoing.has(url)) reached.add(url);
+}
+assert.deepEqual(reached,new Set(indexed));
+assert.equal(articles.size,8);
+console.log('PASS search discovery:',reached.size,'pages,',localized.size,'locale pairs,',articles.size,'article replays, static links, authors and sources');
