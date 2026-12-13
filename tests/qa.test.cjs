@@ -1,10 +1,38 @@
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const {checks,blank,totals,include,csv,parseCSV,readCSV}=require('../js/qa.js');
+const {createHash}=require('node:crypto');
+const {checks,editions,blank,totals,include,csv,parseCSV,readCSV}=require('../js/qa.js');
+const {rules}=require('../js/har-qa.js');
 const data=blank();
 assert.equal(checks.length,12);
 assert.equal(new Set(checks.map(item=>item.id)).size,12);
+// The hero links to the same destination but would send eVar154=hero.
+const home=fs.readFileSync('index.html','utf8');
+const sdk=fs.readFileSync('lab/web-sdk.html','utf8');
+const steps=id=>checks.find(item=>item.id===id).steps;
+const [,jpSection,enSection]=home.match(/<h2 id="work-title" data-ja="([^"]+)">([^<]+)</);
+const [,card]=home.match(/<a [^>]*data-project="incident"[^>]*>[\s\S]*?<span class="project-title">([^<]+)/);
+assert.equal(card,'Technical Support Lab');
+for(const [lang,section] of [enSection,jpSection].entries()){
+  assert.ok(steps('A3')[lang].includes(section));
+  assert.ok(steps('A3')[lang].includes(card));
+  assert.doesNotMatch(steps('A3')[lang],/17件|17 missing/);
+  assert.ok(steps('A1')[lang].includes('/?ts_qa=1&ts_debug=1&lang='+['en','ja'][lang]));
+  assert.ok(steps('W1')[lang].includes('/lab/web-sdk.html?ts_debug=1&lang='+['en','ja'][lang]));
+}
+for(const [id,button] of [['W3','test'],['C4','deny']]){
+  const [,jp,en]=sdk.match(new RegExp('id="'+button+'"[^>]* data-ja="([^"]+)">([^<]+)<'));
+  assert.ok(steps(id)[0].includes(en) && steps(id)[1].includes(jp));
+}
+for(const {id,event,fields} of rules){
+  for(const text of steps(id)){
+    assert.ok(text.includes(event) && text.includes('eVar152='+fields.eVar152));
+    for(const key of ['eVar154','eVar155','pageName','linkType']){
+      if(key in fields)assert.ok(text.includes(key+'='+fields[key]));
+    }
+  }
+}
 assert.deepEqual(totals(data),{pending:12,pass:0,fail:0,blocked:0});
 data[0].result='pass';data[1].result='blocked';data[2].result='fail';
 assert.deepEqual(totals(data),{pending:9,pass:1,fail:1,blocked:1});
@@ -34,8 +62,29 @@ data[3].note='確認, "Edge"\n\nWorkspace 反映待ち';
 data[4].note="'=literal";
 data[5].note='<b>plain text</b>';
 data[9].note='='.repeat(500);
+// Pin each published blank template. Append revisions instead of editing
+// shipped text, then verify results and notes survive an import and re-save.
+const templates=[
+  ['74adeb7bb9fd32be61c27f8e508eeda538402ea642593efc365cc61a5e4f0ca7',
+   'da474554e70457880b46a3e0d2700706895e5f2780c32409ce200388b7b80703'],
+  ['7f888c9fc4cfb710470205255b1d72d65baa05ddbfed085e251c46c473672a61',
+   '1d549ff66d5ac8c8cedc9e9b86ee6fd7fb4a806a928759af658c1aecd940b40c']
+];
+assert.equal(editions.length,templates.length);
 for(const lang of [0,1]){
   const saved=csv(data,lang,stamp);
+  for(const [version,edition] of editions.entries()){
+    const template=csv(blank(),lang,stamp,edition);
+    assert.equal(createHash('sha256').update(template).digest('hex'),templates[version][lang]);
+    const archived=csv(data,lang,stamp,edition);
+    const restored=parseCSV(archived);
+    assert.deepEqual(restored,{stamp,data});
+    assert.equal(csv(restored.data,lang,stamp),saved);
+    assert.equal(parseCSV(archived.replace('eVar154=projects','eVar154=hero')).error,'invalid');
+    const a3=edition.find(item=>item.id==='A3');
+    assert.equal(parseCSV(archived.replace(a3.steps[lang],a3.steps[1-lang])).error,'invalid');
+    assert.equal(parseCSV(archived.replace(a3.steps[lang],steps('A2')[lang])).error,'invalid');
+  }
   assert.deepEqual(parseCSV(saved),{stamp,data});
   assert.deepEqual(parseCSV(saved.slice(1).trimEnd().replaceAll('\r\n','\n')),{stamp,data});
   const restored=parseCSV(saved);
@@ -63,7 +112,9 @@ async function testFile(){
     size:Buffer.byteLength(content),arrayBuffer:async()=>Buffer.from(content)
   });
   const now='2026-12-13T02:00:00.000Z';
-  assert.deepEqual(await readCSV(file(csv(data,1,now),'QA.CSV')),{stamp:now,data});
+  for(const edition of editions)for(const lang of [0,1]){
+    assert.deepEqual(await readCSV(file(csv(data,lang,now,edition),'QA.CSV')),{stamp:now,data});
+  }
   assert.equal((await readCSV(file(en,'qa.txt'))).error,'type');
   assert.equal((await readCSV(file(''))).error,'empty');
   assert.equal((await readCSV(file('あ'.repeat(22000)))).error,'size');

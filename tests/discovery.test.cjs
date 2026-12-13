@@ -3,9 +3,30 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const read = file => fs.readFileSync(file,'utf8');
-const {find,entries,tours,symptoms}=require('../js/discovery.js');
+const {find,entries,tours,symptoms,localeHref}=require('../js/discovery.js');
 const {trace,identify}=require('../js/guide.js');
 
+const base='https://www.tsakurai.com/4.html?ts_qa=1&cid=private#local';
+for (const [href,expected] of [
+  ['/sitemap_with_titles.html','/sitemap_with_titles.html?lang=ja'],
+  ['/Cookie/index.html','/Cookie/index.html?lang=ja'],
+  ['/customlink/custom_scroll.html','/customlink/custom_scroll.html?lang=ja'],
+  ['/lab/web-sdk.html#M103','/lab/web-sdk.html?lang=ja#M103'],
+  ['/pdf_embed/1.html','/pdf_embed/1.html?lang=ja'],
+  ['/lab/target/','/lab/target/?lang=ja'],
+  ['/lab/target/xt.html?at_qa_mode=','/lab/target/xt.html?at_qa_mode=&lang=ja'],
+  ['/lab/migration.html?lang=en&tour=15#M101','/lab/migration.html?lang=ja&tour=15#M101'],
+  ['5.html?aa_from=4.html#catalog','5.html?aa_from=4.html&lang=ja#catalog'],
+  ['/ja/lab/incident.html?lang=en#trial','/ja/lab/incident.html#trial'],
+  ['/#lab','/?lang=ja#lab']
+]) {
+  assert.equal(localeHref(href,base,'ja'),expected);
+  assert.equal(localeHref(expected,base,'ja'),expected);
+  assert.equal(new URL(localeHref(expected,base,'en'),base).searchParams.get('lang'),'en');
+}
+for (const href of ['#lab','','/ja/','/login/index.html','/misc/2.html','/example.pdf','//elsewhere.org/','https://elsewhere.org/a.html','mailto:user@example.org','?only=1']) {
+  assert.equal(localeHref(href,base,'ja'),href);
+}
 const paths = new Set(entries.map(e=>e.path));
 assert.equal(paths.size, entries.length);
 const directory = read('sitemap_with_titles.html');
@@ -94,6 +115,8 @@ class El {
   matches(tag){return this.tag===tag;}
   events={}; children=[];dataset={};value='';classList={add(){},remove(){},toggle(){}};
   setAttribute(key,value){this[key]=value;}
+  getAttribute(key){return this[key];}
+  hasAttribute(key){return Object.hasOwn(this,key);}
   addEventListener(type,handler){(this.events[type]??=[]).push(handler);}
   fire(type,props={}){for(const h of this.events[type]||[])h({target:this,preventDefault(){},...props});}
   insertBefore(el){this.children.unshift(el);}
@@ -108,15 +131,33 @@ class El {
   showModal(){this.open=true;}
   close(){this.open=false;this.fire('close');}
 }
-function page(path,query,home=false){
+function page(path,query,home=false,deferred=false){
   const doc=new El('document'), mount=new El(), main=new El();
   doc.dispatchEvent=e=>{ doc.lastEvent=e; };
+  doc.readyState=deferred?'interactive':'complete';
+  doc.querySelectorAll=()=>[];
   doc.documentElement={lang:'en'};doc.body=new El('body');
   doc.createElement=tag=>new El(tag);doc.createElementNS=(ns,tag)=>new El(tag);
   doc.querySelector=sel=>({'header[data-lab-header] .lab-nav':mount,'.mast .tools':home?mount:null,main})[sel];
-  const win=new El(),location={search:query,pathname:path};
-  vm.runInNewContext(read('js/discovery.js'),{window:win,location,document:doc,URLSearchParams,CustomEvent: class {constructor(type,init){this.type=type;this.detail=init.detail;}}});
+  const win=new El(),location={search:query,pathname:path,href:new URL(path+query,base).href};
+  const querySelector=doc.querySelector;
+  if(deferred) doc.querySelector=()=>null;
+  vm.runInNewContext(read('js/discovery.js'),{window:win,location,document:doc,URL,URLSearchParams,CustomEvent: class {constructor(type,init){this.type=type;this.detail=init.detail;}}});
+  if(deferred){
+    assert.equal(doc.body.children.length,0);
+    doc.querySelector=querySelector;
+    doc.fire('DOMContentLoaded');
+    assert.equal(mount.children.length,1);
+    assert.equal(doc.body.children.length,1);
+  }
   return {doc,main,mount,win,location};
+}
+for(const route of ['/1.html','/2.html','/3.html','/4.html','/Cookie/index.html']) {
+  const {doc,mount}=page(route,'?lang=ja',false,true);
+  doc.documentElement.lang='ja';doc.fire('lab:language');
+  assert.equal(mount.children[0]['aria-label'],'サイト内検索');
+  doc.fire('keydown',{key:'k',ctrlKey:true});
+  assert.ok(doc.body.children[0].open);
 }
 for(const [minutes,steps] of Object.entries(tours)){
   steps.forEach((path,i)=>{
@@ -164,7 +205,7 @@ for(const home of [true,false]){
   input.value='no-hits-here';input.fire('input');
   assert.equal(count.textContent,'0件の検索結果');
   assert.ok(!hint.hidden);
-  assert.deepEqual(results.children.map(item=>item.href),['/lab/troubleshoot.html','/glossary.html','/sitemap_with_titles.html']);
+  assert.deepEqual(results.children.map(item=>item.href),['/lab/troubleshoot.html?lang=ja','/glossary.html?lang=ja','/sitemap_with_titles.html?lang=ja']);
   modal.fire('keydown',{key:'Enter',target:input});
   assert.ok(modal.open,'No automatic navigation for an unmatched search');
   modal.fire('keydown',{key:'ArrowDown',target:input});

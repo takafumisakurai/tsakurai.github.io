@@ -177,11 +177,13 @@
         notice.textContent = t('Check the settings and try again.','設定内容を確認してから、もう一度お試しください。');
         return;
       }
-      // Build a new path. Never inherit query strings, tour parameters, or
-      // unrelated fragments. The only query key is the displayed language.
+      // Each supported simulator has a Japanese page with its own title and
+      // social preview. Force English on the default page even if the recipient
+      // prefers Japanese. Never inherit query strings or unrelated fragments.
       const host = window.location.origin;
       const base = /^https?:\/\//.test(host) ? host : 'https://www.tsakurai.com';
-      const url = base + '/lab/' + id + '.html?lang=' + t('en','ja') + hash;
+      const path = '/lab/' + id + '.html';
+      const url = base + t(path + '?lang=en', '/ja' + path) + hash;
       try {
         await navigator.clipboard.writeText(url);
         if (token === sequence) notice.textContent = t('Settings link copied.','設定リンクをコピーしました。');

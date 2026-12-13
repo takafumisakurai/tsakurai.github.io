@@ -14,7 +14,9 @@ const root = fs.realpathSync(path.resolve(__dirname, '../..'));
 const origin = 'http://127.0.0.1:4173';
 const extraReports = ['evar','classification','compare','profile','attribution','tags','migration','data-view','segments']
   .map(id => '/lab/' + id + '.html');
+const deferredPages = ['/1.html','/2.html','/3.html','/4.html','/Cookie/index.html'];
 const routes = [
+  ...deferredPages, '/5.html', '/lab/web-sdk.html', '/sitemap_with_titles.html', '/ja/lab/evar.html',
   ...extraReports, '/cases.html', '/glossary.html', '/lab/har.html', '/lab/har-diff.html',
   '/', '/ja/', '/lab/incident.html', '/ja/lab/incident.html', '/lab/assistant.html',
   '/lab/evaluator.html', '/lab/reconcile.html', '/health.html', '/reference.html',
@@ -134,14 +136,18 @@ async function exportReport(page) {
 
 async function dashboard(page) {
   await visit(page,'/health.html');
-  const pending = page.locator('#health-ledger details[data-check="workspace"]');
+  const workspace = page.locator('#health-ledger details[data-check="workspace"]');
   const routing = page.locator('#health-ledger details[data-check="routing"]');
   await routing.locator('summary').waitFor();
-  await pending.locator('summary').click();
-  await pending.locator('.check-result[data-state="manual"]').waitFor();
+  await workspace.locator('summary').click();
+  await workspace.locator('.check-result[data-state="observed"]').waitFor();
   await page.locator('#health-open').click();
   await routing.waitFor({state:'hidden'});
-  await pending.waitFor();
+  await workspace.waitFor({state:'hidden'});
+  await page.locator('#health-empty').waitFor();
+  await page.locator('#health-all').click();
+  await workspace.waitFor();
+  await page.locator('#health-empty').waitFor({state:'hidden'});
   await visit(page,'/reference.html');
   await page.locator('#ref-query').fill('eVar154');
   await page.locator('#eVar154 summary').click();
@@ -207,21 +213,83 @@ async function japanese(page) {
   }
 }
 
+async function navigation(page) {
+  // A fresh URL can request Japanese without saving a language preference.
+  await visit(page,'/ja/lab/incident.html');
+  await follow(page,'footer a[href^="/sitemap_with_titles.html"]','/sitemap_with_titles.html');
+  assert.equal(await page.locator('html').getAttribute('lang'),'ja');
+  assert.match(await page.title(),/サイトマップ/);
+  for (const route of deferredPages) {
+    await visit(page,route+'?lang=ja');
+    const button=page.getByRole('button',{name:'サイト内検索',exact:true});
+    assert.equal(await button.count(),1,route);
+    await button.click();
+    const search=page.getByRole('searchbox',{name:'サイト内検索'});
+    await search.fill('FPID');
+    await page.locator('#site-search a[href="/lab/web-sdk.html?lang=ja#fpid-title"]').waitFor();
+    await search.press('Escape');
+    await page.keyboard.press('Control+k');
+    await search.waitFor();
+    await search.press('Escape');
+    assert.equal(await page.locator('#site-search').count(),1);
+    if (route==='/4.html') {
+      await follow(page,'.test-nav a[href^="5.html"]','/5.html');
+      const url=new URL(page.url());
+      assert.equal(url.searchParams.get('lang'),'ja');
+      assert.equal(url.searchParams.get('aa_from'),'4.html');
+      assert.equal(url.hash,'#catalog');
+    }
+  }
+  await visit(page,'/lab/migration.html?lang=ja&cid=private#M103');
+  await follow(page,'#mig-web','/lab/web-sdk.html');
+  assert.equal(new URL(page.url()).search,'?lang=ja');
+  assert.equal(new URL(page.url()).hash,'#M103');
+  assert.equal(await page.locator('#sdk-order').inputValue(),'M103');
+  assert.equal(await page.locator('html').getAttribute('lang'),'ja');
+  await follow(page,'#sdk-mapper','/lab/xdm.html');
+  assert.equal(await page.locator('html').getAttribute('lang'),'ja');
+  assert.equal(new URL(page.url()).hash,'#M103');
+}
+
+async function replayLinks(page) {
+  const hash='#sim1.evar.first.never.last.visit.next.1';
+  await visit(page,'/lab/evar.html?lang=ja&cid=private'+hash);
+  assert.match(await page.title(),/eVarの配分と有効期限/);
+  // Force manual copy so the test never touches the system clipboard.
+  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));
+  await page.locator('#lab-share').click();
+  const link=page.locator('#lr-link');
+  await link.waitFor();
+  const restored=new URL(await link.inputValue());
+  assert.equal(restored.href,origin+'/ja/lab/evar.html'+hash);
+  await visit(page,restored.pathname+restored.hash);
+  assert.equal(await page.locator('#ev-a-allocation').inputValue(),'first');
+  assert.equal(await page.locator('#ev-a-expiry').inputValue(),'never');
+  assert.match(await page.title(),/eVarの配分と有効期限/);
+  await page.locator('#lab-language').click();
+  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  assert.match(await page.title(),/Analytics Simulator/);
+  assert.equal(new URL(page.url()).hash,hash);
+  await follow(page,'footer a[href^="/sitemap_with_titles.html"]','/sitemap_with_titles.html');
+  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  assert.equal(new URL(page.url()).search,'?lang=en');
+}
+
 async function investigations(page) {
   await visit(page,'/cases.html?lang=ja#search-ime');
   await page.locator('#try-search').click();
   const input=page.locator('#site-search input');
   assert.equal(await input.inputValue(),'二重計上');
-  await page.locator('#site-search a[href="/lab/case-study.html#duplicate"]').waitFor();
+  await page.locator('#site-search a[href="/lab/case-study.html?lang=ja#duplicate"]').waitFor();
   await input.dispatchEvent('keydown',{key:'Escape',isComposing:true,bubbles:true});
   await input.waitFor();
   await input.fill('zzzxyznoresult');
   await input.press('Escape');
   await input.waitFor({state:'hidden'});
   await visit(page,'/glossary.html?lang=ja');
-  await follow(page,'a[href="/reference.html#event152"]','/reference.html');
+  await follow(page,'a[href="/reference.html?lang=ja#event152"]','/reference.html');
   await page.locator('#event152[open]').waitFor();
-  await follow(page,'a[href="/lab/har.html#spec"]','/lab/har.html');
+  await follow(page,'a[href="/lab/har.html?lang=ja#spec"]','/lab/har.html');
   const summary=await page.locator('#har-spec-status').innerText();
   assert.match(summary,/1 \/ 4/);
   assert.match(summary,/4 \/ 4/);
@@ -239,10 +307,12 @@ async function investigations(page) {
     await layout(page);
   }
   await visit(page,'/health.html?lang=ja#history');
-  await page.locator('#health-releases button').nth(1).click();
+  await page.locator('#health-releases button').filter({hasText:'PR #23'}).click();
   assert.match(await page.locator('#health-matrix').innerText(),/導入前/);
-  await page.locator('#health-releases button').first().click();
+  await page.locator('#health-releases button').filter({hasText:'PR #24'}).click();
   assert.equal(await page.locator('#health-matrix .changed').count(),2);
+  await page.locator('#health-releases button').filter({hasText:'PR #25'}).click();
+  assert.equal(await page.locator('#health-matrix .changed').count(),0);
   await visit(page,'/lab/evar.html?lang=ja#sim1.evar.first.never.last.visit.next.1');
   assert.equal(await page.locator('#ev-a-allocation').inputValue(),'first');
   assert.equal(await page.locator('#ev-a-expiry').inputValue(),'never');
@@ -269,6 +339,14 @@ async function main() {
         const url = new URL(request.url());
         try {
           assert.equal(request.method(),'GET');
+          // The two legacy demo icons are decorative fixtures. Respond
+          // locally to their exact URLs while continuing to reject all egress.
+          if (request.resourceType()==='image' && [
+            'https://upload.wikimedia.org/wikipedia/en/d/d0/Dogecoin_Logo.png',
+            'https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Bitcoin.svg/800px-Bitcoin.svg.png'
+          ].includes(url.href)) {
+            return await route.fulfill({path:fixture(new URL('/image/mark.svg',origin))});
+          }
           await route.fulfill({path:fixture(url)});
         } catch {
           problems.push('Unexpected or missing resource: ' + url.origin + url.pathname);
@@ -278,7 +356,7 @@ async function main() {
       const page = await context.newPage();
       page.setDefaultTimeout(7000);
       page.on('pageerror',error=>problems.push(error.message));
-      for (const test of [caseStudy, exportReport, dashboard, japanese, investigations, accessibility]) {
+      for (const test of [caseStudy, exportReport, dashboard, japanese, navigation, investigations, accessibility, replayLinks]) {
         console.log('Checking', viewport.width, test.name);
         try {
           await test(page);

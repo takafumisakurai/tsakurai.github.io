@@ -10,7 +10,7 @@ const script = readFileSync('customlink/scroll-tracker.js', 'utf8');
 const sections = [...html.matchAll(/data-section="([^"]+)"/g)].map(match => match[1]);
 assert.deepEqual(sections, ['contents_1', 'contents_2', 'contents_3', 'contents_4', 'contents_5']);
 assert.ok(html.includes(`    <!-- Adobe Launch -->
-    <script src="/js/measurement.js?v=809467384310"></script>
+    <script src="/js/measurement.js?v=a68d4cface4b"></script>
     <!-- End Adobe Launch -->`));
 assert.doesNotMatch(html, /data-depth=|event120|custom_scroll_contents|(?:href|src)="https?:/);
 assert.equal((html.match(/class="first-view"/g) || []).length, 5);

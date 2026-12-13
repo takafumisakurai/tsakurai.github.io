@@ -27,6 +27,41 @@ test('initial page view restores dimensions after delayed SDK work clears scalar
 test('production, Lab, localhost and QA route to distinct physical suites',()=>{assert.equal(setup().s.account,'tsisakurai');for(const a of [setup('/5.html'),setup('/','?ts_qa=1'),setup('/','','granted','127.0.0.1','development'),setup('/','','granted','www.tsakurai.com','staging')])assert.equal(a.s.account,'egeo1xxtsakurailab');});
 test('URL/query, form contents and arbitrary payload fields do not reach Analytics',()=>{const a=setup('/','?email=private%40example.com&cid=approved_campaign');a.start();a.flush();a.w.tsMeasurement.track('pdf_interaction',{document_id:'playground-document',pdf_event:'TEXT_SEARCH',searchTerm:'private@example.com',destination:'private@example.com',pdf_url:'https://private.example/a?token=secret'});const json=JSON.stringify(a.hits);assert.ok(!json.includes('private@example'));assert.ok(!json.includes('?secret'));assert.ok(!json.includes('pdf_url'));assert.equal(a.hits[0].campaign,'approved_campaign');assert.equal(a.hits[0].pageURL,'https://www.tsakurai.com/');});
 test('unknown paths have fixed ID without user identifiers',()=>{const a=setup('/person/private@example.com');a.start();assert.equal(a.hits[0].pageName,'tsakurai:not-found');assert.equal(a.hits[0].pageURL,'https://www.tsakurai.com/not-found');});
+test('direct visits never turn the current URL into a referrer, including QA and 404s',()=>{
+ const {appMeasurementPages}=JSON.parse(readFileSync('adobe/release-manifest.json','utf8'));
+ for(const path of [...appMeasurementPages,'/missing/private-123'])for(const query of ['','?ts_qa=1']){
+  const page=path==='/index.html'?'/':path==='/404.html'||path==='/missing/private-123'?'/not-found':path;
+  const a=setup(path,query);
+  a.d.referrer='';
+  a.start();a.flush();
+  assert.equal(a.hits[0].referrer,'',path+query);
+  assert.equal(a.hits[0].pageURL,a.location.origin+page);
+  assert.equal(a.hits[0].eVar161,query?'qa':'production');
+  assert.doesNotMatch(JSON.stringify(a.hits),/private-123/);
+ }
+});
+test('only absolute HTTP(S) referrers without credentials are accepted',()=>{
+ const a=setup();
+ for(const value of [undefined,null,42,'',' ','not a URL','/5.html','//example.org','#section','?q=x','https:example.org','https:///host','https://','https://user:password@example.org','data:text/plain,secret','javascript:void(0)']){
+  assert.equal(a.w.tsMeasurement.cleanURL(value),'',String(value));
+ }
+});
+test('the Adobe setup receives only known site paths or an external origin',()=>{
+ const origin='https://www.tsakurai.com';
+ for(const [input,expected] of [
+  [origin+'/index.html',origin+'/'],[origin+'/5.html',origin+'/5.html'],
+  [origin+'/Cookie/',origin+'/Cookie/index.html'],[origin+'/cases.html',origin+'/cases.html'],
+  [origin+'/person/private-123',origin+'/not-found'],[origin+'/docs/private-123/',origin+'/not-found'],
+  ['https://example.org/private-123','https://example.org/'],['http://example.org:8080/private-123','http://example.org:8080/']
+ ]){
+  const a=setup('/','?ts_qa=1');
+  a.d.referrer=input+'?email=private-123#secret';
+  a.start();a.flush();
+  assert.equal(a.hits[0].referrer,expected,input);
+  assert.equal(a.hits[0].eVar161,'qa');
+  assert.doesNotMatch(JSON.stringify(a.hits),/private-123|secret/);
+ }
+});
 test('directory aliases use the same Lab paths before Adobe Launch without dropping URL state',()=>{
  const normalize=readFileSync('js/lab-path.js','utf8');
  function go(path,blocked=false) {

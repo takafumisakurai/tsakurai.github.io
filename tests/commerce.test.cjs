@@ -42,7 +42,7 @@ function openShop(consent, session = {}) {
   return {...lab, elements, purchase, switchLanguage() {ja = true; lab.callbacks['lab:language']();}};
 }
 
-assert.equal((html.match(/src="\/js\/measurement\.js\?v=809467384310"/g) || []).length, 1);
+assert.equal((html.match(/src="\/js\/measurement\.js\?v=a68d4cface4b"/g) || []).length, 1);
 assert.match(html, /href="\/#lab"/);
 assert.match(html, /id="commerce"/);
 assert.match(html, /id="catalog"/);

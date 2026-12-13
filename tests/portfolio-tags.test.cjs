@@ -7,7 +7,7 @@ const { createHash } = require('node:crypto');
 const { readFileSync } = require('node:fs');
 const { setup } = require('./measurement.test.cjs');
 const manifest = JSON.parse(readFileSync('adobe/release-manifest.json', 'utf8'));
-const bootstrapHash = '809467384310b7e0565996da8a1a9434e17c595a0a27aa9cd882c0e0fdedfc88';
+const bootstrapHash = 'a68d4cface4be9da43bd6618f9723111ef82f3e9fdd453bd866e0a6304cf1505';
 const libraries = {
   production: {
     url: 'https://assets.adobedtm.com/launch-EN74cf41899d0d4c7b99abec483ec49ebc.min.js',
