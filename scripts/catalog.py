@@ -106,7 +106,7 @@ def japanese_links(s):
     return s.replace('https://experienceleague.adobe.com/en/docs/', 'https://experienceleague.adobe.com/ja/docs/')
 
 
-urls=['/','/ja/']
+urls=['/','/ja/','/advanced.html']
 home=ROOT/'index.html'
 save(home,header(clean(home.read_text()),locales('/') + [home_schema('en')]))
 jp_home=ROOT/'ja/index.html'

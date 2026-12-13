@@ -22,6 +22,7 @@ Interactive labs and technical notes on Adobe Analytics, Customer Journey Analyt
 
 ## Engineering and projects
 
+- [Advanced Lab](https://www.tsakurai.com/advanced.html) — Investigate a 23.7% revenue gap, audit an experiment and trace customer identities in ten interactive analytics labs using a synthetic store.
 - [How This Site Works](https://www.tsakurai.com/architecture.html) — Trace the routing of a page view, a test order and a local analysis through this GitHub Pages portfolio.
 - [Engineering Case Studies](https://www.tsakurai.com/cases.html) — Five engineering investigations on this site, from incorrect page names to a search dialog that took two presses of Escape to close.
 - [Changelog](https://www.tsakurai.com/changelog.html) — Follow changes to this portfolio, from reproducing missing purchases to validating Analytics collection and reporting.

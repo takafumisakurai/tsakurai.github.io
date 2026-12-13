@@ -43,8 +43,9 @@ for(const entry of entries){
   const file=path.slice(1)+(path.endsWith('/')?'index.html':'');
   const markup=read(file);
   if(hash)assert.ok(markup.includes('id="'+hash+'"'),entry.path);
-  assert.equal(markup.split('src="/js/discovery.js"').length,2,file);
-  assert.equal(markup.split('href="/css/discovery.css"').length,2,file);
+  const prefix = file === 'advanced.html' ? '' : '/';
+  assert.equal(markup.split('src="'+prefix+'js/discovery.js"').length,2,file);
+  assert.equal(markup.split('href="'+prefix+'css/discovery.css"').length,2,file);
   assert.ok(find(entry.en).some(e=>e.path===entry.path),entry.en);
   assert.ok(find(entry.ja).some(e=>e.path===entry.path),entry.ja);
 }

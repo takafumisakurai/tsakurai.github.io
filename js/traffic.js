@@ -7,7 +7,7 @@
     content:['Page content','本文']
   };
   const titles = {
-    incident:'Technical Support Lab', har:'Network Request Analyzer', assistant:'AI Support Assistant',
+    advanced:'Advanced Lab', incident:'Technical Support Lab', har:'Network Request Analyzer', assistant:'AI Support Assistant',
     challenges:'Debugging Challenge', analyzer:'AI Log Analyzer', 'analyzer-from-trace':'AI Log Analyzer / Trace',
     classifier:'Trace Classifier', inspector:'Event Inspector', studio:'Signal Studio', 'feed-validator':'Target Feed Validator',
     'case-study':'Interactive Case Study', reconcile:'Data Reconciliation', 'har-diff':'HAR Diff Analyzer',
