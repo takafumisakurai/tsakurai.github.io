@@ -24,6 +24,10 @@ for (const path of ['/insights.html#people', '/insights/web-sdk-purchase.html'])
   assert.equal(localeHref('/ja'+path,base,'en'),path);
 }
 assert.equal(localeHref('/insights.html?tour=3&lang=en#people',host,'ja'),'/ja/insights.html?tour=3#people');
+const investigations = new Map([
+  ['/insights/ab-test-reversal.html', 'experiment'],
+  ['/insights/analytics-revenue-gap.html', 'incident']
+]);
 const titles = new Set(), descriptions = new Set(), outgoing = new Map();
 const localized = new Set(), articles = new Set();
 for (const url of indexed) {
@@ -91,16 +95,32 @@ for (const url of indexed) {
     assert.equal(json.headline,extract(/<h1>([^<]+)<\/h1>/g));
     assert.ok(body.includes('datetime="'+json.datePublished+'"'));
     assert.equal(json.citation.length,2);
-    for (const ref of json.citation) {
-      assert.ok(ref.startsWith('https://experienceleague.adobe.com/'+lang+'/docs/'));
-      assert.ok(links.some(link => link.href===ref));
+    const exercise = investigations.get(base);
+    if (exercise === 'experiment') {
+      assert.deepEqual(json.citation, [
+        'https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/',
+        host+'/advanced/experiment.js'
+      ]);
+    } else {
+      for (const ref of json.citation) assert.ok(ref.startsWith('https://experienceleague.adobe.com/'+lang+'/docs/'));
     }
+    for (const ref of json.citation) assert.ok(links.some(link => link.href===ref));
     assert.match(body,/<table>/);
-    const target = links.find(link=>link.hash.startsWith('#sim1.'));
-    const id = target.pathname.match(/\/lab\/([a-z-]+)\.html$/)[1];
-    assert.ok(decode(id,target.hash),path);
-    assert.equal(target.pathname,prefix+'/lab/'+id+'.html');
-    assert.ok(read(target.pathname.slice(1)).includes('href="'+path+'"'));
+    if (exercise) {
+      const hub = prefix+'/advanced.html';
+      assert.ok(links.some(link => link.href===host+hub+'#'+exercise),path);
+      const source = read(hub.slice(1));
+      assert.ok(source.includes('id="'+exercise+'"'));
+      assert.ok(source.includes('href="'+path+'"'));
+      assert.equal(localeHref('/advanced.html#'+exercise,url,lang),hub+'#'+exercise);
+    } else {
+      const target = links.find(link=>link.hash.startsWith('#sim1.'));
+      const id = target.pathname.match(/\/lab\/([a-z-]+)\.html$/)[1];
+      assert.ok(decode(id,target.hash),path);
+      assert.equal(target.pathname,prefix+'/lab/'+id+'.html');
+      assert.ok(read(target.pathname.slice(1)).includes('href="'+path+'"'));
+      assert.ok(outgoing.get(host+prefix+'/').includes(url),path+' needs a static homepage link');
+    }
     assert.ok(read(prefix.slice(1)+(ja?'/':'')+'insights.html').includes('href="'+path+'"'));
     assert.doesNotMatch(source,/measurement\.js|adobedtm\.com/);
   }
@@ -115,5 +135,5 @@ for (const page of reached) {
   for (const url of outgoing.get(page)) if (outgoing.has(url)) reached.add(url);
 }
 assert.deepEqual(reached,new Set(indexed));
-assert.equal(articles.size,8);
+assert.equal(articles.size,12);
 console.log('PASS search discovery:',reached.size,'pages,',localized.size,'locale pairs,',articles.size,'article replays, static links, contact privacy and sources');

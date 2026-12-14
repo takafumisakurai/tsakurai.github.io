@@ -136,6 +136,8 @@
     [3,'/insights/web-sdk-purchase.html','Missing purchases after migration','移行後の購入件数の減少','Web SDK data XDM purchase events event7 購入 計測漏れ'],
     [3,'/insights/analytics-cja-visits.html','Comparing visit and session counts','訪問数とセッション数の違い','Adobe Analytics CJA IDs timeout 会員ID 端末ID'],
     [3,'/insights/segment-containers.html','Purchase segment containers','購入セグメントの範囲','Adobe Analytics Hit Visit Visitor ヒット 訪問 訪問者'],
+    [3,'/insights/analytics-revenue-gap.html','Reconciling Analytics and CJA revenue','受注台帳と売上が合わない理由','Adobe Analytics CJA SQL purchaseID 計測漏れ 23.7%'],
+    [3,'/insights/ab-test-reversal.html','When an A/B test reverses','A/Bテストで購入率が逆転する理由','SRM Simpson シンプソンのパラドックス CVR 表示ログ'],
     [3,'/insights/classification-history.html','Reclassifying past orders','過去の注文と分類の変更','Adobe Analytics lookback classification data 遡及 ルックバック'],
     [4,'/#about','Contact','連絡先','linkedin'],
     [4,'/privacy.html','Privacy & measurement','プライバシー・計測設定','consent 同意 変更 拒否 許可'],
@@ -203,7 +205,7 @@
     if (dest.origin !== new URL(base).origin || dest.pathname === '/ja/') return href;
     // The articles have dedicated URLs. Keep the linked section
     // and any navigation parameters when switching between the two editions.
-    if (/^\/(?:ja\/)?insights(?:\/[a-z-]+)?\.html$/.test(dest.pathname)) {
+    if (/^\/(?:ja\/)?(?:advanced|insights(?:\/[a-z-]+)?)\.html$/.test(dest.pathname)) {
       dest.searchParams.delete('lang');
       return (language === 'ja' ? '/ja' : '') + dest.pathname.replace(/^\/ja\//, '/') + dest.search + dest.hash;
     }

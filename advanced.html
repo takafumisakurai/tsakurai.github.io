@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; worker-src blob:">
-<title>Advanced Lab | Takafumi Sakurai</title>
+<title>Advanced Lab for Analytics, CJA &amp; A/B Testing | Takafumi Sakurai</title>
 <meta name="description" content="Investigate a 23.7% revenue gap, audit an experiment and trace customer identities in ten interactive analytics labs using a synthetic store.">
 <link rel="canonical" href="https://www.tsakurai.com/advanced.html">
 <meta property="og:url" content="https://www.tsakurai.com/advanced.html">
-<meta property="og:title" content="Advanced Lab | Takafumi Sakurai">
+<meta property="og:title" content="Advanced Lab for Analytics, CJA &amp; A/B Testing | Takafumi Sakurai">
 <meta property="og:description" content="One store, three revenue totals. Investigate the reporting gap and test every assumption.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.tsakurai.com/image/share/incident.png">
@@ -31,13 +31,18 @@
 <script defer src="advanced/optimizer.js"></script>
 <script defer src="advanced/shell.js"></script>
 <script defer src="js/discovery.js"></script>
+  <!-- public catalog -->
+  <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/advanced.html">
+  <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/advanced.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/advanced.html">
+  <!-- end catalog -->
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="mast">
   <a href="/" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 4h23l-3 6h-8l3 6-8 16H1l11-22H1zm24 0h10l-3 6h-4a2.8 2.8 0 0 0-2 4.8l3.3 3.4A8.2 8.2 0 0 1 23.5 32H11l3-6h9a2.7 2.7 0 0 0 2-4.6l-3.2-3.3A8.6 8.6 0 0 1 25 4Z"/></svg>Takafumi Sakurai</a>
   <nav aria-label="Lab"><a href="#home">Advanced Lab</a><a href="#research">Research</a><a href="#engineering">Engineering</a></nav>
-  <div class="tools"><a id="language" href="?lang=ja" hreflang="ja">EN / JA</a></div>
+  <div class="tools"><a id="language" href="/ja/advanced.html" hreflang="ja">EN / JA</a></div>
 </header>
 <main id="content" tabindex="-1">
   <div id="page">
@@ -63,6 +68,11 @@
   </div>
   <div id="workspace"></div>
   <div id="notes"></div>
+  <nav id="case-guides" class="row method-row" aria-label="Case studies">
+    <a data-article="analytics-revenue-gap" data-en="Reconcile the revenue gap" data-ja="売上差額の内訳を読む" href="/insights/analytics-revenue-gap.html">Reconcile the revenue gap</a>
+    <span aria-hidden="true">·</span>
+    <a data-article="ab-test-reversal" data-en="Explain the A/B test reversal" data-ja="A/Bテストの逆転を読み解く" href="/insights/ab-test-reversal.html">Explain the A/B test reversal</a>
+  </nav>
 </main>
 <dialog id="code"><div class="between"><h2>Source</h2><button type="button" autofocus>Close</button></div><pre></pre></dialog>
 <footer class="foot"><span>© 2026 Takafumi Sakurai</span><div><a href="/#lab">Analytics Lab</a><a href="/privacy.html">Privacy</a><a href="https://www.linkedin.com/in/stakafumi" rel="noopener noreferrer">LinkedIn ↗</a></div></footer>

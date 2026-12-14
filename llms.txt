@@ -8,6 +8,7 @@ Interactive labs and technical notes on Adobe Analytics, Customer Journey Analyt
 - [Field notes](https://www.tsakurai.com/insights.html)
 - [日本語ガイド](https://www.tsakurai.com/ja/)
 - [検証ノート](https://www.tsakurai.com/ja/insights.html)
+- [上級演習](https://www.tsakurai.com/ja/advanced.html)
 
 ## Investigations
 
@@ -19,10 +20,14 @@ Interactive labs and technical notes on Adobe Analytics, Customer Journey Analyt
 - [Adobe Analyticsの購入セグメントにサポートページが入るのはなぜ？](https://www.tsakurai.com/ja/insights/segment-containers.html)
 - [Why can a November classification change September’s email orders?](https://www.tsakurai.com/insights/classification-history.html)
 - [11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？](https://www.tsakurai.com/ja/insights/classification-history.html)
+- [Why do Adobe Analytics and CJA show less revenue than the order ledger?](https://www.tsakurai.com/insights/analytics-revenue-gap.html)
+- [Adobe AnalyticsとCJAの売上が受注台帳より少ないのはなぜ？](https://www.tsakurai.com/ja/insights/analytics-revenue-gap.html)
+- [Why did a 20% lift in an A/B test turn into a 4% decline?](https://www.tsakurai.com/insights/ab-test-reversal.html)
+- [A/Bテストで購入率が20%改善したはずが、4%低下に逆転したのはなぜ？](https://www.tsakurai.com/ja/insights/ab-test-reversal.html)
 
 ## Engineering and projects
 
-- [Advanced Lab](https://www.tsakurai.com/advanced.html) — Investigate a 23.7% revenue gap, audit an experiment and trace customer identities in ten interactive analytics labs using a synthetic store.
+- [Advanced Lab for Analytics, CJA & A/B Testing](https://www.tsakurai.com/advanced.html) — Investigate a 23.7% revenue gap, audit an experiment and trace customer identities in ten interactive analytics labs using a synthetic store.
 - [How This Site Works](https://www.tsakurai.com/architecture.html) — Trace the routing of a page view, a test order and a local analysis through this GitHub Pages portfolio.
 - [Engineering Case Studies](https://www.tsakurai.com/cases.html) — Five engineering investigations on this site, from incorrect page names to a search dialog that took two presses of Escape to close.
 - [Changelog](https://www.tsakurai.com/changelog.html) — Follow changes to this portfolio, from reproducing missing purchases to validating Analytics collection and reporting.

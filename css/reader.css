@@ -23,6 +23,8 @@
 .return {display:inline-block;margin-top:24px}
 @media(max-width:740px) {
   .reading td,.reading th {padding:10px 7px}
-  .reading table {table-layout:fixed}
+  .reading table {table-layout:auto}
+  .reading td {white-space:nowrap}
+  .reading th,.reading p {overflow-wrap:anywhere}
   .reading th:first-child {width:40%}
 }
