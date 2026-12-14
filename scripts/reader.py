@@ -2,7 +2,11 @@
 from datetime import date
 from html import escape
 import json
-from articles import ARTICLES
+from articles import ARTICLES as STANDARD
+from revenue_note import REVENUE
+from experiment_note import EXPERIMENT
+
+ARTICLES = {**STANDARD, 'analytics-revenue-gap': REVENUE, 'ab-test-reversal': EXPERIMENT}
 
 BASE = 'https://www.tsakurai.com'
 SITE_ID = BASE + '/#website'
@@ -45,7 +49,7 @@ def article(entry, lang):
     ja = lang == 'ja'
     note = entry[lang]
     title = escape(note['title'])
-    day = PUBLISHED
+    day = date(2026, 12, 15) if entry.get("advanced") else PUBLISHED
     display_date = (f'{day.year}年{day.month}月{day.day}日' if ja else
                     f'{day.day} {day.strftime("%B")} {day.year}')
     sections = [f'<section><h2>{escape(heading)}</h2><p>{escape(text)}</p></section>'
@@ -57,7 +61,13 @@ def article(entry, lang):
         rows.append(f'<tr><th scope="row">{escape(first)}</th>{values}</tr>')
     sources = '\n          '.join(f'<li><a href="{escape(url)}" rel="noopener noreferrer" target="_blank">{escape(label)} ↗</a></li>'
                                   for label, url in note['sources'])
-    lab_url = localized('/lab/' + entry['lab'] + '.html', lang) + entry['hash']
+    if 'advanced' in entry:
+        lab_url = localized('/advanced.html', lang) + '#' + entry['advanced']
+    else:
+        lab_url = localized('/lab/' + entry['lab'] + '.html', lang) + entry['hash']
+    sources_heading = 'アドビ公式資料' if ja else 'Adobe documentation'
+    if entry.get('advanced') == 'experiment':
+        sources_heading = '参考資料と計算コード' if ja else 'References and source code'
     notes_url = localized('/insights.html', lang) + ('#' + entry['note'] if entry['note'] else '')
     content = f"""
     <article class="investigation">
@@ -76,7 +86,7 @@ def article(entry, lang):
         </table>
         <a class="lab-button" href="{lab_url}">{escape(note['action'])} →</a>
         {''.join(sections[1:])}
-        <section class="references"><h2>{'アドビ公式資料' if ja else 'Adobe documentation'}</h2>
+        <section class="references"><h2>{sources_heading}</h2>
           <ul class="directory">{sources}</ul>
         </section>
         <a class="return" href="{notes_url}">← {'検証ノートに戻る' if ja else 'Back to field notes'}</a>

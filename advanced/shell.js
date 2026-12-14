@@ -4,6 +4,7 @@
   const $=q=>document.querySelector(q), page=$('#page'), root=$('#workspace'), notes=$('#notes');
   const preview=document.documentElement.dataset.preview==='true';
   const originalTitle=document.title;
+  const initialLanguage=document.documentElement.lang;
   const icons=[
     '<g fill="currentColor" stroke="none">'+Array.from({length:36},(_,i)=>`<rect x="${7+i%6*9}" y="${7+Math.floor(i/6)*9}" width="6.4" height="6.4" rx="1" opacity="${[3,10,13,22,23,30].includes(i)?.16:1}"/>`).join('')+'</g>',
     '<path d="M3 53Q14 53 20 27T37 29T58 53" fill="currentColor" fill-opacity=".11"/><path d="M6 53Q19 53 28 23T46 26T61 53" stroke="#098374"/>',
@@ -177,11 +178,19 @@
     cleanup=null;
     let parts=location.hash.slice(1).split('/');
     const loc=parts.length>1?parts.shift():new URLSearchParams(location.search).get('lang');
-    lang=loc==='ja'||(!loc&&preview)?'ja':'en';
+    lang=loc==='ja'||(!loc&&(preview||initialLanguage==='ja'))?'ja':'en';
     const chosen=labs.find(l=>l.id===parts[0]);
     current=chosen?.id||(['engineering','research'].includes(parts[0])?parts[0]:'home');
     ctx=context(current,lang);({t,fmt,esc}=ctx);
     document.documentElement.lang=lang;
+    const guides=$('#case-guides');
+    if(guides){
+      guides.querySelectorAll('a').forEach(a=>{
+        a.textContent=a.dataset[lang];
+        a.href=(lang==='ja'?'/ja':'')+'/insights/'+a.dataset.article+'.html';
+      });
+      guides.setAttribute('aria-label',t('Case studies','事例解説'));
+    }
     const head=$('.mast nav');
     head.innerHTML=[['home','Advanced Lab'],['research',t('Research','検証ノート')],['engineering',t('Engineering','データと実装')]].map(([slug,label])=>`<a href="${route(slug)}" ${current===slug||(chosen&&slug==='home')?'aria-current="page"':''}>${label}</a>`).join('');
     $('.brand').href=t('/','/ja/');
@@ -203,7 +212,7 @@
     document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{
       const id=b.dataset.code;
       const inline=document.querySelector('script[data-file="'+id+'.js"]');
-      if(!inline){window.open('advanced/'+id+'.js','_blank','noopener,noreferrer');return}
+      if(!inline){window.open('/advanced/'+id+'.js','_blank','noopener,noreferrer');return}
       $('#code h2').textContent=id+'.js';
       $('#code pre').textContent=inline.textContent;
       $('#code button').textContent=t('Close','閉じる');

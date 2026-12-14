@@ -4,6 +4,7 @@ Run with python3 scripts/catalog.py after editing a translated lab or its title.
 from html import escape, unescape
 from pathlib import Path
 import re
+import json
 import sys
 
 sys.dont_write_bytecode = True
@@ -86,7 +87,7 @@ def reading(s, slug, lang):
       <h2 data-ja="模擬データで分かること">Worked example</h2>
       <p data-ja="{escape(jp)}">{escape(example, quote=False)}</p>'''
         for key, item in ARTICLES.items():
-            if slug == item['lab']:
+            if not item.get('advanced') and slug == item['lab']:
                 route = localized(article_path(key), lang)
                 block += f'''
       <a href="{route}" data-ja="条件と結果の解説を読む →">Read the full investigation →</a>'''
@@ -106,7 +107,49 @@ def japanese_links(s):
     return s.replace('https://experienceleague.adobe.com/en/docs/', 'https://experienceleague.adobe.com/ja/docs/')
 
 
-urls=['/','/ja/','/advanced.html']
+
+def advanced_japanese(template):
+    # Reuse the live Japanese exercise labels and summaries for the static document.
+    raw = (ROOT/'advanced/research.js').read_text().split('Advanced.catalog = ', 1)[1]
+    cases, _ = json.JSONDecoder().raw_decode(raw)
+    title = 'Adobe AnalyticsとCJAの売上差異・A/Bテストの上級演習 | Takafumi Sakurai'
+    summary = '架空のECサイトの注文1,000件を使い、受注台帳とAdobe Analytics、CJAで売上が合わない原因や、A/Bテストで購入率が逆転する理由を調べます。'
+    url = BASE + '/ja/advanced.html'
+    s = template.replace('<html lang="en">', '<html lang="ja">')
+    s = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', s)
+    s = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]+"', r'\g<1>'+summary+'"', s)
+    s = re.sub(r'(<meta property="og:title" content=")[^"]+"', r'\g<1>'+title+'"', s)
+    s = s.replace('rel="canonical" href="'+BASE+'/advanced.html"', 'rel="canonical" href="'+url+'"')
+    s = s.replace('property="og:url" content="'+BASE+'/advanced.html"', 'property="og:url" content="'+url+'"')
+    schema = structured({'@type':'CollectionPage','name':title,'url':url,'inLanguage':'ja',
+                         'description':summary,'isPartOf':{'@id':SITE_ID}})
+    s = re.sub('<script type="application/ld\\+json">.*?</script>', lambda _:schema, s)
+    s = re.sub(r'((?:href|src)=")(advanced/|image/|css/|js/)', r'\1/\2', s)
+    s = s.replace('href="/" class="brand"', 'href="/ja/" class="brand"')
+    s = s.replace('href="/ja/advanced.html" hreflang="ja"', 'href="/advanced.html" hreflang="en"')
+    s = s.replace('Skip to content','本文へ').replace('>Research<','>検証ノート<').replace('>Engineering<','>データと実装<')
+    s = s.replace('href="/#lab"', 'href="/ja/#lab"').replace('href="/privacy.html">Privacy', 'href="/privacy.html?lang=ja">プライバシー')
+    s = s.replace('>Close<','>閉じる<').replace('>Source<','>ソースコード<')
+    s = s.replace('aria-label="Case studies"','aria-label="事例解説"')
+    s = re.sub(r'(data-ja="([^"]+)" href=")/insights/([^"]+)">[^<]+</a>', r'\1/ja/insights/\3">\2</a>',s)
+    intro = """<h1>売上差異とA/Bテストを調べる上級演習</h1>
+      <p>架空の店舗Kinu Marketの売上は1,200万円。Adobe Analyticsでは915万6,000円、CJAでは1,101万6,000円です。同じ1,000件の注文を使って、集計の違いを検証します。</p>
+      <noscript>演習の操作にはJavaScriptを有効にしてください。</noscript>"""
+    s = re.sub(r'<h1>Advanced Lab</h1>.*?</noscript>', intro, s, flags=re.S)
+    for slug, _, name, _, text, *_ in cases:
+        article = f'<article id="{slug}"><h2><a href="#{slug}">{escape(name)}</a></h2><p>{escape(text)}</p></article>'
+        s,n = re.subn(f'<article id="{slug}">.*?</article>', lambda _:article, s)
+        assert n == 1, slug
+    s = s.replace('Compare historical revisions, selection bias, identity assumptions and uncertainty.', '集計の変更履歴、選択バイアス、IDの統合と推定の不確実性を比較します。')
+    return s.replace('Reproduce the shared ledger, inspect the source and compare timings.', '台帳を再生成し、ソースコードと実行時間を確認できます。')
+
+
+advanced = ROOT/'advanced.html'
+source = header(clean(advanced.read_text()), locales('/advanced.html'))
+save(advanced, source)
+save(ROOT/'ja/advanced.html', advanced_japanese(source))
+
+urls=['/','/ja/','/advanced.html','/ja/advanced.html']
 home=ROOT/'index.html'
 save(home,header(clean(home.read_text()),locales('/') + [home_schema('en')]))
 jp_home=ROOT/'ja/index.html'
@@ -161,6 +204,7 @@ for lang in ('en', 'ja'):
     for path,label in [('/', '日本語ガイド' if lang == 'ja' else 'Home'),
                        ('/insights.html', '検証ノート' if lang == 'ja' else 'Field notes')]:
         guide.append(f'- [{label}]({BASE+localized(path,lang)})')
+guide.append(f'- [上級演習]({BASE}/ja/advanced.html)')
 guide += ['', '## Investigations', '']
 for key, entry in ARTICLES.items():
     for lang in ('en', 'ja'):
