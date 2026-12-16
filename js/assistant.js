@@ -48,7 +48,7 @@
     const saved=drafts.get(key());
     $('draft').value=saved ? saved.value : selectLanguage(tickets[current][kind][position()]);
     const origin=saved?.origin;
-    $('draft-origin').textContent=origin==='ai'?t('Generated on device','端末内AIが生成'):
+    $('draft-origin').textContent=origin==='ai'?t('Generated on device','端末内のAIで生成'):
       origin==='edit'?t('Edited draft','編集中の下書き'):t('Prepared example','作成済みの回答例');
     $('draft').lang=lang;
     $('copy-draft').disabled=!$('draft').value.trim();
@@ -68,8 +68,8 @@
     $('restore').disabled=busy;
     $('model-state').textContent=message||({
       checking:t('Checking for a local model…','端末内のモデルを確認中です。'),
-      unavailable:t('Live generation is unavailable here. Explore the prepared examples or copy the prompt for a model you use.',
-        'この環境では端末内生成を使えません。回答例を試すか、プロンプトをコピーしてお使いの生成AIで試せます。'),
+      unavailable:t('This browser cannot generate a draft on this device. Try the sample drafts or copy the prompt to use with another model.',
+        'この環境では端末内で文章を生成できません。文例をご覧になるか、プロンプトをコピーしてお使いの生成AIでお試しください。'),
       downloadable:t('You can keep using the examples without downloading anything.','ダウンロードせずに回答例を試すこともできます。'),
       available:t('Ready. Generating replaces the current draft.','生成できます。現在の下書きは生成結果で置き換わります。')
     })[availability];
@@ -114,13 +114,13 @@
         }
       });
       if (token!==revision) return;
-      updateControls(t('Writing from the selected evidence…','選択中の根拠から生成中です。'));
+      updateControls(t('Writing from the selected evidence…','調査記録をもとに下書きを作成しています。'));
       const answer=await session.prompt(text,{signal:task.signal});
       if (token!==revision) return;
       if (typeof answer!=='string'||!answer.trim()) throw new Error('No output');
       drafts.set(key(),{origin:'ai',value:answer.trim()});
       showDraft();
-      message=t('Draft ready. Compare it with the evidence before use.','生成しました。使う前に根拠と照合してください。');
+      message=t('Draft ready. Compare it with the evidence before use.','生成しました。使用前に調査記録と照合してください。');
       $('draft').focus();
     } catch (_) {
       message=t('Generation failed. Your draft is unchanged. Retry or use the prepared example.',

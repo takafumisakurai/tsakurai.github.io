@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title data-ja="注文IDの突合 | Takafumi Sakurai" data-en="Data Reconciliation | Takafumi Sakurai">注文IDの突合 | Takafumi Sakurai</title>
-  <meta name="description" content="合計件数が一致しても、欠損と重複は相殺されます。模擬注文の台帳と送信記録、レポートをIDごとに照合できます。">
+  <meta name="description" content="台帳とレポートの注文数が同じでも、計上漏れと重複が隠れていることがあります。受注台帳、送信記録、レポートを注文IDごとに照合します。">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/reconcile.css">
@@ -25,7 +25,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://www.tsakurai.com/ja/lab/reconcile.html">
   <meta property="og:title" content="注文IDの突合 | Takafumi Sakurai">
-  <meta property="og:description" content="合計件数が一致しても、欠損と重複は相殺されます。模擬注文の台帳と送信記録、レポートをIDごとに照合できます。">
+  <meta property="og:description" content="台帳とレポートの注文数が同じでも、計上漏れと重複が隠れていることがあります。受注台帳、送信記録、レポートを注文IDごとに照合します。">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/reconcile.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/reconcile.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/reconcile.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/reconcile.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"注文IDの突合 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/reconcile.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"合計件数が一致しても、欠損と重複は相殺されます。模擬注文の台帳と送信記録、レポートをIDごとに照合できます。","image":"https://www.tsakurai.com/image/share/reconcile.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"注文IDの突合 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/reconcile.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"台帳とレポートの注文数が同じでも、計上漏れと重複が隠れていることがあります。受注台帳、送信記録、レポートを注文IDごとに照合します。","image":"https://www.tsakurai.com/image/share/reconcile.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -61,8 +61,8 @@
       </div>
       <dl class="rc-totals">
         <div><dt data-ja="注文台帳" data-en="Orders">注文台帳</dt><dd id="rc-ledger"></dd><dd id="rc-book"></dd></div>
-        <div><dt data-ja="購入送信" data-en="Requests">購入送信</dt><dd id="rc-sends"></dd><dd id="rc-sources"></dd></div>
-        <div><dt data-ja="購入集計" data-en="Reported">購入集計</dt><dd id="rc-reported"></dd><dd id="rc-sales"></dd></div>
+        <div><dt data-ja="送信件数" data-en="Requests">送信件数</dt><dd id="rc-sends"></dd><dd id="rc-sources"></dd></div>
+        <div><dt data-ja="集計件数" data-en="Reported">集計件数</dt><dd id="rc-reported"></dd><dd id="rc-sales"></dd></div>
       </dl>
       <div class="rc-map" id="rc-map" aria-hidden="true"></div>
       <ul class="rc-key">
@@ -118,7 +118,7 @@
       <div class="lr-bar">
         <div>
           <h2 id="lab-report-title" data-ja="検証レポート" data-en="Lab report">検証レポート</h2>
-          <p class="lab-note" data-ja="結果を端末に保存するか、同じ条件を再現できるリンクを共有できます。" data-en="Save results locally or share a link to replay these settings.">結果を端末に保存するか、同じ条件を再現できるリンクを共有できます。</p>
+          <p class="lab-note" data-ja="結果を端末に保存できます。同じ設定で試せるリンクも共有できます。" data-en="Save the results to your device or share a link that opens this example with your settings.">結果を端末に保存できます。同じ設定で試せるリンクも共有できます。</p>
         </div>
         <div class="lr-actions">
           <button type="button" class="lab-button secondary" id="lab-share" data-ja="設定リンクをコピー" hidden data-en="Copy settings link">設定リンクをコピー</button>
@@ -134,16 +134,16 @@
       </details>
     </section>
     <aside class="rc-method">
-      <p class="lab-note" data-ja="架空の送信ログと集計明細をブラウザ内で照合します。全注文は計測に同意済みで、注文ごとに1件の購入を想定しています。この演習ではShop宛の全送信を重複排除せずに集計します。実際の製品や過去のレポートには影響しません。" data-en="All records are fictional and stay in this browser. Every order has consent and should count once. This exercise counts every request routed to Shop without deduplication. It changes no live settings or historical reports.">架空の送信ログと集計明細をブラウザ内で照合します。全注文は計測に同意済みで、注文ごとに1件の購入を想定しています。この演習ではShop宛の全送信を重複排除せずに集計します。実際の製品や過去のレポートには影響しません。</p>
+      <p class="lab-note" data-ja="架空のデータをブラウザ内で照合します。購入者は全員、計測に同意しているものとします。注文ごとに1回ずつ計上するのが目標ですが、このレポートはShop宛のリクエストを重複も含めてすべて集計します。実際の設定や過去のレポートには影響しません。" data-en="All records are fictional and stay in your browser. Assume every shopper has agreed to tracking. Each order should appear once, but the report counts every request sent to Shop, including duplicates. The exercise leaves live settings and historical reports unchanged.">架空のデータをブラウザ内で照合します。購入者は全員、計測に同意しているものとします。注文ごとに1回ずつ計上するのが目標ですが、このレポートはShop宛のリクエストを重複も含めてすべて集計します。実際の設定や過去のレポートには影響しません。</p>
       <div class="lab-actions">
-        <a id="rc-incident" href="/ja/lab/incident.html" hidden data-ja="17件の欠損を最初から調査する →" data-en="Investigate the missing 17 from the start →">17件の欠損を最初から調査する →</a>
+        <a id="rc-incident" href="/ja/lab/incident.html" hidden data-ja="17件の欠損を最初から調査する →" data-en="Trace the 17 missing orders →">17件の欠損を最初から調査する →</a>
         <a id="rc-har" href="/lab/har-diff.html"></a>
       </div>
     </aside>
     <!-- public reading -->
     <section class="worked-example">
-      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
-      <p data-ja="「注文100件、集計も100件」で注文IDを照合すると、欠損と重複が4件ずつ見つかります。件数は一致しても、レポートの売上は台帳より2,600円多くなります。" data-en="Choose “100 orders, 100 reported” and compare order IDs. Four missing orders and four duplicates cancel out in the count, but reported revenue exceeds the ledger by ¥2,600.">「注文100件、集計も100件」で注文IDを照合すると、欠損と重複が4件ずつ見つかります。件数は一致しても、レポートの売上は台帳より2,600円多くなります。</p>
+      <h2 data-ja="データで見る具体例" data-en="Worked example">データで見る具体例</h2>
+      <p data-ja="「注文100件、集計も100件」で注文IDを照合すると、計上漏れが4件、二重計上が4件見つかります。注文数は一致していても、レポートの売上は台帳より2,600円多くなります。" data-en="Choose “100 orders, 100 reported” and compare order IDs. Four orders are missing and four others appear twice. The counts match, but the report shows ¥2,600 more in revenue than the ledger.">「注文100件、集計も100件」で注文IDを照合すると、計上漏れが4件、二重計上が4件見つかります。注文数は一致していても、レポートの売上は台帳より2,600円多くなります。</p>
     </section>
     <!-- end reading -->
   </main>

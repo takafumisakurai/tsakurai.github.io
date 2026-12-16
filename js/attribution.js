@@ -116,9 +116,9 @@
     const descriptions = [
       tr('The first eligible interaction earns the full order value.','期間内で最初の接点に全額を配分します。'),
       tr('The final eligible interaction earns the full order value.','期間内で最後の接点に全額を配分します。'),
-      tr('Every eligible interaction gets an equal share. A second visit via the same channel earns a second share.','期間内の接点ごとに均等に配分します。同じチャネルで2回訪問すると、そのチャネルは2回分を受け取ります。'),
-      tr('The first and last touches each get 40%. The middle touches split 20%. Two touches get half each.','最初と最後の接点に各40%、中間の接点に残りの20%を均等配分します。接点が2つなら各50%です。'),
-      tr('Each '+half+'-day interval halves the weight of an older touch. We normalize all weights to the order total.',half+'日さかのぼるごとに重みが半減します。各接点の重みの比率で注文金額を分けます。')
+      tr('Every eligible touchpoint gets an equal share. If a channel appears twice, it gets two shares.','期間内の各接点に均等に配分します。同じチャネルの接点が2つあれば、2つ分の金額をそのチャネルに割り当てます。'),
+      tr('The first and last touchpoints each get 40%, and the rest share 20% equally. If there are only two touchpoints, each gets 50%.','最初と最後の接点に各40%、中間の接点に残りの20%を均等配分します。接点が2つなら各50%です。'),
+      tr('Each '+half+'-day interval halves the weight of an older touch. The model splits the order value in proportion to these weights.',half+'日さかのぼるごとに重みが半減します。各接点の重みの比率で注文金額を分けます。')
     ];
     el('active').textContent = models[selected];
     el('description').textContent = n === 0 ? tr('No touch qualifies. Extend the window or add a channel.','対象の接点がありません。期間を広げるか、チャネルを選択してください。') :

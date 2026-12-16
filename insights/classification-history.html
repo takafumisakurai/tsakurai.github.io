@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-  <title>Why can a November classification change September’s email orders? | Takafumi Sakurai</title>
-  <meta name="description" content="Adobe Analytics uses the updated label wherever the same key appears. A November rule can move September orders into an Email segment while total orders stay fixed.">
+  <title>Why did a November classification update change September’s email order count? | Takafumi Sakurai</title>
+  <meta name="description" content="Adobe Analytics applies the new label to past orders with the same tracking code. In this example, September’s Email segment grows from 5 to 13 orders while the monthly total stays at 35.">
   <link rel="canonical" href="https://www.tsakurai.com/insights/classification-history.html">
   <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/insights/classification-history.html">
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/insights/classification-history.html">
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/insights/classification-history.html">
-  <meta property="og:title" content="Why can a November classification change September’s email orders? | Takafumi Sakurai">
-  <meta property="og:description" content="Adobe Analytics uses the updated label wherever the same key appears. A November rule can move September orders into an Email segment while total orders stay fixed.">
+  <meta property="og:title" content="Why did a November classification update change September’s email order count? | Takafumi Sakurai">
+  <meta property="og:description" content="Adobe Analytics applies the new label to past orders with the same tracking code. In this example, September’s Email segment grows from 5 to 13 orders while the monthly total stays at 35.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/classification.png">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why can a November classification change September’s email orders?","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/en/docs/analytics/components/classifications/sets/set/rules","https://experienceleague.adobe.com/en/docs/analytics/components/classifications/legacy-classifications/classifications-rulebuilder/classification-quickstart-rules"],"url":"https://www.tsakurai.com/insights/classification-history.html","name":"Why can a November classification change September’s email orders? | Takafumi Sakurai","inLanguage":"en","description":"Adobe Analytics uses the updated label wherever the same key appears. A November rule can move September orders into an Email segment while total orders stay fixed.","image":"https://www.tsakurai.com/image/share/classification.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why did a November classification update change September’s email order count?","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/en/docs/analytics/components/classifications/sets/set/rules","https://experienceleague.adobe.com/en/docs/analytics/components/classifications/legacy-classifications/classifications-rulebuilder/classification-quickstart-rules"],"url":"https://www.tsakurai.com/insights/classification-history.html","name":"Why did a November classification update change September’s email order count? | Takafumi Sakurai","inLanguage":"en","description":"Adobe Analytics applies the new label to past orders with the same tracking code. In this example, September’s Email segment grows from 5 to 13 orders while the monthly total stays at 35.","image":"https://www.tsakurai.com/image/share/classification.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/discovery.css">
@@ -34,24 +34,24 @@
     <article class="investigation">
       <header>
         <a class="lab-kicker" href="/insights.html">Insights / Investigation</a>
-        <h1>Why can a November classification change September’s email orders?</h1>
-        <p class="lede">Adobe Analytics uses the updated label wherever the same key appears. A November rule can move September orders into an Email segment while total orders stay fixed.</p>
+        <h1>Why did a November classification update change September’s email order count?</h1>
+        <p class="lede">Adobe Analytics applies the new label to past orders with the same tracking code. In this example, September’s Email segment grows from 5 to 13 orders while the monthly total stays at 35.</p>
         <time class="published" datetime="2026-12-13">13 December 2026</time>
       </header>
       <div class="reading">
-        <section><h2>Separate the key lookback from the report dates</h2><p>The lab selects codes starting with em- that appeared in November and assigns them to Email. The code em-hello appears on five November orders and eight September orders. Changing its label from Social to Email moves those eight older orders into the segment. September still has 35 orders overall.</p></section>
+        <section><h2>Distinguish the rule’s lookback period from the report dates</h2><p>The rule assigns the Email label to codes that start with em- and appeared in November. Five November orders and eight September orders used the code em-hello. Changing its label from Social to Email brings those eight September orders into the segment. September’s total stays at 35 orders.</p></section>
         <table>
-          <caption>Email orders among 100 sample orders, with a November lookback and replacement enabled</caption>
+          <caption>Email orders before and after updating the labels for November codes (100 sample orders)</caption>
           <thead><tr><th scope="col">Report period</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
           <tbody><tr><th scope="row">September</th><td>5</td><td>13</td></tr><tr><th scope="row">October</th><td>6</td><td>13</td></tr><tr><th scope="row">November</th><td>8</td><td>17</td></tr><tr><th scope="row">All three months</th><td>19</td><td>43</td></tr></tbody>
         </table>
         <a class="lab-button" href="/lab/classification.html#sim1.classification.em-.email.1.replace.email.1">Trace September orders →</a>
-        <section><h2>Test the original codes</h2><p>Keep September selected and change the hit condition to Original code starts with em-. Both counts are 20. Switch back to Channel = Email and extend the lookback to October and November. Now em-fall qualifies through its two October orders, adding seven more September orders to Email.</p></section><section><h2>Verify the classification history</h2><p>Compare the old and new labels by tracking code, then check the rule scope and lookback in the classification set. Channel here is a custom classification. The lab models one code per order and uses simplified legacy overwrite options. It omits processing delays and competing rules.</p></section>
+        <section><h2>Check the original tracking codes</h2><p>Keep September selected and set the hit condition to “Original code starts with em-”. The count is 20 both before and after the update. Switch back to “Channel = Email” and extend the lookback period to include October. The rule now picks up em-fall because two October orders used that code. Seven more September orders move into Email.</p></section><section><h2>Verify the classification history</h2><p>Compare the old and new labels for each tracking code. Then check which codes and dates the rules in your classification set cover. In the lab, Channel is a custom classification and each order has one code. The exercise simplifies the legacy overwrite settings and leaves out processing delays and conflicts between rules.</p></section>
         <section class="references"><h2>Adobe documentation</h2>
           <ul class="directory"><li><a href="https://experienceleague.adobe.com/en/docs/analytics/components/classifications/sets/set/rules" rel="noopener noreferrer" target="_blank">Adobe Analytics · Classification set rules ↗</a></li>
           <li><a href="https://experienceleague.adobe.com/en/docs/analytics/components/classifications/legacy-classifications/classifications-rulebuilder/classification-quickstart-rules" rel="noopener noreferrer" target="_blank">Adobe Analytics · Legacy rules and historical reporting ↗</a></li></ul>
         </section>
-        <a class="return" href="/insights.html">← Back to field notes</a>
+        <a class="return" href="/insights.html">← Back to Insights</a>
       </div>
     </article>
   </main>

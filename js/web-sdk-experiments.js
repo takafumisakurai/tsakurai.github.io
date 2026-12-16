@@ -28,7 +28,7 @@
       return preview({
         eventType: 'web.webpagedetails.pageViews',
         web: { webPageDetails: { name, URL: 'https://example.org/projects/', pageViews: { value: 1 } } }
-      }, text('One sample page view.', 'ページ表示 1 件分の例です。'));
+      }, text('Sample event for a single page view.', 'ページビュー1件分のサンプルです。'));
     }
 
     if (mode === 'custom') {
@@ -36,12 +36,12 @@
       const value = Number(el('event-value').value);
       if (!eventType) return preview(null, text('Enter an event name.', 'イベント名を入力してください。'));
       if (!Number.isInteger(value) || value < 1 || value > 999) {
-        return preview(null, text('Enter a whole number from 1 to 999.', '1 〜 999 の整数を入力してください。'));
+        return preview(null, text('Enter a whole number from 1 to 999.', '1〜999の整数を入力してください。'));
       }
       return preview({
         eventType,
         _experience: { analytics: { event1to100: { event1: { value } } } }
-      }, text('One sample custom event.', 'カスタムイベント 1 件分の例です。'));
+      }, text('Sample data for one custom event.', 'カスタムイベント1件分のサンプルです。'));
     }
 
     if (mode==='receipt') {
@@ -99,8 +99,8 @@
   function renderOffer() {
     el('variant').textContent = showB ? 'B' : 'A';
     el('offer').textContent = showB
-      ? text('Try a live measurement demo', '実際に計測を試してみる')
-      : text('Explore the measurement labs', '計測のしくみを見てみる');
+      ? text('Try a live measurement demo', '実際の計測を試す')
+      : text('Explore the measurement labs', '計測の仕組みを学ぶ');
     el('swap').textContent = showB ? text('Show A', 'A 案を見る') : text('Show B', 'B 案を見る');
   }
   el('swap').addEventListener('click', () => {

@@ -37,7 +37,7 @@
         <div class="lab-grid">
             <section class="lab-panel">
                 <h2 data-ja="リンクの種類">Link types</h2>
-                <p class="lab-note" data-ja="ダウンロードと外部サイトへの移動はシミュレーションです。">Download and exit are simulated. No file is saved and you stay on this page.</p>
+                <p class="lab-note" data-ja="ダウンロードと外部リンクの動作を再現します。ファイルは保存されず、このページから移動することもありません。">The download and exit links simulate clicks. You stay on this page, and no file is saved.</p>
                 <div class="link-trials">
                     <button type="button" id="customLinkButton">
                         <code>o</code><span data-ja="カスタムリンク">Custom link</span>
@@ -56,12 +56,12 @@
 
             <section class="lab-panel">
                 <h2 data-ja="フォームの送信">Form submission</h2>
-                <p class="lab-note" data-ja="送信操作はカスタムリンク（o）として記録します。選んだシナリオは、このページのログにだけ表示します。">Submission uses the custom type (o). The selected scenario appears only in this page’s log.</p>
+                <p class="lab-note" data-ja="送信操作はカスタムリンク（o）として記録します。選んだシナリオは、このページのログにだけ表示します。">The lab records a form submission as a custom link (o). Only the log on this page shows the scenario you chose.</p>
                 <form id="scenarioForm">
                     <label for="scenarioSelect" data-ja="シナリオ">Scenario</label>
                     <select id="scenarioSelect">
                         <option value="support-case" data-ja="サポートへの問い合わせ">Support case</option>
-                        <option value="campaign-debug" data-ja="キャンペーンの調査">Campaign debug</option>
+                        <option value="campaign-debug" data-ja="キャンペーンの調査">Campaign troubleshooting</option>
                         <option value="tag-release" data-ja="タグの公開">Tag release</option>
                     </select>
                     <button class="lab-button" type="submit" data-ja="送信を試す">Simulate submission</button>
@@ -74,17 +74,17 @@
                 <h2 data-ja="操作ログ">Activity log</h2>
                 <button type="button" class="lab-button secondary" id="clearHistory" disabled data-ja="ログを消去">Clear log</button>
             </div>
-            <p class="lab-note" data-ja="直近6件を新しい順に表示します。計測を許可すると Lab 用のイベントが送信されます。SDK の呼び出しだけでは、受信やレポートへの反映までは確認できません。">The latest six actions appear first. With permission, these events go to the lab. An SDK call alone cannot confirm delivery or reporting.</p>
+            <p class="lab-note" data-ja="直近6件の操作を新しい順に表示します。計測を許可すると、イベントを検証環境に送信します。SDK の呼び出しだけでは、受信やレポートへの反映は確認できません。">The log shows your last six actions, newest first. If you allow measurement, the page sends these events to the lab. An SDK call alone cannot confirm delivery or reporting.</p>
             <p id="link-feedback" role="status"></p>
             <ol class="link-history" id="link-history"></ol>
         </section>
 
         <section class="lab-panel bench-heading">
             <div>
-                <h2 data-ja="実際のページ遷移を試す">Try a real page transition</h2>
-                <p class="lab-note" data-ja="上のナビゲーションから移動した場合と、ここのボタンから移動した場合で、次のページの aa_slot を比べてみましょう。">Open the next test with this button, then try the Navigation link above. Compare the aa_slot value on arrival.</p>
+                <h2 data-ja="実際のページ遷移を試す">Compare two paths to the next page</h2>
+                <p class="lab-note" data-ja="下のボタンで次のページを開き、aa_slot の値を確認します。ここに戻り、上の「04 · ページ遷移」から開いた場合と比べてみましょう。">Use the button below and note the aa_slot value on the next page. Come back and follow the “04 · Navigation” link above. How does the value change?</p>
             </div>
-            <a class="button lab-button secondary" href="4.html" data-ja="ページ遷移を試す →">Open page transitions →</a>
+            <a class="button lab-button secondary" href="4.html" data-ja="ページ遷移を試す →">Test page transitions →</a>
         </section>
     </main>
 

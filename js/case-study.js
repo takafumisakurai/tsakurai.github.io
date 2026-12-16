@@ -28,11 +28,11 @@
       ],
       reasons: [
         ['All 17 express orders have a completion event. Which of them pass the tag condition?', '簡易購入の17件すべてに完了イベントがあります。タグの条件に該当するのは何件でしょうか。'],
-        ['The tag condition skipped all 17 express orders before the browser could send a purchase request.', 'タグの条件で簡易購入の17件が除外され、購入リクエストの送信まで進みませんでした。'],
+        ['The tag rule excluded all 17 express orders before the browser could send a purchase request.', 'タグの条件で簡易購入の17件が除外され、購入リクエストの送信まで進みませんでした。'],
         ['The capture shows zero express requests. Check the rule before investigating report processing.', '簡易購入のリクエストは0件です。レポート処理を調べる前にルールを確認しましょう。']
       ],
       answer: 1,
-      fix: ['Choose the checkout types to count. Send one purchase per order ID, even if the receipt reloads.', '対象にする購入方法を選択します。完了画面が再表示されても、各注文IDにつき送信は1回にします。'],
+      fix: ['Choose the checkout types to count. Send one purchase per order ID, even if the receipt reloads.', '対象にする購入方法を選択します。完了画面を再読み込みしても、購入リクエストの送信は注文IDごとに1回だけにします。'],
       controls: [
         ['Include standard checkout','通常購入を含める'],
         ['Include express checkout','簡易購入を含める'],
@@ -40,8 +40,8 @@
       ],
       initial: [true, false, true],
       report: [
-        'Thank you for flagging the 17-order gap. The store confirmed all 100 orders. The tracking rule only covered standard checkout, so none of the 17 express orders sent a purchase event.\n\nIn our test environment, we included both checkout types. We matched 83 standard and 17 express orders to 100 reported orders. A receipt refresh produced no duplicate, and a test without consent sent nothing.\n\nThe live rule still needs release approval. After release, we will reconcile the next batch by order ID. The test does not restore the 17 historical events.',
-        'ご連絡ありがとうございます。注文は100件すべて確定していました。計測ルールが通常購入だけを対象としていたため、簡易購入17件の購入イベントが送信されていませんでした。\n\n検証環境で両方の購入方法を対象に変更し、通常購入83件と簡易購入17件の計100件がレポートに反映されることを確認しました。完了画面の再読み込みによる重複や、同意のない状態での送信はありませんでした。\n\n承認後に本番へ反映し、次の集計分を注文ID単位で照合します。今回の検証で過去の未送信分17件は補完されません。'
+        'Thank you for flagging the 17-order gap. The store confirmed all 100 orders. The tracking rule covered only standard checkout, so the browser sent no purchase events for the 17 express orders.\n\nIn our test environment, we included both checkout types. All 83 standard orders and 17 express orders appeared in the test report. Reloading the confirmation page produced no duplicate. With consent denied, the browser sent nothing.\n\nWe are awaiting approval to deploy the revised rule. After release, we will reconcile the next batch by order ID. The 17 earlier events are still missing from the report.',
+        'ご連絡ありがとうございます。注文は100件すべて確定していました。計測ルールが通常購入だけを対象としていたため、簡易購入17件の購入イベントが送信されていませんでした。\n\n検証環境で両方の購入方法を計測対象に加え、通常購入83件と簡易購入17件の計100件がレポートに反映されることを確認しました。完了画面の再読み込みによる重複や、同意のない状態での送信はありませんでした。\n\n承認後に本番へ反映し、次の集計分を注文ID単位で照合します。過去に送信されなかった17件は、今回の検証後もレポートには反映されていません。'
       ]
     },
     {
@@ -68,7 +68,7 @@
       reasons: [
         ['There are only 24 unique clicks. Compare the senders for click 07.', 'クリックIDは24件です。クリック07の送信元を比較してください。'],
         ['Only 24 requests came from Adobe Tags. Which other code sent scAdd?', 'Adobe Tags が送信したのは24件だけです。ほかに scAdd を送信したのはどの処理でしょうか。'],
-        ['Each click reached two senders. The cart itself changed only once.', '1回のクリックで2つの処理が送信しました。カート自体の更新は1回です。']
+        ['Two scripts tracked each click, but the cart changed only once.', '1回のクリックで2つの処理がそれぞれイベントを送信しました。カート自体の更新は1回です。']
       ],
       answer: 2,
       fix: ['Keep Adobe Tags as the sole sender. The cart update runs separately from these tracking calls.', '計測の送信元を Adobe Tags に一本化します。カートの更新は、ここで選ぶ計測処理とは独立しています。'],
@@ -254,7 +254,7 @@
     let heading, instructions, action;
     if (s.step === 0) {
       heading = t('Define the test','検証の目的を確認する');
-      instructions = t('The original report has finished processing. The customer approved measurement for all events in this batch.','元のレポートは集計済みです。調査対象の全件で計測の同意が得られています。');
+      instructions = t('Processing is complete for the original report. Customers consented to tracking for every event in this batch.','元のレポートは集計済みです。すべての操作について計測への同意を得ています。');
       get('goals').replaceChildren(...item.goals.map(goal=>part('li',choose(goal))));
       action = t('Review evidence →','記録を確認する →');
     } else if (s.step === 1) {
@@ -282,9 +282,9 @@
       instructions = (current ?
         t('Replay 24 clicks against a fresh cart. Each click still adds one item.','新しいカートで24回のクリックを再現します。どの設定でも1回につき商品が1点追加されます。') :
         t('Replay the 100 confirmed orders. Each purchase request counts once in the test report.','確定した注文100件を再現します。検証用の集計では購入リクエストを1件ずつ数えます。')) +
-        t(' Repeat and consent tests run separately. Results show actual / expected.', ' 重複と同意は別に検証します。結果は実測値 / 期待値です。');
+        t(' Repeat and consent tests run separately. Each result shows the actual count followed by the expected count.', ' 重複と同意は別に検証します。結果は実測値 / 期待値です。');
       tests(s.result);
-      action = !s.result ? t('Run tests','テストを実行') : s.result.pass ? t('Prepare update →','報告文を作成 →') : t('← Revise rule','← ルールを修正');
+      action = !s.result ? t('Run tests','テストを実行') : s.result.pass ? t('Draft an update →','報告文を作成 →') : t('← Revise rule','← ルールを修正');
     } else {
       heading = t('Write to the customer','お客様に報告する');
       instructions = t('Check the impact, test results and next step. You can edit the two languages independently. Nothing is sent.','影響範囲、検証結果、次の対応をご確認ください。日英の文面は個別に編集できます。送信は行いません。');
@@ -385,7 +385,7 @@
       if (version !== copyVersion) return;
       draft.focus();
       draft.select();
-      get('copied').textContent = t('Draft selected for manual copying.','文面を選択しました。手動でコピーしてください。');
+      get('copied').textContent = t('Draft selected. Use your device’s copy command.','文面を選択しました。手動でコピーしてください。');
     }
   });
   document.addEventListener('lab:language',render);

@@ -205,14 +205,14 @@
       `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
       <tbody>${data.map(row=>`<tr>${row.map(v=>`<td>${esc(String(v ?? 'NULL'))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     const issueLabels = {
-      tag:t('SPA completion skipped by the tag','SPAの購入完了がタグの対象外'),
+      tag:t('Tag missed the SPA checkout event','SPAで購入が完了してもタグが発火しない'),
       timeout:t('Session timeout reduced total sales','セッションの短縮で売上総額が減少'),
-      duplicate:t('Reused purchase IDs','購入IDを再利用'),
+      duplicate:t('Reused purchase IDs','購入IDの使い回し'),
       route:t('Wrong Analytics destination','Analyticsの転送先に誤り'),
       late:t('Delayed order import','注文の取り込みが遅延'),
       stock:t('Payment failures in the store','店舗側で決済に失敗'),
       filter:t('Order rows excluded by a view','データビューの条件で注文を除外'),
-      currency:t('Invalid currency rejected by the adapter','連携時に通貨コードが不正で除外')
+      currency:t('Invalid currency rejected by the adapter','不正な通貨コードが原因で連携時に除外')
     };
     const steps = [
       t('Inspect','注文調査'), t('Query','SQLで検証'),
@@ -245,7 +245,7 @@
         .ic-case .grid2 > *{min-width:0}
       </style>
       <div class="ic-case stack">
-        <p>${t('Kinu Market moved to Web SDK on 1 September. Finance closed the month, but two reports disagree. You have three hours before the executive review. Which figures can the team use?', 'Kinu Marketは9月1日にWeb SDKへ移行。9月の決算後、2つのレポートと受注台帳に差が見つかりました。経営会議まで3時間。どの数字を使うべきでしょうか。')}</p>
+        <p>${t('Kinu Market switched to Web SDK on September 1. At month-end, the finance team found that two reports disagreed with the order ledger. With three hours left before the executive meeting, which figures can you rely on?', 'Kinu Marketは9月1日にWeb SDKへ移行しました。月末の締め作業で、2つのレポートの売上が受注台帳と一致しないことが分かりました。経営会議まであと3時間です。どの数字を使うべきでしょうか。')}</p>
         ${metrics([
           [t('Order ledger','受注台帳'),yen(original.total),t('1,000 paid orders','決済済み1,000件')],
           ['Adobe Analytics',yen(original.aa),'−23.7%'],
@@ -322,13 +322,13 @@
           </div>
           <details>
             <summary>${row.id} · ${t('Inspect the event trace and XDM','イベントの記録とXDMを確認する')}</summary>
-            <p class="muted small">${t('Synthetic excerpts from the receipt, browser capture, routing log and independent accounting feed. An empty entries list means no request.','注文、ブラウザの通信、転送ログ、独立した会計データの記録から抜粋した架空の例です。entriesが空の場合、送信はありません。')}</p>
+            <p class="muted small">${t('Synthetic excerpts from the receipt, browser capture, routing log and independent accounting feed. An empty entries list means no request.','架空の注文記録、ブラウザの通信記録、転送ログ、会計データからの抜粋です。entriesが空ならリクエストは送信されていません。')}</p>
             <pre>${esc(JSON.stringify(transcript(row),null,2))}</pre>
           </details>
           <details>
             <summary>${t('Release notes and data contracts','リリース履歴とデータの仕様')}</summary>
-            <p>${t('1 Sep · The new Tags rule listens for receipt loads. The analytics adapter requires a unique order key, suite shop and JPY. It omits orders without confirmed consent. Keep that check in place. A 200 response confirms transport only.','9月1日 · 新しいタグは完了画面の読み込み時に発火します。集計用アダプターの条件は注文ごとに固有のキー、送信先shop、通貨JPY。未同意分は引き続き送信対象外です。200は通信成功のみを示します。')}</p>
-            <p>${t('30 Sep · CJA uses an independent, approved accounting feed via AEP. The contract includes every paid order by month-end. Inspect the queue and the view filter separately. The model simplifies product behavior.','9月30日 · CJAには独立した会計用データを承認済みの経路でAEPから取り込みます。月末までに全決済を集計する契約です。待ち行列とビューの除外条件を別々に確認します。製品の動作を簡略化したモデルです。')}</p>
+            <p>${t('Sep 1 · The new Tags rule fires when the confirmation page loads. The analytics adapter requires a unique key for each order, the shop report suite and JPY as the currency. It skips orders without confirmed consent. Keep this check in place. An HTTP 200 response confirms only that the request succeeded.','9月1日 · 新しいタグは購入完了画面の読み込み時に発火します。集計用アダプターには注文ごとに固有のキーが必要で、送信先はshop、通貨はJPYに限られます。同意を確認できない注文は引き続き送信しません。HTTP 200で確認できるのは通信の成功までです。')}</p>
+            <p>${t('Sep 30 · CJA receives approved accounting data through AEP, independently of Analytics. The data contract requires every paid order to appear by month-end. Check the import queue and the data view filter separately. This exercise simplifies how the products work.','9月30日 · CJAでは、Analyticsとは別に、AEP経由で承認済みの会計データを取り込みます。仕様では、月末までに決済済みの全注文を集計します。取り込み待ちのデータとデータビューの除外条件を別々に確認してください。この演習では製品の動作を簡略化しています。')}</p>
           </details>
         </div>`;
       $('[data-filter]').onchange = e => { s.filter=e.target.value; s.index=0; inspect(); $('[data-filter]').focus(); };
@@ -349,7 +349,7 @@
           <label class="ic-field mono">SQL<textarea maxlength="1000" spellcheck="false" data-sql></textarea></label>
           <div class="row">
             <button class="primary" data-run>${t('Run query','実行')}</button>
-            <span class="muted small">${t('Read-only SQL subset · local to this tab','読み取り専用の限定SQL · ブラウザ内のみで処理')}</span>
+            <span class="muted small">${t('Read-only SQL subset · local to this tab','読み取り専用のSQLに一部対応 · ブラウザ内で処理')}</span>
           </div>
           <details><summary>${t('Schema and supported syntax','列名と対応構文')}</summary>
             <p class="mono">orders (${Object.keys(rows[0]).join(', ')})</p>
@@ -435,7 +435,7 @@ ORDER BY aa_gap DESC LIMIT 10</pre>
       body.innerHTML = `
         <div class="panel stack">
           <h2>${t('Which defects did you find?','原因を特定する')}</h2>
-          <p class="muted">${t('Choose all supported defects. Each false positive costs five points. Pending consent is expected.','証拠がある不具合をすべて選択します。誤選択は1件5点の減点。同意未確定時の送信停止は正常です。')}</p>
+          <p class="muted">${t('Select every defect supported by the evidence. Each incorrect selection costs five points. The system should withhold orders while consent is pending.','調査で裏付けが取れた不具合をすべて選んでください。誤った選択は1件につき5点減点します。同意を確認できるまで送信を保留するのは正常な動作です。')}</p>
           ${choices('causes',issueLabels)}
           ${select('trace',t('How do you verify a purchase ID collision?','購入IDの重複をどう検証しますか？'),[
             ['count',t('Compare total requests and orders','リクエスト数と注文総数を比較')],
@@ -443,7 +443,7 @@ ORDER BY aa_gap DESC LIMIT 10</pre>
             ['device',t('Check the device split','端末構成を確認')]
           ])}
           ${select('proof',t('Which check separates CJA delays from exclusions?','CJAの遅延と除外を区別するには？'),[
-            ['status',t('Check feed and view for each missing order','不足した注文ごとにfeedとviewを確認')],
+            ['status',t('Check feed and view for each missing order','未計上の注文ごとにデータの取り込み状況とデータビューの条件を確認')],
             ['http',t('Count HTTP 200 responses','HTTP 200を集計')],
             ['share',t('Compare totals by channel','チャネル別の合計を比較')]
           ])}
@@ -520,25 +520,25 @@ ORDER BY aa_gap DESC LIMIT 10</pre>
         const after = replay(orders,s.fixes);
         const tested=s.tested&&!s.fixes.includes('refresh');
         const result = tested ?
-          t(`Our test reached AA ${yen(after.aa)} and CJA ${yen(after.cja)}.`,
+          t(`In our test, AA reported ${yen(after.aa)} and CJA reported ${yen(after.cja)}.`,
             `テストでAAは${yen(after.aa)}、CJAは${yen(after.cja)}となりました。`) :
-          t('We have no valid replay yet.','有効な再集計テストはまだ完了していません。');
+          t('We have yet to complete a valid test run.','有効な再集計テストはまだ完了していません。');
         $('[data-grade]').innerHTML = `
           <h3>${score.total} / 100</h3>
           ${score.parts.map((v,i)=>bar(labels[i],v,caps[i],v+' / '+caps[i])).join('')}
-          ${!tested?`<p class="bad">${t('Run a valid test on step 03 to earn replay points.','03で修正後のテストを完了すると修正と再発防止の点数がつきます。')}</p>`:''}
+          ${!tested?`<p class="bad">${t('Run a valid test on step 03 to earn replay points.','「修正と再発防止」の得点を得るには、ステップ03で修正後のテストを完了してください。')}</p>`:''}
           <details>
             <summary>${t('Review the solution and suggested messages','照合結果と報告文例を確認する')}</summary>
             ${table([t('Report','集計先'),t('Reason','要因'),t('Orders','件数'),t('Gap','差額')],parts)}
-            <p>${t(`AA is short by ${yen(original.aaGap)} among consenting orders, CJA by ${yen(original.cjaGap)} overall. Missing revenue overlaps by ${yen(original.overlap)} across the two full reports, counting all receipts. Compare receipt IDs to transmitted purchase IDs and inspect the feed and view separately.`,
-              `AAの同意済み注文の不足分は${yen(original.aaGap)}、CJA全体の不足分は${yen(original.cjaGap)}。全注文で見た両レポートの重複不足額は${yen(original.overlap)}です。注文IDと送信した購入IDを突き合わせ、取り込み状況とビューの条件を個別に確認します。`)}</p>
-            <p>${t('Verify one count per eligible receipt after refresh, with pending consent blocked in AA.','完了画面を再読み込みしても対象の注文が各1件で、AAの同意未確定分は送信されないことを確認します。')}</p>
+            <p>${t(`AA underreports sales by ${yen(original.aaGap)} for orders with confirmed consent. The overall shortfall in CJA is ${yen(original.cjaGap)}. Across all orders, ${yen(original.overlap)} in sales is missing from both reports. Compare receipt IDs to transmitted purchase IDs and inspect the feed and view separately.`,
+              `AAでは同意を確認できた注文のうち${yen(original.aaGap)}が、CJAでは全注文のうち${yen(original.cjaGap)}が未計上です。全注文を対象にすると、両方のレポートから漏れた売上は${yen(original.overlap)}です。注文IDと送信した購入IDを突き合わせ、取り込み状況とビューの条件を個別に確認します。`)}</p>
+            <p>${t('Verify one count per eligible receipt after refresh, with pending consent blocked in AA.','完了画面を再読み込みしても各注文が1回だけ計上され、同意を確認できない注文はAAに送信されないことを確かめます。')}</p>
             <h3>${t('Customer','顧客への連絡')}</h3>
-            <p>${t(`We confirmed all 1,000 payments. The consented AA target is ${yen(eligible)}. `,`1,000件すべての決済を確認しました。同意済みのAA集計対象額は${yen(eligible)}です。`)}${result}
-            ${t('These tests leave September reports unchanged. After deployment approval we will reconcile the first new batch by order ID and report the remaining gaps.','今回の検証による9月の数値変更はありません。リリース承認後、初回の処理結果を注文IDで照合し、残る差額をご報告します。')}</p>
+            <p>${t(`We confirmed all 1,000 payments. Sales eligible for AA total ${yen(eligible)} after we exclude orders pending consent. `,`1,000件すべての決済を確認しました。同意を確認できた注文の売上は合計${yen(eligible)}です。`)}${result}
+            ${t('These tests leave September reports unchanged. After deployment approval we will reconcile the first new batch by order ID and report the remaining gaps.','今回の検証で、9月のレポートの数値は変わりません。リリース承認後、初回の処理結果を注文IDで照合し、残る差額をご報告します。')}</p>
             <h3>${t('CFO','経営層への報告')}</h3>
-            <p>${t(`Use the ${yen(original.total)} ledger for September. The gaps concern reporting. We have no evidence of lost orders. Hold channel budget changes until the campaign data reconciles.`,
-            `9月の売上には受注台帳の${yen(original.total)}を採用してください。差額は集計上のもので、受注消失を示す証拠はありません。施策別の照合完了までチャネル予算の変更は保留します。`)}</p>
+            <p>${t(`Use the ledger total of ${yen(original.total)} for September sales. We found discrepancies in reporting but no evidence of lost orders. Hold off on changing channel budgets until we reconcile the campaign data.`,
+            `9月の売上には受注台帳の${yen(original.total)}を採用してください。レポートの集計に差はありますが、注文自体が失われた形跡はありません。施策別の照合が終わるまで、チャネル別の予算変更は保留してください。`)}</p>
           </details>`;
       }
       on('[data-submit]',report);

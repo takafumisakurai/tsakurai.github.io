@@ -6,17 +6,17 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; worker-src blob:">
 <title>Advanced Lab for Analytics, CJA &amp; A/B Testing | Takafumi Sakurai</title>
-<meta name="description" content="Investigate a 23.7% revenue gap, audit an experiment and trace customer identities in ten interactive analytics labs using a synthetic store.">
+<meta name="description" content="Investigate a 23.7% revenue gap, audit an A/B test and trace customer identities in ten interactive exercises using data from a fictional store.">
 <link rel="canonical" href="https://www.tsakurai.com/advanced.html">
 <meta property="og:url" content="https://www.tsakurai.com/advanced.html">
 <meta property="og:title" content="Advanced Lab for Analytics, CJA &amp; A/B Testing | Takafumi Sakurai">
-<meta property="og:description" content="One store, three revenue totals. Investigate the reporting gap and test every assumption.">
+<meta property="og:description" content="One store, three revenue totals. Trace 1,000 orders to see why Adobe Analytics and CJA report less revenue than the order ledger.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.tsakurai.com/image/share/incident.png">
 <link rel="icon" href="image/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/discovery.css">
 <link rel="stylesheet" href="advanced/lab.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Advanced Lab","url":"https://www.tsakurai.com/advanced.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Advanced Lab for Analytics, CJA & A/B Testing | Takafumi Sakurai","url":"https://www.tsakurai.com/advanced.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
 <script defer src="advanced/core.js"></script>
 <script defer src="advanced/research.js"></script>
 <script defer src="advanced/incident.js"></script>
@@ -48,30 +48,30 @@
   <div id="page">
     <section id="home" class="page-title stack">
       <h1>Advanced Lab</h1>
-      <p>Kinu Market has 1,000 orders worth ¥12,000,000. Analytics shows ¥9,156,000 and CJA shows ¥11,016,000. Trace discrepancies across ten interactive cases. All data are fictional.</p>
-      <noscript>Enable JavaScript to use the interactive exercises. 演習の操作にはJavaScriptを有効にしてください。</noscript>
+      <p>Kinu Market recorded ¥12,000,000 in sales across 1,000 orders. Adobe Analytics reports ¥9,156,000 and CJA reports ¥11,016,000. Investigate the differences in ten interactive exercises using fictional data.</p>
+      <noscript>Enable JavaScript to use the interactive exercises. 演習を始めるにはJavaScriptを有効にしてください。</noscript>
     </section>
     <section class="stack">
-      <article id="incident"><h2><a href="#incident">Enterprise Incident Simulator</a></h2><p>Investigate a 23.7% revenue gap before the board meeting. Query the ledger, test repairs and brief two audiences.</p></article>
-      <article id="experiment"><h2><a href="#experiment">A/B Testing Forensics</a></h2><p>Audit a winning variant. Identify the lost population and test the decision against the original allocation.</p></article>
-      <article id="history"><h2><a href="#history">Analytics Time Machine</a></h2><p>Rewind eight revisions and split their combined effect across the changes that produced it.</p></article>
+      <article id="incident"><h2><a href="#incident">Enterprise Incident Simulator</a></h2><p>You have three hours to explain a 23.7% revenue gap. Query the ledger, test fixes and brief the customer and CFO.</p></article>
+      <article id="experiment"><h2><a href="#experiment">A/B Testing Forensics</a></h2><p>B appears to win by 20%. Find out whose display records are missing and recalculate purchase rates for everyone assigned to the test.</p></article>
+      <article id="history"><h2><a href="#history">Analytics Time Machine</a></h2><p>Replay eight revisions to last month’s report and see how much each contributed to the change in revenue.</p></article>
       <article id="identity"><h2><a href="#identity">Identity Graph Engine</a></h2><p>Resolve five IDs per person, audit false links and inspect a graph of up to one million customers.</p></article>
-      <article id="processing"><h2><a href="#processing">Analytics Processing Engine</a></h2><p>Follow 3,000 events through eleven stages. Inspect the change that alters one receipt.</p></article>
-      <article id="causal"><h2><a href="#causal">Causal Inference Lab</a></h2><p>Compare randomized and targeted campaigns, build a synthetic control and estimate media response.</p></article>
+      <article id="processing"><h2><a href="#processing">Analytics Processing Engine</a></h2><p>Follow 3,000 events through 11 processing stages. Pick one order and pinpoint where its reported value changes.</p></article>
+      <article id="causal"><h2><a href="#causal">Causal Inference Lab</a></h2><p>Compare random and targeted ad delivery, build a synthetic control and estimate the impact of ad spending.</p></article>
       <article id="diagnosis"><h2><a href="#diagnosis">AI Root Cause Analyzer</a></h2><p>Update fault probabilities as evidence arrives and choose the next check by information gain.</p></article>
-      <article id="journey"><h2><a href="#journey">Customer Journey Reconstruction</a></h2><p>Replay late events, separate verified identities from inferred ones and challenge the first touch.</p></article>
+      <article id="journey"><h2><a href="#journey">Customer Journey Reconstruction</a></h2><p>Replay events that arrived late. Check which identity links you can verify and see how uncertain links change the first recorded touchpoint.</p></article>
       <article id="benchmark"><h2><a href="#benchmark">AI Support Benchmark</a></h2><p>Check evidence, tone and escalation across 108 cases. Score a single draft or a batch.</p></article>
       <article id="optimizer"><h2><a href="#optimizer">Marketing Investment Optimizer</a></h2><p>Allocate an annual budget across four channels and stress-test profit in 2,000 simulations.</p></article>
     </section>
-    <h2 id="research">Research</h2><p>Compare historical revisions, selection bias, identity assumptions and uncertainty.</p>
-    <h2 id="engineering">Engineering</h2><p>Reproduce the shared ledger, inspect the source and compare timings.</p>
+    <h2 id="research">Research</h2><p>Find out why past totals change and how selection bias, identity rules and uncertainty affect the results.</p>
+    <h2 id="engineering">Engineering</h2><p>Recreate the order ledger, inspect the source code and compare run times.</p>
   </div>
   <div id="workspace"></div>
   <div id="notes"></div>
   <nav id="case-guides" class="row method-row" aria-label="Case studies">
     <a data-article="analytics-revenue-gap" data-en="Reconcile the revenue gap" data-ja="売上差額の内訳を読む" href="/insights/analytics-revenue-gap.html">Reconcile the revenue gap</a>
     <span aria-hidden="true">·</span>
-    <a data-article="ab-test-reversal" data-en="Explain the A/B test reversal" data-ja="A/Bテストの逆転を読み解く" href="/insights/ab-test-reversal.html">Explain the A/B test reversal</a>
+    <a data-article="ab-test-reversal" data-en="Explain the A/B test reversal" data-ja="A/Bテストの結果が逆転した理由を読む" href="/insights/ab-test-reversal.html">Explain the A/B test reversal</a>
   </nav>
 </main>
 <dialog id="code"><div class="between"><h2>Source</h2><button type="button" autofocus>Close</button></div><pre></pre></dialog>

@@ -17,23 +17,23 @@
   const withBrowser = [...initial,'links','browser'];
   const releases = [
     [25,49063762578,'2026-12-13T03:53:28Z', withBrowser,
-      'Added symptom search, local HAR checks, QA checklist replay and an investigation across Analytics, AEP and CJA.',
-      '症状からの検索、ブラウザ内でのHAR検証、QA記録の復元、Analytics・AEP・CJAを横断して件数差を調べる演習を追加しました。','/lab/troubleshoot.html#cross'],
+      'Added search by symptom, local HAR checks and the option to reopen a saved QA checklist. A new exercise compares order counts across Analytics, AEP and CJA.',
+      '症状からの検索、ブラウザ内でのHAR検証、保存したQAチェックリストの読み込みに対応しました。Analytics、AEP、CJAの注文数を比較する演習も追加しました。','/lab/troubleshoot.html#cross'],
     [24,48991390421,'2026-12-12T15:26:45Z', withBrowser,
-      'Added link checks and two Chrome viewport sizes. Fixed Escape closing search only on the second press.',
-      'リンク検査とPC・スマホ幅のブラウザテストを追加。検索を閉じるのにEscが2回必要になる問題を修正しました。','/cases.html#search-ime'],
+      'Added link checks and Chrome tests at desktop and mobile widths. Fixed a bug that required pressing Escape twice to close search.',
+      'リンクの確認と、PCとスマートフォンの画面幅でのブラウザテストを追加しました。検索画面を閉じるのにEscキーを2回押す必要があった問題も修正しました。','/cases.html#search-ime'],
     [23,48988029889,'2026-12-12T14:53:29Z', initial,
-      'Connected the missing orders investigation to the report and reply using the same sample orders.',
-      '同じ模擬注文で、欠損の調査から集計の突合、顧客への回答まで追えるようにしました。','/lab/incident.html'],
+      'The same sample orders now carry through the investigation, report reconciliation and customer reply.',
+      '同じ模擬注文を使って、計測漏れの調査、レポートとの照合、お客様への回答までを続けて試せるようにしました。','/lab/incident.html'],
     [22,48951077322,'2026-12-12T08:13:43Z', initial,
-      'Added a replay showing why an existing page was counted as a 404.',
+      'Added a replay showing why the tracker labeled a working page as a 404.',
       '実在するページが計測上は404になった経緯を、修正前後の値で再現しました。','/cases.html#alias'],
     [21,48948934913,'2026-12-12T07:49:16Z', initial,
       'Unified navigation and measurement preferences across the site.',
       'サイト内のナビゲーションと計測の同意設定を統一しました。','/privacy.html'],
     [20,48944007958,'2026-12-12T06:53:58Z', initial,
-      'Added an exercise to investigate two cart events for one click.',
-      '1回のカート追加が2件に集計された原因を調べる演習を追加しました。','/lab/case-study.html']
+      'Added an exercise to investigate why a single click triggered two cart events.',
+      '商品をカートに1回追加しただけで2件と集計された原因を調べる演習を追加しました。','/lab/case-study.html']
   ].map(([pr,id,stamp,verified,en,ja,url])=>({
     id,stamp,run:'passed',title:'PR #'+pr,detail:[en,ja],url,
     checks:Object.fromEntries(Object.keys(steps).map(key=>[key,verified.includes(key)?'passed':'absent']))
@@ -118,10 +118,10 @@
       (unavailable ? text('Last retrieved','前回の取得結果') : text('Latest push','直近の更新')) + ' · ' + label(report.run);
     $('stamp').textContent = format.format(new Date(report.stamp)) + ' JST';
     $('context').textContent = busy ? text('Checking for a newer run…','最新の実行結果を確認しています…') :
-      unavailable ? text('Could not refresh. Showing the dated record above.','更新できないため、上記の日時の記録を表示中です。') :
+      unavailable ? text('Unable to refresh. The results shown are from the time listed above.','最新の結果を取得できなかったため、上記の日時の記録を表示しています。') :
       archive ? text('Archived release. The published page checks for newer results.','過去の記録です。公開版では新しい実行結果を取得します。') :
-      text('GitHub Actions · Results for the latest push to master. Updates may precede deployment.',
-        'GitHub Actions · master更新時の結果です。サイトの公開より先に更新される場合があります。');
+      text('GitHub Actions · Results for the latest push to master may appear before the site updates.',
+        'GitHub Actions · masterブランチの最新のテスト結果です。サイトへの反映前に表示される場合があります。');
     for (const el of document.querySelectorAll('[data-stat]')) {
       const key = el.dataset.stat;
       const isManual = key === 'manual';
@@ -175,7 +175,7 @@
     historyList.replaceChildren(...buttons);
     const changes=previous ? differences(previous,current) : [];
     $('change').textContent=previous ? (changes.length ?
-      text('Changes since ','前回の ')+title(previous)+text(' · ',' からの変化 · ')+changes.map(k=>text(...headings[k])).join(' / ') :
+      text('Changes since ','')+title(previous)+text(' · ',' からの変更点 · ')+changes.map(k=>text(...headings[k])).join(' / ') :
       text('Same results as ','各項目の判定は ')+title(previous)+text('.',' と同じです。')) :
       text('First release in this archive.','この履歴で最初の検証です。');
     $('current').textContent=title(current);

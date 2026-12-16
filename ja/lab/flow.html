@@ -4,7 +4,7 @@
   <!-- Generated from /lab/flow.html by scripts/catalog.py -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Web SDK、Edge、AEP、CJAを通る購入データを段階ごとに追跡し、どこでレポートとの差が生じるかを試せます。">
+  <meta name="description" content="Web SDKからEdge、AEPを経てCJAに届くまでの購入データを追い、どの段階で注文数に差が生じるかを調べます。">
   <meta name="referrer" content="no-referrer">
   <title data-ja="Web SDKからCJAまでのデータの流れ | Takafumi Sakurai" data-en="Data Flow Visualizer | Takafumi Sakurai">Web SDKからCJAまでのデータの流れ | Takafumi Sakurai</title>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
@@ -20,7 +20,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://www.tsakurai.com/ja/lab/flow.html">
   <meta property="og:title" content="Web SDKからCJAまでのデータの流れ | Takafumi Sakurai">
-  <meta property="og:description" content="Web SDK、Edge、AEP、CJAを通る購入データを段階ごとに追跡し、どこでレポートとの差が生じるかを試せます。">
+  <meta property="og:description" content="Web SDKからEdge、AEPを経てCJAに届くまでの購入データを追い、どの段階で注文数に差が生じるかを調べます。">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/flow.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -30,7 +30,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/flow.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/flow.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/flow.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Web SDKからCJAまでのデータの流れ | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/flow.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Web SDK、Edge、AEP、CJAを通る購入データを段階ごとに追跡し、どこでレポートとの差が生じるかを試せます。","image":"https://www.tsakurai.com/image/share/flow.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Web SDKからCJAまでのデータの流れ | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/flow.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Web SDKからEdge、AEPを経てCJAに届くまでの購入データを追い、どの段階で注文数に差が生じるかを調べます。","image":"https://www.tsakurai.com/image/share/flow.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -39,7 +39,7 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="計測ラボ · 1件のイベントを追う" data-en="Analytics lab · Event tracing">計測ラボ · 1件のイベントを追う</p>
       <h1 data-ja="Web SDKからCJAまでのデータの流れ" data-en="Data Flow Visualizer">Web SDKからCJAまでのデータの流れ</h1>
-      <p data-ja="注文が完了してからレポートに反映されるまでを再生します。途中で条件を変え、データがどこで途切れるか調べてみましょう。" data-en="Trace an event from checkout to a report. Change one condition, then follow the event to see where it stops.">注文が完了してからレポートに反映されるまでを再生します。途中で条件を変え、データがどこで途切れるか調べてみましょう。</p>
+      <p data-ja="購入、カートへの追加、ページ表示のいずれかを選び、レポートに反映されるまでの流れを追います。条件を変え、データがどこで途切れるかを調べてみましょう。" data-en="Follow a purchase, cart addition or page view from the browser to a report. Change one setting to see where the event stops.">購入、カートへの追加、ページ表示のいずれかを選び、レポートに反映されるまでの流れを追います。条件を変え、データがどこで途切れるかを調べてみましょう。</p>
       <p class="lab-note" data-ja="架空のデータを使い、ブラウザ内だけで再生します。実際の処理時間は再現していません。" data-en="This browser simulation uses fictional data. Playback compresses the time between processing steps.">架空のデータを使い、ブラウザ内だけで再生します。実際の処理時間は再現していません。</p>
     </section>
     <noscript>Enable JavaScript to play the simulation. 再生にはJavaScriptが必要です。</noscript>
@@ -87,7 +87,7 @@
           </select>
         </label>
       </div>
-      <p class="lab-note" id="flow-guide" data-ja="図の各地点を選ぶと再生が止まり、その時点のデータを下に表示します。" data-en="Select a station to pause and inspect its data below.">図の各地点を選ぶと再生が止まり、その時点のデータを下に表示します。</p>
+      <p class="lab-note" id="flow-guide" data-ja="図の各地点を選ぶと再生が止まり、その時点のデータを下に表示します。" data-en="Select a step to pause playback and inspect the data below.">図の各地点を選ぶと再生が止まり、その時点のデータを下に表示します。</p>
     </section>
     <section id="flow-detail" class="lab-grid" aria-labelledby="flow-stage">
       <div class="lab-panel">
@@ -98,7 +98,7 @@
           <h3 id="flow-hint"></h3>
           <p id="flow-check"></p>
         </div>
-        <p id="flow-assist" hidden><a href="/lab/assistant.html#person" data-ja="Person ID欠損の調査と回答を試す →" data-en="Investigate a missing Person ID in AI Support Assistant →">Person ID欠損の調査と回答を試す →</a></p>
+        <p id="flow-assist" hidden><a href="/lab/assistant.html#person" data-ja="人物IDが欠けた原因を調べ、回答を作成する →" data-en="Investigate a missing Person ID in AI Support Assistant →">人物IDが欠けた原因を調べ、回答を作成する →</a></p>
         <button type="button" id="flow-fix" class="lab-button" hidden data-ja="修正した条件で再テスト" data-en="Apply fix and replay">修正した条件で再テスト</button>
       </div>
       <div class="lab-panel record">
@@ -111,8 +111,8 @@
     </section>
     <section class="model">
       <h2 data-ja="このシミュレーションの前提" data-en="How this simulation works">このシミュレーションの前提</h2>
-      <p data-ja="Web SDKからAdobe Experience Platform（AEP）に送る1件を追います。Edge Networkはデータストリームの設定に従って転送します。テスト用と本番用のデータセットは同じスキーマを使い、Customer Journey Analytics（CJA）の接続には本番用だけを含めています。" data-en="The Web SDK sends one event to the Edge Network. The datastream determines how it reaches Adobe Experience Platform (AEP). Two datasets share one schema. Only the production dataset belongs to the Customer Journey Analytics (CJA) connection.">Web SDKからAdobe Experience Platform（AEP）に送る1件を追います。Edge Networkはデータストリームの設定に従って転送します。テスト用と本番用のデータセットは同じスキーマを使い、Customer Journey Analytics（CJA）の接続には本番用だけを含めています。</p>
-      <p data-ja="CJAの人物IDは架空の任意項目 _demo.memberId に固定し、IDの補完は行いません。データビューでは操作ごとに指定の数値項目を合計します。コード欄には各段階の抜粋や設定例を示しています。修正後の再テストは新たな試行です。" data-en="The CJA connection uses the optional sample field _demo.memberId as its sole Person ID, with no stitching. The data view sums a measure for each action. The inspector shows excerpts and illustrative settings. Each replay starts a separate trial.">CJAの人物IDは架空の任意項目 _demo.memberId に固定し、IDの補完は行いません。データビューでは操作ごとに指定の数値項目を合計します。コード欄には各段階の抜粋や設定例を示しています。修正後の再テストは新たな試行です。</p>
+      <p data-ja="Web SDKからEdge Networkにイベントを1件送信します。Edge Networkはデータストリームの設定に従い、Adobe Experience Platform（AEP）にイベントを転送します。テスト用と本番用のデータセットは同じスキーマを使い、Customer Journey Analytics（CJA）の接続には本番用だけを含めています。" data-en="The Web SDK sends one event to the Edge Network. The datastream determines how it reaches Adobe Experience Platform (AEP). Two datasets share one schema. Only the production dataset belongs to the Customer Journey Analytics (CJA) connection.">Web SDKからEdge Networkにイベントを1件送信します。Edge Networkはデータストリームの設定に従い、Adobe Experience Platform（AEP）にイベントを転送します。テスト用と本番用のデータセットは同じスキーマを使い、Customer Journey Analytics（CJA）の接続には本番用だけを含めています。</p>
+      <p data-ja="CJAの人物IDは架空の任意項目 _demo.memberId に固定し、IDの補完は行いません。データビューでは操作ごとに指定の数値項目を合計します。コード欄には各段階の抜粋や設定例を示しています。再テストには毎回新しいイベントを使います。" data-en="The CJA connection uses the optional sample field _demo.memberId as its sole Person ID, with no stitching. The data view sums a measure for each action. The inspector shows excerpts and illustrative settings. Each replay starts a separate trial.">CJAの人物IDは架空の任意項目 _demo.memberId に固定し、IDの補完は行いません。データビューでは操作ごとに指定の数値項目を合計します。コード欄には各段階の抜粋や設定例を示しています。再テストには毎回新しいイベントを使います。</p>
       <details>
         <summary data-ja="Adobe公式資料" data-en="Adobe documentation">Adobe公式資料</summary>
         <ul>
@@ -129,8 +129,8 @@
     </section>
     <!-- public reading -->
     <section class="worked-example">
-      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
-      <p data-ja="「購入」で「AEPへの転送が無効」を選ぶと、EdgeがHTTP 200を返しても、イベントはAEPのデータセットに届きません。CJAで購入を探す前に、データストリームの転送先を確認します。" data-en="Select Purchase and switch to “AEP routing off”. Edge still returns HTTP 200, but the event never reaches the AEP dataset. Check the datastream destination before looking for the purchase in CJA.">「購入」で「AEPへの転送が無効」を選ぶと、EdgeがHTTP 200を返しても、イベントはAEPのデータセットに届きません。CJAで購入を探す前に、データストリームの転送先を確認します。</p>
+      <h2 data-ja="データで見る具体例" data-en="Worked example">データで見る具体例</h2>
+      <p data-ja="「購入」と「AEPへの転送が無効」を選びます。EdgeはHTTP 200を返しますが、イベントはAEPのデータセットに届きません。CJAで購入を探す前に、データストリームの転送先を確認しましょう。" data-en="Select “Purchase” and choose “AEP routing off”. Edge returns HTTP 200, but the event never reaches the AEP dataset. Before looking for the purchase in CJA, check where the datastream routes the event.">「購入」と「AEPへの転送が無効」を選びます。EdgeはHTTP 200を返しますが、イベントはAEPのデータセットに届きません。CJAで購入を探す前に、データストリームの転送先を確認しましょう。</p>
     </section>
     <!-- end reading -->
   </main>

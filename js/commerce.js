@@ -15,9 +15,9 @@
     'duplicate-blocked': ['Duplicate blocked', '重複を防止'],
     'invalid-purchase': ['Invalid order ID', '注文 ID エラー'],
     'sdk-error': ['SDK error', 'SDK エラー'],
-    queued: ['Queued', '待機に追加'],
+    queued: ['Queued', '送信待ち'],
     replay: ['Local replay', '再生のみ'],
-    unavailable: ['Adapter unavailable', '計測機能なし']
+    unavailable: ['Adapter unavailable', '計測不可']
   };
 
   // Reuse the catalog's per-tab order key. Never persist consent-blocked actions.
@@ -65,9 +65,9 @@
     ][stage];
     element('commerceSummary').textContent = [
       text('Midnight navy · Unisex', 'ミッドナイトネイビー · ユニセックス'),
-      text('Size is for this demo only.', 'サイズ選択は画面内のみです。'),
+      text('Your size selection stays on this page.', '選んだサイズは送信されません。'),
       text('1 item · Size ', '1 点 · サイズ ') + size,
-      text('1 × ' + size + ' · Free shipping · No charge', '1 点 · ' + size + ' · 送料・決済なし'),
+      text('1 × ' + size + ' · Free shipping · No charge', '1 点 · ' + size + ' · 送料無料・請求なし'),
       text('Demo order ', 'デモ注文 ') + orderID
     ][stage];
   }

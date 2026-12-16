@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src https://api.github.com; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>Measurement Health Dashboard | Takafumi Sakurai</title>
-  <meta name="description" content="Compare automated checks for analytics routes and Adobe Launch files with dated manual checks of requests, reporting and Adobe Target delivery.">
+  <meta name="description" content="Compare automated checks of analytics routing and Adobe Launch files with manual tests of browser requests, report counts and Adobe Target offers.">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/health.css">
@@ -19,14 +19,14 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/health.html">
   <meta property="og:title" content="Measurement Health Dashboard | Takafumi Sakurai">
-  <meta property="og:description" content="Compare automated checks for analytics routes and Adobe Launch files with dated manual checks of requests, reporting and Adobe Target delivery.">
+  <meta property="og:description" content="Compare automated checks of analytics routing and Adobe Launch files with manual tests of browser requests, report counts and Adobe Target offers.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/health.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Measurement Health Dashboard | Takafumi Sakurai">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.tsakurai.com/health.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Measurement Health Dashboard | Takafumi Sakurai","url":"https://www.tsakurai.com/health.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Compare automated checks for analytics routes and Adobe Launch files with dated manual checks of requests, reporting and Adobe Target delivery.","image":"https://www.tsakurai.com/image/share/health.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Measurement Health Dashboard | Takafumi Sakurai","url":"https://www.tsakurai.com/health.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Compare automated checks of analytics routing and Adobe Launch files with manual tests of browser requests, report counts and Adobe Target offers.","image":"https://www.tsakurai.com/image/share/health.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -35,7 +35,7 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="このサイトの計測品質">Release dashboard</p>
       <h1 data-ja="計測の検証状況">Measurement health</h1>
-      <p data-ja="このサイトの計測について、リリースごとの自動テストと、実際の通信・集計・配信を手動で確認した記録を分けて表示します。">Compare automated release tests with dated manual checks of network requests, reported events and offer delivery.</p>
+      <p data-ja="リリースごとの自動テストの結果と、実際の通信、レポートの集計結果、オファーの配信を手動で確認した記録を分けて表示します。">Compare automated release tests with manual checks of browser requests, reported event counts and offer delivery. Each record shows when the check took place.</p>
     </section>
     <noscript>The archived checks for PR #25 passed on 13 Dec 2026 JST. Enable JavaScript for newer results. PR #25の自動テストは2026年12月13日（日本時間）に合格しました。最新結果の取得にはJavaScriptが必要です。</noscript>
     <section class="lab-panel health-summary" aria-labelledby="health-source">
@@ -71,66 +71,66 @@
     </section>
     <section aria-labelledby="health-title">
       <div class="health-heading health-tools">
-        <h2 id="health-title" data-ja="項目別の結果">Evidence by check</h2>
+        <h2 id="health-title" data-ja="項目別の結果">Results by check</h2>
         <div class="health-filters">
           <button type="button" id="health-all" aria-pressed="true" aria-controls="health-ledger" data-ja="すべて">All</button>
           <button type="button" id="health-open" aria-pressed="false" aria-controls="health-ledger" data-ja="要確認のみ">Needs review</button>
         </div>
       </div>
       <div id="health-ledger">
-        <p id="health-empty" class="lab-note" role="status" hidden data-ja="表示中の記録に要確認の項目はありません。">No checks need review in these records.</p>
+        <p id="health-empty" class="lab-note" role="status" hidden data-ja="表示中の記録に、確認が必要な項目はありません。">None of the checks shown here need review.</p>
         <details data-check="routing">
           <summary><strong data-ja="ページビューと同意の制御">Page views and consent</strong><span class="check-result"></span></summary>
-          <p data-ja="模擬SDKで、各URLの初回ページビューが1件だけ発生するか確認します。同意前と拒否時は送信0件、QAアクセスは検証用に振り分けます。">A mock SDK checks for one initial page view per route, zero sends before consent or after refusal, and a separate destination for QA visits.</p>
+          <p data-ja="模擬SDKで、計測を許可した場合に各URLで初回ページビューが1件だけ記録されるかを確認します。同意前と拒否時には送信されないこと、QAでのアクセスは検証用の送信先に振り分けられることも確認します。">Tests with a mock SDK check that each route records one initial page view with consent and sends no hits before consent or after a visitor declines. They also verify that QA traffic goes to a separate destination.</p>
           <a href="/architecture.html" data-ja="送信先の切り替えを試す →">Try the routing rules →</a>
         </details>
         <details data-check="sdk">
           <summary><strong data-ja="Web SDKの模擬リクエスト">Web SDK simulation</strong><span class="check-result"></span></summary>
-          <p data-ja="Web SDKの代わりにテスト用の関数を使い、同意とイベントの扱いを確認します。実際のEdge応答は別途確認します。">A test double exercises consent and event handling. A live Edge response requires a separate check.</p>
+          <p data-ja="Web SDKの代わりにテスト用の関数を使い、同意とイベントの扱いを確認します。実際のEdge応答は別途確認します。">A test function stands in for the Web SDK to check how the page handles consent and events. Live Edge responses require a separate check.</p>
           <a href="/reference.html" data-ja="イベントの設計を確認する →">Read the event reference →</a>
         </details>
         <details data-check="target">
           <summary><strong data-ja="Targetの模擬配信">Target simulation</strong><span class="check-result"></span></summary>
-          <p data-ja="模擬応答に対する同意制御と表示処理を試します。実際のアクティビティでの配信結果は下の項目で管理します。">The Target lab runs through consent and rendering with simulated responses. Live delivery has its own entry below.</p>
+          <p data-ja="Targetの応答を模擬し、同意の状態に応じた動作とオファーの表示をテストします。実際の配信結果は、下の「Adobe Targetの実配信」で確認できます。">The Target lab uses simulated responses to test consent handling and offer display. See “Adobe Target live delivery” below for the live test.</p>
         </details>
         <details data-check="cdn">
           <summary><strong data-ja="Adobe Launchの実ファイル照合">Adobe Launch file integrity</strong><span class="check-result"></span></summary>
-          <p data-ja="GitHub ActionsがAdobeのCDNから3つのライブラリを取得し、各ファイルのSHA-256をレビュー時の値と照合します。確認できるのは取得時点の内容です。">GitHub Actions downloads three libraries from Adobe’s CDN and compares each SHA-256 digest with its reviewed value. The result covers the files served at that time.</p>
+          <p data-ja="GitHub ActionsがAdobeのCDNから3つのライブラリを取得し、各ファイルのSHA-256ハッシュ値をレビュー時の値と照合します。確認できるのは取得時点の内容です。">GitHub Actions downloads three libraries from Adobe’s CDN and compares each SHA-256 digest with its reviewed value. The result covers the files served at that time.</p>
           <a href="/cases.html#release" data-ja="検証の仕組みを読む →">Read about release checks →</a>
         </details>
         <details data-check="links">
           <summary><strong data-ja="サイト内リンク">Internal links</strong><span class="check-result"></span></summary>
-          <p data-ja="HTMLのリンク先や画像、スクリプトなどの参照先をリポジトリの内容と照合します。外部サイトの応答は対象外です。">The check resolves internal HTML links, images and scripts against the files in this release. It does not request external sites.</p>
-          <p data-ja="PR #23では、公開前に50ページの内部リンク501件をローカルで確認しました。上のステータスはGitHub Actionsでの検証結果だけを示します。">Before PR #23 shipped, a local check covered 501 internal links across 50 pages. The status above covers GitHub Actions only.</p>
+          <p data-ja="HTMLのリンク先や画像、スクリプトなどの参照先をリポジトリの内容と照合します。外部サイトの応答は対象外です。">The test checks internal HTML links, images and scripts against the files in this release. It skips external sites.</p>
+          <p data-ja="PR #23では、公開前に50ページの内部リンク501件をローカルで確認しました。上のステータスはGitHub Actionsでの検証結果だけを示します。">Before releasing PR #23, I checked 501 internal links across 50 pages locally. The status above shows only the GitHub Actions result.</p>
           <a href="/sitemap_with_titles.html" data-ja="サイトマップを開く →">Browse the site map →</a>
         </details>
         <details data-check="browser">
           <summary><strong data-ja="PCとスマートフォンのブラウザテスト">Desktop and mobile browser tests</strong><span class="check-result"></span></summary>
-          <p data-ja="テスト用のブラウザで主要な操作と画面遷移を確認します。表示と操作の検証に実際の顧客データは使いません。">Automated browser tests follow key interactions at desktop and mobile sizes using sample data.</p>
+          <p data-ja="PCとスマートフォンの画面幅で、主な操作やページの移動をブラウザで自動テストします。テストにはサンプルデータを使います。">Automated browser tests use sample data to check key interactions and page transitions at desktop and mobile screen widths.</p>
           <a href="/lab/incident.html" data-ja="注文の調査を試す →">Try the investigation →</a>
         </details>
         <h3 id="health-live" class="lab-kicker health-live" data-ja="手動確認 · 2026年12月13日 JST · PR #23">Manual review · 13 Dec 2026 JST · PR #23</h3>
         <details data-check="transport">
           <summary><strong data-ja="Adobe Analyticsの実通信">Analytics network request</strong><span class="check-result"></span></summary>
-          <p data-ja="同意済みのQA環境で、Web SDKのページビュー（event151）とクリック（event160）は、どちらもEdgeからHTTP 200を受け取りました。">In a consented QA test, Edge returned HTTP 200 for both a Web SDK page view (event151) and a click (event160).</p>
-          <p data-ja="AppMeasurementでは検証用のページビュー（event151）とナビゲーション（event152）で画像リクエストの読み込み成功を確認しました。集計結果は次の項目に記載しています。">AppMeasurement reported successful image loads for the QA page view (event151) and navigation (event152). The next entry covers the reported counts.</p>
+          <p data-ja="QA環境で計測を許可してWeb SDKをテストしたところ、ページビュー（event151）とクリック（event160）のどちらにもEdgeからHTTP 200が返りました。">With measurement enabled in QA, Edge returned HTTP 200 for both a Web SDK page view (event151) and a click (event160).</p>
+          <p data-ja="AppMeasurementでは、QA用のページビュー（event151）とナビゲーションのクリック（event152）で、計測用画像の読み込みに成功しました。集計結果は次の項目で確認できます。">AppMeasurement reported that the tracking images loaded successfully for the QA page view (event151) and navigation click (event152). The next entry shows the reported counts.</p>
           <a href="/lab/qa.html" data-ja="実装チェックリストを開く →">Open the QA checklist →</a>
         </details>
         <details data-check="workspace">
           <summary><strong data-ja="Analysis Workspaceの集計">Analysis Workspace reporting</strong><span class="check-result"></span></summary>
-          <p data-ja="2026年12月13日（日本時間）に、PR #23 のQA実施時間帯に絞って集計を照合しました。page_view、navigation_click、web_sdk_page_view、web_sdk_click は各1件で、送信件数と一致しました。">On 13 Dec 2026 JST, I filtered Workspace to the PR #23 QA window. The report matched the four test sends, with one event each for page_view, navigation_click, web_sdk_page_view and web_sdk_click.</p>
+          <p data-ja="2026年12月13日（日本時間）、PR #23のQA実施時間帯に絞ってWorkspaceの集計結果を確認しました。page_view、navigation_click、web_sdk_page_view、web_sdk_click は各1件で、送信件数と一致しました。">On 13 Dec 2026 JST, I filtered Workspace to the PR #23 QA window. The report matched the four events I sent, with one event each for page_view, navigation_click, web_sdk_page_view and web_sdk_click.</p>
           <a href="/traffic.html" data-ja="クリックの集計を試す →">Explore click totals →</a>
         </details>
         <details data-check="delivery">
           <summary><strong data-ja="Adobe Targetの実配信">Adobe Target live delivery</strong><span class="check-result"></span></summary>
-          <p data-ja="A/Bテスト用ラボでオファーを1件受信し、バリエーションBの表示と表示通知の成功を確認しました。成果イベントは送信していません。ほかのアクティビティは確認対象外です。">The A/B lab returned one offer, rendered variation B and confirmed the display notification. I did not send a conversion or test the other activities.</p>
+          <p data-ja="A/Bテスト用ラボでオファーを1件受信しました。バリエーションBが表示され、表示通知の送信にも成功しました。成果イベントの送信や、ほかのアクティビティの検証は行っていません。">The A/B lab received one offer, rendered variation B and confirmed that the display notification succeeded. I did not send a conversion event or test any other activities.</p>
           <a href="/lab/target/" data-ja="Targetラボを開く →">Explore Target →</a>
         </details>
       </div>
     </section>
     <section id="history" aria-labelledby="health-history-title">
       <h2 id="health-history-title" data-ja="リリース別の検証履歴">Release history</h2>
-      <p class="lab-note" data-ja="比較したい回を選んでください。公開版では過去の記録に、取得できた最新の実行結果を加えます。数字は自動検証の合格数と対象数です。">Select a run to compare it with the previous record. The published page shows archived runs alongside the latest available push. Counts show passed checks out of those included.</p>
+      <p class="lab-note" data-ja="検証記録を選ぶと、直前の記録と比較できます。公開版では、保存済みの記録に、取得できた最新の実行結果を加えます。数値は自動テストの合格数と対象数を表します。">Select a run to compare it with the previous one. The published page adds the latest available GitHub Actions run to the archive. Each entry shows how many automated checks passed out of the total for that run.</p>
       <div id="health-releases"></div>
       <div id="health-comparison" class="lab-panel">
         <div role="status" aria-atomic="true">
@@ -141,7 +141,7 @@
           <thead><tr><th scope="col" data-ja="自動検証">Automated check</th><th scope="col" id="health-prior"></th><th scope="col" id="health-current"></th></tr></thead>
           <tbody id="health-matrix"></tbody>
         </table>
-        <p class="lab-note" data-ja="「導入前」は当時の自動検証に含まれなかった項目です。実通信、配信と集計の確認は上の手動確認に記録しています。">“Not in CI” marks checks added later. See manual review above for actual network requests, live offers and reporting.</p>
+        <p class="lab-note" data-ja="「導入前」は、その時点では自動テストの対象外だった項目です。実際の通信、オファーの配信、レポートの集計結果は、上の「手動確認」に記載しています。">“Not in CI” marks checks added later. See the manual review above for browser requests, live offers and report counts.</p>
         <div class="lab-actions">
           <a id="health-more" data-ja="変更に関連するページ →">Explore the change →</a>
           <a id="health-run" rel="noreferrer" data-ja="GitHub Actions の実行記録 ↗">GitHub Actions run ↗</a>
@@ -152,7 +152,7 @@
       <a class="lab-button" href="/lab/troubleshoot.html" data-ja="症状から原因を調べる →">Troubleshoot a symptom →</a>
       <a class="lab-button secondary" href="/changelog.html" data-ja="更新履歴">Release notes</a>
     </nav>
-    <p class="lab-note health-policy" data-ja="公開版ではGitHubから直近のmaster更新時の検証結果を取得します。Adobeの計測SDKは起動しません。">The published dashboard reads public GitHub Actions results for the latest push to master. It runs no Adobe tracking SDK.</p>
+    <p class="lab-note health-policy" data-ja="公開版では、masterブランチが最後に更新されたときのテスト結果をGitHub Actionsから取得します。このページではAdobeの計測SDKを読み込みません。">The published dashboard retrieves public GitHub Actions results for the latest push to master. It does not load any Adobe tracking SDKs.</p>
   </main>
   <footer class="lab-footer">
     <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>

@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-  <title>Why did Adobe Analytics lose purchases after a Web SDK migration? | Takafumi Sakurai</title>
-  <meta name="description" content="Check data.__adobe.analytics.events. This field replaces the full set of events derived from XDM, so a partial list can drop purchase.">
+  <title>Why did Adobe Analytics count fewer purchases after a Web SDK migration? | Takafumi Sakurai</title>
+  <meta name="description" content="Check data.__adobe.analytics.events. This field replaces the entire XDM event list. If the new list omits purchase, Adobe Analytics misses the order.">
   <link rel="canonical" href="https://www.tsakurai.com/insights/web-sdk-purchase.html">
   <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/insights/web-sdk-purchase.html">
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/insights/web-sdk-purchase.html">
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/insights/web-sdk-purchase.html">
-  <meta property="og:title" content="Why did Adobe Analytics lose purchases after a Web SDK migration? | Takafumi Sakurai">
-  <meta property="og:description" content="Check data.__adobe.analytics.events. This field replaces the full set of events derived from XDM, so a partial list can drop purchase.">
+  <meta property="og:title" content="Why did Adobe Analytics count fewer purchases after a Web SDK migration? | Takafumi Sakurai">
+  <meta property="og:description" content="Check data.__adobe.analytics.events. This field replaces the entire XDM event list. If the new list omits purchase, Adobe Analytics misses the order.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/migration.png">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why did Adobe Analytics lose purchases after a Web SDK migration?","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping","https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/products"],"url":"https://www.tsakurai.com/insights/web-sdk-purchase.html","name":"Why did Adobe Analytics lose purchases after a Web SDK migration? | Takafumi Sakurai","inLanguage":"en","description":"Check data.__adobe.analytics.events. This field replaces the full set of events derived from XDM, so a partial list can drop purchase.","image":"https://www.tsakurai.com/image/share/migration.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why did Adobe Analytics count fewer purchases after a Web SDK migration?","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping","https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/products"],"url":"https://www.tsakurai.com/insights/web-sdk-purchase.html","name":"Why did Adobe Analytics count fewer purchases after a Web SDK migration? | Takafumi Sakurai","inLanguage":"en","description":"Check data.__adobe.analytics.events. This field replaces the entire XDM event list. If the new list omits purchase, Adobe Analytics misses the order.","image":"https://www.tsakurai.com/image/share/migration.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/discovery.css">
@@ -34,24 +34,24 @@
     <article class="investigation">
       <header>
         <a class="lab-kicker" href="/insights.html">Insights / Investigation</a>
-        <h1>Why did Adobe Analytics lose purchases after a Web SDK migration?</h1>
-        <p class="lede">Check data.__adobe.analytics.events. This field replaces the full set of events derived from XDM, so a partial list can drop purchase.</p>
+        <h1>Why did Adobe Analytics count fewer purchases after a Web SDK migration?</h1>
+        <p class="lede">Check data.__adobe.analytics.events. This field replaces the entire XDM event list. If the new list omits purchase, Adobe Analytics misses the order.</p>
         <time class="published" datetime="2026-12-13">13 December 2026</time>
       </header>
       <div class="reading">
-        <section><h2>Inspect one express checkout</h2><p>Open receipt M102 and compare the two payloads. The store uses event7 for a receipt view. The Web SDK sends xdm.commerce.purchases.value = 1, but a second rule supplies only event7 in the data object. Both express checkouts lose purchase. The standard checkout still counts.</p></section>
+        <section><h2>Trace an express checkout</h2><p>Compare the AppMeasurement and Web SDK payloads for order M102. The store records a receipt page view as event7. The Web SDK sends xdm.commerce.purchases.value = 1, but a second rule sets the event list in the data object to event7 alone. That rule removes the purchase event from both express orders. Only the standard order counts.</p></section>
         <table>
-          <caption>Three simulated orders, with each fix carried into the next replay</caption>
-          <thead><tr><th scope="col">Settings</th><th scope="col">Orders</th><th scope="col">Revenue</th></tr></thead>
-          <tbody><tr><th scope="row">Initial Web SDK setup</th><td>1</td><td>¥1,200</td></tr><tr><th scope="row">Events from XDM</th><td>3</td><td>¥4,580</td></tr><tr><th scope="row">Use line totals</th><td>3</td><td>¥8,180</td></tr><tr><th scope="row">Use actual checkout method</th><td>3</td><td>¥8,180</td></tr></tbody>
+          <caption>Reported orders and revenue as each fix is applied to the same three orders</caption>
+          <thead><tr><th scope="col">Change</th><th scope="col">Orders</th><th scope="col">Revenue</th></tr></thead>
+          <tbody><tr><th scope="row">Initial Web SDK setup</th><td>1</td><td>¥1,200</td></tr><tr><th scope="row">Use XDM for events</th><td>3</td><td>¥4,580</td></tr><tr><th scope="row">Use line totals for prices</th><td>3</td><td>¥8,180</td></tr><tr><th scope="row">Record the actual checkout method</th><td>3</td><td>¥8,180</td></tr></tbody>
         </table>
         <a class="lab-button" href="/lab/migration.html#sim1.migration.partial.unit.fixed.1">Inspect order M102 →</a>
-        <section><h2>Restore the count, then check the price</h2><p>Select Use XDM alone for events and replay the orders. The count recovers, but revenue is still ¥3,600 short. M103 contains two units at ¥2,400 each. Set priceTotal to the line total of ¥4,800. The same change also corrects the two units on M101.</p></section><section><h2>Check the breakdown before closing the case</h2><p>At ¥8,180 only one of three eVar5 values matches. Replace the fixed standard value with the actual checkout method and replay. The lab compares one hit per order and omits persistence, processing rules and deduplication. Verify the test IDs and checkout methods in the destination report suite.</p></section>
+        <section><h2>Recover the missing orders and check the revenue</h2><p>Select “Use XDM alone” for express events and replay all three orders. The order count now matches, but revenue is still ¥3,600 short. M103 includes two items at ¥2,400 each, so priceTotal should be ¥4,800. Switching from unit price to line total also accounts for the second ¥1,200 item on M101.</p></section><section><h2>Check how the orders break down by checkout method</h2><p>Revenue is back to ¥8,180, but only one order has the correct eVar5 value. The current rule sends “standard” for every order. Select “XDM · actual method” and replay the orders. The lab compares one hit per order and omits variable persistence, processing rules and deduplication. For a live migration, verify the test order IDs and checkout methods in the destination report suite.</p></section>
         <section class="references"><h2>Adobe documentation</h2>
           <ul class="directory"><li><a href="https://experienceleague.adobe.com/en/docs/analytics/implementation/aep-edge/data-var-mapping" rel="noopener noreferrer" target="_blank">Adobe Analytics · Data object field mapping ↗</a></li>
           <li><a href="https://experienceleague.adobe.com/en/docs/analytics/implementation/vars/page-vars/products" rel="noopener noreferrer" target="_blank">Adobe Analytics · Product quantities and prices ↗</a></li></ul>
         </section>
-        <a class="return" href="/insights.html#xdm-events">← Back to field notes</a>
+        <a class="return" href="/insights.html#xdm-events">← Back to Insights</a>
       </div>
     </article>
   </main>

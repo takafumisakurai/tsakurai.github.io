@@ -100,7 +100,7 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="EC計測 · ブラウザ内の演習">Commerce · Local simulation</p>
       <h1 data-ja="模擬ショップ">Sample Shop</h1>
-      <p data-ja="商品を選び、数量を変えて注文してみましょう。操作ごとに商品IDと金額を検証できます。注文はこのページ内で完結し、支払いは発生しません。">Pick an item, change its quantity and place a test order. Inspect the product IDs and amounts at each step. The order stays in this tab. No payment is made.</p>
+      <p data-ja="商品を選んで数量を変え、模擬注文を試してみましょう。操作ごとに商品 ID と金額を確認できます。注文内容はこのページ内にとどまり、支払いは発生しません。">Pick an item, change the quantity and place a test order. Check the product IDs and amounts at each step. Your order stays in this tab and you won’t be charged.</p>
     </section>
     <noscript>Enable JavaScript to shop. この演習にはJavaScriptが必要です。</noscript>
     <div class="shop-grid">
@@ -124,12 +124,12 @@
       <div id="shop-log"></div>
     </section>
     <section class="shop-next" aria-labelledby="shop-links">
-      <h2 id="shop-links" data-ja="同じ商品IDで検証する">Follow the product ID</h2>
-      <p class="lab-note" data-ja="フィードの「模擬ショップの4商品」でIDを確認できます。Targetの配信テストには選択したサンプル商品だけを引き継ぎます。計測を許可済みの場合は移動先で配信をリクエストします。カートと注文内容は渡しません。">Use the four-item shop sample in the feed validator. The delivery test opens with the selected sample product and requests an offer if you have allowed measurement. Your cart and order stay here.</p>
+      <h2 id="shop-links" data-ja="同じ商品 ID で検証する">Follow the product ID</h2>
+      <p class="lab-note" data-ja="フィード検証ツールのサンプルで、4商品の ID を確認できます。Target の配信テストに引き継ぐのは選んだ商品だけで、カートや注文の内容は渡しません。計測を許可している場合は、移動先でオファーをリクエストします。">Check the four product IDs in the feed validator’s shop sample. The Target test opens with your selected product and requests an offer if you’ve allowed measurement. Your cart and order stay here.</p>
       <div class="lab-actions">
         <a href="/#target-feed-validator" data-ja="CSVを検証する →">Validate the feed →</a>
         <a href="/lab/target/recommendations.html" id="shop-rec">Target Recommendations →</a>
-        <a href="/5.html#commerce" data-ja="別の単品デモでSDK計測を試す →">Try SDK tracking on a separate single-item demo →</a>
+        <a href="/5.html#commerce" data-ja="単品購入デモで SDK 計測を試す →">Try SDK tracking in the single-item demo →</a>
       </div>
     </section>
   </main>
@@ -144,7 +144,7 @@
         <button type="button" class="lab-button" id="shop-add"></button>
         <a href="/lab/target/recommendations.html" id="shop-test" data-ja="Targetで検証 →">Test in Target →</a>
       </div>
-      <p class="lab-note" data-ja="計測を許可済みの場合、Targetの検証画面で配信リクエストが行われます。">With measurement enabled, opening Target requests an offer.</p>
+      <p class="lab-note" data-ja="計測を許可している場合は、検証画面を開いた時点で Target にオファーをリクエストします。">If you’ve allowed measurement, opening the test requests an offer from Target.</p>
     </div>
   </dialog>
   <footer class="lab-footer">

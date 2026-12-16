@@ -2,7 +2,7 @@
   'use strict';
   // Only catalog IDs and aggregate counts make it out of the CSV parser.
   const placements = {
-    hero:['Main button','ページ上部'], projects:['Project cards','作品一覧'], lab:['Lab list','ラボ一覧'],
+    hero:['Main button','ページ上部のボタン'], projects:['Project cards','作品一覧'], lab:['Lab list','ラボ一覧'],
     search:['Site search','サイト内検索'], header:['Header','ヘッダー'], insights:['Insights','検証ノート'],
     content:['Page content','本文']
   };
@@ -35,13 +35,13 @@
   const errors = {
     header:['Use three columns named eVar154, eVar155 and event152.', '見出しを eVar154、eVar155、event152 の3列にしてください。'],
     row:['Use three comma-separated fields per row.', '各行にカンマ区切りで3項目を指定してください。'],
-    placement:['Unknown placement. Check the eVar154 list.', '入口が不明です。eVar154の固定IDを確認してください。'],
-    destination:['Unknown destination. Check the eVar155 list.', '移動先が不明です。eVar155の固定IDを確認してください。'],
+    placement:['Unknown link location. Check the eVar154 list.', 'リンクの位置を識別できません。eVar154の固定IDを確認してください。'],
+    destination:['Unknown destination. Check the eVar155 list.', 'リンク先を識別できません。eVar155の固定IDを確認してください。'],
     count:['Use a nonnegative integer for event152.', 'event152には0以上の整数を指定してください。'],
-    overflow:['The total exceeds the safe integer limit.', '合計が安全に集計できる整数の上限を超えています。'],
-    duplicate:['Combine repeated placement and destination pairs first.', '同じ入口と移動先の組み合わせを1行にまとめてください。'],
+    overflow:['The total is too large to calculate accurately.', '合計が大きすぎるため、正確に集計できません。'],
+    duplicate:['Use one row for each combination of link location and destination.', 'リンクの位置とリンク先が同じ行は1行にまとめてください。'],
     empty:['Include at least one data row.', 'データを1行以上指定してください。'],
-    large:['Choose a file up to 1 MiB.', '1 MiB以下のファイルを指定してください。'],
+    large:['Choose a file no larger than 1 MiB.', '1 MiB以下のファイルを指定してください。'],
     read:['Could not read the file. Choose a UTF-8 CSV.', 'ファイルを読み込めません。UTF-8のCSVを指定してください。']
   };
   // A single-line field may contain a thousands separator when quoted.
@@ -111,7 +111,7 @@
   const jaTitles = {
     incident:'消えた17件の注文', evaluator:'AI 回答の評価', reconcile:'注文 ID の突合', 'har-diff':'HAR 差分解析',
     cases:'技術課題と解決事例', architecture:'このサイトの仕組み', start:'体験コース', projects:'主な作品', lab:'計測ラボ',
-    media:'メディア計測ラボ', shop:'模擬ショップ', health:'計測の検証状況', traffic:'ホームのクリック分析', reference:'計測設計書', glossary:'分析用語辞典',
+    media:'メディア計測ラボ', shop:'模擬ショップ', health:'計測の検証状況', traffic:'ホームのクリック分析', reference:'計測設計リファレンス', glossary:'分析用語辞典',
     qa:'実装チェックリスト', troubleshoot:'トラブルシューティング', changelog:'更新履歴', insights:'検証ノート',
     top:'ホーム', home:'ホーム', about:'連絡先', content:'本文へ', sitemap:'サイトマップ', privacy:'プライバシー・計測設定'
   };
@@ -129,13 +129,13 @@
   let source='', selected='';
   function feedback() {
     $('origin').textContent=imported
-      ? t('Local CSV · '+rows.length+' rows','読み込んだCSV · '+rows.length+'行')
-      : t('Synthetic sample · No live data','架空のサンプル · 実測データなし');
+      ? t('Local CSV · '+rows.length+(rows.length===1?' row':' rows'),'読み込んだCSV · '+rows.length+'行')
+      : t('Synthetic sample · No live data','サンプルデータ（架空のクリック数）');
     $('reset').hidden=!imported;
     $('error').textContent=issue ?
-      t('Import failed. ', '読み込み失敗。')+
+      t('Import failed. ', '読み込み失敗 · ')+
       (issue.line ? t('Row '+issue.line+' · ',issue.line+'行目 · ') : '')+
-      t(...errors[issue.error])+t(' The chart is unchanged.',' グラフは切り替わっていません。') : '';
+      t(...errors[issue.error])+t(' The chart is unchanged.','グラフは読み込み前の状態です。') : '';
   }
   function showDetail({current,breakdown,all}) {
     selected=current.id;
@@ -159,18 +159,18 @@
     $('ring').style.background=all ? 'conic-gradient('+arcs.join(',')+')' : 'var(--wash)';
     const key='eVar155 = '+current.id;
     $('caption').textContent=key+' · '+(all ?
-      t('Shares use this destination’s total across all placements.','割合の分母は、この移動先への全入口のクリック数です。') :
-      t('No clicks for this destination.','この移動先へのクリックはありません。'));
+      t('Each percentage is the share of all clicks to this destination that came from that link location.','このリンク先への全クリックのうち、各位置からのクリックが占める割合です。') :
+      t('No clicks for this destination.','このリンク先へのクリックはありません。'));
   }
   function render() {
     feedback();
     const choices=rank(rows,'placement');
-    $('source').replaceChildren(new Option(t('All placements','すべての入口'),''));
+    $('source').replaceChildren(new Option(t('All locations','すべての位置'),''));
     for(const {id} of choices) $('source').append(new Option(t(...placements[id]),id));
     $('source').value=source;
     const data=report(rows,source,selected);
     const n=number(data.total), size=data.ranked.length;
-    $('summary').textContent=t(n+' clicks across '+size+(size===1?' destination':' destinations'),size+'か所への合計 '+n+' クリック');
+    $('summary').textContent=t(n+(data.total===1?' click · ':' clicks · ')+size+(size===1?' destination':' destinations'),'リンク先 '+size+'件 · 合計 '+n+'クリック');
     showDetail(data);
     $('list').replaceChildren();
     data.ranked.forEach(({id,count},i)=>{

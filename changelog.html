@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>Changelog | Takafumi Sakurai</title>
-  <meta name="description" content="Follow changes to this portfolio, from reproducing missing purchases to validating Analytics collection and reporting.">
+  <meta name="description" content="See what changed in the analytics labs and how I verified each update, from tracking missing purchases to checking reports.">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/discovery.css">
@@ -17,14 +17,14 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/changelog.html">
   <meta property="og:title" content="Changelog | Takafumi Sakurai">
-  <meta property="og:description" content="Follow changes to this portfolio, from reproducing missing purchases to validating Analytics collection and reporting.">
+  <meta property="og:description" content="See what changed in the analytics labs and how I verified each update, from tracking missing purchases to checking reports.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/changelog.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Changelog | Takafumi Sakurai">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.tsakurai.com/changelog.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Changelog | Takafumi Sakurai","url":"https://www.tsakurai.com/changelog.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Follow changes to this portfolio, from reproducing missing purchases to validating Analytics collection and reporting.","image":"https://www.tsakurai.com/image/share/changelog.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Changelog | Takafumi Sakurai","url":"https://www.tsakurai.com/changelog.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"See what changed in the analytics labs and how I verified each update, from tracking missing purchases to checking reports.","image":"https://www.tsakurai.com/image/share/changelog.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -37,27 +37,27 @@
     </section>
     <article class="lab-panel">
       <p class="lab-kicker"><time datetime="2026-12-13">2026.12.13</time></p>
-      <h2 data-ja="通信から集計まで、検証を再開できるように">From a request to a reporting check</h2>
-      <p data-ja="「二重計上」などの言葉で事例を探せます。HARで計測仕様を照合し、元の通信内容を含めずに結果を出力できます。集計を待つ間はチェックリストをCSVに保存し、後で続きから確認できます。">Search by symptom, compare requests with the site’s test plan and export a summary without raw traffic. Save the checklist to CSV and reopen it when reporting results arrive.</p>
-      <p data-ja="Analytics、AEP、CJAで件数の差を追う演習と用語辞典を追加しました。シミュレーターで試した設定はリンクで共有できます。検証履歴ではリリース間の変化を確認できます。">Trace order counts across Analytics, AEP and CJA, look up terms, share simulator settings and review the checks behind each release.</p>
+      <h2 data-ja="通信記録の確認からレポートの照合まで、検証を中断・再開できるように">Resume a check when the report is ready</h2>
+      <p data-ja="「二重計上」などの症状から事例を検索できるようになりました。HARに記録されたリクエストを計測仕様と照合し、元の通信内容を含めずに結果を出力できます。集計を待つ間はチェックリストをCSVに保存し、後で検証を再開できます。">You can now search by symptom, compare requests in a HAR file with the site’s measurement plan and export a summary that omits the raw requests. Save the checklist as a CSV and reopen it when the report is ready.</p>
+      <p data-ja="Analytics、AEP、CJAで注文数の差を調べる演習と、分析用語辞典を追加しました。シミュレーターの設定をリンクで共有したり、リリースごとの検証結果を比較したりできます。">A new exercise traces differences in order counts across Analytics, AEP and CJA. You can also look up terms in the glossary, share simulator settings by link and compare test results across releases.</p>
       <div class="lab-actions"><a href="/lab/har.html#spec" data-ja="仕様と照合 →">Check a HAR →</a><a href="/lab/troubleshoot.html#cross" data-ja="件数差の演習 →">Trace orders →</a><a href="/health.html#history" data-ja="検証履歴 →">Release history →</a></div>
     </article>
     <article class="lab-panel">
       <p class="lab-kicker"><time datetime="2026-12-13">2026.12.13</time></p>
-      <h2 data-ja="どの段階まで計測を確認できたか">How far did the event travel?</h2>
-      <p data-ja="模擬テスト、配信ライブラリの照合、実際の通信、集計結果を分けて記録するページを追加しました。Web SDKの検証用ページビューとクリックでHTTP 200を確認しました。">The new dashboard separates simulations, published library checks, browser delivery and processed reporting. The Web SDK test page view and click both returned HTTP 200.</p>
-      <p data-ja="計測設計の参照、実装チェック、症状別の切り分け、クリック分析と日本語ガイドを追加しました。10種類のシミュレーターで、設定と結果をCSVや印刷用に出力できます。">The reference, QA checklist, troubleshooting guide, click analysis and Japanese guide are now available. Ten simulators export settings and results to CSV or print.</p>
+      <h2 data-ja="イベントがどこまで届いたかを確認">How far did the event travel?</h2>
+      <p data-ja="模擬テスト、配信ライブラリの照合、実際の通信、レポートへの反映を分けて記録するページを追加しました。Web SDKでページビューとクリックをテストし、どちらもHTTP 200が返ることを確認しました。">The new dashboard shows separate results for simulations, published library checks, browser requests and reports. The Web SDK test requests for a page view and a click both returned HTTP 200.</p>
+      <p data-ja="計測設計リファレンス、実装チェックリスト、症状別のトラブルシューティング、クリック分析、日本語ガイドを追加しました。10種類のシミュレーターで設定と結果をCSVに出力したり、印刷したりできます。">I added a measurement reference, a QA checklist, a troubleshooting guide, a click analysis tool and a Japanese guide. In ten simulators, you can now print settings and results or export them to CSV.</p>
       <div class="lab-actions"><a href="/health.html" data-ja="検証記録を確認 →">View the evidence →</a><a href="/lab/evar.html" data-ja="レポート出力を試す →">Try a report →</a><a href="/ja/" lang="ja">日本語版 →</a></div>
     </article>
     <article class="lab-panel">
       <p class="lab-kicker"><time datetime="2026-12-12">2026.12.12</time></p>
-      <h2 data-ja="17件の注文を最後まで追跡">Tracing 17 missing orders</h2>
-      <p data-ja="同じ100件の模擬注文を、送信条件の調査から修正、注文IDの照合、顧客向け回答まで引き継げるようにしました。修正後の演習では100件、合計381,700円が一致します。">The support case now uses the same 100 fictional orders from the first investigation to the customer reply. After correcting the test rule, the exercise reconciles 100 IDs and ¥381,700.</p>
+      <h2 data-ja="集計から漏れた17件の注文を追跡">Tracing 17 missing orders</h2>
+      <p data-ja="100件の模擬注文を使い、送信条件の調査と修正、注文IDの照合、お客様への回答までを続けて試せるようにしました。条件を修正すると、100件すべての注文IDと合計金額381,700円が台帳と一致します。">The support case now uses the same 100 sample orders throughout the investigation, from checking the tracking rule to drafting a customer reply. Once you fix the rule, all 100 order IDs and the total of ¥381,700 match the ledger.</p>
       <div class="lab-actions"><a href="/lab/incident.html" data-ja="調査を始める →">Start the investigation →</a><a href="/lab/media.html" data-ja="音声の計測を試す →">Explore media events →</a></div>
     </article>
     <article class="lab-panel">
       <p class="lab-kicker"><time datetime="2026-12-12">2026.12.12</time></p>
-      <h2 data-ja="開けるページが計測で404になる問題を修正">Fixing a misleading 404 in Analytics</h2>
+      <h2 data-ja="正常に開くページが計測上は404になる問題を修正">Fixing a misleading 404 in Analytics</h2>
       <p data-ja="4つのディレクトリURLの扱いを統一しました。模擬トラッカーでファイル名の有無にかかわらずページ名が一致することを確認しました。過去の集計への影響は未確認です。">I normalized four directory URLs. A mock tracker returned matching page names with and without the index filename. The impact on historical reports is still unknown.</p>
       <div class="lab-actions"><a href="/cases.html#alias" data-ja="修正前後を比較 →">Compare page names →</a></div>
     </article>

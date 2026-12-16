@@ -9,14 +9,14 @@
     [0,'/start.html','Guided tours','体験コース','start here introduction 3 5 15 min 初めて はじめに 入門 時間 3分 5分 15分'],
     [0,'/advanced.html','Advanced Lab','上級演習','Kinu Market research engineering 検証ノート データと実装'],
     [2,'/advanced.html#incident','Enterprise Incident Simulator','売上の計測障害を調査する','Kinu SQL · QA 上級演習'],
-    [2,'/advanced.html#experiment','A/B Testing Forensics','CVRが20%改善。全員に配信する？','Kinu SRM · BAYES 上級演習'],
+    [2,'/advanced.html#experiment','A/B Testing Forensics','購入率が20%上昇。B案を採用する？','CVR Kinu SRM · BAYES 上級演習'],
     [2,'/advanced.html#history','Analytics Time Machine','先月の売上が変わった理由','Kinu SHAPLEY 上級演習'],
-    [2,'/advanced.html#identity','Identity Graph Engine','共有端末で何人がひとりに見える？','Kinu UNION–FIND 上級演習'],
-    [2,'/advanced.html#processing','Analytics Processing Engine','生イベントから売上を再集計する','Kinu EVENT REPLAY 上級演習'],
+    [2,'/advanced.html#identity','Identity Graph Engine','端末を共有すると、何人が同じ人に見える？','Kinu UNION–FIND 上級演習'],
+    [2,'/advanced.html#processing','Analytics Processing Engine','イベントログから売上を再集計する','Kinu EVENT REPLAY 上級演習'],
     [2,'/advanced.html#causal','Causal Inference Lab','広告がなくても買っていた人は？','Kinu DiD · MMM 上級演習'],
     [2,'/advanced.html#diagnosis','AI Root Cause Analyzer','次に何を調べるべきか','Kinu BAYES · ENTROPY 上級演習'],
     [2,'/advanced.html#journey','Customer Journey Reconstruction','断片的なログから購買経路を復元','Kinu GRAPH · BFS 上級演習'],
-    [2,'/advanced.html#benchmark','AI Support Benchmark','AIの顧客回答を108問で評価','Kinu 108 CASES 上級演習'],
+    [2,'/advanced.html#benchmark','AI Support Benchmark','AIが書いた顧客向けの回答を108問で評価','Kinu 108 CASES 上級演習'],
     [2,'/advanced.html#optimizer','Marketing Investment Optimizer','10億円をどう配分する？','Kinu MONTE CARLO 上級演習'],
     [0,'/health.html','Measurement Health Dashboard','計測の検証状況','release QA status Launch CI ヘルス ダッシュボード 計測品質 検証結果'],
     [0,'/reference.html','Solution Design Reference','計測設計リファレンス','SDR implementation event eVar prop XDM dictionary 仕様書 変数 設計書'],
@@ -33,18 +33,18 @@
     [2,'/lab/media.html','Media Analytics Lab','メディア計測ラボ','audio music seek waveform streaming listener media analytics 再生 シーク 波形 音楽 音声 バッファリング'],
     [2,'/lab/identity.html#journey','Customer Identity','再訪とプロファイル統合','cookie identity consent merge policy shared device 共有端末 同意 クッキー ID 統合 再訪'],
     [2,'/lab/data-view.html#analysis','CJA Analysis','同じデータで集計を比較','scope attribution people visits セグメント 範囲 配分 アトリビューション'],
-    [2,'/lab/web-sdk.html#fpid-title','FPID on a return visit','FPID と再訪','first party device id web sdk 再訪 デバイスID 端末ID'],
+    [2,'/lab/web-sdk.html#fpid-title','FPID on a return visit','再訪時のFPID','first party device id web sdk 再訪 デバイスID 端末ID'],
     [2,'/lab/web-sdk.html#offer-title','Compare two offers','オファーの表示を比べる','personalization offer プレビュー'],
     [2,'/2.html#timezone','Order time zones','タイムゾーンと注文日','UTC JST time zone day 時差 タイムゾーン 日付 東京'],
-    [2,'/5.html#impl','Implementation labels','SDK ラベル','sdk 実装方式'],
+    [2,'/5.html#impl','Implementation labels','SDKの識別ラベル','sdk 実装方式'],
     [2,'/5.html#campaign','Campaign Landing','キャンペーン流入','campaign code source 流入元 計測'],
     [2,'/5.html#internal-search','Internal Search','サイト内検索の計測','internal search zero 検索結果 0件'],
-    [2,'/5.html#spa','SPA / Component Events','SPA とコンポーネント','spa single page application route virtual pageview ルート 仮想ページビュー モーダル'],
+    [2,'/5.html#spa','SPA / Component Events','SPAとコンポーネントのイベント','spa single page application route virtual pageview ルート 仮想ページビュー モーダル'],
     [2,'/5.html#consent','Site-wide measurement','同意とAPIエラー','consent api error サイト全体 計測設定 同意 エラー'],
     [2,'/5.html#form','Form Funnel','フォーム','form start error submit 入力エラー フォーム送信'],
     [2,'/5.html#account','Account Lifecycle','アカウント','login sign up logout ログイン ログアウト 登録'],
     [2,'/5.html#media','Media Progress','メディアの再生','video player progress 動画 再生 進捗 メディア計測'],
-    [2,'/5.html#placement','Repeated button labels','同じ文言のボタン','hero product footer cta placement ボタン 位置 比較'],
+    [2,'/5.html#placement','Repeated button labels','同じ文言のボタンを区別する','hero product footer cta placement ボタン 位置 比較'],
     [2,'/5.html#data-layer','Data Layer Snapshot','データレイヤーの例','digitalData data layer データレイヤー'],
     [2,'/5.html#catalog-log','Catalog event log','カタログの操作ログ','appmeasurement log 操作ログ'],
     [1,'/lab/case-study.html','Interactive Case Study','','support 100 83 17 missing purchase duplicate add to cart 顧客対応 注文 購入 計測漏れ 欠損 二重 重複 カート 障害 調査'],
@@ -96,19 +96,19 @@
     [0,'/cases.html#traffic','Separating test traffic','本番と検証の切り分け','measurement analytics consent テスト 計測 同意 送信先'],
     [0,'/cases.html#release','Release checks','公開時の検証','Adobe SHA-256 hash Launch CDN ライブラリ ハッシュ 公開'],
     [3,'/insights.html#offsets','100 actions, 100 reported','操作100件、集計100件の落とし穴','duplicates missing counts 重複 欠落 突合'],
-    [3,'/insights.html#missing-orders','17 missing purchases','購入17件の差を調べる','orders 100 83 注文 欠損'],
+    [3,'/insights.html#missing-orders','17 missing purchases','レポートにない17件の注文','orders 100 83 注文 欠損'],
     [3,'/insights.html#date-window','One order, two dates','同じ注文に異なる日付','timezone 時差 タイムゾーン'],
     [3,'/insights.html#people','Seven visits or three sessions?','7訪問と3セッションの違い','analytics cja'],
     [3,'/insights.html#segments','A support page in a purchase segment','購入セグメントとサポートページ','hit visit visitor'],
     [3,'/insights.html#tablet','Two accounts, one tablet','共有タブレットと2人のID','identity aep'],
-    [3,'/insights.html#xdm-events','Lost purchase on Web SDK migration','Web SDK移行と購入イベント','xdm mapping'],
+    [3,'/insights.html#xdm-events','Missing purchase events after a Web SDK migration','Web SDK移行と購入イベント','xdm mapping'],
     [3,'/insights.html#page-id','HTTP 200, measured as a 404','開けるページが計測上は404に','cookie alias ページ名'],
     [3,'/insights.html#placement','Three buttons, one click label','3つのボタンが同じクリックに','placement CTA 位置'],
     [3,'/insights.html#edge','What does an Edge response prove?','送信成功で何がわかるか','web sdk HTTP 200'],
     [0,'/cases.html#search-ime','Search with Japanese input','日本語入力とサイト内検索','IME Escape composition キーボード 変換 確定 検索'],
     [0,'/health.html#history','Verification history','検証履歴','release history QA dashboard checks リリース 公開履歴 テスト結果 改善履歴'],
     [0,'/lab/troubleshoot.html#cross','Trace four orders across Analytics, AEP and CJA','Analytics・AEP・CJA で注文4件を追う','person id troubleshooting cross product missing data ingestion 製品横断 トラブルシューティング 取り込み 人物 ID'],
-    [2,'/lab/har.html#spec','HAR specification check','計測仕様の自動照合','HAR QA validation expected events eVar safe export network summary check 計測設計書 自動チェック 匿名化 共有用 レポート 検証 変数'],
+    [2,'/lab/har.html#spec','Check HAR data against the tracking plan','計測仕様の自動照合','HAR specification check HAR QA validation expected events eVar safe export network summary check 計測設計書 自動チェック 匿名化 共有用 レポート 検証 変数'],
     [5,'/glossary.html#evar','eVar','','conversion variable コンバージョン変数 配分 有効期限 永続性'],
     [5,'/glossary.html#prop','prop','','traffic variable トラフィック変数'],
     [5,'/glossary.html#success-event','Success event','成功イベント','custom event カスタムイベント event152'],
@@ -136,9 +136,9 @@
     [3,'/insights/web-sdk-purchase.html','Missing purchases after migration','移行後の購入件数の減少','Web SDK data XDM purchase events event7 購入 計測漏れ'],
     [3,'/insights/analytics-cja-visits.html','Comparing visit and session counts','訪問数とセッション数の違い','Adobe Analytics CJA IDs timeout 会員ID 端末ID'],
     [3,'/insights/segment-containers.html','Purchase segment containers','購入セグメントの範囲','Adobe Analytics Hit Visit Visitor ヒット 訪問 訪問者'],
-    [3,'/insights/analytics-revenue-gap.html','Reconciling Analytics and CJA revenue','受注台帳と売上が合わない理由','Adobe Analytics CJA SQL purchaseID 計測漏れ 23.7%'],
-    [3,'/insights/ab-test-reversal.html','When an A/B test reverses','A/Bテストで購入率が逆転する理由','SRM Simpson シンプソンのパラドックス CVR 表示ログ'],
-    [3,'/insights/classification-history.html','Reclassifying past orders','過去の注文と分類の変更','Adobe Analytics lookback classification data 遡及 ルックバック'],
+    [3,'/insights/analytics-revenue-gap.html','Reconciling Analytics and CJA revenue','レポートの売上が受注台帳と合わない理由','Adobe Analytics CJA SQL purchaseID 計測漏れ 23.7%'],
+    [3,'/insights/ab-test-reversal.html','Why an A/B test result reversed','A/Bテストで購入率が逆転する理由','SRM Simpson シンプソンのパラドックス CVR 表示ログ'],
+    [3,'/insights/classification-history.html','Reclassifying past orders','分類の変更と過去の注文数','Adobe Analytics lookback classification data 遡及 ルックバック'],
     [4,'/#about','Contact','連絡先','linkedin'],
     [4,'/privacy.html','Privacy & measurement','プライバシー・計測設定','consent 同意 変更 拒否 許可'],
     [4,'/sitemap_with_titles.html','Site map','サイトマップ','一覧']
@@ -319,10 +319,10 @@
       selected=-1;
       const items=find(input.value);
       const query=normalize(input.value);
-      count.textContent=query ? t(items.length+' result'+(items.length===1?'':'s'),items.length+'件の検索結果') : t('Suggested starting points','おすすめの入口');
+      count.textContent=query ? t(items.length+' result'+(items.length===1?'':'s'),items.length+'件の検索結果') : t('Suggested starting points','おすすめのページ');
       results.replaceChildren();
       hint.hidden=items.length>0;
-      hint.textContent=t('No match. Try one of these starting points.','該当する項目がありません。こちらから探せます。');
+      hint.textContent=t('No results found. Try one of these pages.','一致するページがありません。次のページからも探せます。');
       for(const item of items.length ? items : fallback){
         const a=node('a','find-match');
         a.href=item.path;

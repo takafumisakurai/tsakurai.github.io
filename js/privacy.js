@@ -16,9 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function showCurrentChoice() {
     const text = (en, ja) => document.documentElement.lang === 'ja' ? ja : en;
     const state = window.tsMeasurement.getStatus().consent;
-    status.textContent = state === 'granted' ? text('Allowed', '許可しています')
-      : state === 'denied' ? text('Declined', '拒否しています')
-      : text('No choice yet', '未選択です');
+    status.textContent = state === 'granted' ? text('You’ve allowed measurement.', '計測を許可しています。')
+      : state === 'denied' ? text('You’ve declined measurement.', '計測を拒否しています。')
+      : text('You haven’t chosen a setting yet.', '計測を許可するかどうかを選んでください。');
     choice.textContent = text('Change measurement choice', '計測設定を変更');
     action.hidden = !panel.hidden;
     cancel.hidden = panel.hidden || state === 'pending';

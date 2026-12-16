@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？ | Takafumi Sakurai</title>
-  <meta name="description" content="人物を識別するIDと、セッションを区切る無操作時間を別々に確認します。同じ12件の模擬操作でも、端末別・30分で7訪問、会員別・60分で3セッションになります。">
+  <meta name="description" content="人物IDと無操作時間を一つずつ変えて違いを確かめます。同じ12件の操作でも、端末IDで30分を区切りにすると7訪問、会員IDで60分を区切りにすると3セッションになります。">
   <link rel="canonical" href="https://www.tsakurai.com/ja/insights/analytics-cja-visits.html">
   <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/insights/analytics-cja-visits.html">
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/insights/analytics-cja-visits.html">
@@ -16,10 +16,10 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://www.tsakurai.com/ja/insights/analytics-cja-visits.html">
   <meta property="og:title" content="Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？ | Takafumi Sakurai">
-  <meta property="og:description" content="人物を識別するIDと、セッションを区切る無操作時間を別々に確認します。同じ12件の模擬操作でも、端末別・30分で7訪問、会員別・60分で3セッションになります。">
+  <meta property="og:description" content="人物IDと無操作時間を一つずつ変えて違いを確かめます。同じ12件の操作でも、端末IDで30分を区切りにすると7訪問、会員IDで60分を区切りにすると3セッションになります。">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/compare.png">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-connections/combined-dataset","https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-dataviews/create-dataview"],"url":"https://www.tsakurai.com/ja/insights/analytics-cja-visits.html","name":"Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？ | Takafumi Sakurai","inLanguage":"ja","description":"人物を識別するIDと、セッションを区切る無操作時間を別々に確認します。同じ12件の模擬操作でも、端末別・30分で7訪問、会員別・60分で3セッションになります。","image":"https://www.tsakurai.com/image/share/compare.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-connections/combined-dataset","https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-dataviews/create-dataview"],"url":"https://www.tsakurai.com/ja/insights/analytics-cja-visits.html","name":"Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？ | Takafumi Sakurai","inLanguage":"ja","description":"人物IDと無操作時間を一つずつ変えて違いを確かめます。同じ12件の操作でも、端末IDで30分を区切りにすると7訪問、会員IDで60分を区切りにすると3セッションになります。","image":"https://www.tsakurai.com/image/share/compare.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/discovery.css">
@@ -35,18 +35,18 @@
       <header>
         <a class="lab-kicker" href="/ja/insights.html">検証ノート / 技術解説</a>
         <h1>Adobe Analyticsの訪問数とCJAのセッション数が違うのはなぜ？</h1>
-        <p class="lede">人物を識別するIDと、セッションを区切る無操作時間を別々に確認します。同じ12件の模擬操作でも、端末別・30分で7訪問、会員別・60分で3セッションになります。</p>
+        <p class="lede">人物IDと無操作時間を一つずつ変えて違いを確かめます。同じ12件の操作でも、端末IDで30分を区切りにすると7訪問、会員IDで60分を区切りにすると3セッションになります。</p>
         <time class="published" datetime="2026-12-13">2026年12月13日</time>
       </header>
       <div class="reading">
-        <section><h2>同じ会員が端末を替えた場面を追う</h2><p>「Webとアプリ」を対象に、両側を端末ID・30分にそろえます。操作05を選んだまま、Customer Journey Analytics（CJA）側だけを会員IDに切り替えます。9時04分に端末D1のWebで商品を見た会員M1が、8分後に端末D2のアプリで商品を見ています。会員IDでまとめると、この2件が同じセッションに入ります。</p></section>
+        <section><h2>同じ会員が端末を替えた場面を追う</h2><p>「Webとアプリ」を選び、どちらのレポートも端末ID、無操作時間30分で集計します。操作05を選び、Customer Journey Analytics（CJA）の人物IDだけを「会員ID」に切り替えます。会員M1は9時04分に端末D1でWebの商品ページを開き、8分後に端末D2のアプリで商品を見ています。会員IDで集計すると、この2件が同じセッションにまとまり、セッション数は7から6に減ります。</p></section>
         <table>
-          <caption>Webの9件とアプリの3件を3通りの条件で集計した例</caption>
+          <caption>Webでの操作9件とアプリでの操作3件を、3通りの条件で集計した結果</caption>
           <thead><tr><th scope="col">集計キー</th><th scope="col">無操作時間</th><th scope="col">訪問・セッション数</th></tr></thead>
           <tbody><tr><th scope="row">端末3台</th><td>30分</td><td>7</td></tr><tr><th scope="row">会員2人</th><td>30分</td><td>6</td></tr><tr><th scope="row">会員2人</th><td>60分</td><td>3</td></tr></tbody>
         </table>
         <a class="lab-button" href="/ja/lab/compare.html#sim1.compare.all.device.30.5">12件の操作を比較する →</a>
-        <section><h2>セッションの境目になる空白を探す</h2><p>操作08を選びます。会員M1が9時16分に商品をカートに入れてから、9時53分に注文手続きを始めるまで37分空いています。無操作時間を30分から60分に延ばすと、この2件がつながります。ほかにも41分と50分の間隔がそれぞれ同じセッションに収まり、合計は6から3に減ります。</p></section><section><h2>接続とデータビューを確認する</h2><p>CJAの接続で対象データセットと人物IDを照合し、データビューで無操作時間と新しいセッションを開始する指標を確認します。ラボは全行に両方のIDを用意し、Analytics側を端末ID・30分に固定しています。無操作時間以外の区切りは扱わないため、実際の端末間の紐付けは別途確認が必要です。</p></section>
+        <section><h2>操作の間隔が何分空くとセッションが分かれるか</h2><p>操作08を選びます。会員M1が9時16分に商品をカートに入れてから、9時53分に注文手続きを始めるまでの間隔は37分です。無操作時間を30分に設定すると、注文手続きから新しいセッションが始まります。60分に延ばすと、この2件は同じセッションに入ります。41分と50分の間隔が空いた箇所でもセッションがつながり、合計は6から3に減ります。</p></section><section><h2>接続とデータビューを確認する</h2><p>CJAの接続で対象のデータセットと人物IDを、データビューで無操作時間と新しいセッションを開始する指標を確認します。この演習では、すべての操作に端末IDと会員IDを記録し、Adobe Analyticsの集計条件を端末ID、無操作時間30分に固定しています。同じIDの操作を区切る条件は無操作時間だけです。実環境では、端末をまたいだ行動をどうやって同一人物に結び付けているかも確認してください。</p></section>
         <section class="references"><h2>アドビ公式資料</h2>
           <ul class="directory"><li><a href="https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-connections/combined-dataset" rel="noopener noreferrer" target="_blank">Adobe CJA · 組み合わせイベントデータセット ↗</a></li>
           <li><a href="https://experienceleague.adobe.com/ja/docs/analytics-platform/using/cja-dataviews/create-dataview" rel="noopener noreferrer" target="_blank">Adobe CJA · データビューのセッション設定 ↗</a></li></ul>

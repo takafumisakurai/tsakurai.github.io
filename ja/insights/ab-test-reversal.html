@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-  <title>A/Bテストで購入率が20%改善したはずが、4%低下に逆転したのはなぜ？ | Takafumi Sakurai</title>
-  <meta name="description" content="この模擬実験では、Bの表示ログが2,000人分欠けていました。割り付けた全員を分母にすると、Bの購入率は6.0%から4.8%に下がり、Aは5.0%のままです。">
+  <title>A/BテストでB案の購入率がA案比で＋20%から−4%に変わったのはなぜ？ | Takafumi Sakurai</title>
+  <meta name="description" content="この模擬実験では、Bの表示ログが2,000人分欠けていたため、Bの購入率がAより20%高く見えました。割り付けた全員を分母にすると、Bの購入率は6.0%から4.8%に下がり、Aは5.0%のままです。">
   <link rel="canonical" href="https://www.tsakurai.com/ja/insights/ab-test-reversal.html">
   <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/insights/ab-test-reversal.html">
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/insights/ab-test-reversal.html">
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://www.tsakurai.com/ja/insights/ab-test-reversal.html">
-  <meta property="og:title" content="A/Bテストで購入率が20%改善したはずが、4%低下に逆転したのはなぜ？ | Takafumi Sakurai">
-  <meta property="og:description" content="この模擬実験では、Bの表示ログが2,000人分欠けていました。割り付けた全員を分母にすると、Bの購入率は6.0%から4.8%に下がり、Aは5.0%のままです。">
+  <meta property="og:title" content="A/BテストでB案の購入率がA案比で＋20%から−4%に変わったのはなぜ？ | Takafumi Sakurai">
+  <meta property="og:description" content="この模擬実験では、Bの表示ログが2,000人分欠けていたため、Bの購入率がAより20%高く見えました。割り付けた全員を分母にすると、Bの購入率は6.0%から4.8%に下がり、Aは5.0%のままです。">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/attribution.png">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A/Bテストで購入率が20%改善したはずが、4%低下に逆転したのはなぜ？","datePublished":"2026-12-15","dateModified":"2026-12-15","citation":["https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/","https://www.tsakurai.com/advanced/experiment.js"],"url":"https://www.tsakurai.com/ja/insights/ab-test-reversal.html","name":"A/Bテストで購入率が20%改善したはずが、4%低下に逆転したのはなぜ？ | Takafumi Sakurai","inLanguage":"ja","description":"この模擬実験では、Bの表示ログが2,000人分欠けていました。割り付けた全員を分母にすると、Bの購入率は6.0%から4.8%に下がり、Aは5.0%のままです。","image":"https://www.tsakurai.com/image/share/attribution.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A/BテストでB案の購入率がA案比で＋20%から−4%に変わったのはなぜ？","datePublished":"2026-12-15","dateModified":"2026-12-15","citation":["https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/","https://www.tsakurai.com/advanced/experiment.js"],"url":"https://www.tsakurai.com/ja/insights/ab-test-reversal.html","name":"A/BテストでB案の購入率がA案比で＋20%から−4%に変わったのはなぜ？ | Takafumi Sakurai","inLanguage":"ja","description":"この模擬実験では、Bの表示ログが2,000人分欠けていたため、Bの購入率がAより20%高く見えました。割り付けた全員を分母にすると、Bの購入率は6.0%から4.8%に下がり、Aは5.0%のままです。","image":"https://www.tsakurai.com/image/share/attribution.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/discovery.css">
@@ -34,19 +34,19 @@
     <article class="investigation">
       <header>
         <a class="lab-kicker" href="/ja/insights.html">検証ノート / 技術解説</a>
-        <h1>A/Bテストで購入率が20%改善したはずが、4%低下に逆転したのはなぜ？</h1>
-        <p class="lede">この模擬実験では、Bの表示ログが2,000人分欠けていました。割り付けた全員を分母にすると、Bの購入率は6.0%から4.8%に下がり、Aは5.0%のままです。</p>
+        <h1>A/BテストでB案の購入率がA案比で＋20%から−4%に変わったのはなぜ？</h1>
+        <p class="lede">この模擬実験では、Bの表示ログが2,000人分欠けていたため、Bの購入率がAより20%高く見えました。割り付けた全員を分母にすると、Bの購入率は6.0%から4.8%に下がり、Aは5.0%のままです。</p>
         <time class="published" datetime="2026-12-15">2026年12月15日</time>
       </header>
       <div class="reading">
-        <section><h2>表示ログにいない購入者90人を確認する</h2><p>Kinu Marketでは、AとBに訪問者を1万人ずつ割り付けました。ダッシュボードはBの購入者480人全員を、表示記録がある8,000人で割っています。ラボで「表示ログの欠損を訪問者IDで追う」を開くと、記録が欠けた2,000人のうち90人が購入者だと分かります。ログの欠損だけでは、実際にBが画面に表示されたかどうかは判断できません。</p></section>
+        <section><h2>表示記録のない購入者90人を確認する</h2><p>Kinu Marketでは、訪問者をAとBに1万人ずつ割り付けました。ダッシュボードでは、Bの購入者数480人を、表示記録のある8,000人で割って購入率を計算しています。演習で「表示ログの欠損を訪問者IDで追う」を開くと、記録が欠けた2,000人のうち90人が購入者だと分かります。記録がないというだけでは、実際にBが画面に表示されたかどうかは判断できません。</p></section>
         <table>
-          <caption>架空の店舗Kinu Marketで訪問者2万人の購入率を集計条件別に比較</caption>
+          <caption>架空の店舗Kinu Marketの訪問者2万人を対象に、集計条件を変えて購入率を比較</caption>
           <thead><tr><th scope="col">集計条件</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
           <tbody><tr><th scope="row">表示ログ</th><td>5.00%</td><td>6.00%</td></tr><tr><th scope="row">全割付ユーザー</th><td>5.00%</td><td>4.80%</td></tr><tr><th scope="row">モバイルのみ</th><td>3.00%</td><td>3.50%</td></tr><tr><th scope="row">パソコンのみ</th><td>13.00%</td><td>16.50%</td></tr><tr><th scope="row">両群ともモバイル85%</th><td>4.50%</td><td>5.45%</td></tr></tbody>
         </table>
         <a class="lab-button" href="/ja/advanced.html#experiment">A/Bテストの逆転を再現する →</a>
-        <section><h2>購入者数を固定して分母を切り替える</h2><p>「表示ログ」から「全割付ユーザー」に切り替えます。Bは480人÷8,000人から480人÷10,000人に変わり、Aは500人÷10,000人のままです。Aを基準にしたBの相対改善率は＋20%から−4%に逆転します。端末構成を補正する前の購入率の差は−0.20ポイントで、95%信頼区間は約−0.80〜＋0.40ポイントとゼロを含むため、どちらが優れているかは断定できません。</p></section><section><h2>標本比率の不一致（SRM）を調べる</h2><p>表示ログの人数はAが1万人、Bが8,000人で、予定した1対1の割付比率から外れています。「表示ログの一部が復旧した場合を再現する」で復旧率を95%にすると、100人分の欠損が残っていても、SRM検定のp値は0.4784になり、5%水準では偏りを検出できません。割付、表示、購入の記録を訪問者IDで照合して、欠損を特定します。</p></section><section><h2>端末別ではどちらもBが上回るのに、全体では下回る理由</h2><p>購入率が低いモバイルの割合はAで80%、Bで90%です。端末構成の違いで全体の比較が逆転する、シンプソンのパラドックスの例です。「02 / 集計の逆転を読み解く」で「全体の比率に戻す」を押し、両群のモバイル比率を85%にそろえると、Bが0.95ポイント上回ります。ラボでは端末別の人数をあらかじめ固定しています。補正後の差だけでは施策の効果を断定できないため、実際のテストではBの全面展開を保留し、端末別の割付方法と表示ログの記録条件を確認します。</p></section>
+        <section><h2>購入者数を変えずに分母を切り替える</h2><p>「表示ログ」から「全割付ユーザー」に切り替えます。Bの購入者数は480人のまま、分母が8,000人から10,000人に変わります。Aは500人÷10,000人のままです。Aを基準にしたBの相対改善率は＋20%から−4%に変わります。端末構成を補正する前の購入率の差（B−A）は−0.20ポイントです。95%信頼区間は約−0.80〜＋0.40ポイントで、ゼロを含むため、どちらの案が優れているかは断定できません。</p></section><section><h2>標本比率の不一致（SRM）を調べる</h2><p>表示ログに記録された人数はAが1万人、Bが8,000人で、予定した1対1の割付比率から外れています。「表示ログの一部が復旧した場合を再現する」で復旧率を95%にすると、100人分の記録が欠けたままでも、SRM検定のp値は0.4784となり、5%水準では偏りを検出できません。欠けている記録を特定するには、割付、表示、購入の記録を訪問者IDで照合します。</p></section><section><h2>端末別ではBが上回るのに、全体では下回る理由</h2><p>モバイルでの購入率はパソコンより低く、モバイル利用者の割合はAで80%、Bで90%です。この端末構成の違いで全体の結果が逆転します。シンプソンのパラドックスと呼ばれる現象です。「02 / 集計の逆転を読み解く」で「全体の比率に戻す」を押し、両群のモバイル比率を85%にそろえると、Bの購入率がAを0.95ポイント上回ります。この演習では端末別の人数をあらかじめ固定しています。補正後の差だけでは施策の効果を断定できません。実際のテストでBを全面的に採用する前に、端末別の割付方法と表示ログの記録条件を確認してください。</p></section>
         <section class="references"><h2>参考資料と計算コード</h2>
           <ul class="directory"><li><a href="https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/" rel="noopener noreferrer" target="_blank">Microsoft Research · A/Bテストにおける標本比率の不一致の診断（英語） ↗</a></li>
           <li><a href="https://www.tsakurai.com/advanced/experiment.js" rel="noopener noreferrer" target="_blank">Advanced Lab · 購入率、SRM検定、端末構成の補正に使う計算コード ↗</a></li></ul>

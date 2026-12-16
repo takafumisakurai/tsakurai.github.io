@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <title>Web SDK Lab | Takafumi Sakurai</title>
-  <meta name="description" content="Preview XDM events locally or test a consented Web SDK request in the lab.">
+  <meta name="description" content="Preview XDM events in your browser. If you allow measurement, you can also send a test request with the Web SDK.">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/web-sdk-experiments.css">
@@ -22,7 +22,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/lab/web-sdk.html">
   <meta property="og:title" content="Web SDK Lab | Takafumi Sakurai">
-  <meta property="og:description" content="Preview XDM events locally or test a consented Web SDK request in the lab.">
+  <meta property="og:description" content="Preview XDM events in your browser. If you allow measurement, you can also send a test request with the Web SDK.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/web-sdk.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -36,9 +36,9 @@
     <section class="lab-intro">
       <p class="lab-kicker">Adobe Experience Platform</p>
       <h1>Web SDK Lab</h1>
-      <p data-ja="イベントを組み立て、Adobe に送る前のデータの形を確認できます。下のプレビュー操作はすべてブラウザー内で完結します。">Build an event and inspect the data it would contain. All the previews below run in your browser.</p>
-      <p class="lab-note" data-ja="このサイトで計測を許可済みの場合、このページの表示は Lab に送信されます。">If you already allow measurement on this site, opening this page sends a page view to the Lab.</p>
-      <a href="#live-measurement" data-ja="計測の選択と実際の送信結果を見る ↓">Review consent and live results ↓</a>
+      <p data-ja="XDM イベントを組み立てて、データ構造を確認します。プレビューの内容はブラウザの外に送信されません。">Build an XDM event and inspect its structure. All preview data stays in your browser.</p>
+      <p class="lab-note" data-ja="このサイトで計測を許可している場合は、このページを開いた時点でページビューを検証環境に送信します。">If you’ve already allowed measurement on this site, opening this page sends a page view to the lab.</p>
+      <a href="#live-measurement" data-ja="計測設定とテスト送信の結果を確認する ↓">View measurement settings and test results ↓</a>
     </section>
 
     <section class="lab-panel sdk-builder" aria-labelledby="builder-title">
@@ -52,23 +52,23 @@
               <label><input type="radio" name="sdk-mode" value="page" checked><span data-ja="ページ表示">Page view</span></label>
               <label><input type="radio" name="sdk-mode" value="custom"><span data-ja="カスタム">Custom</span></label>
               <label><input type="radio" name="sdk-mode" value="scroll"><span data-ja="スクロール">Scroll</span></label>
-              <label><input type="radio" name="sdk-mode" value="receipt"><span data-ja="購入">Receipt</span></label>
+              <label><input type="radio" name="sdk-mode" value="receipt"><span data-ja="購入">Purchase</span></label>
             </div>
           </fieldset>
           <div id="sdk-page">
             <label for="sdk-page-name" data-ja="ページ名">Page name</label>
             <input id="sdk-page-name" type="text" maxlength="80" value="Portfolio / Projects" autocomplete="off" spellcheck="false">
-            <p class="lab-note" data-ja="ページ名を変えると、webPageDetails の name が変わります。URL は架空の固定値です。">Change the page name to update name in webPageDetails. The sample URL stays fixed.</p>
+            <p class="lab-note" data-ja="ページ名を変更すると、webPageDetails の name に反映されます。サンプルの URL は変わりません。">Edit the page name to update the name field in webPageDetails. The sample URL stays the same.</p>
           </div>
           <div id="sdk-custom" hidden>
             <label for="sdk-event-name" data-ja="カスタムイベント名">Custom event name</label>
             <input id="sdk-event-name" type="text" maxlength="80" value="project.open" autocomplete="off" spellcheck="false">
-            <label for="sdk-event-value" data-ja="数値（1 〜 999）">Value (1–999)</label>
+            <label for="sdk-event-value" data-ja="数値（1〜999）">Value (1–999)</label>
             <input id="sdk-event-value" type="number" min="1" max="999" step="1" value="1" autocomplete="off">
-            <p class="lab-note" data-ja="この例ではイベント名を eventType に、数値を Analytics の event1 に設定します。">This example puts the name in eventType and the numeric value in Analytics event1.</p>
+            <p class="lab-note" data-ja="イベント名は eventType に、数値は Analytics の event1 に設定します。">The preview maps the event name to eventType and the number to Analytics event1.</p>
           </div>
           <div id="sdk-receipt" hidden>
-            <label for="sdk-order" data-ja="移行ラボの注文">Migration lab receipt</label>
+            <label for="sdk-order" data-ja="移行ラボの注文">Sample order from the migration lab</label>
             <select id="sdk-order" class="lab-button secondary">
               <option value="M101">M101</option>
               <option value="M102" selected>M102</option>
@@ -76,18 +76,18 @@
             </select>
             <div class="sdk-sample">
               <strong id="sdk-line"></strong>
-              <span data-ja="購入方法を eVar5 に、数量を掛けた金額を priceTotal に設定した修正例です。注文情報は送信しません。">The corrected example uses the checkout method for eVar5 and the full line amount for priceTotal. No order data is sent.</span>
+              <span data-ja="この修正例では、購入方法を eVar5 に、単価に数量を掛けた金額を priceTotal に設定します。注文情報は送信しません。">In this corrected example, eVar5 holds the checkout method and priceTotal equals the unit price multiplied by the quantity. No order data is sent.</span>
             </div>
             <div class="lab-actions">
-              <a id="sdk-mapper" href="/lab/xdm.html" data-ja="移行前の変数を見る →">Map the original hit →</a>
-              <a id="sdk-migration" href="/lab/migration.html" data-ja="移行前後を比較 →">Compare both builds →</a>
+              <a id="sdk-mapper" href="/lab/xdm.html" data-ja="移行前の変数を見る →">View the original variables →</a>
+              <a id="sdk-migration" href="/lab/migration.html" data-ja="移行前後を比較 →">Compare events before and after migration →</a>
             </div>
           </div>
           <div id="sdk-scroll" hidden>
-            <label for="sdk-depth"><span data-ja="スクロール位置のシミュレーション">Simulated scroll depth</span> <output id="sdk-position" for="sdk-depth">0%</output></label>
+            <label for="sdk-depth"><span data-ja="スクロール率のシミュレーション">Simulated scroll depth</span> <output id="sdk-position" for="sdk-depth">0%</output></label>
             <input id="sdk-depth" type="range" min="0" max="100" value="0">
             <div class="sdk-scale" aria-hidden="true"><span>0%</span><strong>50%</strong><span>100%</span></div>
-            <p class="lab-note" data-ja="スライダーが初めて 50% に達した時にだけイベントを作ります。その後、位置を戻しても重複しません。">Move the slider to 50% to create one event. Crossing the threshold again won’t create a duplicate.</p>
+            <p class="lab-note" data-ja="スライダーの値が初めて50%以上になると、イベントを1件生成します。もう一度50%を超えても、イベントは重複しません。">The first time the slider reaches or passes 50%, the lab creates one event. Crossing the threshold again won’t create a duplicate.</p>
             <button type="button" class="lab-button secondary" id="sdk-reset" data-ja="最初から試す">Reset scroll</button>
           </div>
         </div>
@@ -103,7 +103,7 @@
       <section class="lab-panel" aria-labelledby="fpid-title">
         <p class="lab-kicker" data-ja="ローカル実験 02 · 送信なし">Local experiment 02 · No transmission</p>
         <h2 id="fpid-title" data-ja="FPID と再訪">FPID on a return visit</h2>
-        <p data-ja="サイトが管理する端末 ID（FPID）の例です。再訪時には同じ ID を使い、期限が切れると次の訪問で新しい ID に変わります。">A first-party device ID (FPID) is managed by the site. In this example, visits reuse the ID until it expires.</p>
+        <p data-ja="この例では、サイトが管理する端末 ID（FPID）を再訪時も使います。有効期限が切れると、次の訪問時に新しい ID を発行します。">A first-party device ID (FPID) is an identifier a site manages. In this simulation, you keep the same ID on return visits until it expires.</p>
         <div class="sdk-sample" role="status">
           <strong id="sdk-id"></strong>
           <span id="sdk-visit"></span>
@@ -113,12 +113,12 @@
           <button type="button" class="lab-button secondary" id="sdk-expire" data-ja="期限切れにする">Expire ID</button>
         </div>
         <p class="lab-note" data-ja="架空の番号だけを使います。この実験では Cookie を読み書きしません。">The numbers are fictional. This simulation never reads or writes cookies.</p>
-        <a href="/lab/identity.html#journey" data-ja="共有端末での再訪とID統合を試す →">Try identity resolution on a shared device →</a>
+        <a href="/lab/identity.html#journey" data-ja="共有端末での再訪と ID 統合を試す →">Try identity resolution on a shared device →</a>
       </section>
       <section class="lab-panel" aria-labelledby="offer-title">
         <p class="lab-kicker" data-ja="ローカル実験 03 · 送信なし">Local experiment 03 · No transmission</p>
         <h2 id="offer-title" data-ja="オファーの表示を比べる">Compare two offers</h2>
-        <p data-ja="同じ場所に表示する見出しを切り替えます。ここでは配信リクエストを行わず、用意した 2 案を表示します。">Switch between two sample headlines in the same placement. Both are built into this page, so no offer request is made.</p>
+        <p data-ja="同じ場所に表示する見出しを切り替えて、2案を見比べます。どちらもページ内に用意したサンプルなので、配信リクエストは発生しません。">Switch between two headlines in the same spot. Both are built into this page, so the preview never requests an offer.</p>
         <div class="sdk-sample" role="status">
           <strong id="sdk-variant"></strong>
           <span id="sdk-offer"></span>
@@ -134,7 +134,7 @@
       <p class="lab-kicker" data-ja="実際の送信 · Adobe Analytics">Live measurement · Adobe Analytics</p>
       <h2 id="live-title" data-ja="Web SDK でテスト送信">Test the Web SDK</h2>
       <p><span data-ja="送信先">Destination</span> · <strong>[LAB-QA] tsakurai.com</strong></p>
-      <p data-ja="計測の選択はこのサイト全体で共有されます。許可すると、ページ表示と下のテストクリックを本番集計とは別の Lab に送信します。プレビューの入力内容や URL のクエリーは送りません。">This choice applies across the site. With your permission, this page sends its page view and test clicks to the Lab, separate from portfolio reporting. Preview inputs and URL queries are excluded.</p>
+      <p data-ja="計測設定はサイト全体に適用されます。計測を許可すると、ページビューとテストクリックのイベントを本番とは別の検証環境に送信します。プレビューに入力した内容や URL のクエリ文字列は送信しません。">Your choice applies across the site. If you allow measurement, this page sends page views and test clicks to a separate lab environment. The page excludes preview inputs and URL query strings from these requests.</p>
       <div class="lab-actions">
         <button type="button" class="lab-button" id="allow" data-ja="計測を許可">Allow measurement</button>
         <button type="button" class="lab-button secondary" id="deny" data-ja="計測を拒否・同意を撤回">Decline or withdraw consent</button>
@@ -143,7 +143,7 @@
       <p id="status" role="status" lang="ja">同意状態を確認しています</p>
       <h3 id="results-title" data-ja="送信結果">Live results</h3>
       <pre class="lab-log" id="results" tabindex="0" aria-label="Web SDK validation results">[]</pre>
-      <p class="lab-note" data-ja="成功表示は Edge Network の応答までの確認です。レポートへの反映は Adobe Analytics で別途確認します。">Success confirms a response from Edge Network. Check Adobe Analytics separately to verify reporting.</p>
+      <p class="lab-note" data-ja="「edge-response-success」は、Edge Network から応答があったことを示します。イベントが集計されたかどうかは、Adobe Analytics のレポートで確認してください。">The status “edge-response-success” confirms that the Edge Network responded. Check the Adobe Analytics report to see whether it counted the event.</p>
       <div class="lab-actions">
         <a href="/5.html#catalog" data-ja="Adobe Analytics 実装カタログ →">Adobe Analytics implementation catalog →</a>
         <a href="/privacy.html" data-ja="プライバシー →">Privacy →</a>

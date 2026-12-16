@@ -4,7 +4,7 @@
   <!-- Generated from /lab/data-view.html by scripts/catalog.py -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Customer Journey Analyticsのセッションの区切り方を変え、チャネル別の売上がどう変わるかを比べます。">
+  <meta name="description" content="Customer Journey Analyticsでセッションの区切り方を変えると、チャネル別の売上がどう変わるかを確かめます。">
   <meta name="referrer" content="no-referrer">
   <title data-ja="CJAのデータビュー | Takafumi Sakurai" data-en="CJA Data View Simulator | Takafumi Sakurai">CJAのデータビュー | Takafumi Sakurai</title>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
@@ -23,7 +23,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://www.tsakurai.com/ja/lab/data-view.html">
   <meta property="og:title" content="CJAのデータビュー | Takafumi Sakurai">
-  <meta property="og:description" content="Customer Journey Analyticsのセッションの区切り方を変え、チャネル別の売上がどう変わるかを比べます。">
+  <meta property="og:description" content="Customer Journey Analyticsでセッションの区切り方を変えると、チャネル別の売上がどう変わるかを確かめます。">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/data-view.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/data-view.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/data-view.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/data-view.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CJAのデータビュー | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/data-view.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Customer Journey Analyticsのセッションの区切り方を変え、チャネル別の売上がどう変わるかを比べます。","image":"https://www.tsakurai.com/image/share/data-view.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CJAのデータビュー | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/data-view.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Customer Journey Analyticsでセッションの区切り方を変えると、チャネル別の売上がどう変わるかを確かめます。","image":"https://www.tsakurai.com/image/share/data-view.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -42,8 +42,8 @@
     <section class="lab-intro">
       <p class="lab-kicker">Customer Journey Analytics</p>
       <h1 data-ja="CJAのデータビュー" data-en="CJA Data View Simulator">CJAのデータビュー</h1>
-      <p data-ja="セッションのタイムアウトを30分から60分に延ばすと、メール経由の売上が8,000円増えます。集計が変わった注文を探してみましょう。" data-en="Extend the session timeout from 30 to 60 minutes and Email gains ¥8,000 in revenue. Which order moved?">セッションのタイムアウトを30分から60分に延ばすと、メール経由の売上が8,000円増えます。集計が変わった注文を探してみましょう。</p>
-      <p class="lab-note" data-ja="架空の顧客3人 · 14イベント · 注文7件。ブラウザー内で完結する簡易モデルです。" data-en="3 fictional shoppers · 14 events · 7 orders. This simplified model runs in your browser.">架空の顧客3人 · 14イベント · 注文7件。ブラウザー内で完結する簡易モデルです。</p>
+      <p data-ja="セッションのタイムアウトを30分から60分に延ばすと、メール経由として集計される売上が8,000円増えます。どの注文が新たにメール経由になったのでしょうか。" data-en="Extending the session timeout from 30 to 60 minutes shifts ¥8,000 in revenue to Email. Which order accounts for the difference?">セッションのタイムアウトを30分から60分に延ばすと、メール経由として集計される売上が8,000円増えます。どの注文が新たにメール経由になったのでしょうか。</p>
+      <p class="lab-note" data-ja="架空の顧客3人 · 14イベント · 注文7件。ブラウザ内で完結する簡易モデルです。" data-en="3 fictional shoppers · 14 events · 7 orders. This simplified model runs in your browser.">架空の顧客3人 · 14イベント · 注文7件。ブラウザ内で完結する簡易モデルです。</p>
     </section>
     <noscript>Enable JavaScript to run the simulation. シミュレーションにはJavaScriptが必要です。</noscript>
 
@@ -117,10 +117,10 @@
         <section><h3 data-ja="変更後" data-en="After">変更後</h3><p class="dv-credit" id="dv-credit-b"></p><p id="dv-why-b"></p></section>
       </div>
       <details>
-        <summary data-ja="14イベントの元データとセッション区切り" data-en="All 14 events and session boundaries">14イベントの元データとセッション区切り</summary>
+        <summary data-ja="14件のイベントとセッションの区切り" data-en="All 14 events and session boundaries">14件のイベントとセッションの区切り</summary>
         <div class="dv-scroll" role="region" tabindex="0" aria-labelledby="dv-caption">
           <table>
-            <caption id="dv-caption" data-ja="時刻はすべて同日。強調した行は選択中の購入です。各顧客のセッションを開始順に示します。" data-en="All times are on the same day. The selected purchase is highlighted. Session numbers start at 1 for each shopper.">時刻はすべて同日。強調した行は選択中の購入です。各顧客のセッションを開始順に示します。</caption>
+            <caption id="dv-caption" data-ja="イベントはすべて同じ日に発生しました。選択中の購入を強調表示し、顧客ごとにセッションに開始順の番号を付けています。" data-en="All times are on the same day. The selected purchase is highlighted. Session numbers start at 1 for each shopper.">イベントはすべて同じ日に発生しました。選択中の購入を強調表示し、顧客ごとにセッションに開始順の番号を付けています。</caption>
             <thead><tr>
               <th scope="col" data-ja="番号" data-en="ID">番号</th><th scope="col" data-ja="時刻" data-en="Time">時刻</th><th scope="col" data-ja="顧客" data-en="Shopper">顧客</th>
               <th scope="col" data-ja="操作" data-en="Action">操作</th><th scope="col" data-ja="記録された流入元" data-en="Raw channel">記録された流入元</th>
@@ -134,7 +134,7 @@
     </section>
     <section class="lab-panel" id="analysis" aria-labelledby="dv-analysis-title">
       <h2 id="dv-analysis-title" data-ja="同じ14イベントで対象範囲と配分を比較" data-en="Segment and attribute the same 14 events">同じ14イベントで対象範囲と配分を比較</h2>
-      <p class="lab-note" data-ja="記録された流入元を条件に、一致したイベントだけ、またはそのセッションや顧客の全イベントを抽出します。上の設定を変えると両方の表が更新されます。" data-en="Match a recorded channel, then include just those events, their sessions or each shopper’s entire day. Both tables use the settings above.">記録された流入元を条件に、一致したイベントだけ、またはそのセッションや顧客の全イベントを抽出します。上の設定を変えると両方の表が更新されます。</p>
+      <p class="lab-note" data-ja="流入元を選び、集計対象を切り替えます。一致したイベントだけに絞ることも、同じセッションや同じ顧客の全イベントに広げることもできます。上の設定を変えると両方の表が更新されます。" data-en="Match a recorded channel, then include just those events, their sessions or each shopper’s entire day. Both tables use the settings above.">流入元を選び、集計対象を切り替えます。一致したイベントだけに絞ることも、同じセッションや同じ顧客の全イベントに広げることもできます。上の設定を変えると両方の表が更新されます。</p>
       <div class="dv-breakdown">
         <label><span data-ja="記録された流入元" data-en="Raw channel">記録された流入元</span>
           <select id="dv-match">
@@ -172,7 +172,7 @@
         </table>
       </div>
       <p id="dv-orders" role="status" aria-atomic="true"></p>
-      <p class="lab-note" data-ja="金額条件は購入指標だけに適用します。流入元別の表では、変更後の集計対象に対して永続性設定と別の配分モデルを比較します。接点は購入時点までの同一セッションに記録された流入元です。均等配分では同じ流入元の再登場も1接点とし、小数は表示時に丸めます。" data-en="The amount filter affects the purchase metric only. For orders in the edited segment, compare the view’s persistence rule with a separate attribution model. Each recorded channel up to and including the purchase in the same session counts as one touch, including repeat channels. Linear splits credit equally. Figures are rounded for display.">金額条件は購入指標だけに適用します。流入元別の表では、変更後の集計対象に対して永続性設定と別の配分モデルを比較します。接点は購入時点までの同一セッションに記録された流入元です。均等配分では同じ流入元の再登場も1接点とし、小数は表示時に丸めます。</p>
+      <p class="lab-note" data-ja="金額条件は売上と注文数だけに適用します。流入元別の表では、変更後の注文について、永続性の設定と選択した配分モデルで結果を比べます。購入時点までに同じセッションで記録された流入元が配分対象です。均等配分では、同じ流入元でも記録されるたびに1つの接点と数えます。表示時に端数を丸めます。" data-en="The amount filter affects the purchase metric only. For orders in the edited segment, compare the view’s persistence rule with a separate attribution model. Every time a channel appears in the session up to and including the purchase, it counts as a touchpoint. The Linear model splits credit equally across those touchpoints. Figures are rounded for display.">金額条件は売上と注文数だけに適用します。流入元別の表では、変更後の注文について、永続性の設定と選択した配分モデルで結果を比べます。購入時点までに同じセッションで記録された流入元が配分対象です。均等配分では、同じ流入元でも記録されるたびに1つの接点と数えます。表示時に端数を丸めます。</p>
       <nav class="lab-actions" aria-labelledby="dv-lessons">
         <span class="lab-note" id="dv-lessons" data-ja="別の例で試す" data-en="Explore other samples">別の例で試す</span>
         <a href="/ja/lab/compare.html">Analytics vs CJA →</a>
@@ -184,7 +184,7 @@
       <div class="lr-bar">
         <div>
           <h2 id="lab-report-title" data-ja="検証レポート" data-en="Lab report">検証レポート</h2>
-          <p class="lab-note" data-ja="結果を端末に保存するか、同じ条件を再現できるリンクを共有できます。" data-en="Save results locally or share a link to replay these settings.">結果を端末に保存するか、同じ条件を再現できるリンクを共有できます。</p>
+          <p class="lab-note" data-ja="結果を端末に保存できます。同じ設定で試せるリンクも共有できます。" data-en="Save the results to your device or share a link that opens this example with your settings.">結果を端末に保存できます。同じ設定で試せるリンクも共有できます。</p>
         </div>
         <div class="lr-actions">
           <button type="button" class="lab-button secondary" id="lab-share" data-ja="設定リンクをコピー" hidden data-en="Copy settings link">設定リンクをコピー</button>
@@ -217,8 +217,8 @@
     </section>
     <!-- public reading -->
     <section class="worked-example">
-      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
-      <p data-ja="セッション内で最新のチャネルを使い、タイムアウトを30分から60分に延ばします。36分の空白を挟んだ購入#09がメール経由のセッションに含まれ、メールの売上は12,000円から20,000円に増えます。総売上は44,000円のままです。" data-en="Use the most recent channel in each session and extend the timeout from 30 to 60 minutes. After 36 minutes of inactivity, purchase #09 now falls in the earlier Email session. Email revenue rises from ¥12,000 to ¥20,000 while total revenue stays at ¥44,000.">セッション内で最新のチャネルを使い、タイムアウトを30分から60分に延ばします。36分の空白を挟んだ購入#09がメール経由のセッションに含まれ、メールの売上は12,000円から20,000円に増えます。総売上は44,000円のままです。</p>
+      <h2 data-ja="データで見る具体例" data-en="Worked example">データで見る具体例</h2>
+      <p data-ja="流入元を「セッション内で最新の値」に設定し、タイムアウトを30分から60分に延ばします。前の操作から36分後の購入イベント#09が、メール経由で始まったセッションに含まれるようになります。メール経由の売上は12,000円から20,000円に増えますが、総売上は44,000円のままです。" data-en="Use the most recent channel in each session and extend the timeout from 30 to 60 minutes. Purchase #09, which followed a 36-minute gap, now belongs to the earlier Email session. Revenue attributed to Email rises from ¥12,000 to ¥20,000. Total revenue stays at ¥44,000.">流入元を「セッション内で最新の値」に設定し、タイムアウトを30分から60分に延ばします。前の操作から36分後の購入イベント#09が、メール経由で始まったセッションに含まれるようになります。メール経由の売上は12,000円から20,000円に増えますが、総売上は44,000円のままです。</p>
     </section>
     <!-- end reading -->
   </main>

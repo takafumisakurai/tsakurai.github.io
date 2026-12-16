@@ -41,7 +41,7 @@
     <section class="lab-intro">
       <p class="lab-kicker">Adobe Analytics · Segmentation</p>
       <h1 data-ja="セグメントの範囲を比較">Segment Visualizer</h1>
-      <p data-ja="「購入」を条件にしたのに、なぜサポートの閲覧も集計されるのでしょうか。3人の行動履歴で、コンテナによる違いを比較できます。">Why can a purchase segment include a support page? Switch containers and follow three shoppers across two days.</p>
+      <p data-ja="「購入」を条件にしたのに、なぜサポートページの閲覧まで集計されるのでしょうか。3人の2日間の行動履歴を使って、コンテナごとの違いを比べてみましょう。">Why can a purchase segment include a support page? Switch containers and follow three shoppers across two days.</p>
     </section>
 
     <section class="lab-panel" aria-labelledby="seg-title">
@@ -84,7 +84,7 @@
               <strong>Visit</strong>
               <span class="seg-count" id="seg-visit"></span>
               <span class="seg-track" aria-hidden="true"><span></span></span>
-              <span data-ja="一致した訪問全体">Whole matching visits</span>
+              <span data-ja="一致した訪問全体">All hits in matching visits</span>
             </span>
           </label>
           <label>
@@ -93,7 +93,7 @@
               <strong>Visitor</strong>
               <span class="seg-count" id="seg-visitor"></span>
               <span class="seg-track" aria-hidden="true"><span></span></span>
-              <span data-ja="該当者の期間内の全訪問">All visits by matching visitors in range</span>
+              <span data-ja="該当する訪問者の期間内の全訪問">All visits by matching visitors in range</span>
             </span>
           </label>
         </div>
@@ -117,7 +117,7 @@
       <div class="lr-bar">
         <div>
           <h2 id="lab-report-title" data-ja="検証レポート">Lab report</h2>
-          <p class="lab-note" data-ja="結果を端末に保存するか、同じ条件を再現できるリンクを共有できます。">Save results locally or share a link to replay these settings.</p>
+          <p class="lab-note" data-ja="結果を端末に保存できます。同じ設定で試せるリンクも共有できます。">Save the results to your device or share a link that opens this example with your settings.</p>
         </div>
         <div class="lr-actions">
           <button type="button" class="lab-button secondary" id="lab-share" data-ja="設定リンクをコピー" hidden>Copy settings link</button>
@@ -133,14 +133,14 @@
       </details>
     </section>
     <aside class="seg-method">
-      <p class="lab-note" data-ja="各人が1日に1回訪問する架空のデータです。各ヒットには1つの操作を記録します。期間内のヒットに単一の包含条件を適用し、変数の持続や入れ子の条件は扱いません。計算はブラウザ内で完結します。">In this fictional data, each shopper visits once a day and each hit records one action. The model applies one inclusion rule within the selected period and omits variable persistence and nested conditions. All calculations run in your browser.</p>
+      <p class="lab-note" data-ja="各人が1日に1回訪問する架空のデータです。各ヒットには1つの操作を記録します。選択した期間内で、指定した操作に一致するヒットを探します。変数の持続や条件の入れ子は扱いません。計算はブラウザ内で完結します。">In this fictional data, each shopper visits once a day and each hit records one action. The model applies one inclusion rule within the selected period and omits variable persistence and nested conditions. All calculations run in your browser.</p>
       <a href="https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/seg-containers" id="seg-docs" data-ja="Adobe公式資料 · セグメントコンテナ ↗" target="_blank" rel="noopener noreferrer">Adobe documentation · Segment containers ↗</a>
     </aside>
     <!-- public reading -->
     <section class="worked-example">
-      <h2 data-ja="模擬データで分かること">Worked example</h2>
-      <p data-ja="「購入」と「2日間」を選ぶと、対象はヒット単位で2ヒット、訪問単位で6ヒット、訪問者単位で11ヒットです。訪問者Bが購入の翌日に開いたサポートページは、訪問者単位でのみ含まれます。">Select Purchase and Both days. Hit includes 2 hits, Visit includes 6 and Visitor includes 11. Only Visitor includes the support page that B opened the day after buying.</p>
-      <a href="/insights/segment-containers.html" data-ja="条件と結果の解説を読む →">Read the full investigation →</a>
+      <h2 data-ja="データで見る具体例">Worked example</h2>
+      <p data-ja="「購入」と「2日間」を選びます。抽出されるヒット数は、Hit（ヒット）で2件、Visit（訪問）で6件、Visitor（訪問者）で11件です。訪問者Bが購入の翌日に開いたサポートページまで含むのは、Visitorだけです。">Select “Purchase” and “Both days”. The Hit container includes 2 hits, Visit includes 6 and Visitor includes 11. Only Visitor includes the support page that shopper B viewed the day after making a purchase.</p>
+      <a href="/insights/segment-containers.html" data-ja="集計条件と結果の解説を読む →">Read the full investigation →</a>
     </section>
     <!-- end reading -->
   </main>

@@ -21,12 +21,12 @@
     <div class="lab-intro">
       <p class="lab-kicker"><time datetime="2026-12-12" data-ja="更新日 2026年12月12日">Updated December 12, 2026</time></p>
       <h1 data-ja="プライバシー・計測設定">Privacy and measurement</h1>
-      <p data-ja="閲覧や操作の計測を許可するかどうかを選べます。拒否してもポートフォリオをご覧いただけます。">You decide whether this site measures your visits and interactions. You can use the portfolio even if you decline.</p>
+      <p data-ja="このサイトで閲覧や操作の計測を許可するかどうかを選べます。拒否してもサイトは引き続きご利用いただけます。">You can choose whether this site measures your visits and interactions. You can still use the site if you decline.</p>
     </div>
 
     <section class="lab-panel" id="privacy-settings" aria-labelledby="preference-title">
       <div>
-        <h2 id="preference-title" data-ja="このブラウザーでの計測">Measurement in this browser</h2>
+        <h2 id="preference-title" data-ja="このブラウザでの計測設定">Measurement settings for this browser</h2>
         <p id="preference-fallback" data-ja="計測設定を表示できない場合は、JavaScriptを有効にして再読み込みしてください。">If the controls do not appear, enable JavaScript and reload the page.</p>
         <p id="preference-status" role="status" hidden></p>
       </div>
@@ -35,13 +35,13 @@
     </section>
 
     <section class="privacy-section">
-      <h2 data-ja="計測する情報">What we measure</h2>
+      <h2 data-ja="計測する情報">What this site measures</h2>
       <div>
-        <p data-ja="「計測を許可」を選んだ場合に、Adobe Analyticsでサイトの利用状況を調べ、Adobe Targetでページの表示パターンをテストします。計測用のツールは許可後に読み込みます。">This site uses Adobe Analytics to understand visits and interactions and Adobe Target to test page variations. These tools load only after you choose “Allow measurement”.</p>
-        <p data-ja="計測対象は、ページやセクションの名前、移動や連絡先リンクのクリック、おおよそのスクロール位置、端末とブラウザーの情報、Adobeが発行した訪問者IDです。作品やラボへの移動は決められた名前で記録します。LinkedInのクリックから、メッセージの送受信の有無はわかりません。">Measurement includes fixed page and section names, navigation and contact-link clicks, approximate scroll depth, device and browser information, and Adobe-generated visitor identifiers. Project and lab links use fixed labels. A LinkedIn click does not tell us whether a message was sent or received.</p>
-        <p data-ja="このサイトの計測コードは、参照元が空のときはページの URL で補いません。外部サイトの参照元はドメインなどのオリジンまでに限定し、サイト内の参照元は登録済みのパスだけを使います。">The site's measurement code leaves an empty referrer blank. For external referrals it keeps only the origin. Within this site it uses only recognized paths.</p>
-        <h3 data-ja="Analyticsに送信しない情報">What stays out of Analytics</h3>
-        <p data-ja="フォームの入力内容、メールアドレス、パスワード、Cookieの値、任意に指定したPDFのURL、URLのクエリ文字列全体はAnalyticsに送信しません。許可されたキャンペーンコードは個別に計測する場合があります。Adobeはサービスの提供と計測に必要な技術情報を処理します。">The site does not send form contents, email addresses, passwords, cookie values, arbitrary PDF URLs or full URL query strings to Analytics. Approved campaign codes may be measured separately. Adobe processes technical information needed to deliver and measure its services.</p>
+        <p data-ja="「計測を許可」を選ぶと、Adobe Analyticsで閲覧や操作を計測し、Adobe Targetでページの表示パターンをテストします。これらのツールは許可した後にのみ読み込みます。">When you choose “Allow measurement,” this site loads Adobe Analytics to measure visits and interactions and Adobe Target to test page variations. Neither tool loads before you give permission.</p>
+        <p data-ja="計測するのは、ページ名とセクション名、ナビゲーションや連絡先のリンクをクリックした記録、おおよそのスクロール位置、端末とブラウザの情報、Adobeが発行した訪問者IDです。作品やラボへのリンクには、あらかじめ決めた識別子を使います。LinkedInのリンクをクリックした記録からは、メッセージを送受信したかどうかはわかりません。">This site records page and section names, clicks on navigation and contact links, approximate scroll depth, device and browser information, and visitor IDs assigned by Adobe. It uses predefined labels for links to projects and labs. The record of a LinkedIn click does not show whether anyone sent or received a message.</p>
+        <p data-ja="参照元が空の場合は、ページのURLで補わず、空のままにします。外部サイトからのアクセスでは、参照元のオリジン（プロトコル、ホスト名、ポート番号）だけを記録します。サイト内の移動では登録済みのパスだけを記録し、未登録のパスには一律に not-found を使います。">If the referrer is blank, the tracking code leaves it blank. For referrals from other sites, it records only the origin, which consists of the protocol, host and port. For links within this site, it keeps only recognized paths and labels all others as not-found.</p>
+        <h3 data-ja="Analyticsに送信しない情報">What this site excludes from Analytics</h3>
+        <p data-ja="フォームの入力内容、メールアドレス、パスワード、Cookieの値、利用者が指定したPDFのURL、URLのクエリ文字列全体はAnalyticsに送信しません。あらかじめ許可したキャンペーンコードは個別に計測する場合があります。Adobeはサービスの提供と計測に必要な技術情報を処理します。">The site does not send form entries, email addresses, passwords, cookie values, user-specified PDF URLs or full URL query strings to Analytics. It may track approved campaign codes separately. Adobe processes technical information needed to deliver and measure its services.</p>
         <p><a href="https://www.adobe.com/privacy.html" target="_blank" rel="noopener noreferrer" data-ja="Adobeのプライバシーポリシー ↗">Adobe Privacy Policy ↗</a></p>
       </div>
     </section>
@@ -49,21 +49,21 @@
     <section class="privacy-section">
       <h2 data-ja="デモで扱うデータ">Data in the demos</h2>
       <div>
-        <p data-ja="デモには架空のデータだけをお使いください。9つの作品はいずれも入力をブラウザー内で処理します。スライダーの値、模擬カートの内容、CSVの中身はAnalyticsに送信しません。">Use fictional data only. All nine projects process demo inputs in your browser. Slider values, simulated cart data and CSV contents are not sent to Analytics.</p>
-        <p data-ja="ホームで計測を許可した場合、検索結果などから選んだリンクの場所と移動先を固定の識別子で記録します。クリック分析用のCSVやチェックリストのメモはブラウザ内で処理し、送信しません。">If you allow measurement on the homepage, selecting a link, including a search result, records a fixed placement and destination. Click analysis files and checklist notes stay in your browser.</p>
-        <p data-ja="サイト内検索の入力は端末内で照合し、検索語の保存や送信は行いません。体験コースのURLにはコースの分数が含まれます。">Site search works locally without saving or sending the query. Guided links include the selected duration in the URL.</p>
-        <p data-ja="連携する演習では、事例や調査段階、模擬商品のID、検証設定をURLの「#」以降に含めることがあります。共有リンクや履歴に残るのは演習用の選択肢です。HARやCSVの内容、入力した回答文は引き継ぎません。">Linked exercises may include sample IDs, investigation stages or test settings after the # in the URL. Those choices can appear in shared links and browser history. We do not pass HAR or CSV contents or draft text between tools.</p>
+        <p data-ja="デモには架空のデータだけをお使いください。9つの作品はいずれも入力内容をブラウザ内で処理します。スライダーの値、模擬カートの内容、CSVのデータはAnalyticsに送信しません。">Use only fictional data in the demos. All nine projects process your input in the browser. The site keeps slider values, simulated cart data and CSV contents out of Analytics.</p>
+        <p data-ja="計測を許可した場合、ホームページでリンクを選ぶと、リンクの位置とリンク先を所定の識別子で記録します。検索結果のリンクも対象です。クリック分析用のCSVやチェックリストのメモはブラウザ内で処理し、外部には送信しません。">If you allow measurement, the homepage uses predefined IDs to record the location and destination of each tracked link you click. This includes links in search results. Click analysis files and checklist notes stay in your browser.</p>
+        <p data-ja="サイト内検索は端末内で行い、検索語の保存や送信はしません。体験コースのURLには、選んだコースの所要時間（分）が含まれます。">Site search runs on your device without saving or sending your query. Guided tour URLs include the length of the selected tour in minutes.</p>
+        <p data-ja="演習を続けて開くときは、事例、調査の段階、サンプル商品のID、検証用の設定などをURLの「#」以降に含めることがあります。これらの選択内容は共有リンクやブラウザの履歴に残る場合があります。HARやCSVの内容、入力した回答文は別のツールには引き継ぎません。">Links between exercises may include a case, an investigation stage, a sample product ID or test settings after the # in the URL. These choices can appear in shared links and browser history. The links do not carry HAR or CSV contents or draft replies between tools.</p>
         <h3 data-ja="CSVとHARファイル">CSV and HAR files</h3>
-        <p data-ja="Target Feed ValidatorはCSVをメモリー上で読み取り、ツールを閉じると入力を消去します。Network Request AnalyzerとHAR Diff Analyzerには機密情報を除いたHARファイルだけを使ってください。メモリー上で一部のメタデータを取り出して表示し、ファイルのアップロードや保存は行いません。">Target Feed Validator reads CSV files in memory and clears your input when you close the tool. Use sanitized captures in Network Request Analyzer and HAR Diff Analyzer. Both work in memory, display selected metadata and never upload or save the files.</p>
+        <p data-ja="Target Feed ValidatorはCSVをメモリ上で読み取り、ツールを閉じると入力内容を消去します。Network Request AnalyzerとHAR Diff Analyzerには、機密情報を取り除いたHARファイルだけをお使いください。どちらもメモリ上で一部のメタデータを抽出して表示し、ファイルのアップロードや保存は行いません。">Target Feed Validator reads CSV files in memory and clears your input when you close the tool. Remove sensitive information from HAR files before opening them in Network Request Analyzer or HAR Diff Analyzer. Both tools read files in memory and display selected metadata without uploading or saving the files.</p>
         <h3 data-ja="ログの分析と回答の生成">Log analysis and draft replies</h3>
         <p data-ja="Trace Classifierの例をAI Log Analyzerで開くと、4つの件数がURLの「#」以降に含まれます。履歴や共有リンクに残る場合があります。分析には端末内の分類器とテンプレートを使用し、AIサービスにログを送りません。">Opening a Trace Classifier example in AI Log Analyzer puts four counts in the URL fragment. They may appear in browser history or copied links. The analyzer uses a local classifier and templates. It does not send logs to an AI service.</p>
-        <p data-ja="AI Support Assistantには回答例が用意されています。任意の生成機能ではブラウザー内蔵の言語モデルを利用します。モデルのダウンロードには通信量と端末の空き容量が必要になる場合があります。指示文と下書きはページのメモリーに保持し、外部のAIサービスには送信しません。コピーした文章はクリップボードに入るため、共有先にご注意ください。">AI Support Assistant includes prepared examples. Optional generation uses the browser’s built-in language model. Downloading it can use bandwidth and device storage. Prompts and drafts stay in page memory and are not sent to a remote AI service. Copying puts selected text on the clipboard. Share it only where appropriate.</p>
-        <p data-ja="AI Answer Evaluatorでは架空の回答を読み、事例ごとに用意した解答と比較します。採点に外部のAIは使いません。">AI Answer Evaluator scores your review of fictional drafts against a fixed answer key in the browser.</p>
+        <p data-ja="AI Support Assistantには回答例が用意されています。下書きの生成機能を使う場合は、ブラウザに組み込まれた言語モデルを利用します。モデルのダウンロードには通信量と端末の空き容量が必要になる場合があります。指示文と下書きはブラウザのメモリ内に保持し、外部のAIサービスには送信しません。コピーした文章はクリップボードに入るため、貼り付け先にご注意ください。">AI Support Assistant includes sample replies. If you choose to generate a draft, the tool uses the language model built into your browser. Downloading the model may use network bandwidth and storage on your device. Prompts and drafts stay in browser memory. The tool does not send them to an external AI service. If you copy text to the clipboard, check where you paste it.</p>
+        <p data-ja="AI Answer Evaluatorでは、架空の回答に対するあなたの評価を、事例ごとに用意した正解と照合します。採点はブラウザ内で行い、外部のAIサービスは使いません。">AI Answer Evaluator checks your review of each fictional draft against an answer key in your browser. It uses no external AI service for scoring.</p>
         <h3 data-ja="Adobeの計測を行わないページ">Pages without Adobe measurement</h3>
-        <p data-ja="Technical Support Lab、模擬ショップ、メディア計測ラボはブラウザ内で動作します。模擬ショップからTargetの配信テストに移動すると、計測を許可している場合だけ、そのページから選択したサンプル商品の情報を送信します。">Technical Support Lab, Sample Shop and Media Analytics Lab run locally. If you open the Target delivery test from the shop, that page sends the selected demo product details only when measurement is allowed.</p>
-        <p data-ja="Interactive Case Study、Network Request Analyzer、AI Support Assistant、Debugging Challenge、AI Log Analyzerの各ページでは、Adobeの計測スクリプトを読み込みません。">Interactive Case Study, Network Request Analyzer, AI Support Assistant, Debugging Challenge and AI Log Analyzer run without an Adobe measurement script on their pages.</p>
+        <p data-ja="Technical Support Lab、模擬ショップ、メディア計測ラボはブラウザ内で動作します。模擬ショップからTargetの配信テストに移動した場合は、計測を許可しているときに限り、移動先のページから選択したサンプル商品の情報を送信します。">Technical Support Lab, Sample Shop and Media Analytics Lab run locally. If you open the Target delivery test from the shop, that page sends the selected demo product details only when measurement is allowed.</p>
+        <p data-ja="Interactive Case Study、Network Request Analyzer、AI Support Assistant、Debugging Challenge、AI Log Analyzerの各ページでは、Adobeの計測スクリプトを読み込みません。">Interactive Case Study, Network Request Analyzer, AI Support Assistant, Debugging Challenge and AI Log Analyzer run without loading Adobe measurement scripts.</p>
         <p data-ja="Data Flow Visualizer、Analytics Simulator（eVar）、Classification Simulator、Attribution Playground、AEP Profile Simulator、Analytics vs CJA、XDM Mapper、Identity Playground、Segment Visualizerも同様です。">This also applies to Data Flow Visualizer, Analytics Simulator (eVar), Classification Simulator, Attribution Playground, AEP Profile Simulator, Analytics vs CJA, XDM Mapper, Identity Playground and Segment Visualizer.</p>
-        <p data-ja="「はじめに」の全コースに含まれるページと、実践ラボ6件もAdobeの計測スクリプトを読み込みません。">All pages on the three guided tours, including the six practice labs, also run without Adobe measurement scripts.</p>
+        <p data-ja="3つの体験コースに含まれるすべてのページと、6つの実践ラボも、Adobeの計測スクリプトを使わずに動作します。">Every page in the three guided tours and all six practice labs also run without Adobe measurement scripts.</p>
       </div>
     </section>
 
@@ -71,18 +71,18 @@
       <h2 data-ja="計測ラボと外部サービス">Labs and external services</h2>
       <div>
         <p data-ja="ラボのAnalyticsイベントは専用のレポートスイートで集計します。計測を許可すると、E-commerce Sandboxで模擬購入イベントを送信し、重複を防ぐためにデモの注文IDをセッションストレージに保持する場合があります。">Analytics lab events use a separate report suite. With measurement enabled, the E-commerce Sandbox can send simulated purchase events and keep a demo order ID in session storage to prevent duplicates.</p>
-        <p data-ja="Cookie &amp; Consentはブラウザー内で保存項目の名前を比較し、値は表示しません。Web SDKのプレビューはブラウザー内で動作し、ライブテストは許可後に別途イベントを送信します。Targetの検証にはAdobe Targetの配信とレポート機能を使います。">Cookie &amp; Consent compares storage names locally and hides the values. Web SDK previews run locally. The live test sends separate events when you allow measurement. Target exercises use Adobe Target for delivery and reporting.</p>
-        <p data-ja="計測の検証状況のページでは、公開済みの自動テスト結果をGitHubから取得します。通信時にIPアドレスなどがGitHubに伝わります。計測用のSDKやレポートの内容は使用しません。">The measurement health page requests public test results from GitHub. GitHub receives connection information such as your IP address. This request uses no measurement SDK or report data.</p>
-        <p data-ja="PDFを開いたときは、計測とは別にAdobeのPDF閲覧サービスを利用します。">When you open a document, the viewer uses Adobe’s PDF service separately from measurement.</p>
+        <p data-ja="Cookie &amp; Consentはブラウザに保存した項目の名前だけを比較し、値は表示しません。Web SDKのプレビューはブラウザ内で動作します。実際の送信テストでは、計測を許可した後に別途イベントを送信します。Targetの検証には、Adobe Targetの配信機能とレポート機能を使います。">Cookie &amp; Consent compares the names of items stored in your browser without displaying their values. Web SDK previews run locally. The live test sends separate events with your permission. Target exercises use Adobe Target for delivery and reporting.</p>
+        <p data-ja="「計測の検証状況」ページは、公開済みの自動テスト結果をGitHubから取得します。その際、IPアドレスなどの接続情報がGitHubに伝わります。このリクエストには、計測用SDKやレポートのデータは使いません。">The measurement health page requests public test results from GitHub. GitHub receives connection information such as your IP address. The request uses neither a measurement SDK nor report data.</p>
+        <p data-ja="PDFを開くときは、計測の設定にかかわらず、AdobeのPDF閲覧サービスを利用します。">The viewer uses Adobe’s PDF service when you open a document, independently of your measurement settings.</p>
       </div>
     </section>
 
     <section class="privacy-section">
-      <h2 data-ja="設定の保存と変更">How choices are saved</h2>
+      <h2 data-ja="設定の保存と変更">Saving and changing your preferences</h2>
       <div>
-        <p data-ja="計測の選択はこのブラウザーに180日間保存されます。このページ上部の「計測設定を変更」でいつでも変更できます。設定はこのサイトを開いているほかのタブにも反映されます。">Your choice is stored in this browser for 180 days. Use “Change measurement choice” at the top of this page to update it. Changes apply across open tabs on this site.</p>
-        <p data-ja="許可後に拒否すると、AnalyticsやTargetを使っているページが再読み込みされ、読み込み済みの計測ツールが停止します。Web SDK Labでの計測も停止します。以降の計測は止まりますが、処理済みのデータは残ります。">Declining after allowing measurement reloads pages using Analytics and Target to stop the loaded tools. It also stops measurement in the Web SDK Lab. This stops future measurement. Previously processed data remains.</p>
-        <p data-ja="言語やテーマを変更すると、このブラウザーに選択が保存されます。ブラウザーのサイトデータを消去すると設定を削除できます。">When you change the language or theme, the portfolio remembers it in this browser. Clearing site data removes those preferences.</p>
+        <p data-ja="計測設定はこのブラウザに180日間保存されます。このページ上部の「計測設定を変更」からいつでも変更できます。変更は、このサイトを開いているほかのタブにも反映されます。">This browser stores your choice for 180 days. Select “Change measurement choice” at the top of this page to update it at any time. Changes apply to other tabs where this site is open.</p>
+        <p data-ja="計測の許可を取り消すと、AnalyticsやTargetを使用中のページが再読み込みされ、計測が停止します。Web SDKラボでの計測も停止します。すでに処理されたデータは残ります。">If you withdraw permission, pages running Analytics or Target reload to stop measurement. The Web SDK lab also stops tracking. Previously processed data remains.</p>
+        <p data-ja="言語やテーマを変更すると、選択した設定がこのブラウザに保存されます。ブラウザのサイトデータを消去すると、これらの設定も削除されます。">Your browser remembers changes to the language or theme. Clearing site data removes those preferences.</p>
         <p><a href="#privacy-settings" data-ja="計測設定に戻る ↑">Back to measurement settings ↑</a></p>
       </div>
     </section>

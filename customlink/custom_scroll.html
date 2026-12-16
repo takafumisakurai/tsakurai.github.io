@@ -25,7 +25,7 @@
         <section class="lab-intro">
             <p class="lab-kicker">Adobe Analytics / Custom links</p>
             <h1>Scroll Tracking Lab</h1>
-            <p data-ja="5つの区間をスクロールして、各区間が画面に入ったときのページの深さを確かめてみてください。計測を許可しなくても、この画面で結果を確認できます。">Scroll through five sections to see how far down the page you are when each comes into view. The demo works even if you decline measurement.</p>
+            <p data-ja="ページを下にスクロールし、5つの区間にそれぞれ何％の位置で到達するかを確認します。計測を許可しなくても、この画面で結果を確認できます。">Scroll down and compare your scroll depth at five checkpoints. The demo works even if you decline measurement.</p>
             <div class="lab-actions">
                 <a class="lab-button" href="#checkpoint-1" data-ja="最初の区間へ ↓">Start scrolling ↓</a>
                 <a class="lab-button secondary" href="#mapping" data-ja="計測の仕組み">How it works</a>
@@ -36,12 +36,12 @@
         <div class="experiment">
             <aside class="monitor lab-panel" aria-labelledby="depth-label">
                 <div class="depth">
-                    <h2 class="lab-kicker" id="depth-label" data-ja="現在の深さ">Page depth</h2>
+                    <h2 class="lab-kicker" id="depth-label" data-ja="現在のスクロール率">Scroll depth</h2>
                     <div class="reading"><span id="depth-value">0</span><span>%</span></div>
                 </div>
                 <div class="scale" aria-hidden="true"><div id="scroll-progress"></div></div>
                 <div class="tally">
-                    <span data-ja="初回到達時の深さ">First view on this page</span>
+                    <span data-ja="到達した区間">Checkpoints reached</span>
                     <span id="reached-count" role="status">0 / 5</span>
                 </div>
                 <ol class="steps">
@@ -65,12 +65,12 @@
                         <path class="pointer" d="M346 30V89M336 79L346 89L356 79"/>
                     </svg>
                     <div>
-                        <h2 data-ja="画面に入った瞬間を記録する">Catch the first view</h2>
-                        <p data-ja="ゆっくり下へ進むと、判定条件を満たした瞬間の深さが残ります。スクロールを続けても、最初の値は変わりません。">Scroll slowly. When enough of this section is visible, its first depth stays put as the live reading keeps moving.</p>
+                        <h2 data-ja="最初に到達した位置を記録する">Record the initial reading</h2>
+                        <p data-ja="ゆっくり下にスクロールしてください。この区間が表示条件を初めて満たしたときのスクロール率を記録します。その後も、記録した値は変わりません。">Scroll slowly. The lab records your scroll depth the first time enough of this section is visible. That value stays fixed as you scroll.</p>
                     </div>
                     <dl class="readings">
-                        <div><dt data-ja="初回の深さ">First depth</dt><dd class="local-depth">—</dd></div>
-                        <div><dt data-ja="計測時の結果">Analytics at capture</dt><dd class="sdk-result">—</dd></div>
+                        <div><dt data-ja="初回のスクロール率">Initial depth</dt><dd class="local-depth">—</dd></div>
+                        <div><dt data-ja="計測状況">Tracking status</dt><dd class="sdk-result">—</dd></div>
                     </dl>
                 </section>
 
@@ -85,12 +85,12 @@
                         <path class="pointer" d="M331 60H343M337 60V113M331 113H343"/>
                     </svg>
                     <div>
-                        <h2 data-ja="どれだけ見えたら到達か">Find the threshold</h2>
-                        <p data-ja="判定に使うのは画面の上から82%までです。この範囲に入った部分の高さが、区間と画面の高さのうち小さい方の42%以上になると到達です。">Only the top 82% of the viewport counts. The visible part must cover at least 42% of the section or the viewport, whichever is shorter.</p>
+                        <h2 data-ja="どこまで見えたら「到達」か">Find the threshold</h2>
+                        <p data-ja="画面の上端から82%までの範囲で、区間の高さの42%以上が見えると「到達」と判定します。区間が画面よりも高い場合は、画面の高さの42%を基準にします。">The lab checks the top 82% of the viewport. A section counts as reached when at least 42% of its height is visible there. For sections taller than the viewport, the threshold is 42% of the viewport height.</p>
                     </div>
                     <dl class="readings">
-                        <div><dt data-ja="初回の深さ">First depth</dt><dd class="local-depth">—</dd></div>
-                        <div><dt data-ja="計測時の結果">Analytics at capture</dt><dd class="sdk-result">—</dd></div>
+                        <div><dt data-ja="初回のスクロール率">Initial depth</dt><dd class="local-depth">—</dd></div>
+                        <div><dt data-ja="計測状況">Tracking status</dt><dd class="sdk-result">—</dd></div>
                     </dl>
                 </section>
 
@@ -108,8 +108,8 @@
                         <p data-ja="ひとつ前の区間に戻って、もう一度ここまで進んでください。計測を許可した場合も、同じ区間のイベントはページを再読み込みするまで1回だけです。">Go back one section, then return here. If measurement is enabled, each section triggers at most one event until you reload the page.</p>
                     </div>
                     <dl class="readings">
-                        <div><dt data-ja="初回の深さ">First depth</dt><dd class="local-depth">—</dd></div>
-                        <div><dt data-ja="計測時の結果">Analytics at capture</dt><dd class="sdk-result">—</dd></div>
+                        <div><dt data-ja="初回のスクロール率">Initial depth</dt><dd class="local-depth">—</dd></div>
+                        <div><dt data-ja="計測状況">Tracking status</dt><dd class="sdk-result">—</dd></div>
                     </dl>
                 </section>
 
@@ -125,11 +125,11 @@
                     </svg>
                     <div>
                         <h2 data-ja="画面の大きさを変える">Resize the window</h2>
-                        <p data-ja="ウィンドウの幅を変えると、文章の折り返しでページの高さも変わります。現在の深さと初回の値を比べてみてください。">Change the window width. As text wraps, the page height can change. Compare the live reading with your first depth.</p>
+                        <p data-ja="ウィンドウの幅を変えると、文章の折り返しでページの高さも変わります。現在のスクロール率と初回の値を比べてみてください。">Resize the window. As text wraps, the page height may change. Compare your current scroll depth with the initial reading.</p>
                     </div>
                     <dl class="readings">
-                        <div><dt data-ja="初回の深さ">First depth</dt><dd class="local-depth">—</dd></div>
-                        <div><dt data-ja="計測時の結果">Analytics at capture</dt><dd class="sdk-result">—</dd></div>
+                        <div><dt data-ja="初回のスクロール率">Initial depth</dt><dd class="local-depth">—</dd></div>
+                        <div><dt data-ja="計測状況">Tracking status</dt><dd class="sdk-result">—</dd></div>
                     </dl>
                 </section>
 
@@ -148,27 +148,27 @@
                     </svg>
                     <div>
                         <h2 data-ja="最後の区間とページの末尾">Look beyond the last section</h2>
-                        <p data-ja="この区間に到達した時点では、まだ下に計測の説明が続きます。ページの末尾まで進んで、現在の深さが100%になるのを確認してください。">There’s still a guide below this section. Keep scrolling to the bottom and watch the live depth reach 100%.</p>
+                        <p data-ja="最後の区間の下には、計測の仕組みを説明する欄があります。ページの末尾まで進むと、スクロール率が100%になります。">There’s still a guide below this section. Keep scrolling to the bottom and watch the live depth reach 100%.</p>
                     </div>
                     <dl class="readings">
-                        <div><dt data-ja="初回の深さ">First depth</dt><dd class="local-depth">—</dd></div>
-                        <div><dt data-ja="計測時の結果">Analytics at capture</dt><dd class="sdk-result">—</dd></div>
+                        <div><dt data-ja="初回のスクロール率">Initial depth</dt><dd class="local-depth">—</dd></div>
+                        <div><dt data-ja="計測状況">Tracking status</dt><dd class="sdk-result">—</dd></div>
                     </dl>
                 </section>
 
                 <section class="mapping lab-panel" id="mapping">
                     <h2 data-ja="計測の仕組み">How it works</h2>
-                    <p data-ja="現在の深さは、スクロールした距離をスクロール可能な全長で割り、百分率で四捨五入した値です。初回の深さはこのページ内だけに残ります。">Live depth is the distance scrolled divided by the total scrollable distance, rounded to the nearest percent. The demo keeps first views in memory for this page only.</p>
-                    <p data-ja="計測を許可すると、表示条件を満たした時点の値で Adobe Analytics のカスタムリンクを記録します。許可前の値は送りません。">With permission, Adobe Analytics uses the current depth when a section meets the visibility rule. Earlier readings are never replayed.</p>
+                    <p data-ja="スクロール率は、スクロールした距離をスクロール可能な距離で割り、百分率にして小数点以下を四捨五入した値です。各区間の初回の値は、ページを開いている間だけ保持します。">Scroll depth is the distance scrolled divided by the total scrollable distance, rounded to the nearest percent. The lab keeps the initial reading for each section until you reload or leave this page.</p>
+                    <p data-ja="計測を許可すると、各区間が表示条件を満たした時点のスクロール率を、カスタムリンクイベントとして Adobe Analytics に送信します。許可前の値は送信しません。">If you allow measurement, the lab sends the current scroll depth to Adobe Analytics as a custom link event when a section meets the visibility rule. The lab never sends earlier readings.</p>
                     <dl class="variables">
                         <div><dt>linkType</dt><dd>o</dd></div>
                         <div><dt>linkName</dt><dd>ts:lab_scroll_checkpoint</dd></div>
                         <div><dt>events</dt><dd>event160</dd></div>
                         <div><dt>eVar152</dt><dd>lab_scroll_checkpoint</dd></div>
                         <div><dt>eVar153</dt><dd>contents_1 … contents_5</dd></div>
-                        <div><dt>eVar156</dt><dd data-ja="計測時の深さ（整数 0〜100）">Depth at capture (integer 0–100)</dd></div>
+                        <div><dt>eVar156</dt><dd data-ja="計測時のスクロール率（0〜100の整数）">Depth at capture (integer 0–100)</dd></div>
                     </dl>
-                    <p class="lab-note" data-ja="各区間には、計測を依頼した時点の結果を表示します。SDKの呼び出しだけでは、通信の成功やレポートへの反映は確認できません。">Each section shows the initial result of its tracking request. An SDK call does not confirm network delivery or reporting.</p>
+                    <p class="lab-note" data-ja="各区間には、イベントの送信を試みた時点の状況を表示します。SDK の呼び出しだけでは、データの受信やレポートへの反映は確認できません。">Each section shows the initial result of its tracking request. An SDK call does not confirm network delivery or reporting.</p>
                     <div class="lab-actions">
                         <a class="lab-button" href="#top" data-ja="先頭へ戻る ↑">Back to top ↑</a>
                         <a class="lab-button secondary" href="/#lab" data-ja="ラボ一覧へ">All labs</a>

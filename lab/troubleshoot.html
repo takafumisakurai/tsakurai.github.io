@@ -35,7 +35,7 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="技術サポート · 調査ガイド">Technical support · Field guide</p>
       <h1 data-ja="計測トラブルの切り分け">Troubleshooting Decision Tree</h1>
-      <p data-ja="実際に確認できたことを選ぶと、次に調べる場所と結果の確かめ方がわかります。データの入力やアップロードは不要です。">Choose what you observed to find the next check and how to verify it. No logs or uploads needed.</p>
+      <p data-ja="実際に確認できたことを選ぶと、次に調べる場所と結果の確かめ方がわかります。データの入力やアップロードは不要です。">Select the symptom that matches what you saw. Follow the questions to decide what to test next and how to interpret the result. No logs or uploads required.</p>
     </section>
     <noscript>Enable JavaScript to choose a path. 調査を始めるには JavaScript を有効にしてください。</noscript>
     <nav class="tr-modes" id="tr-modes" aria-label="Investigation" hidden>
@@ -72,7 +72,7 @@
       <aside class="lab-panel" aria-labelledby="tr-ledger">
         <p class="lab-kicker" data-ja="架空の注文 · 送信なし">Synthetic orders · No sends</p>
         <h2 id="tr-ledger" data-ja="Analytics で4件、CJA で3件">4 in Analytics, 3 in CJA</h2>
-        <p data-ja="会員によるテスト注文4件はすべて計測に同意済みです。Web SDK から同じデータストリームで Analytics と AEP に送り、CJA では AEP のデータセットを使用します。">All four test orders come from signed-in members who opted in. One Web SDK datastream routes events to Analytics and AEP. CJA reads the AEP dataset.</p>
+        <p data-ja="テスト注文4件はいずれも、計測に同意したログイン中の会員によるものです。Web SDK は同じデータストリームを通じて注文データを Analytics と AEP に送り、CJA は AEP のデータセットを読み取ります。">All four test orders come from signed-in members who opted in. One Web SDK datastream routes events to Analytics and AEP. CJA reads the AEP dataset.</p>
         <dl class="tr-counts" id="tr-counts"></dl>
         <p id="tr-reason"></p>
         <div class="lab-actions">
@@ -119,7 +119,7 @@
             <div><dt data-ja="購入リクエスト">Purchase requests</dt><dd>83</dd></div>
             <div><dt data-ja="レポートの注文数">Reported orders</dt><dd>83</dd></div>
           </dl>
-          <p data-ja="100件すべてに計測の同意があります。簡易購入の17件だけリクエストがありません。">All 100 orders had consent. Only the 17 express orders had no purchase request.</p>
+          <p data-ja="100件すべてに計測の同意があります。購入リクエストが送信されなかったのは、簡易購入の17件だけです。">Customers consented to tracking for all 100 orders. Purchase requests were missing only for the 17 express orders.</p>
           <button type="button" class="lab-button secondary" id="tr-sample" data-ja="この例で結果を見る →">See this example →</button>
         </div>
         <div id="tr-history">

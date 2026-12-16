@@ -1,17 +1,17 @@
 (() => {
   'use strict';
   const routes={
-    home:[['Homepage view','ホームの閲覧'],'Launch · AppMeasurement','Portfolio',['This is the regular production homepage. Its page view goes to the portfolio report suite.','通常の本番ホームです。閲覧はポートフォリオ用のレポートスイートに送られます。']],
-    qa:[['Homepage · QA','ホームのQA'],'Launch · AppMeasurement','Lab',['The same homepage in QA mode uses the lab suite, keeping test visits separate.','同じホームでもQAモードでは検証用レポートスイートに分かれます。']],
-    checkout:[['Test order','テスト注文'],'Launch · AppMeasurement','Lab',['A simulated purchase can generate a real measurement request to the lab suite.','架空の商品の購入で、検証用レポートスイートに実際の計測リクエストが送信されます。']],
-    sdk:[['Test event','テストイベント'],'Web SDK · Edge','Lab',['The test event goes through a dedicated datastream. A successful response still needs to be checked against the report.','テストイベントは専用データストリームを経由します。正常応答を受けた後、集計は別途レポートで照合します。']],
-    target:[['A/B offer','A/Bの配信'],'Web SDK · Edge','Adobe Target',['This lab requests a Target experience. Check the rendered offer and display notification separately.','Targetの体験をリクエストします。オファーの表示と表示通知の送信はそれぞれ確認します。']]
+    home:[['Homepage view','ホームの閲覧'],'Launch · AppMeasurement','Portfolio',['A visit to the homepage sends a page view to the portfolio report suite.','通常のトップページでは、ページビューをポートフォリオ用のレポートスイートに送信します。']],
+    qa:[['Homepage · QA','ホームのQA'],'Launch · AppMeasurement','Lab',['In QA mode, the homepage sends page views to the lab report suite to keep test visits separate.','QAモードでは、テスト時の閲覧を区別するため、同じトップページでも検証用のレポートスイートに送信します。']],
+    checkout:[['Test order','テスト注文'],'Launch · AppMeasurement','Lab',['A simulated purchase can generate a real measurement request to the lab suite.','模擬ショップで購入すると、検証用のレポートスイートに実際の計測リクエストが送信されます。']],
+    sdk:[['Test event','テストイベント'],'Web SDK · Edge','Lab',['The test event goes through a dedicated datastream. Even after a successful response, check that the event appears in the report.','テストイベントは専用データストリームを経由します。正常な応答があっても、イベントが集計されたかどうかはレポートで確認します。']],
+    target:[['A/B offer','A/Bの配信'],'Web SDK · Edge','Adobe Target',['This lab requests a Target experience. Check the rendered offer and display notification separately.','Targetにエクスペリエンスをリクエストします。オファーが表示されたか、表示通知が送信されたかを別々に確認します。']]
   };
   function trace(key,choice,ja) {
     const t = (en,jp)=>ja?jp:en;
-    if (key==='local') return [t('Two HAR files','HARファイル2件'),t('Local tool','端末内で処理'),t('Compare fields','項目を比較'),t('This browser','このブラウザ'),t('The analyzer does not load a measurement SDK. File contents stay here regardless of the selected preference.','このラボでは計測SDKを読み込みません。選択した同意状態にかかわらず、ファイルの内容はブラウザ内にとどまります。')];
+    if (key==='local') return [t('Two HAR files','HARファイル2件'),t('Local tool','端末内で処理'),t('Compare fields','項目を比較'),t('This browser','このブラウザ'),t('The analyzer does not load a measurement SDK. The files stay in your browser regardless of your consent settings.','このラボでは計測SDKを読み込みません。計測を許可していても、ファイルの内容はブラウザの外に送信されません。')];
     const [action,handler,destination,description]=routes[key];
-    if(choice!=='granted')return [t(...action),choice==='pending'?t('Pending','未選択'):t('Declined','拒否'),t('SDK not loaded','SDK未読込'),t('No send','送信なし'),t('The page is still available. On a fresh visit the measurement SDK stays unloaded and this action is not sent.','ページは表示されます。この状態でページを開いた場合、計測SDKは読み込まれず、この操作は送信されません。')];
+    if(choice!=='granted')return [t(...action),choice==='pending'?t('Pending','未選択'):t('Declined','拒否'),t('SDK not loaded','SDK未読込'),t('No send','送信なし'),t('You can still use the page. If you open it without allowing measurement, the page skips loading the measurement SDK and sends no data about this action.','計測を許可しなくてもページを利用できます。許可せずにページを開くと、計測SDKは読み込まれず、操作の情報も送信されません。')];
     return [t(...action),t('Allowed','許可'),handler,destination,t(...description)];
   }
   function identify(path) {
@@ -59,7 +59,7 @@
       const [oldName,newName]=identify($('example-path').value);
       $('old-id').textContent=oldName;
       $('current-id').textContent=newName;
-      const msg=oldName!==newName ? ['Known directory. The page name now matches the full path.','登録済みのディレクトリです。ファイル名まで含むURLと同じページ名になります。'] : oldName.endsWith(':not-found') ? ['Unknown paths keep the generic label.','未知のURLは固定のページ名を維持します。'] : ['This URL already included the filename.','もともとファイル名を含むため、変更はありません。'];
+      const msg=oldName!==newName ? ['The tracker now gives this directory URL the same page name as the URL ending in index.html.','登録済みのディレクトリなので、末尾にindex.htmlがあるURLと同じページ名になります。'] : oldName.endsWith(':not-found') ? ['Unknown paths keep the generic label.','未登録のURLには、引き続き共通のページ名を使います。'] : ['This URL already included the filename.','もともとファイル名を含むため、変更はありません。'];
       $('path-note').textContent=msg[ja?1:0];
     }
   }

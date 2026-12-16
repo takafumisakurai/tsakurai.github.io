@@ -47,7 +47,7 @@
       delete records[0].field;
       return halt(['Request blocked in the browser','ブラウザで通信がブロック'],
         ['The page built the event. A simulated network block stopped the request before it reached Edge.','イベントは作成されましたが、ブラウザで通信が遮断され、Edgeに到達しませんでした。'],
-        ['Check the browser’s Network panel for a blocked request. This replay uses a permitted test environment with consent.','ブラウザのネットワークパネルでブロックの有無を確認します。再テストには同意を取得した、送信が許可されているテスト環境を使います。']);
+        ['Check the browser’s Network panel for a blocked request. This replay uses a permitted test environment with consent.','ブラウザのネットワークパネルでブロックの有無を確認します。再テストでは、計測への同意を得たうえで、送信が許可されたテスト環境を使います。']);
     }
     records.push({
       view:['Routing snapshot','転送設定の例'],
@@ -81,12 +81,12 @@
       sample:{dataset,personField,personID:person,rowsAdded:person ? 1 : 0,rowsSkipped:person ? 0 : 1,
         metric:{field:item.field,aggregation:'sum',value:person ? value : null}},
       title:[item.label[0] + '  +1',item.label[1] + '  ＋1'],
-      body:['The connection imports the row using member M-24. After processing, the measure contributes one unit to the sample report.','接続が会員M-24の行として取り込みます。処理が完了すると、今回の数値がレポートの合計に1件分加わります。'],
+      body:['CJA imports the row for member M-24. Once processing finishes, the metric in the sample report increases by one.','CJAはこの行を会員M-24のデータとして取り込みます。処理が完了すると、レポートの該当する指標が1件増えます。'],
       hint:['Compare records added and skipped in the connection, then confirm which field the data view uses as its metric.','接続で追加・スキップされたレコード数を確認し、データビューの指標がどの項目を参照しているかを照合します。'],
       field:item.field
     });
     if (!person) return halt(['CJA skips the row','CJAが取り込みをスキップ'],
-      ['AEP accepted the row without a member ID. The connection needs that field to identify a person, so the row contributes no metric.','会員IDがなくてもAEPには保存できました。この接続は人物の識別に会員IDが必要なため、行がスキップされ指標に反映されません。'],
+      ['AEP accepted the row without a member ID. The CJA connection requires that ID, so it skips the row and the report stays unchanged.','会員IDがなくてもAEPには保存できました。この接続では会員IDで人物を識別するため、CJAはこの行を取り込まず、指標も変わりません。'],
       ['Check skipped records and the connection’s Person ID setting. This replay includes the fictional member ID at the source.','スキップされたレコードと接続の人物ID設定を確認します。再テストでは送信元に架空の会員IDを設定します。']);
     return records;
   }

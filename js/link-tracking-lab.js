@@ -33,7 +33,7 @@
     const latest = history[0];
     feedback.textContent = latest
       ? text('Preview', 'プレビュー') + '  ·  s.tl(true, "' + latest.linkType + '", "ts:' + latest.linkName + '")  ·  ' + text(...results[latest.result])
-      : text('Choose a link or try the form to preview the SDK call.', 'リンクかフォームを操作すると、SDK 呼び出しのプレビューが表示されます。');
+      : text('Choose a link or try the form to preview the SDK call.', 'リンクを選ぶかフォームを送信すると、SDK の呼び出し内容を確認できます。');
     for (const entry of history) {
       const row = document.createElement('li');
       const time = document.createElement('time');

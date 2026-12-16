@@ -2,51 +2,51 @@
 
 OUTCOMES = {
     'incident': (
-        'Trace order P-084. It is the first of 17 express orders that the standard checkout rule skips. Include both checkout paths and count each order ID once to recover all 100 orders, even after two receipt reloads.',
-        '注文P-084を追うと、通常購入だけを対象にしたルールから簡易購入17件が漏れたことが分かります。両方の購入を対象にして注文IDごとに1回だけ数えると、完了画面を2回再読み込みしても集計は100件です。',
+        'Start with P-084, the first of 17 express orders the tracking rule missed. Include both checkout paths and count each order ID only once. The report now shows all 100 orders, even after you reload the confirmation pages for P-007 and P-084.',
+        'P-084は、計測ルールの対象から漏れた簡易購入17件のうち、最初の注文です。通常購入と簡易購入の両方を対象にして、同じ注文IDは1回だけ数えます。これで、P-007とP-084の注文完了画面を再読み込みしても、集計結果は100件のままです。',
     ),
     'reconcile': (
-        'Choose “100 orders, 100 reported” and compare order IDs. Four missing orders and four duplicates cancel out in the count, but reported revenue exceeds the ledger by ¥2,600.',
-        '「注文100件、集計も100件」で注文IDを照合すると、欠損と重複が4件ずつ見つかります。件数は一致しても、レポートの売上は台帳より2,600円多くなります。',
+        'Choose “100 orders, 100 reported” and compare order IDs. Four orders are missing and four others appear twice. The counts match, but the report shows ¥2,600 more in revenue than the ledger.',
+        '「注文100件、集計も100件」で注文IDを照合すると、計上漏れが4件、二重計上が4件見つかります。注文数は一致していても、レポートの売上は台帳より2,600円多くなります。',
     ),
     'evar': (
-        'Keep Most Recent allocation and compare Visit and Purchase expiration. Cart was the last value set in the first visit. It expires at the visit boundary under Visit, but earns ¥6,000 on the next visit under Purchase.',
-        '配分を「最新の値」にして、有効期限を「訪問」と「購入」で比べます。「訪問」ではCartの値が訪問終了時に失効します。「購入」では次の訪問まで値が残り、Cartに6,000円の売上が付きます。',
+        'Keep allocation set to Most Recent (Last) and compare the Visit and Purchase expiration settings. Cart is the last value set during the first visit. With Visit, it expires when that visit ends. With Purchase, it carries over and gets credit for the ¥6,000 order on the next visit.',
+        '配分を「最新の値（最後）」に固定し、有効期限を「訪問」と「購入」で比べます。最初の訪問で最後に設定した値は「Cart」です。「訪問」では訪問が終わるとこの値が失効します。「購入」では次の訪問まで値が残り、6,000円の売上が「Cart」に割り当てられます。',
     ),
     'classification': (
-        'Reclassify the em- codes seen in November as Email, replacing existing values. September’s Email segment grows from 5 to 13 orders because eight September orders used the same em-hello code.',
-        '11月に使われた「em-」で始まるコードの分類を「メール」に上書きすると、9月のメール経由の注文も5件から13件に増えます。9月の8件にも同じ「em-hello」というコードが使われていたためです。',
+        'Assign Email to codes that start with em- and appeared in November. Choose “Replace existing values” and check September. The Email segment grows from 5 to 13 orders because eight September orders used the same code, em-hello.',
+        '11月に使われた「em-」で始まるコードに「メール」を割り当て、「既存の値も上書き」を選びます。すると、9月のメール経由の注文も5件から13件に増えます。9月の8件にも、11月と同じ「em-hello」というコードが使われていたためです。',
     ),
     'profile': (
-        'For member M01, delay CRM ingestion until 10:00. The timestamp-ordered tier changes from Silver to Gold even though the CRM update time stays at 09:05. With CRM first in dataset precedence, the tier stays Gold.',
-        '会員M01のCRMデータの取り込みを10時に遅らせると、更新時刻は9時5分のままでも、取り込み時刻順のランクはシルバーからゴールドに変わります。データセット優先順でCRMを最優先にすると、ランクはゴールドのままです。',
+        'For member M01, delay CRM ingestion until 10:00. The CRM update time is still 09:05, but the timestamp policy now selects Gold instead of Silver. With CRM first in the dataset priority list, the dataset precedence policy selects Gold either way.',
+        '会員M01のCRMデータの取り込みを10時に遅らせます。CRMでの更新時刻は9時5分のままでも、「取り込み時刻順」では会員ランクがシルバーからゴールドに変わります。「データセット優先順」でCRMを最優先にすると、取り込み時刻にかかわらずゴールドになります。',
     ),
     'data-view': (
-        'Use the most recent channel in each session and extend the timeout from 30 to 60 minutes. After 36 minutes of inactivity, purchase #09 now falls in the earlier Email session. Email revenue rises from ¥12,000 to ¥20,000 while total revenue stays at ¥44,000.',
-        'セッション内で最新のチャネルを使い、タイムアウトを30分から60分に延ばします。36分の空白を挟んだ購入#09がメール経由のセッションに含まれ、メールの売上は12,000円から20,000円に増えます。総売上は44,000円のままです。',
+        'Use the most recent channel in each session and extend the timeout from 30 to 60 minutes. Purchase #09, which followed a 36-minute gap, now belongs to the earlier Email session. Revenue attributed to Email rises from ¥12,000 to ¥20,000. Total revenue stays at ¥44,000.',
+        '流入元を「セッション内で最新の値」に設定し、タイムアウトを30分から60分に延ばします。前の操作から36分後の購入イベント#09が、メール経由で始まったセッションに含まれるようになります。メール経由の売上は12,000円から20,000円に増えますが、総売上は44,000円のままです。',
     ),
     'flow': (
-        'Select Purchase and switch to “AEP routing off”. Edge still returns HTTP 200, but the event never reaches the AEP dataset. Check the datastream destination before looking for the purchase in CJA.',
-        '「購入」で「AEPへの転送が無効」を選ぶと、EdgeがHTTP 200を返しても、イベントはAEPのデータセットに届きません。CJAで購入を探す前に、データストリームの転送先を確認します。',
+        'Select “Purchase” and choose “AEP routing off”. Edge returns HTTP 200, but the event never reaches the AEP dataset. Before looking for the purchase in CJA, check where the datastream routes the event.',
+        '「購入」と「AEPへの転送が無効」を選びます。EdgeはHTTP 200を返しますが、イベントはAEPのデータセットに届きません。CJAで購入を探す前に、データストリームの転送先を確認しましょう。',
     ),
     'tags': (
-        'In “17 missing”, change Rule A to “Both paths”. Running Prepare before Send records all 100 orders once. Reverse the rule order and Send finds no purchase data, so it sends nothing.',
-        '「消えた17件」でルールAの条件を「両方の購入」に変更します。データ作成の後に送信すると100件を各1回計測できます。実行順を逆にすると送信時点でデータが空のため、1件も送信されません。',
+        'In “17 missing”, change the condition for Rule A to “Both paths”. When Prepare runs before Send, each of the 100 orders generates one request. Reverse the rule order and Send runs before any purchase data is ready. No requests go out.',
+        '「消えた17件」でルールAの条件を「両方の購入」に変更します。「データ作成」の後に「送信」を実行すると、100件の注文を1件につき1回ずつ送信できます。実行順を逆にすると、送信時点で購入データがないため、1件も送信されません。',
     ),
     'attribution': (
-        'Choose “Repeat email visits” and inspect Linear attribution over 30 days. Each of the five touches earns ¥2,400 of the ¥12,000 order. Email accounts for three touches, so it receives ¥7,200.',
-        '「メールから再訪する例」で30日間の線形配分を確認します。12,000円の注文を5回の接点に均等配分すると、1回あたり2,400円です。メールは3回登場するので7,200円が割り当てられます。',
+        'Choose “Repeat email visits” and look at the Linear model with a 30-day lookback window. It splits the ¥12,000 order evenly across five touchpoints at ¥2,400 each. Three of those touchpoints came from Email, so Email gets credit for ¥7,200.',
+        '「メールから再訪する例」を選び、ルックバック期間を30日間にして「Linear（線形）」の結果を見ます。12,000円の注文を5つの接点に均等に配分すると、1接点あたり2,400円です。メール経由の接点は3つあるので、合計7,200円が割り当てられます。',
     ),
     'migration': (
-        'With only event7 in data, the override drops purchase from both express orders. Select “Use XDM alone” for express events and replay to recover all three purchases. Use line totals for priceTotal to bring revenue back to ¥8,180.',
-        '簡易購入のイベントをdataでevent7だけに上書きすると、2件のpurchaseが消えます。「XDMだけを使用」で再検証すると注文は3件に戻ります。さらにpriceTotalを行合計にすると、売上も8,180円に戻ります。',
+        'When data specifies only event7, it replaces the XDM event list and removes purchase from both express orders. Select “Use XDM alone” for express events and replay the orders. All three purchases now appear. Set priceTotal to the line total and replay again to bring revenue back to ¥8,180.',
+        '簡易購入のイベントとしてdataでevent7だけを指定すると、XDMのイベント一覧が上書きされ、2件ともpurchaseが消えます。「XDMだけを使用」を選んで再検証すると、注文数は3件に戻ります。さらにpriceTotalを「行合計（単価 × 数量）」に変更して再検証すると、売上も8,180円に戻ります。',
     ),
     'segments': (
-        'Select Purchase and Both days. Hit includes 2 hits, Visit includes 6 and Visitor includes 11. Only Visitor includes the support page that B opened the day after buying.',
-        '「購入」と「2日間」を選ぶと、対象はヒット単位で2ヒット、訪問単位で6ヒット、訪問者単位で11ヒットです。訪問者Bが購入の翌日に開いたサポートページは、訪問者単位でのみ含まれます。',
+        'Select “Purchase” and “Both days”. The Hit container includes 2 hits, Visit includes 6 and Visitor includes 11. Only Visitor includes the support page that shopper B viewed the day after making a purchase.',
+        '「購入」と「2日間」を選びます。抽出されるヒット数は、Hit（ヒット）で2件、Visit（訪問）で6件、Visitor（訪問者）で11件です。訪問者Bが購入の翌日に開いたサポートページまで含むのは、Visitorだけです。',
     ),
     'compare': (
-        'Use all 12 web and app events. At a 30-minute timeout, grouping by device yields seven visits and grouping by member yields six sessions. Keep Member ID and extend the timeout to 60 minutes to see those six sessions merge into three.',
-        'Webとアプリの全12イベントを対象にします。無操作時間を30分にそろえると、端末IDでは7訪問、会員IDでは6セッションです。会員IDのまま60分に延ばすと、3セッションにまとまります。',
+        'Include all 12 web and app events. With a 30-minute timeout, Adobe Analytics counts seven visits by device ID and CJA counts six sessions by member ID. Keep Member ID selected and extend the CJA timeout to 60 minutes. The six sessions merge into three.',
+        'Webとアプリの全12イベントを対象にし、無操作時間を30分にそろえます。端末IDで集計するAdobe Analyticsでは7訪問、会員IDで集計するCJAでは6セッションです。CJAの人物IDを「会員ID」のままにして無操作時間を60分に延ばすと、6セッションが3セッションにまとまります。',
     ),
 }

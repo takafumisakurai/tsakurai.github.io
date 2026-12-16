@@ -175,7 +175,7 @@
     el('follow').hidden=!pinned;
     el('preview').textContent=s.log.length
       ? JSON.stringify(payload(pinned||s.log[0]),null,2)
-      : t('Waiting for the first event…','最初のイベントを待っています…');
+      : t('Play or seek to record an event…','再生するか、再生位置を変えると記録が始まります。');
   }
 
   function paint(position=s.position) {

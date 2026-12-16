@@ -137,8 +137,8 @@
     get('result').textContent = changed.length
       ? text('Credit changes for ' + affected + '. Total revenue stays at ' + money(sum.yen) + '.',
         affected + 'の配分が変わります。売上の合計は' + money(sum.yen) + 'のままです。')
-      : text('Both setups give all three orders the same credit. Compare the individual hits below.',
-        '3件とも注文の配分は同じです。下の履歴で、途中のヒットも比較できます。');
+      : text('Both setups assign the same credit for each order. Compare the individual hits below.',
+        '3件とも売上の配分は同じです。下の履歴で、途中のヒットも比較できます。');
   }
 
   const reasons = {
@@ -148,7 +148,7 @@
     set:['This hit sets the value.', 'このヒットで値を設定しました。'],
     replace:['The latest value replaces the previous one.', '新しい値で以前の値を上書きしました。'],
     keep:['The first value stays active despite the new value.', '別の値を送信しても最初の値が残ります。'],
-    share:['Both values are now eligible.', '両方の値が配分対象になりました。'],
+    share:['The new value joins the active values.', '新しい値も配分対象に加わりました。'],
     carry:['The earlier value carries forward.', '前のヒットから値を引き継ぎました。']
   };
   function explain(hit,row) {

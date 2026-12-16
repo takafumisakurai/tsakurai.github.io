@@ -132,7 +132,7 @@
     const state = store.snapshot();
     render();
     get('status').textContent = t(item.name+(delta > 0 ? ' added' : ' removed')+' · '+state.items+' in cart',
-      item.name+'を'+Math.abs(delta)+'点'+(delta > 0 ? '追加' : '削除')+'しました。カート内は'+state.items+'点です。');
+      item.name+'を'+Math.abs(delta)+'点'+(delta > 0 ? '追加' : '削除')+'しました。カートの合計は'+state.items+'点です。');
     const next = document.getElementById(focusId);
     (next && !next.disabled ? next : get('stage')).focus({preventScroll:true});
   }
@@ -162,8 +162,8 @@
       control.disabled = n+amount > item.stock;
       return control;
     }
-    bar.append(quantity('−',-1,'less',t('Decrease '+item.name,item.name+'を減らす')),
-      el('span',n),quantity('+',1,'more',t('Increase '+item.name,item.name+'を増やす')),
+    bar.append(quantity('−',-1,'less',t('Decrease quantity of '+item.name,item.name+'の数量を減らす')),
+      el('span',n),quantity('+',1,'more',t('Increase quantity of '+item.name,item.name+'の数量を増やす')),
       quantity(t('Remove','削除'),-n,'remove',t('Remove '+item.name,item.name+'を削除')));
     return bar;
   }
@@ -195,10 +195,10 @@
     const container = get('order');
     const cart = state.stage === 'cart', review = state.stage === 'review';
     get('step').textContent = cart ? '01 / 03' : review ? '02 / 03' : '03 / 03  ·  '+state.receipt;
-    get('stage').textContent = cart ? t('Your cart','カート') : review ? t('Review order','注文の確認') : t('Order simulated','模擬注文が完了しました');
+    get('stage').textContent = cart ? t('Your cart','カート') : review ? t('Review order','注文の確認') : t('Test order complete','模擬注文が完了しました');
     container.replaceChildren();
     if (!state.items) {
-      container.append(el('p', t('Select a product for details or add it directly to see the first event.','商品名を押すと詳細が開きます。「追加」で直接カートに入れて、ログを確認することもできます。'),'lab-note'));
+      container.append(el('p', t('Choose a product to view its details, or select “Add” to put it in your cart. Check the event log after either action.','商品名を押すと詳細が開きます。「追加」を押すと、直接カートに入ります。操作の後にログを確認してみましょう。'),'lab-note'));
       return;
     }
     function row(name, amount, cls='shop-row') {
@@ -218,12 +218,12 @@
     row(t('Total','合計'),state.total,'shop-total').lastChild.id = 'shop-sum';
     if (cart) container.append(action(t('Checkout →','注文に進む →'),() => move(store.checkout),'lab-button'));
     if (review) {
-      container.append(el('p', t('A test order requires no payment or address.','模擬注文です。決済も住所の入力もありません。'),'lab-note'),
+      container.append(el('p', t('You won’t need a shipping address or payment details for this test order.','模擬注文のため、住所や支払い情報の入力は不要です。'),'lab-note'),
         action(t('Place test order','模擬注文を確定する'),()=>move(store.purchase),'lab-button'),
         action(t('Edit cart','カートを編集'),()=>move(store.edit),'lab-button secondary'));
     }
     if (state.receipt) {
-      container.append(el('p',t('Find this ID in the purchase event below. No charge or shipment was made.','下の購入イベントで注文IDを確認できます。請求や発送はありません。'),'lab-note'),
+      container.append(el('p',t('Look for this order ID in the purchase event below. You won’t be charged and nothing will ship.','下の購入イベントで注文IDを確認できます。請求や発送はありません。'),'lab-note'),
         action(t('Start a new cart','新しいカートで試す'),()=>move(store.edit),'lab-button secondary'));
     }
   }
@@ -231,7 +231,7 @@
     const target = get('log');
     const events = store.snapshot().events;
     if (!events.length) {
-      target.replaceChildren(el('p',t('No events yet.','操作をお待ちしています。'),'lab-note'));
+      target.replaceChildren(el('p',t('No events yet.','まだイベントはありません。'),'lab-note'));
       return;
     }
     target.replaceChildren(...events.map(({sequence,commerce,productListItems}) => {

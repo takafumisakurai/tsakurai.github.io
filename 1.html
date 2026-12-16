@@ -21,7 +21,7 @@
         <section class="lab-intro">
             <p class="lab-kicker">Adobe Analytics · AppMeasurement</p>
             <h1 data-ja="ブラウザ情報">Browser information</h1>
-            <p data-ja="ブラウザが返すユーザーエージェントを確認し、画像とボタンのクリックが同じイベント名で記録される様子を試せます。">Check the user agent your browser reports. Then try the image and the button to see how two actions can share one event name.</p>
+            <p data-ja="ブラウザのユーザーエージェントを確認します。次にロゴとボタンをそれぞれクリックし、同じイベント名で記録されることを確かめましょう。">Check your browser’s user agent. Then click the logo and the button to see how both clicks share an event name.</p>
         </section>
 
         <nav class="test-nav" aria-label="Adobe Analytics">
@@ -36,13 +36,13 @@
         <div class="lab-grid">
             <section class="lab-panel">
                 <h2 data-ja="ユーザーエージェント">User agent</h2>
-                <p class="lab-note" data-ja="ブラウザが公開する文字列です。端末やブラウザのバージョンが省略される場合があります。">Browsers can limit the device and version information they include in this string.</p>
+                <p class="lab-note" data-ja="この文字列には、端末の種類やブラウザのバージョンが含まれない場合があります。">Browsers can limit the device and version information they include in this string.</p>
                 <p id="ua" class="ua-box"></p>
             </section>
 
             <section class="lab-panel">
                 <h2 data-ja="クリック元の比較">Click sources</h2>
-                <p class="lab-note" data-ja="ロゴとボタンをそれぞれ押すと、ログでクリック元を比較できます。下の回数はボタンだけを数えます。">Try both controls and compare their sources in the log. The counter tracks the button only.</p>
+                <p class="lab-note" data-ja="操作ログから、どちらをクリックしたかを見分けてみましょう。下のカウンターはボタンのクリックだけを数えます。">Compare the two entries in the activity log. The counter below tracks only clicks on the test button.</p>
                 <div class="asset-row">
                     <span hidden id="logoAction" data-ja="Dogecoin ロゴのクリックを記録">Log a Dogecoin logo click</span>
                     <button type="button" class="coin-button" id="logoButton" aria-labelledby="logoAction">
@@ -56,7 +56,7 @@
 
         <section class="lab-panel tracking-console">
             <h2 data-ja="操作ログ">Activity log</h2>
-            <p class="lab-note" data-ja="直近6件を新しい順に表示します。許可した場合は検証用のイベントが送信されます。SDK の呼び出しだけでは受信や集計は確認できません。">The latest six actions appear first. With permission, these events go to the lab. An SDK call alone cannot confirm delivery or reporting.</p>
+            <p class="lab-note" data-ja="直近6件の操作を新しい順に表示します。計測を許可すると、イベントを検証環境に送信します。SDK の呼び出しだけでは、受信やレポートへの反映は確認できません。">The log shows your last six actions, newest first. If you allow measurement, the page sends these events to the lab. An SDK call alone cannot confirm delivery or reporting.</p>
             <p class="tracking-status" id="tracking-status" role="status"><span data-ja="操作するとイベント名と計測の状態が表示されます。">Try an action to see its event name and measurement status.</span></p>
             <ol class="tracking-log" id="tracking-log"></ol>
         </section>
@@ -64,7 +64,7 @@
         <section class="lab-panel bench-heading">
             <div>
                 <h2 data-ja="次のテスト">Next test</h2>
-                <p class="lab-note" data-ja="2つの時刻表示を比較し、複製した画像へのクリックを記録します。">Compare two clocks and log a click on a copy of an image.</p>
+                <p class="lab-note" data-ja="日本標準時と協定世界時を見比べ、画像を複製したときのクリックを記録します。">Compare JST and UTC, then track clicks as you duplicate an image.</p>
             </div>
             <a class="next-link lab-button secondary" href="2.html" data-ja="時刻とクリック →">Time and clicks →</a>
         </section>

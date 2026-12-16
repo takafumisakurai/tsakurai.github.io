@@ -95,7 +95,7 @@
       const lost = rows.filter(row => !row.after.orders).length;
       const delta = rows.reduce((sum,row) => sum + row.before.revenue - row.after.revenue,0);
       status.textContent = text(
-        count + ' of 3 receipts differ. Missing orders · ' + lost + ' / Revenue gap · ' + money(delta) + '.',
+        'Orders with differences · ' + count + ' of 3 / Missing orders · ' + lost + ' / Revenue gap · ' + money(delta) + '.',
         '3件中' + count + '件に差があります。未計上の注文は' + lost + '件、売上差は' + money(delta) + 'です。');
     } else {
       status.textContent = text('All 3 receipts match on events, line totals and eVar5. Verify reporting separately.',
@@ -107,7 +107,7 @@
     rows.forEach(({order,differences},index) => {
       const button = get('order-' + index);
       const count = differences.length;
-      const result = count ? text(count === 1 ? '1 input difference' : count + ' input differences', '入力差分' + count + '項目') : text('Match','一致');
+      const result = count ? text(count === 1 ? '1 input difference' : count + ' input differences', count + '項目に差あり') : text('Match','一致');
       button.setAttribute('aria-pressed', String(index === selected));
       button.replaceChildren(node('strong',order.id), node('span',method(order.method) + ' · ' + result));
     });
@@ -132,19 +132,19 @@
       fields.append(line);
     }
     const hints = {
-      events:text('The express rule supplies only event7 in data.__adobe.analytics.events. It replaces the XDM list. Supply both events or keep the list in XDM alone.',
-        '簡易購入では data.__adobe.analytics.events の event7 がXDM由来のイベント一式を置き換えています。両イベントを指定するか、XDMだけにします。'),
+      events:text('For express orders, data.__adobe.analytics.events contains only event7. This overrides the XDM event list and removes purchase. Specify both events in data or use XDM alone.',
+        '簡易購入では data.__adobe.analytics.events にevent7だけを指定しているため、XDMのイベント一覧が上書きされ、purchaseが消えています。dataで両方のイベントを指定するか、XDMだけを使いましょう。'),
       amount:text('priceTotal contains a unit price. Multiply by the quantity for the line total. The amount contributes to revenue only with purchase.',
         'priceTotal が単価になっています。数量を掛けた行合計を指定します。売上に反映するには purchase も必要です。'),
       route:after.route === undefined
         ? text('No checkout method is present. Map the actual method to eVar5.','購入方法がありません。実際の購入方法を eVar5 に割り当てます。')
-        : text('The fixed data value standard overwrites express in XDM. Keep the method from the order.',
-          'dataに固定した standard がXDMの express を上書きしています。注文ごとの購入方法を使います。')
+        : text('The value “standard” in data overrides “express” in XDM. Use the checkout method recorded on the order.',
+          'dataで指定した「standard」がXDMの「express」を上書きしています。注文ごとに実際の購入方法を使いましょう。')
     };
     const notes = get('notes');
     notes.replaceChildren();
     for (const key of differences) notes.append(node('li',hints[key]));
-    if (!differences.length) notes.append(node('li',text('The three inputs agree for this receipt.', 'この注文では3項目が一致しています。')));
+    if (!differences.length) notes.append(node('li',text('All three inputs agree for this order.', 'この注文では3項目が一致しています。')));
     get('source').textContent = JSON.stringify(legacy,null,2);
     get('candidate').textContent = JSON.stringify(candidate,null,2);
   }

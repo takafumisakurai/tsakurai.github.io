@@ -5,7 +5,7 @@
     <meta name="robots" content="noindex,nofollow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>ログイン動作のデモ</title>
+    <title>ログインのデモ</title>
     <script src="/js/lab-path.js"></script>
     <script src="/js/measurement.js?v=a68d4cface4b"></script>
     <style>
@@ -32,8 +32,8 @@
 </head>
 
 <body>
-    <h1>ログイン動作のデモ</h1>
-    <p>テスト用のIDとパスワードはどちらも <code>test</code> です。実際のログイン情報は入力しないでください。</p>
+    <h1>ログインのデモ</h1>
+    <p>ID とパスワードの両方に <code>test</code> と入力してください。実際にお使いのログイン情報は入力しないでください。</p>
     <form id="loginForm" autocomplete="off">
         <label for="userid">ID：</label>
         <input type="text" id="userid" autocomplete="off" required>
@@ -52,7 +52,7 @@
                 sessionStorage.setItem('authenticated', 'true');
                 window.location.href = 'home.html';
             } else {
-                alert('IDまたはパスワードが正しくありません。');
+                alert('ID またはパスワードが正しくありません。どちらの欄にも test と入力してください。');
             }
         });
     </script>

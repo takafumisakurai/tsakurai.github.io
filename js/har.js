@@ -276,7 +276,7 @@
       for (const field of row.fields) list.append(node('li',field));
       names.append(list);
     } else names.append(node('p',text('No supported field names found.','対象の項目名は見つかりませんでした。')));
-    if (row.partial) names.append(node('p',text('Part of the request was missing or skipped.','送信内容の一部が未記録、または解析対象外です。')));
+    if (row.partial) names.append(node('p',text('Part of the request was missing from the capture or could not be analyzed.','送信内容の一部が未記録、または解析対象外です。')));
     notes.append(node('h3',text('What to check','確認のポイント')));
     if (row.repeat) notes.append(node('p',text('Matches #'+number(row.repeat)+' within one second. Check for a retry or a second trigger.','1秒以内に #'+number(row.repeat)+' と同じ送信内容を検出しました。再試行やイベントの二重発火を確認します。')));
     if (row.code === null) notes.append(node('p',text('No usable HTTP status. Check the capture for a canceled or blocked request.','HTTPステータスは不明です。通信のキャンセルやブロックの有無を確認します。')));
@@ -285,7 +285,7 @@
       : text('The server returned an error. Check service availability and any later retries.','サーバーエラーです。サービスの稼働状況と、その後の再試行を確認します。')));
     else if (row.code >= 300) notes.append(node('p',text('Check whether the response led to another request.','続いて別の通信が発生したか確認します。')));
     else if (!row.repeat) notes.append(node('p',text('Match the field names to your test action. Confirm processing in the destination product.','テスト操作と項目名を照合し、送信先の製品で処理結果を確認します。')));
-    notes.append(node('p',text('Start from first match','最初の対象通信からの経過')+' · '+ms(row.offset)));
+    notes.append(node('p',text('Time since first match','最初の対象通信からの経過時間')+' · '+ms(row.offset)));
     panel.append(names,notes);
     return panel;
   }

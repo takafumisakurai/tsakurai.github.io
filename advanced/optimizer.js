@@ -185,8 +185,8 @@
         </section>
         <section class="panel stack">
           <h2>${t('Channel economics','チャネル別の採算')}</h2>
-          <p class="small muted">${t('Adjust lifetime revenue per new customer (LTV) or lock spend at the reference share. CAC is proposed spend per incremental customer. Spend and limits are in ¥ millions.',
-            '顧客1人あたりの生涯売上（LTV）を変更したり、配分を基準案に固定したりできます。CACは提案の増分顧客1人あたりの獲得費です。広告費と上下限の単位は百万円です。')}</p>
+          <p class="small muted">${t('Set lifetime revenue per new customer (LTV) or lock a channel’s share at the reference level. CAC is the proposed spend divided by the number of additional customers it brings in. Spending and limits are in millions of yen.',
+            '顧客1人あたりの生涯売上（LTV）を変更したり、配分を基準案に固定したりできます。顧客獲得単価（CAC）は、提案した広告費を、その広告で増える顧客数で割った値です。広告費と配分の上下限は百万円単位で表示します。')}</p>
           <div class="table-wrap"><table><thead><tr>
             <th>${t('Channel','チャネル')}</th><th>${t('Lock','固定')}</th>
             <th>LTV</th><th>${t('Bounds','上下限')}</th><th>${plan}</th><th>${t('Customers','獲得人数')}</th>
@@ -201,15 +201,15 @@
         <details>
           <summary>${t('Formulas, constraints and limitations','計算式・制約とモデルの限界')}</summary>
           <div class="stack">
-            <p>${t('This annual scenario models the lifetime contribution of one year’s acquired customers. It is separate from September orders. Reference shares are 42%, 26%, 20% and 12% in table order. Changes are relative to those amounts, rounded inward to ¥1M units.',
-              '年間に獲得した顧客が生涯でもたらす利益を試算します。9月の受注とは別の仮想シナリオです。基準案の構成比は表の上から42%、26%、20%、12%。変更幅は各基準額に対する割合で、百万円未満の変更幅は切り捨てます。')}</p>
+            <p>${t('This scenario estimates lifetime profit from customers acquired in a single year, independently of September’s orders. In table order, the reference shares are 42%, 26%, 20% and 12%. Each channel’s spending limit is a percentage change from its reference amount. We round the allowed change down to the nearest ¥1 million.',
+              '1年間に獲得した顧客が生涯でもたらす利益を試算します。9月の受注とは別のシナリオです。基準案の構成比は表の上から42%、26%、20%、12%です。変更幅は各チャネルの基準額に対する割合で指定し、金額に換算したときに100万円未満の端数を切り捨てます。')}</p>
             <p><code>Q(s) = A × k × (1 − exp(−s / T))</code><br>
               ${t('s is spend in ¥ millions. Q is expected incremental customers. The channel ceilings A are 16,000, 8,000, 14,000 and 7,000 customers. The scales T are 220, 300, 280 and 70. The response multiplier k starts at 1 and can be imported from the marketing mix model.',
-              'sは広告費（百万円）、Qは獲得人数の期待増分です。表の順に、獲得上限Aは16,000、8,000、14,000、7,000人、逓減の尺度Tは220、300、280、70。効果倍率kの初期値は1で、マーケティングミックスモデルの推計値を取り込めます。')}</p>
-            <p>${t('Profit = Σ(Q × revenue LTV × gross margin) − ad cost. Starting from the floors, assign each next ¥1M to the best remaining marginal return. Because returns decrease independently, the greedy solution is exact on this grid. The savings mode stops when no eligible increment covers its cost. The acquisition objective ranks additional customers instead.',
-               '利益は増分人数×売上LTV×粗利率の合計から広告費を引いた額です。下限から始め、次の100万円の効果が最大のチャネルに順に加えます。各チャネルの限界効果が独立に逓減するため、百万円単位での厳密な最適解が得られます。未消化可では追加粗利が費用を超えなくなれば停止し、人数最大化では増分人数で比較します。')}</p>
+              'sは広告費（百万円）、Qは広告によって増えると見込まれる顧客数です。表の上から順に、獲得人数の上限Aは16,000人、8,000人、14,000人、7,000人、効果の逓減を表す尺度Tは220、300、280、70です。効果倍率kの初期値は1で、マーケティングミックスモデルの推定値も使えます。')}</p>
+            <p>${t('Profit = Σ(Q × revenue LTV × gross margin) − ad cost. Start each channel at its minimum spend and allocate ¥1 million at a time to the channel with the highest marginal return. Because returns diminish independently, this gives the exact optimum in ¥1 million increments. When savings are allowed, stop once no additional allocation yields more than it costs. For the acquisition objective, compare the extra customers each increment brings in.',
+               '各チャネルの新規顧客の純増数に生涯売上と粗利率を掛け、合計から広告費を引くと利益になります。各チャネルの下限額から始め、追加の100万円で最も効果が見込めるチャネルに順次配分します。各チャネルの限界効果は独立に逓減するため、100万円単位での厳密な最適解が得られます。未消化を認める場合は、追加の粗利が費用を上回らなくなった時点で配分を止めます。獲得人数を最大化する場合は、追加で獲得できる人数を比べます。')}</p>
             <p>${t('Shocks are independent lognormal multipliers with mean 1 and the selected coefficient of variation. The random seed is fixed. The interval shows simulated percentiles. The model excludes interactions, repeat exposure across channels, discounting and fixed costs. Estimates outside tested spend ranges need validation.',
-              '各チャネルに独立な、平均1・指定変動係数の対数正規乱数を乗じます。乱数の種は固定で、区間は試行結果の分位点です。チャネル間の相互作用、顧客の重複、現在価値への割引、固定費は考慮していません。検証済み範囲を超える配分には追加検証が必要です。')}</p>
+              'チャネルごとに独立した対数正規乱数を掛けて市場の変動を再現します。乱数の平均は1で、変動係数は指定した値を使います。乱数シードは固定し、試行結果の分位点で区間を示します。チャネル間の相互作用、顧客の重複、現在価値への割引、固定費は考慮していません。検証済みの広告費の範囲を超える場合は、追加の検証が必要です。')}</p>
           </div>
         </details>
       </div>`;
@@ -326,14 +326,14 @@
         advice = t('The proposed allocation matches the reference plan under these limits.',
           'この条件では提案と基準案の配分が一致します。');
       }
-      if (saved) advice += t(` Leave ¥${fmt(saved)}M unspent. No eligible next ¥1M recovers its cost.`,
-        `${fmt(saved)}百万円は未配分です。追加可能なチャネルでは、次の100万円で費用を回収できません。`);
+      if (saved) advice += t(` Leave ¥${fmt(saved)}M unspent. Another ¥1 million would cost at least as much as it would generate in gross profit on any eligible channel.`,
+        `${fmt(saved)}百万円は未配分です。増額できるどのチャネルに100万円を追加しても、粗利の増加分は100万円を超えません。`);
       if (after.profit < 0) advice += t(' The plan still runs at a loss. Review minimum spend and unit economics.',
-        '提案でも赤字です。最低出稿額と顧客ごとの採算を見直してください。');
+        'この配分でも赤字になります。最低出稿額と顧客ごとの採算を見直してください。');
       else if (diff < 0) advice += t(' Maximizing acquisitions here lowers profit. Compare with the profit objective.',
         '獲得人数を優先すると利益が下がります。利益最大化の案と比較してください。');
       else if (change[up] > 0) advice += t(' Test the shift on a small audience before scaling.',
-        '増額前に小規模なテストで効果を確認します。');
+        '増額する前に、小規模なテストで効果を確認してください。');
       if (state.objective === 'fixed') {
         const flexible = evaluate(rows, solve(rows, state.budget, 'cap'));
         const extra = flexible.profit - after.profit;
@@ -361,7 +361,7 @@
       content('source', active ? `<div class="row note"><span>${t('Using fitted response multipliers from the marketing mix model.',
         'マーケティングミックスモデルから推計した効果倍率を使用中です。')}</span>
         <button type="button" data-unlink>${t('Restore default multipliers','初期倍率に戻す')}</button></div>` : '');
-      content('fit', `<button type="button" data-mmm>${t('Estimate channel effects in Causal Analysis →','因果分析でチャネル効果を推計する →')}</button>`);
+      content('fit', `<button type="button" data-mmm>${t('Estimate channel effects in the Causal Inference Lab →','因果分析でチャネル効果を推計する →')}</button>`);
       $('[data-mmm]').onclick = () => ctx.go('causal');
       if (active) $('[data-unlink]').onclick = () => {
         delete shared.mediaMultipliers;

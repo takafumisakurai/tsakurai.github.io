@@ -223,17 +223,17 @@
     const { label: result, votes, k } = TraceModel.predict(batch);
     const empty = actions === 0 && attempted === 0;
     const suggestions = {
-      empty: [say('No activity', '操作なし'), say('Increase the action count to start a batch.', '操作数を増やして試してください。')],
-      normal: [say('Counts match', '件数は一致'), say('Check event names and values too. A missing event and a duplicate can cancel out.', 'イベント名や値も照合しましょう。欠落と重複が相殺される場合があります。')],
+      empty: [say('No activity', '操作なし'), say('Increase the number of actions to start the simulation.', '操作数を増やして試してください。')],
+      normal: [say('Counts match', '件数が一致'), say('Check event names and values too. A missing event and a duplicate can cancel out.', 'イベント名や値も照合しましょう。欠落と重複が相殺される場合があります。')],
       missing: [say('Check the trigger', '発火条件を確認'), say(plural(actions - attempted, 'fewer send', 'fewer sends') + ' than actions. Check consent and whether the handler ran.', '送信数が操作数より' + (actions - attempted) + '件少なくなっています。同意状態とイベントの発火条件を確認しましょう。')],
-      duplicate: [say('Check for repeat sends', '二重送信を確認'), say(plural(attempted - actions, 'extra send', 'extra sends') + '. Check for duplicate listeners or a retry.', '送信が操作より' + (attempted - actions) + '件多くなっています。イベントの二重登録や再試行を確認しましょう。')],
-      transport: [say('Check delivery', '送信結果を確認'), say(plural(attempted - accepted, 'send lacks', 'sends lack') + ' a success response. Inspect failed or blocked requests.', (attempted - accepted) + '件の送信で成功応答がありません。通信の失敗やブロックを確認しましょう。')],
-      reporting: [say('Check the report', 'レポートの条件を確認'), say(plural(accepted - reported, 'accepted event is', 'accepted events are') + ' missing from the report. Check the destination, time window and filters.', '成功応答のうち' + (accepted - reported) + '件が集計にありません。送信先、集計期間、フィルターを確認しましょう。')]
+      duplicate: [say('Check for repeat sends', '二重送信を確認'), say(plural(attempted - actions, 'extra send', 'extra sends') + '. Check for duplicate listeners or a retry.', '送信数が操作数より' + (attempted - actions) + '件多くなっています。イベントリスナーの二重登録や再送がないか確認しましょう。')],
+      transport: [say('Check delivery', '送信結果を確認'), say(plural(attempted - accepted, 'request received', 'requests received') + ' no successful response. Check for failed or blocked requests.', (attempted - accepted) + '件のリクエストに正常な応答がありません。通信が失敗したり、ブロックされたりしていないか確認しましょう。')],
+      reporting: [say('Check the report', 'レポートの条件を確認'), say(plural(accepted - reported, 'accepted event is', 'accepted events are') + ' missing from the report. Check the destination, time window and filters.', '正常な応答があったイベントのうち' + (accepted - reported) + '件が集計されていません。送信先、集計期間、フィルターを確認しましょう。')]
     };
     const [title, note] = suggestions[empty ? 'empty' : result];
     byId('prediction').textContent = title;
     byId('reason').textContent = note;
-    byId('votes').textContent = empty ? '' : say(votes + ' of ' + k + ' nearest examples agree', '近い事例' + k + '件中' + votes + '件が一致');
+    byId('votes').textContent = empty ? '' : say(votes + ' of ' + k + ' nearest examples agree', '似た事例' + k + '件中' + votes + '件が一致');
   }
   function useExample() {
     const values = example.value.split(',');
@@ -286,9 +286,9 @@
     // Keep the existing adapter's original elements, event handlers and consent semantics.
     const panel = byId('measurement-consent');
     if (panel) {
-      label('measurement-consent', 'Analytics consent', '計測の同意');
+      label('measurement-consent', 'Analytics consent', '計測への同意');
       const translations = [
-        '許可するとAdobe Analyticsで閲覧や操作を計測し、Adobe Targetで表示をテストします。選択は180日間保存され、拒否してもサイトは利用できます。',
+        '計測を許可すると、Adobe Analyticsで閲覧や操作を記録し、Adobe Targetで表示内容をテストします。選択は180日間保存されます。拒否してもサイトは利用できます。',
         '計測を許可', '拒否', '詳細と設定'
       ];
       Array.from(panel.children).forEach((el, i) => {

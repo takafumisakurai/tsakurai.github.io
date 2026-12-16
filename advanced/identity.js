@@ -174,10 +174,10 @@
       ${box(54,24,t('Email hash','ハッシュ値'))}${box(54,93,person(i))}
       ${box(54,160,t('App ID','アプリID'))}${box(165,160,t('Device','端末ID'))}${box(277,93,'ECID',current?active:absent)}
     </svg>
-    <p class="small">${deleted ? t('New cookie. The browser lacks a login link.', 'Cookieの再発行後、ブラウザーと会員を結ぶ記録がありません。') :
-      old ? t(`${person(i-1)} signed out, then ${person(i)} signed in on this browser.`,`${person(i-1)} のログアウト後に ${person(i)} が同じブラウザーでログインしました。`) :
-      t('One recorded account on this browser.','このブラウザーで確認できた会員は1人です。')}
-      ${t(`${graph.group[i]} CRM ID(s) in this component. Dashed lines are inactive. Only direct links are shown.`,
+    <p class="small">${deleted ? t('After a cookie reset, no login record links this browser to a member.', 'Cookieの再発行後、ブラウザと会員を結ぶ記録がありません。') :
+      old ? t(`${person(i-1)} signed out, then ${person(i)} signed in on this browser.`,`${person(i-1)} のログアウト後に ${person(i)} が同じブラウザでログインしました。`) :
+      t('Only one account has signed in on this browser.','このブラウザで確認できた会員は1人です。')}
+      ${t(`CRM IDs in this group: ${graph.group[i]}. Dashed lines indicate inactive links. The diagram shows direct links only.`,
         `このグループには会員IDが${graph.group[i]}件あります。破線は未接続です。図には直接のリンクのみ表示しています。`)}</p>`;
   }
 
@@ -196,24 +196,24 @@
     root.innerHTML = `<div class="stack">
       <div class="controls">
       ${select('n',t('Members','会員数'),[20000,100000,1000000].map(n => [n,fmt(n)]))}
-      ${select('chance',t('Shared browser','ブラウザー共有率'),[0,5,15,35,80,100].map(v => [v,v+'%']))}
+      ${select('chance',t('Shared browser','ブラウザ共有率'),[0,5,15,35,80,100].map(v => [v,v+'%']))}
       ${select('reset',t('Cookie reset','Cookie再発行率'),[0,5,10,30,50,100].map(v => [v,v+'%']))}
       ${select('policy',t('Link policy','紐付けルール'),[
         ['all', t('All sign-ins','全ログインを採用')],
         ['latest', t('Latest only','最後の会員だけ採用')],
-        ['exclude', t('Exclude shared','共有ブラウザーを除外')]])}
+        ['exclude', t('Exclude shared','共有ブラウザを除外')]])}
       </div>
       <div id="id-totals" aria-live="polite"></div>
       <div class="grid2">
         <section class="panel stack">
           <h2>${t('Account map','会員ごとの統合結果')}</h2>
-          <p class="muted small">${t('Each point is one member. Select a point or enter the member number to inspect links.','1点が1人の会員です。点を選ぶか、会員番号を入力してリンクを確認できます。')}</p>
+          <p class="muted small">${t('Each point is one member. Select a point or enter the member number to inspect links.','1つの点が会員1人を表します。点を選ぶか、会員番号を入力すると、IDのつながりを確認できます。')}</p>
           <div style="position:relative;align-self:center">
             <canvas style="width:100%;display:block;cursor:crosshair;image-rendering:pixelated" role="img"></canvas>
             <span id="id-cursor" style="position:absolute;border:2px solid #211b40;box-shadow:0 0 0 2px white;border-radius:50%;height:12px;width:12px;transform:translate(-50%,-50%);pointer-events:none"></span>
           </div>
           <div id="id-legend" class="row small"></div>
-          <label class="small"><input type="checkbox" id="id-grouped" ${s.grouped?'checked':''}> ${t('Group points by outcome','結果別に点を並べる')}</label>
+          <label class="small"><input type="checkbox" id="id-grouped" ${s.grouped?'checked':''}> ${t('Group points by outcome','判定結果ごとに点を並べる')}</label>
         </section>
         <section class="panel stack">
           <h2>${t('Inspect a member','会員のリンクを確認')}</h2>
@@ -226,12 +226,12 @@
         </section>
       </div>
       <section class="panel stack">
-        <h2>${t('Where does the count go wrong?','人数のずれを分解する')}</h2>
+        <h2>${t('Why does the headcount differ?','推定人数がずれる理由')}</h2>
         <div id="id-explain"></div>
         <div class="table-wrap" id="id-size"></div>
-        <details><summary>${t('How this graph is scored','グラフの採点方法')}</summary>
-          <p>${t('The first 20,000 IDs use the experiment cohort. Larger runs add simulated members. Each group of 100 is isolated. Within it, a shared browser also links to the previous member. Resetting a cookie clears both links. A hash, app and device ID are always linked to the CRM ID.','先頭2万人には実験と同じ会員IDを使用し、それ以降は架空の会員を追加します。100人ごとに独立したグループを作ります。共有ブラウザーには直前の会員の履歴も残り、Cookie再発行で両者のリンクが消えます。メールハッシュ、アプリID、端末IDは常に会員IDと結び付けます。')}</p>
-          <p>${t('Ground truth assigns the current ECID to the latest member even after a reset. This assumption favors the latest-login rule and cannot establish who actually used a device. Count every unordered ID pair connected by any path. Precision = TP / (TP + FP), recall = TP / (TP + FN).','正解データでは、再発行後も現在のECIDは直近の会員に属すると仮定します。この設定は直近ログイン方式に有利です。実際の利用者を保証するものではありません。経路でつながるIDの組を順序にかかわらず一度ずつ数え、適合率 = TP / (TP + FP)、再現率 = TP / (TP + FN) とします。')}</p>
+        <details><summary>${t('How this graph is scored','IDの統合精度を評価する方法')}</summary>
+          <p>${t('The first 20,000 IDs use the experiment cohort. Larger runs add simulated members. Each group of 100 is isolated. Within it, a shared browser also links to the previous member. Resetting a cookie clears both links. The email hash, app ID and device ID always link to the CRM ID.','先頭2万人には実験と同じ会員IDを使用し、それ以降は架空の会員を追加します。100人ごとに独立したグループを作ります。共有ブラウザには直前の会員の履歴も残り、Cookie再発行で両者のリンクが消えます。メールアドレスのハッシュ値、アプリID、端末IDは常に会員IDにひも付けます。')}</p>
+          <p>${t('Ground truth assigns the current ECID to the latest member even after a reset. This assumption favors the latest-login rule and cannot establish who actually used a device. Count every unordered ID pair connected by any path. Precision = TP / (TP + FP), recall = TP / (TP + FN).','正解データでは、Cookieの再発行後も、現在のECIDは最後にログインした会員のものと仮定します。この設定では最後のログインを採用する方式が有利になりますが、端末を実際に使った人までは特定できません。経路でつながるIDの組を順序にかかわらず一度ずつ数え、適合率 = TP / (TP + FP)、再現率 = TP / (TP + FN) とします。')}</p>
           <p id="id-pairs" class="mono"></p>
         </details>
       </section></div>`;
@@ -279,7 +279,7 @@
       shared.graphFixture = {chance:s.chance, reset:s.reset};
       const g = graph = resolve(s.n,s.chance/100,s.reset/100,s.policy,rng(99071));
       const singles = g.bins[0], extras = s.n + singles - g.components;
-      const desc = t(`${fmt(g.affected)} members merged, ${fmt(singles)} browsers split off.`,`誤統合した会員は${fmt(g.affected)}人、分断したブラウザーは${fmt(singles)}件です。`);
+      const desc = t(`${fmt(g.affected)} members incorrectly merged, ${fmt(singles)} browser IDs left unlinked.`,`別の人と誤って統合された会員は${fmt(g.affected)}人、会員にひも付かなかったブラウザIDは${fmt(singles)}件です。`);
       get('totals').innerHTML = metrics([
         [t('Estimated people','推定人数'),fmt(g.components),t(`${fmt(s.n)} known members`,`実際の会員数 ${fmt(s.n)}人`)],
         [t('Precision','適合率'),fmt(g.precision*100,2)+'%'],
@@ -295,7 +295,7 @@
       inspect(s.i ?? (example ? +example.person.slice(1)-1 : Math.max(0,g.evidence.indexOf(2))));
       get('pairs').textContent = `TP ${fmt(g.tp)} · FP ${fmt(g.fp)} · FN ${fmt(g.fn)}`;
       get('explain').innerHTML = `<p>${desc} ${t('A merge lowers the estimate. An orphaned ECID raises it. The two errors can cancel.', '誤統合は推定人数を減らし、孤立したECIDは増やします。合計が一致していても両方の誤りが隠れることがあります。')}</p>
-        <p class="note mono">${fmt(s.n)} − ${fmt(extras)} ${t('merged away','統合減')} + ${fmt(singles)} ${t('unlinked','分断増')} = ${fmt(g.components)}</p>`;
+        <p class="note mono">${fmt(s.n)} − ${fmt(extras)} ${t('lost to merges','誤統合による減少')} + ${fmt(singles)} ${t('unlinked','分断による増加')} = ${fmt(g.components)}</p>`;
       get('size').innerHTML = `<table><thead><tr><th>${t('Members per group','グループ内の会員数')}</th>${['0','1','2–4','5–9','10+'].map(k=>`<th>${k}</th>`).join('')}</tr></thead>
         <tbody><tr><th>${t('Groups','グループ数')}</th>${g.bins.map(k=>`<td>${fmt(k)}</td>`).join('')}</tr></tbody></table>`;
     }

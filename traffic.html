@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>Portfolio clicks | Takafumi Sakurai</title>
-  <meta name="description" content="Compare homepage clicks by destination and link placement. Explore a synthetic sample or open aggregated Adobe Analytics counts locally.">
+  <meta name="description" content="Compare homepage clicks by link location and destination. Explore sample data or open a CSV of Adobe Analytics totals in your browser.">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/traffic.css">
@@ -19,30 +19,30 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/traffic.html">
   <meta property="og:title" content="Portfolio clicks | Takafumi Sakurai">
-  <meta property="og:description" content="Compare homepage clicks by destination and link placement. Explore a synthetic sample or open aggregated Adobe Analytics counts locally.">
+  <meta property="og:description" content="Compare homepage clicks by link location and destination. Explore sample data or open a CSV of Adobe Analytics totals in your browser.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/traffic.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Portfolio clicks | Takafumi Sakurai">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.tsakurai.com/traffic.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Portfolio clicks | Takafumi Sakurai","url":"https://www.tsakurai.com/traffic.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Compare homepage clicks by destination and link placement. Explore a synthetic sample or open aggregated Adobe Analytics counts locally.","image":"https://www.tsakurai.com/image/share/traffic.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Portfolio clicks | Takafumi Sakurai","url":"https://www.tsakurai.com/traffic.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Compare homepage clicks by link location and destination. Explore sample data or open a CSV of Adobe Analytics totals in your browser.","image":"https://www.tsakurai.com/image/share/traffic.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
   <header data-lab-header="home"></header>
   <main class="lab-main">
     <section class="lab-intro">
-      <p class="lab-kicker" data-ja="Adobe Analytics · ホームの回遊">Adobe Analytics · Homepage navigation</p>
+      <p class="lab-kicker" data-ja="Adobe Analytics · ホームページのリンク">Adobe Analytics · Homepage navigation</p>
       <h1 data-ja="ホームのクリック分析">Portfolio clicks</h1>
-      <p data-ja="訪問者はどのリンクから作品を開いたのでしょうか。移動先を選んで、ページ上部や作品一覧、検索結果など、入口ごとのクリック数を比較できます。">Where do people find each project? Select a destination to compare clicks from the main button, project cards and search results.</p>
+      <p data-ja="どのリンクから各作品にアクセスしたのでしょうか。リンク先を選んで、ページ上部のボタン、作品一覧、検索結果など、リンクの位置ごとにクリック数を比べられます。">Which links lead people to each project? Choose a destination to compare clicks from the main button, project cards and search results.</p>
     </section>
     <noscript>Enable JavaScript to explore the data. 集計には JavaScript が必要です。</noscript>
     <div id="traffic">
       <div class="tr-tools">
         <div>
           <strong id="tr-origin" role="status"></strong>
-          <p class="lab-note" data-ja="CSVはこの画面でのみ処理し、外部への送信や保存はしません。">CSV processing stays in this tab. No uploads or saved files.</p>
+          <p class="lab-note" data-ja="CSVはこのタブ内で処理します。ファイルを外部に送信したり、保存したりすることはありません。">This tool reads your CSV in this tab without uploading or saving the file.</p>
         </div>
         <div class="lab-actions">
           <input type="file" id="tr-file" accept=".csv,text/csv" hidden>
@@ -52,11 +52,11 @@
       </div>
       <p id="tr-error" role="alert"></p>
       <details class="tr-help">
-        <summary data-ja="Workspaceから集計データを準備する方法とCSVの例">Preparing a Workspace export and a sample CSV</summary>
+        <summary data-ja="Workspaceの集計結果からCSVを作成する手順と記入例">How to prepare a CSV from Workspace</summary>
         <ol>
-          <li data-ja="ホームのレポートスイートで期間を1つ選び、event152（ナビゲーションのクリック）を、eVar154（入口）とeVar155（移動先）の組み合わせ別に集計します。検証用データは別に扱います。">Use one period in the homepage report suite. Break down navigation clicks (event152) by placement (eVar154) and destination (eVar155). Keep QA traffic separate.</li>
-          <li data-ja="出力した表から、次の3列だけを取り出します。入口が省略された行は値を補い、合計行、日付、注釈、個人情報は除いてください。同じ組み合わせは1行にまとめ、元の表と合計を照合します。">Prepare three columns from the exported table. Fill in repeated placements, remove totals, dates, comments and personal information. Use one row per pair and check the sum against the original report.</li>
-          <li data-ja="1行目を下記と同じ見出しにし、UTF-8のCSV（最大1 MiB）で保存します。クリック数は0以上の整数で指定します。">Use the header below and save as UTF-8 CSV up to 1 MiB. Clicks must be whole numbers of zero or more.</li>
+          <li data-ja="ホームページ用のレポートスイートで対象期間を指定します。ナビゲーションのクリック数（event152）を、リンクの位置（eVar154）とリンク先（eVar155）の組み合わせごとに集計します。検証用のデータは別に集計してください。">Select a date range in the homepage report suite. Break down navigation clicks (event152) by link location (eVar154) and destination (eVar155). Keep QA traffic separate.</li>
+          <li data-ja="出力した表から下記の3列だけを取り出します。リンクの位置が省略された行は値を補い、合計行、日付、注釈、個人情報を除きます。同じ組み合わせは1行にまとめ、クリック数の合計を元の表と照合します。">Keep only the three columns shown below. Fill in any omitted link locations and remove totals, dates, notes and personal information. Combine each location and destination pair into one row, then check the total against the original report.</li>
+          <li data-ja="1行目に下記と同じ見出しを入れ、UTF-8のCSV（最大1 MiB）で保存します。クリック数は0以上の整数で指定してください。">Use the header shown below. Save the file as a UTF-8 CSV no larger than 1 MiB. Enter each click count as a whole number, including zero.</li>
         </ol>
         <pre class="lab-log">eVar154,eVar155,event152
 hero,incident,72
@@ -72,17 +72,17 @@ search,incident,12</pre>
       <div class="tr-results">
         <section class="lab-panel tr-ranking">
           <div class="tr-controls">
-            <h2 data-ja="移動先">Destinations</h2>
-            <label><span class="lab-note" data-ja="入口">Placement</span>
+            <h2 data-ja="リンク先">Destinations</h2>
+            <label><span class="lab-note" data-ja="リンクの位置">Link location</span>
               <select id="tr-source"></select>
             </label>
           </div>
           <p class="lab-note" id="tr-summary" role="status"></p>
           <div id="tr-list"></div>
-          <a href="#tr-detail" class="tr-jump" data-ja="選んだ移動先の内訳を見る ↓">See selected destination ↓</a>
+          <a href="#tr-detail" class="tr-jump" data-ja="選んだリンク先の内訳を見る ↓">See the breakdown ↓</a>
         </section>
         <section id="tr-detail" class="lab-panel" aria-labelledby="tr-name" aria-live="polite" aria-atomic="true">
-          <p class="lab-kicker" data-ja="選んだ移動先 · 全入口の内訳">Selected destination · All placements</p>
+          <p class="lab-kicker" data-ja="選んだリンク先 · 位置別の内訳">Selected destination · All link locations</p>
           <h2 id="tr-name"></h2>
           <div class="tr-donut">
             <div id="tr-ring" aria-hidden="true"></div>
@@ -93,11 +93,11 @@ search,incident,12</pre>
           <p class="lab-note" id="tr-caption"></p>
         </section>
       </div>
-      <p class="lab-note tr-foot" data-ja="集計対象は表に含まれるナビゲーションのクリック数です。同じ人の繰り返し操作も含むため、人数や作品の完了率はわかりません。">Totals cover the navigation clicks in the table. A visitor can click more than once. These counts do not measure unique visitors or project completion.</p>
+      <p class="lab-note tr-foot" data-ja="表に含まれるナビゲーションのクリックを集計します。同じ人が複数回クリックした場合もすべて数えるため、この集計だけでは訪問者数や各演習の完了率はわかりません。">The chart counts every navigation click in the table, including repeat clicks by the same person. These totals cannot tell you how many people visited or what share finished an exercise.</p>
     </div>
     <nav class="lab-actions">
       <a href="/health.html" class="lab-button secondary" data-ja="計測の検証状況 →">Measurement health →</a>
-      <a href="/reference.html" class="lab-button secondary" data-ja="計測設計書 →">Solution design reference →</a>
+      <a href="/reference.html" class="lab-button secondary" data-ja="計測設計リファレンス →">Solution design reference →</a>
     </nav>
   </main>
   <footer class="lab-footer">

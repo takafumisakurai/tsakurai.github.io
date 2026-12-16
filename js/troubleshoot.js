@@ -16,7 +16,7 @@
         ['offer', 'A Target offer is missing', 'Target のオファーが表示されない']
       ]),
     missing: ask(
-      ['Was measurement allowed for the missing orders?', '計測されなかった注文で、計測の許可を確認できましたか？'],
+      ['Had customers agreed to tracking before placing the missing orders?', 'レポートにない注文について、購入前に計測への同意は得られていましたか？'],
       ['Check the consent state at checkout for the affected sample, including the time of any change.', '対象の注文で、決済時点の同意状態と変更時刻を確認してください。'],
       [
         ['consented','Yes, before the purchase','購入前に許可を確認済み'],
@@ -25,13 +25,13 @@
       ]),
     paused: lead(
       ['Separate orders by consent', '同意状態別に注文を分ける'],
-      ['A store can accept an order while its analytics tags stay off. Those orders can explain a gap.', '注文が成立していても、計測が停止していれば件数に差が出ます。'],
+      ['The store can accept orders even when analytics tags are disabled. Those orders can account for the difference.', '注文が成立していても、計測が停止していれば件数に差が出ます。'],
       ['Compare purchases eligible for measurement with the report. Keep declined and pending cases separate. Never replay their events.', '計測の対象となる注文とレポートを比較します。拒否・未選択の注文は別に集計し、再送しません。'],
       ['If eligible orders still differ, follow one permitted test order from checkout to the report.', '対象の注文だけでも差が残る場合は、許可済みのテスト注文を1件選び、決済から集計まで追います。'],
       ['/architecture.html','Explore consent','同意と送信先を見る']),
     unclear: lead(
-      ['Establish a consent baseline', '同意の条件をそろえる'],
-      ['The missing records alone cannot tell you which customers allowed measurement.', '記録がないという事実だけでは、購入者の同意状態はわかりません。'],
+      ['Check when consent takes effect', '同意が有効になる時点を確認する'],
+      ['You cannot tell which customers allowed tracking from the missing records alone.', '記録がないという事実だけでは、購入者の同意状態はわかりません。'],
       ['Use separate test sessions for pending, declined and permitted states. Compare the timing of consent and checkout against the intended policy.', '未選択・拒否・許可のテストを別々のセッションで行い、同意と決済の順序を仕様と照合します。'],
       ['Record when the first allowed request appears. Keep past orders with unknown consent unclassified.', '最初に送信が許可された時点を記録します。過去の同意状態が不明な注文は未判定のまま扱います。'],
       ['/architecture.html','Trace the consent check','同意判定を追う']),
@@ -41,24 +41,24 @@
       [
         ['skipped','One checkout route sends no purchase request','特定の決済方法だけ購入リクエストがない'],
         ['payload','The request lacks the purchase event or ID','リクエストに購入イベントか注文 ID がない'],
-        ['report','The complete request succeeded, but the order is absent','必要な項目を送信し正常応答もあるが、集計に出ない'],
+        ['report','The request included all required fields and succeeded, but the order is missing from the report','必要な項目を送信し正常応答もあるが、集計に出ない'],
         ['capture','I have no matching capture yet','該当する通信記録がない']
       ]),
     skipped: lead(
       ['Compare the checkout rules', '決済方法ごとのルールを比較する'],
       ['One route works. The other may skip the confirmation event or fail a condition before the tag sends.', '片方だけ送信される場合、もう片方では購入完了イベントが発生していないか、タグの条件を満たしていない可能性があります。'],
-      ['Place one synthetic order per route. Compare the confirmation event, rule conditions and send action in order. Change only the first point that differs in a test build.', '決済方法ごとにテスト注文を1件作成。完了イベント、ルール条件、送信処理の順で比べ、最初に差が出た箇所だけを検証環境で修正します。'],
-      ['Verify one purchase per order ID in both captures and reports. Reload each receipt to check for repeats. Past orders still need a separate review.', '通信と集計の両方で注文 ID ごとに購入が1回あることを確認し、明細の再読み込みで重複しないか試します。過去の注文は別に調べます。'],
+      ['Place one synthetic order per route. Compare the confirmation event, rule conditions and send action in order. Change only the first point that differs in a test build.', '決済方法ごとにテスト注文を1件ずつ作成します。完了イベント、ルール条件、送信処理の順で比べ、最初に差が出た箇所だけを検証環境で修正します。'],
+      ['Verify one purchase per order ID in both captures and reports. Reload each receipt to check for repeats. Past orders still need a separate review.', '注文 ID ごとに購入リクエストが1回送信され、レポートに1件だけ計上されることを確認します。購入完了画面を再読み込みしても重複しないか試します。過去の注文は別に調べます。'],
       ['/lab/tags.html','Test the rule','ルールを検証する']),
     payload: lead(
       ['Trace the field mapping', '項目のマッピングを追う'],
       ['A request can carry a page view while leaving out the purchase details.', '通信があっても、ページビューだけで購入情報を含まない場合があります。'],
-      ['Compare the same test order in the data layer, the tag action and the outgoing payload. Find where the purchase marker or order ID disappears.', '同じテスト注文でデータレイヤー、タグの処理、送信内容を比較し、購入の印か注文 ID が消える箇所を探します。'],
+      ['Compare the same test order in the data layer, the tag action and the outgoing payload. Find where the purchase marker or order ID disappears.', '同じテスト注文でデータレイヤー、タグの処理、送信内容を比較し、購入イベントまたは注文 ID が抜け落ちる箇所を探します。'],
       ['Retest with a new ID. Check its value, purchase count and amount in the request and matching report.', '新しい ID で再検証し、送信内容と対象のレポートで ID、購入件数、金額を照合します。'],
       ['/lab/migration.html','Compare purchase fields','購入項目を比較する']),
     report: ask(
       ['Have you matched the destination and time window?', '送信先と集計期間は一致していますか？'],
-      ['Check the suite or datastream mapping, time zone and active filters. An HTTP response covers only the request.', 'レポートスイートやデータストリームの対応、タイムゾーン、フィルターを確認します。HTTP 応答だけでは集計結果はわかりません。'],
+      ['Check the suite or datastream mapping, time zone and active filters. An HTTP response alone cannot tell you whether the event appeared in a report.', 'レポートスイートやデータストリームの対応、タイムゾーン、フィルターを確認します。HTTP 応答だけでは集計結果はわかりません。'],
       [
         ['scope','A setting differs or is unverified','異なる設定や未確認の項目がある'],
         ['processing','They match, and the processing window has passed','一致しており、想定される処理時間も経過した']
@@ -71,7 +71,7 @@
       ['/insights.html#date-window','Check date boundaries','日付の境界を見る']),
     processing: lead(
       ['Isolate one unreported order', '未集計の1件を切り出す'],
-      ['The gap remains after a complete request. Repeated IDs or downstream processing still need checking.', '送信後も差が残っています。ID の再利用や集計までの処理を確認する必要があります。'],
+      ['The order is missing even though the request included all required fields. Check for reused IDs and changes during processing.', '送信後も差が残っています。ID の再利用や集計までの処理を確認する必要があります。'],
       ['Compare a reported test ID with an absent one. Check ID reuse and transformations. Preserve the request time, response and report filters with identifiers redacted.', '集計済みと未集計のテスト注文を1件ずつ選び、ID の再利用と変換処理を調べます。識別情報を伏せ、送信時刻、応答、集計条件を記録します。'],
       ['If a fresh, unique test ID is also absent after processing, share the sanitized comparison with the reporting team before resending anything.', '新規の一意なテスト ID も処理後に見つからない場合は、再送前に匿名化した比較結果を集計担当者に共有します。'],
       ['/lab/reconcile.html','Reconcile IDs','注文 ID を照合する']),
@@ -102,7 +102,7 @@
       ['If two independent rows remain for one action, trace each source before changing the browser rule.', '1回の操作に独立した2件の記録が残る場合は、ブラウザ側を変更する前に各データの出所を追います。'],
       ['/reference.html','Review metric definitions','指標の設計を見る']),
     compare: ask(
-      ['What differs on the same event sample?', '同じイベントを比較すると、何が違いますか？'],
+      ['Which counts differ when you compare the same sample of events?', '同じイベントを比較すると、何が違いますか？'],
       ['First align the date range, time zone and filters. Compare event IDs before interpreting the totals.', '期間、タイムゾーン、フィルターを合わせ、合計の意味を調べる前にイベント ID を比較します。'],
       [
         ['identity','People or unique visitors','ユーザー数またはユニーク訪問者数'],
@@ -119,11 +119,11 @@
       ['Locate the session boundary', 'セッションの境界を探す'],
       ['An inactivity gap or a reset event may split the same journey at a different point.', '無操作時間やセッションを区切るイベントにより、同じ行動履歴でも区切りが変わります。'],
       ['Sort one person’s events by time. Mark each gap and each reset event, then apply both session rules to the same rows.', '1人分のイベントを時刻順に並べ、間隔と区切りのイベントに印を付け、同じデータに両方の条件を適用します。'],
-      ['Find the first event assigned to different sessions. Verify that the event count stays stable as session totals change.', '最初に所属セッションが変わるイベントを探し、セッション数が変わってもイベント数が同じかを確認します。'],
+      ['Find the first event assigned to different sessions. Verify that the event count stays stable as session totals change.', '2つの条件で初めて異なるセッションに振り分けられるイベントを探します。セッション数が変わってもイベント数は同じか確認します。'],
       ['/lab/data-view.html','Test session settings','セッション設定を試す']),
     rows: lead(
       ['Reconcile events before counting people', '人数を数える前にイベントを突き合わせる'],
-      ['A missing input can change both people and session totals.', '元のイベントが欠けると、人数とセッション数の両方に影響します。'],
+      ['A missing event can change both the number of people and the number of sessions.', '元のイベントが欠けると、人数とセッション数の両方に影響します。'],
       ['Compare a small set of synthetic event IDs at collection, dataset ingestion and the CJA connection. Confirm that each source is included.', '少数のテストイベント ID を計測時、データセット取り込み時、CJA 接続で照合し、各ソースが含まれるか確認します。'],
       ['Identify the first missing or repeated ID. If the same events reach both reports, compare identity and session rules next.', '最初に欠損または重複する ID を特定します。両方に同じイベントが届いていれば、人物とセッションの定義を比較します。'],
       ['/lab/flow.html','Follow a test event','イベントを追う']),
@@ -137,9 +137,9 @@
       ]),
     model: lead(
       ['Replay a single conversion', '1件の購入で配分を再現する'],
-      ['Several channels may qualify for one sale. A change in model or lookback window can move the credit.', '1件の売上に複数のチャネルが関係していると、モデルや対象期間の変更で配分が動きます。'],
+      ['Multiple channels may contribute to a sale. Changing the attribution model or lookback window can redistribute revenue among them.', '1件の購入に複数のチャネルが関わっていると、アトリビューションモデルや対象期間の変更で売上の配分が変わります。'],
       ['List the touchpoints before a single purchase. Keep the window fixed and vary only the model. Then hold the model fixed and vary the window.', '購入前の接点を列挙し、対象期間を固定してモデルだけを変えます。次にモデルを固定して期間だけを変えます。'],
-      ['Check whether the same channel gains and losses appear for that order. Include unattributed amounts in the comparison.', 'その注文で同じチャネルの増減が再現するかを確認します。配分先がない金額も比較に含めます。'],
+      ['See whether the same channels gain or lose revenue on that order. Include unattributed amounts in the comparison.', 'その注文でも同じチャネルの売上が増減するか確認します。配分先がない金額も比較に含めます。'],
       ['/lab/attribution.html','Compare attribution models','配分モデルを比較する']),
     labels: lead(
       ['Compare the classification rules', '分類ルールを比較する'],
@@ -154,16 +154,16 @@
       ['Compare channel credit only after reconciling the same orders and net revenue.', '同じ注文と純売上が一致してからチャネル配分を比較します。'],
       ['/lab/reconcile.html','Match orders','注文を突き合わせる']),
     offer: ask(
-      ['What did the permitted test session receive?', '許可済みのテストで何が返りましたか？'],
+      ['What response did you get in a test session with consent?', '計測を許可してテストしたとき、どのような応答がありましたか？'],
       ['Use a known test audience and compare the requested scope with the returned offers.', '条件がわかっているテスト対象者を使い、リクエストしたスコープと返ったオファーを比べます。'],
       [
         ['capture','No request, or no capture available','リクエストがない、または記録がない'],
         ['eligibility','A response with no matching offer','応答はあるが該当オファーがない'],
-        ['display','The expected offer arrived but was invisible','期待したオファーが返ったが画面に出ない']
+        ['display','The response included the offer, but the page did not display it','期待したオファーが返ったが画面に出ない']
       ]),
     eligibility: lead(
       ['Check the requested audience and scope', '対象者とスコープを確認する'],
-      ['A response can contain no matching offer for a particular audience or location.', '対象者や表示場所の条件によって、応答に該当オファーが含まれないことがあります。'],
+      ['A response can contain no matching offer for a particular audience or location.', '対象者や表示場所の条件によっては、応答に該当するオファーが含まれないことがあります。'],
       ['Compare the test environment, activity dates, requested scope and audience rules with a known eligible test profile.', 'テスト環境、アクティビティ期間、要求スコープ、対象者条件を、適合が確認できているテストプロファイルと照合します。'],
       ['Check for the expected offer in the response before investigating page rendering.', 'ページ描画を調べる前に、期待するオファーが応答に含まれることを確かめます。'],
       ['/lab/target/xt.html','Review audience targeting','対象者の設定を見る']),
@@ -219,13 +219,13 @@
           ['dataset','Match order IDs in the AEP event dataset','AEP のイベントデータセットで注文 ID を照合する']
         ],
         answer:'dataset',
-        tip:['An Edge response confirms the request. The Analytics count covers a separate destination. Look for each order on the route into CJA.',
+        tip:['HTTP 200 confirms that Edge responded. Analytics has its own destination, so trace each order through AEP to CJA.',
           'Edge の応答で確認できるのは通信までです。Analytics は別の送信先です。CJA につながる経路で各注文を探してみましょう。']
       },
       {
         title:['What did AEP store?', 'AEP には何が保存されましたか？'],
         note:['Each order has one row with a valid timestamp. This CJA connection uses _demo.memberId as its Person ID. Compare that field across the four orders.',
-          '各注文は有効なタイムスタンプを持つ1行として保存されています。この CJA 接続では _demo.memberId を Person ID に指定しています。4件の値を比較してください。'],
+          '注文は1件につき1行ずつ保存され、各行に有効なタイムスタンプがあります。この CJA 接続では _demo.memberId を Person ID に指定しています。4件の値を比較してください。'],
         choices:[
           ['empty','T3 is present but its member ID is empty','T3 の注文はあるが、会員 ID が空'],
           ['complete','All four have a member ID','4件すべてに会員 ID がある']
@@ -238,9 +238,9 @@
         title:['Where does the count first drop?', '件数が最初に減るのはどこですか？'],
         note:missing?
           ['Processing is complete. The CJA connection reports one skipped record due to an empty Person ID. This panel has no filters.',
-            '処理は完了済みです。CJA 接続の詳細に Person ID の欠損によるスキップが1件あります。パネルにフィルターはありません。']:
+            '処理は完了しています。CJA 接続の詳細に Person ID の欠損によるスキップが1件あります。パネルにフィルターはありません。']:
           ['Processing is complete. The CJA connection reports zero skipped records. The panel has a segment for standard checkout only.',
-            '処理は完了済みです。CJA 接続ではスキップが0件です。パネルには通常購入だけを対象にするセグメントがあります。'],
+            '処理は完了しています。CJA 接続ではスキップが0件です。パネルには通常購入だけを対象にするセグメントがあります。'],
         choices:[
           ['panel','Between the CJA connection and the panel','CJA 接続からパネルまでの間'],
           ['connection','Between AEP and the CJA connection','AEP から CJA 接続までの間']
@@ -255,7 +255,7 @@
           ['All members were signed in. The express checkout had the correct member ID in its data layer, but its outgoing XDM dropped the field. Test in a sandbox.',
             '全員がログイン済みです。簡易購入のデータレイヤーには正しい会員 ID がありましたが、送信した XDM では空でした。検証環境で試します。']:
           ['The panel should cover both checkout methods. The express order is already in the connection. Change one condition and keep the order IDs fixed.',
-            'パネルの集計対象は両方の決済方法です。簡易購入も接続に追加済みです。注文 ID を維持し、条件を1つだけ変えてください。'],
+            'パネルには両方の購入方法を含める必要があります。簡易購入の注文はすでに接続に追加されています。同じ注文 ID を使い、条件を1つだけ変えてください。'],
         choices:[
           ['mapping','Fix the member ID mapping and test four fresh orders','会員 ID のマッピングを修正し、新規注文4件で試す'],
           ['segment','Remove the segment from a copy of the panel','パネルを複製してセグメントを外す']
@@ -402,9 +402,9 @@
     set('tip',hint?text(...task.tip):'');
     if(done) {
       set('summary',missing?
-        text('One order was skipped because its member ID was missing. We confirmed the fix with new test orders. The original order still needs a separate recovery review.',
-          '会員 ID の欠損で1件がスキップされました。修正の効果は新規のテスト注文で確認できました。過去分の復旧可否は別途確認します。'):
-        text('A segment excluded express checkout. Removing it in a copy reconciled all four orders. You can keep the original panel for standard checkout only.',
+        text('One order was skipped because its member ID was missing. We confirmed the fix with new test orders. We still need to check whether we can recover the original order in CJA.',
+          '会員 ID が空だったため、注文が1件スキップされました。新しいテスト注文で修正の効果を確認しました。元の注文を CJA に取り込めるかは、別途確認します。'):
+        text('A segment excluded express checkout. When we removed that segment from a copy of the panel, all four orders appeared. You can keep the original panel for standard checkout only.',
           'セグメントで簡易購入が除外されていました。複製したパネルで条件を外すと4件すべてが一致しました。通常購入のみの分析には元のパネルを使えます。'));
     } else {
       for(const [id,en,ja] of task.choices){

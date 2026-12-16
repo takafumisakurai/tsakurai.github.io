@@ -20,24 +20,24 @@
         <section class="lab-intro">
             <p class="lab-kicker">Browser storage · Privacy</p>
             <h1>Cookie &amp; Consent</h1>
-            <p data-ja="計測の設定を変えると、ブラウザーに残る名前はどう変わるでしょうか。サンプルで試すか、このページから読み取れる名前を比較できます。">What changes in browser storage when you change your measurement choice? Compare two examples or inspect the names visible to this page.</p>
+            <p data-ja="計測設定を変えると、どの Cookie やストレージのキーが増減するでしょうか。サンプルを使って試すことも、このブラウザで変更前後の一覧を比べることもできます。">Which cookies and storage keys appear or disappear when you change your measurement settings? Compare sample data or check your own browser.</p>
             <a href="/lab/identity.html#journey" data-ja="同意とCookieが再訪時のIDに与える影響を試す →">Explore how consent and cookies affect return visits →</a>
         </section>
 
         <section class="lab-panel">
             <div class="bench-heading">
-                <h2 data-ja="保存された名前の比較">Compare names</h2>
+                <h2 data-ja="Cookie 名とキーの比較">Compare cookie names and storage keys</h2>
                 <div class="lab-actions snapshot-modes">
                     <button type="button" class="lab-button secondary" id="sample-mode" aria-pressed="true" data-ja="サンプル">Example</button>
-                    <button type="button" class="lab-button secondary" id="browser-mode" aria-pressed="false" data-ja="このブラウザーを調べる">Inspect this browser</button>
+                    <button type="button" class="lab-button secondary" id="browser-mode" aria-pressed="false" data-ja="このブラウザを調べる">Inspect this browser</button>
                 </div>
             </div>
-            <p class="lab-note" id="sample-description" data-ja="架空の2時点を比較しています。サンプルは計測を許可しなくても使えます。ブラウザーの保存内容や計測の設定は変わりません。">These two fictional snapshots work without measurement permission. The example leaves your browser storage and measurement choice unchanged.</p>
+            <p class="lab-note" id="sample-description" data-ja="変更前と変更後のサンプルデータを比較しています。計測の許可は不要です。このブラウザの保存内容や計測設定は変わりません。">The sample shows a simulated before-and-after comparison. It works with measurement off and leaves your browser storage and settings unchanged.</p>
             <div id="browser-controls" hidden>
-                <p class="lab-note" data-ja="最初に読み取った名前を基準にします。別タブで設定を変えたら、ここで再取得してください。基準を更新すると、直近の一覧と次の結果を比較できます。">The first reading is your baseline. After changing a setting in another tab, refresh here. Use the latest reading as a new baseline to start another comparison.</p>
+                <p class="lab-note" data-ja="最初に取得した一覧が比較の基準です。別のタブで計測設定を変更したら、このタブに戻って「一覧を更新」を押してください。次の比較では、最新の一覧を基準にすることもできます。">The first list is your baseline. Change the measurement setting in another tab, then return here and select “Refresh list”. You can use the latest list as the baseline for your next comparison.</p>
                 <div class="lab-actions">
-                    <button type="button" class="lab-button" id="refresh-names" data-ja="名前を再取得">Refresh names</button>
-                    <button type="button" class="lab-button secondary" id="reset-baseline" data-ja="直近の一覧を基準にする">Use latest as baseline</button>
+                    <button type="button" class="lab-button" id="refresh-names" data-ja="一覧を更新">Refresh list</button>
+                    <button type="button" class="lab-button secondary" id="reset-baseline" data-ja="最新の一覧を基準にする">Use latest as baseline</button>
                 </div>
             </div>
             <div class="bench-heading snapshot-summary" role="status">
@@ -58,20 +58,20 @@
                     <ul class="storage-list" id="session-names"></ul>
                 </section>
             </div>
-            <p class="lab-note" data-ja="この一覧に表示するのは JavaScript で読める名前だけです。値は常に伏せ、比較結果や名前は送信しません。HttpOnly の Cookie や同じ名前の値の変化は検出できません。">This tool lists only names visible to JavaScript. It masks values and keeps names and comparisons on this page. It cannot detect HttpOnly cookies or changes to values under the same name.</p>
+            <p class="lab-note" data-ja="JavaScript で読み取れる Cookie 名とストレージのキーだけを表示します。値は伏せ、名前やキー、比較結果は送信しません。HttpOnly の Cookie や、名前が同じで値だけが変わった場合は検出できません。">The tool lists only cookie names and storage keys that JavaScript can read. It hides values and keeps the lists and results on this page. It cannot detect HttpOnly cookies or changes to values alone.</p>
         </section>
 
         <div class="lab-grid">
             <section class="lab-panel">
-                <h2 data-ja="実際の計測設定">Your measurement choice</h2>
+                <h2 data-ja="現在の計測設定">Your measurement choice</h2>
                 <p id="measurement-choice-status" role="status"></p>
-                <p class="lab-note" data-ja="プライバシーページの「Change measurement choice」で変更できます。許可を取り消すと、このタブも再読み込みされ、比較の基準がリセットされる場合があります。">Use “Change measurement choice” on the privacy page. Withdrawing permission can reload this tab and reset your comparison.</p>
-                <a href="/privacy.html" target="_blank" rel="noopener" class="lab-button secondary" data-ja="プライバシーを別タブで開く ↗">Open privacy in a new tab ↗</a>
+                <p class="lab-note" data-ja="プライバシーページで「計測設定を変更」を選びます。許可を取り消すと、このタブも再読み込みされ、比較の基準がリセットされる場合があります。">Use “Change measurement choice” on the privacy page. Withdrawing permission can reload this tab and reset your comparison.</p>
+                <a href="/privacy.html" target="_blank" rel="noopener" class="lab-button secondary" data-ja="プライバシー設定を別のタブで開く ↗">Open privacy settings in a new tab ↗</a>
             </section>
             <section class="lab-panel">
                 <h2 data-ja="結果の読み方">Interpreting the results</h2>
-                <p class="lab-note" data-ja="Adobe 製品のラベルは Cookie 名のパターンから推定しています。名前だけでは作成元や送信の有無を確認できません。計測を停止した後も、以前の Cookie が残ることがあります。">Adobe labels indicate possible matches by cookie name. A name alone cannot confirm who set a cookie or whether data was sent. Existing cookies may remain after measurement stops.</p>
-                <p class="lab-note" data-ja="localStorage は同じオリジンのタブで共有されます。sessionStorage はこのタブの同じオリジンが対象です。">Tabs on the same origin share localStorage. The sessionStorage list covers this origin in the current tab.</p>
+                <p class="lab-note" data-ja="Adobe 製品のラベルは Cookie 名のパターンから推定しています。名前だけでは作成元や送信の有無を確認できません。計測を停止した後も、以前の Cookie が残ることがあります。">The tool uses cookie names to suggest which Adobe product may have set each cookie. A name alone cannot confirm who set a cookie or whether data was sent. Existing cookies may remain after measurement stops.</p>
+                <p class="lab-note" data-ja="同じオリジンのタブは localStorage を共有します。sessionStorage はオリジンごと、タブごとに分かれています。">Tabs with the same origin share localStorage. Each tab has its own sessionStorage for that origin.</p>
             </section>
         </div>
     </main>

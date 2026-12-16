@@ -38,7 +38,7 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="計測ラボ · 1件のイベントを追う">Analytics lab · Event tracing</p>
       <h1 data-ja="Web SDKからCJAまでのデータの流れ">Data Flow Visualizer</h1>
-      <p data-ja="注文が完了してからレポートに反映されるまでを再生します。途中で条件を変え、データがどこで途切れるか調べてみましょう。">Trace an event from checkout to a report. Change one condition, then follow the event to see where it stops.</p>
+      <p data-ja="購入、カートへの追加、ページ表示のいずれかを選び、レポートに反映されるまでの流れを追います。条件を変え、データがどこで途切れるかを調べてみましょう。">Follow a purchase, cart addition or page view from the browser to a report. Change one setting to see where the event stops.</p>
       <p class="lab-note" data-ja="架空のデータを使い、ブラウザ内だけで再生します。実際の処理時間は再現していません。">This browser simulation uses fictional data. Playback compresses the time between processing steps.</p>
     </section>
     <noscript>Enable JavaScript to play the simulation. 再生にはJavaScriptが必要です。</noscript>
@@ -86,7 +86,7 @@
           </select>
         </label>
       </div>
-      <p class="lab-note" id="flow-guide" data-ja="図の各地点を選ぶと再生が止まり、その時点のデータを下に表示します。">Select a station to pause and inspect its data below.</p>
+      <p class="lab-note" id="flow-guide" data-ja="図の各地点を選ぶと再生が止まり、その時点のデータを下に表示します。">Select a step to pause playback and inspect the data below.</p>
     </section>
     <section id="flow-detail" class="lab-grid" aria-labelledby="flow-stage">
       <div class="lab-panel">
@@ -97,7 +97,7 @@
           <h3 id="flow-hint"></h3>
           <p id="flow-check"></p>
         </div>
-        <p id="flow-assist" hidden><a href="/lab/assistant.html#person" data-ja="Person ID欠損の調査と回答を試す →">Investigate a missing Person ID in AI Support Assistant →</a></p>
+        <p id="flow-assist" hidden><a href="/lab/assistant.html#person" data-ja="人物IDが欠けた原因を調べ、回答を作成する →">Investigate a missing Person ID in AI Support Assistant →</a></p>
         <button type="button" id="flow-fix" class="lab-button" hidden data-ja="修正した条件で再テスト">Apply fix and replay</button>
       </div>
       <div class="lab-panel record">
@@ -110,8 +110,8 @@
     </section>
     <section class="model">
       <h2 data-ja="このシミュレーションの前提">How this simulation works</h2>
-      <p data-ja="Web SDKからAdobe Experience Platform（AEP）に送る1件を追います。Edge Networkはデータストリームの設定に従って転送します。テスト用と本番用のデータセットは同じスキーマを使い、Customer Journey Analytics（CJA）の接続には本番用だけを含めています。">The Web SDK sends one event to the Edge Network. The datastream determines how it reaches Adobe Experience Platform (AEP). Two datasets share one schema. Only the production dataset belongs to the Customer Journey Analytics (CJA) connection.</p>
-      <p data-ja="CJAの人物IDは架空の任意項目 _demo.memberId に固定し、IDの補完は行いません。データビューでは操作ごとに指定の数値項目を合計します。コード欄には各段階の抜粋や設定例を示しています。修正後の再テストは新たな試行です。">The CJA connection uses the optional sample field _demo.memberId as its sole Person ID, with no stitching. The data view sums a measure for each action. The inspector shows excerpts and illustrative settings. Each replay starts a separate trial.</p>
+      <p data-ja="Web SDKからEdge Networkにイベントを1件送信します。Edge Networkはデータストリームの設定に従い、Adobe Experience Platform（AEP）にイベントを転送します。テスト用と本番用のデータセットは同じスキーマを使い、Customer Journey Analytics（CJA）の接続には本番用だけを含めています。">The Web SDK sends one event to the Edge Network. The datastream determines how it reaches Adobe Experience Platform (AEP). Two datasets share one schema. Only the production dataset belongs to the Customer Journey Analytics (CJA) connection.</p>
+      <p data-ja="CJAの人物IDは架空の任意項目 _demo.memberId に固定し、IDの補完は行いません。データビューでは操作ごとに指定の数値項目を合計します。コード欄には各段階の抜粋や設定例を示しています。再テストには毎回新しいイベントを使います。">The CJA connection uses the optional sample field _demo.memberId as its sole Person ID, with no stitching. The data view sums a measure for each action. The inspector shows excerpts and illustrative settings. Each replay starts a separate trial.</p>
       <details>
         <summary data-ja="Adobe公式資料">Adobe documentation</summary>
         <ul>
@@ -128,8 +128,8 @@
     </section>
     <!-- public reading -->
     <section class="worked-example">
-      <h2 data-ja="模擬データで分かること">Worked example</h2>
-      <p data-ja="「購入」で「AEPへの転送が無効」を選ぶと、EdgeがHTTP 200を返しても、イベントはAEPのデータセットに届きません。CJAで購入を探す前に、データストリームの転送先を確認します。">Select Purchase and switch to “AEP routing off”. Edge still returns HTTP 200, but the event never reaches the AEP dataset. Check the datastream destination before looking for the purchase in CJA.</p>
+      <h2 data-ja="データで見る具体例">Worked example</h2>
+      <p data-ja="「購入」と「AEPへの転送が無効」を選びます。EdgeはHTTP 200を返しますが、イベントはAEPのデータセットに届きません。CJAで購入を探す前に、データストリームの転送先を確認しましょう。">Select “Purchase” and choose “AEP routing off”. Edge returns HTTP 200, but the event never reaches the AEP dataset. Before looking for the purchase in CJA, check where the datastream routes the event.</p>
     </section>
     <!-- end reading -->
   </main>

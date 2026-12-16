@@ -37,7 +37,7 @@
       <p class="lab-kicker">Adobe Experience Platform · Identity Service</p>
       <h1>Identity Playground</h1>
       <p data-ja="2人が同じタブレットでログインすると、IDはどうつながるでしょうか。ログイン履歴を変えずに、2種類のルールを切り替えてみましょう。">Two members sign in on the same tablet. What connects their accounts? Switch the linking rule and watch the same sign-ins produce a different graph.</p>
-      <p class="lab-note" data-ja="架空の会員とブラウザーを使ったシミュレーションです。実際のIDは取得せず、ログイン履歴を保存・送信しません。">This simulation uses fictional accounts and browsers. It reads no real IDs and never saves or sends the sign-ins.</p>
+      <p class="lab-note" data-ja="架空の会員とブラウザを使ったシミュレーションです。実際のIDは取得せず、ログイン履歴を保存・送信しません。">This simulation uses fictional accounts and browsers. It reads no real IDs and never saves or sends the sign-ins.</p>
       <a href="#journey" data-ja="再訪時のCookieとプロファイルを試す ↓">Try a return visit and merge policies ↓</a>
     </section>
     <div class="identity-examples" role="group" aria-labelledby="examples-heading">
@@ -87,7 +87,7 @@
         <p class="lab-note identity-key"><span data-ja="実線は有効なリンク">Solid lines are active</span><span data-ja="破線は除外したリンク">Dashed lines are excluded</span></p>
         <div class="identity-controls">
           <label><span data-ja="会員">Member</span><select id="member"><option value="0">Aki</option><option value="1">Ren</option></select></label>
-          <label><span data-ja="ブラウザー">Browser</span><select id="browser">
+          <label><span data-ja="ブラウザ">Browser</span><select id="browser">
             <option value="0" data-ja="スマホ">Phone</option>
             <option value="1" selected data-ja="タブレット">Tablet</option>
             <option value="2" data-ja="ノートPC">Laptop</option>
@@ -119,11 +119,11 @@
       <div class="journey-heading">
         <div>
           <p class="lab-kicker">Customer Identity · Merge Policy</p>
-          <h2 id="journey-title" data-ja="再訪時にゴールド会員向けの案内を出せる？">Who sees the Gold offer on a return visit?</h2>
+          <h2 id="journey-title" data-ja="再訪時にゴールド会員向けの案内が表示されるのは誰？">Who qualifies for the Gold offer on a return visit?</h2>
         </div>
         <button type="button" id="journey-reset" class="lab-button secondary" data-ja="最初から">Start over</button>
       </div>
-      <p class="journey-intro" data-ja="同じタブレットで再訪し、今回はログインしません。上の履歴から会員を1人に絞り込めたときだけ「東京のゴールド会員」かを判定します。">The tablet returns without a new sign-in. Check for a Tokyo Gold offer only when the graph above points to a single member.</p>
+      <p class="journey-intro" data-ja="同じタブレットで再訪し、今回はログインしません。上の履歴から会員を1人に絞り込めたときだけ「東京のゴールド会員」かを判定します。">Someone returns on the tablet without signing in. If the graph links the tablet to just one member, check whether that member qualifies for the Gold offer in Tokyo.</p>
       <div class="journey-track">
         <div>
           <label for="journey-visit"><span>01</span><b data-ja="再訪時のCookie">Return visit</b></label>
@@ -138,7 +138,7 @@
           <p id="journey-reason"></p>
         </div>
         <div>
-          <label for="journey-rule"><span>02</span><b data-ja="ログインのリンク">Sign-in links</b></label>
+          <label for="journey-rule"><span>02</span><b data-ja="ログイン時の紐付け">Sign-in links</b></label>
           <select id="journey-rule">
             <option value="all" data-ja="すべてのリンク">All links</option>
             <option value="latest" data-ja="ECIDごとに直近のみ">Latest per ECID</option>
@@ -169,13 +169,13 @@
         <a href="/Cookie/index.html" data-ja="Cookieと同意のラボ →">Cookie &amp; Consent →</a>
         <a href="/lab/web-sdk.html#fpid-title" data-ja="Web SDKでFPIDを試す →">Explore FPID in Web SDK →</a>
       </div>
-      <p class="lab-note" data-ja="プロファイル画面との間で引き継ぐのは演習の選択肢とリンク状態です。自分で追加した履歴は、戻ったときに同じリンクを作れる最小限の例に置き換わります。">The profile link carries the exercise settings and graph state. On return, custom sign-ins are condensed to the pairs needed to recreate the links.</p>
+      <p class="lab-note" data-ja="プロファイル画面には演習の設定とグラフの状態を引き継ぎます。ここに戻ると、追加したログイン履歴のうち、同じリンクの再現に必要な組み合わせだけが残ります。">When you open the profile, the exercise keeps your settings and graph. When you return, the history shows only the sign-in pairs needed to recreate your links.</p>
     </section>
     <section class="identity-notes" aria-labelledby="model-title">
       <h2 id="model-title" data-ja="このモデルの読み方">How to read the model</h2>
-      <p data-ja="ここでは、端末ごとにブラウザーを1つだけ使います。ECIDはブラウザー、CRMIDは会員アカウントを表します。ログイン時に観測したIDの組を履歴に残し、選択したルールで有効な組だけを実線で結びます。">Each sample device has one browser. The ECID represents that browser and the CRMID represents a member account. Sign-ins record observed pairs. The selected rule determines which pairs stay connected.</p>
+      <p data-ja="ここでは、端末ごとにブラウザを1つだけ使います。ECIDはブラウザ、CRMIDは会員アカウントを表します。ログイン時に観測したIDの組を履歴に残し、選択したルールで有効な組だけを実線で結びます。">Each sample device has one browser. The ECID represents that browser and the CRMID represents a member account. Each sign-in pairs a browser ID with an account ID. The selected rule determines which pairs stay connected.</p>
       <p data-ja="有効なリンクでつながった会員IDを1グループと数えます。ログインのない端末は集計に含みません。グループ数から実人数やレポートの訪問者数は確定できません。">A member group contains all accounts connected by active links. Unused browsers are excluded. Group counts alone cannot tell us how many people visited or how many visitors a report will show.</p>
-      <p data-ja="「直近のみ」は、CRMIDを一意に設定した場合の共有端末の例を簡略化したルールです。Adobe Experience Platformでは名前空間の一意性、優先度、時刻などの条件が適用されます。">“Latest per ECID” models a simple shared-device example with a unique CRMID namespace. Adobe Experience Platform also considers namespace priorities, event timestamps and other configuration details.</p>
+      <p data-ja="「ECIDごとに直近のみ」は、CRMIDの名前空間を一意に設定した場合の共有端末の挙動を簡略化したものです。Adobe Experience Platformでは名前空間の一意性、優先度、時刻などの条件が適用されます。">“Latest per ECID” models a simple shared-device example with a unique CRMID namespace. Adobe Experience Platform also considers namespace priorities, event timestamps and other configuration details.</p>
       <div class="lab-actions">
         <a href="/lab/compare.html" data-ja="Analytics と CJA の集計を比較 →">Compare Analytics and CJA →</a>
         <a href="https://experienceleague.adobe.com/en/docs/experience-platform/identity/features/identity-graph-linking-rules/overview" target="_blank" rel="noopener noreferrer" data-ja="Adobe公式 · グラフのリンクルール ↗">Adobe · Graph linking rules ↗</a>

@@ -20,8 +20,8 @@
       <div>
         <p class="lab-kicker" data-ja="計測ラボ · パーソナライゼーション">Analytics lab · Personalization</p>
         <h1>Adobe Target</h1>
-        <p class="lead" data-ja="7種類のアクティビティで、訪問者に届くオファーと、その後の成果を追います。">Explore seven activities to see which offer reaches a visitor and how Target records a conversion.</p>
-        <p class="lab-note" data-ja="この一覧ではAdobe SDKを読み込みません。計測を許可している場合、各検証ページでTargetと通信します。">This list loads no Adobe SDK. Individual activities connect to Target when measurement is allowed.</p>
+        <p class="lead" data-ja="7種類のアクティビティで、オファーの配信からコンバージョンの送信までを確認します。">Try seven activities to see which offers Target delivers and how to send a conversion event.</p>
+        <p class="lab-note" data-ja="この一覧ページでは Adobe SDK を読み込みません。計測を許可している場合は、各アクティビティのページで Target と通信します。">This page does not load the Adobe SDK. If you allow measurement, each activity page connects to Target when you open it.</p>
       </div>
       <svg class="branches" viewBox="-4 -4 358 188" fill="none" stroke="currentColor" aria-hidden="true">
         <g id="split">
@@ -50,7 +50,7 @@
             <span class="number" aria-hidden="true">01</span>
             <div>
               <h3 data-ja="A/B テスト">A/B Test</h3>
-              <p data-ja="A・Bに50%ずつ配分し、表示された体験と成果の対応を確認します。">Compare two experiences with a 50/50 traffic split. Check which one appears and record a conversion.</p>
+              <p data-ja="訪問者を A と B に50%ずつ割り当てるテストです。どちらが表示されたかを確認し、コンバージョンを送信します。">In this 50/50 test, check whether you see experience A or B, then send a conversion event.</p>
             </div>
             <span class="go" aria-hidden="true">→</span>
           </a></li>
@@ -58,7 +58,7 @@
             <span class="number" aria-hidden="true">02</span>
             <div>
               <h3 data-ja="自動配分">Auto-Allocate</h3>
-              <p data-ja="複数の体験を比較し、成果が増えるにつれて配分がどう変わるかを調べます。">Compare experiences and see how traffic shifts as conversions accumulate.</p>
+              <p data-ja="コンバージョンのデータが蓄積されるにつれて、各エクスペリエンスへのトラフィック配分がどう変わるかを調べます。">Compare experiences and see how traffic shifts as conversions accumulate.</p>
             </div>
             <span class="go" aria-hidden="true">→</span>
           </a></li>
@@ -66,7 +66,7 @@
             <span class="number" aria-hidden="true">03</span>
             <div>
               <h3 data-ja="Auto-Target">Auto-Target</h3>
-              <p data-ja="訪問者ごとにTargetがどの体験を選んだかを確認します。">Check which experience Target selects for a visitor.</p>
+              <p data-ja="訪問者に合わせて Target が選んだエクスペリエンスを確認します。">Check which experience Target selects for a visitor.</p>
             </div>
             <span class="go" aria-hidden="true">→</span>
           </a></li>
@@ -74,7 +74,7 @@
             <span class="number" aria-hidden="true">04</span>
             <div>
               <h3 data-ja="エクスペリエンスのターゲット設定">Experience Targeting</h3>
-              <p data-ja="検証用のセグメントを切り替えて、条件ごとに届くオファーを比較します。">Switch between two test segments and compare the offers they receive.</p>
+              <p data-ja="2つのテスト用セグメントを切り替え、それぞれに配信されたオファーを比べます。">Switch between two test segments and compare the offers they receive.</p>
             </div>
             <span class="go" aria-hidden="true">→</span>
           </a></li>
@@ -82,7 +82,7 @@
             <span class="number" aria-hidden="true">05</span>
             <div>
               <h3 data-ja="多変量テスト">Multivariate Test</h3>
-              <p data-ja="見出しとメッセージのどの組み合わせが表示されたかを確認します。">See which headline and message appear together in a single experience.</p>
+              <p data-ja="見出しとメッセージの組み合わせを確認します。">See which headline and message appear together.</p>
             </div>
             <span class="go" aria-hidden="true">→</span>
           </a></li>
@@ -90,7 +90,7 @@
             <span class="number" aria-hidden="true">06</span>
             <div>
               <h3 data-ja="自動パーソナライゼーション">Automated Personalization</h3>
-              <p data-ja="ページ内の2つの領域に、どのオファーが組み合わされて表示されるかを調べます。">Inspect the combination of offers Target chooses for two locations on the page.</p>
+              <p data-ja="ページ内の2か所に表示されるオファーの組み合わせを確認します。">See which pair of offers Target selects for two locations on the page.</p>
             </div>
             <span class="go" aria-hidden="true">→</span>
           </a></li>
@@ -98,7 +98,7 @@
             <span class="number" aria-hidden="true">07</span>
             <div>
               <h3 data-ja="Recommendations">Recommendations</h3>
-              <p data-ja="サンプル商品を選んで、Targetがどの商品をおすすめするかを確認します。">Choose a sample product and check which items Target recommends.</p>
+              <p data-ja="サンプル商品を選び、Target がおすすめする商品を確認します。">Choose a sample product and check which items Target recommends.</p>
             </div>
             <span class="go" aria-hidden="true">→</span>
           </a></li>
@@ -108,12 +108,12 @@
         <h2 data-ja="検証の進め方">How to test</h2>
         <ol>
           <li data-ja="検証ページを開き、計測を許可します。">Open an activity and allow measurement.</li>
-          <li data-ja="配信された体験を確認し、受信数と表示数を比較します。">Inspect the experience and compare the received and displayed counts.</li>
-          <li data-ja="「成果を送信」を押し、Targetのレポートと照合します。">Send a conversion and check it in Target reporting.</li>
+          <li data-ja="配信されたエクスペリエンスを確認し、受信数と表示数（多変量テストでは表示試行数）を比べます。">Compare how many offers the page received and displayed. The multivariate test counts render attempts.</li>
+          <li data-ja="「成果を送信」を押し、コンバージョンが Target のレポートに反映されたかを確認します。">Send a conversion event and check whether it appears in the Target report.</li>
         </ol>
         <h3 data-ja="アクティビティ QA">Activity QA</h3>
-        <p data-ja="体験を指定して確認するにはTargetのQAリンクを使います。QAの結果は通常配信と分けて確認してください。">Use a QA link from Target to preview a specific experience. Review QA results separately from regular traffic.</p>
-        <p data-ja="自動配分、Auto-Target、自動パーソナライゼーションの学習には十分な訪問と成果が必要です。1回の表示から効果は判断できません。">Auto-Allocate, Auto-Target and Automated Personalization need enough visits and conversions to learn. A single view cannot establish a winner.</p>
+        <p data-ja="特定のエクスペリエンスを確認するには、Target の QA リンクを使います。QA の結果は通常配信と分けて確認してください。">Use a QA link from Target to preview a specific experience. Review QA results separately from regular traffic.</p>
+        <p data-ja="自動配分、Auto-Target、自動パーソナライゼーションでは、モデルの学習に十分な訪問数とコンバージョン数が必要です。1回の表示だけでは効果を判断できません。">Auto-Allocate, Auto-Target and Automated Personalization learn from visits and conversions. A single page view tells you too little to judge performance.</p>
       </aside>
     </div>
     <nav class="related" aria-labelledby="related-heading">

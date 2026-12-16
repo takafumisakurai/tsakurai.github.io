@@ -29,7 +29,7 @@ def home_schema(lang):
         return structured({'@type': 'WebSite', '@id': SITE_ID, 'url': BASE+'/', 'name': title,
                            'inLanguage': ['en', 'ja']})
     return structured({'@type': 'CollectionPage', 'url': BASE+'/ja/', 'inLanguage': lang,
-                       'name': 'Adobe Analyticsの計測を調べる日本語ガイド | Takafumi Sakurai',
+                       'name': 'Adobe Analyticsの計測トラブルを調べる日本語ガイド | Takafumi Sakurai',
                        'isPartOf': {'@id': SITE_ID}})
 
 
@@ -89,7 +89,7 @@ def article(entry, lang):
         <section class="references"><h2>{sources_heading}</h2>
           <ul class="directory">{sources}</ul>
         </section>
-        <a class="return" href="{notes_url}">← {'検証ノートに戻る' if ja else 'Back to field notes'}</a>
+        <a class="return" href="{notes_url}">← {'検証ノートに戻る' if ja else 'Back to Insights'}</a>
       </div>
     </article>"""
     meta = {'@type': 'Article', 'headline': note['title'],

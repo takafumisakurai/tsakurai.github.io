@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>AI Answer Evaluator | Takafumi Sakurai</title>
-  <meta name="description" content="Check a sample AI reply against the evidence in four fictional support cases. Find unsupported claims and compare a revised customer update.">
+  <meta name="description" content="Check a sample AI reply against the evidence in four fictional support cases. Spot unsupported claims and compare the original reply with a revised version.">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/evaluator.css">
@@ -20,14 +20,14 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/lab/evaluator.html">
   <meta property="og:title" content="AI Answer Evaluator | Takafumi Sakurai">
-  <meta property="og:description" content="Check a sample AI reply against the evidence in four fictional support cases. Find unsupported claims and compare a revised customer update.">
+  <meta property="og:description" content="Check a sample AI reply against the evidence in four fictional support cases. Spot unsupported claims and compare the original reply with a revised version.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/evaluator.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AI Answer Evaluator | Takafumi Sakurai">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.tsakurai.com/lab/evaluator.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI Answer Evaluator | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/evaluator.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Check a sample AI reply against the evidence in four fictional support cases. Find unsupported claims and compare a revised customer update.","image":"https://www.tsakurai.com/image/share/evaluator.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI Answer Evaluator | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/evaluator.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Check a sample AI reply against the evidence in four fictional support cases. Spot unsupported claims and compare the original reply with a revised version.","image":"https://www.tsakurai.com/image/share/evaluator.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -36,20 +36,20 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="技術サポート · 回答レビュー">Support engineering · Reply review</p>
       <h1>AI Answer Evaluator</h1>
-      <p data-ja="このままお客様に送れるのはどの文でしょうか。AIの回答を想定した下書きを一文ずつ調査記録と照らし合わせ、最後に修正文と比較します。">Which sentences could you send to a customer? Check each claim in a simulated AI reply against the investigation notes, then compare a revised draft.</p>
+      <p data-ja="お客様への説明には裏付けがありますか。AIの回答を模した下書きを調査記録と照らし合わせ、最後に修正例と見比べましょう。">Which claims can you support with evidence? Compare a sample AI reply with the investigation notes, then see how the revised reply handles each claim.</p>
     </section>
     <noscript>Enable JavaScript for this exercise. この演習にはJavaScriptが必要です。</noscript>
     <div class="review-picker" id="review-picker" role="group">
       <button type="button" data-review="purchase" aria-pressed="true"><small>01 / Analytics</small><strong data-ja="本番に反映済み？">Is the fix live?</strong></button>
-      <button type="button" data-review="duplicate" aria-pressed="false"><small>02 / Analytics</small><strong data-ja="カート追加が2倍？">Double cart additions?</strong></button>
-      <button type="button" data-review="person" aria-pressed="false"><small>03 / CJA</small><strong data-ja="過去の8件も復元済み？">Did we recover 8 rows?</strong></button>
-      <button type="button" data-review="edge" aria-pressed="false"><small>04 / Web SDK</small><strong data-ja="HTTP 200なら計測済み？">What does 200 prove?</strong></button>
+      <button type="button" data-review="duplicate" aria-pressed="false"><small>02 / Analytics</small><strong data-ja="カート追加が2倍？">Cart additions counted twice?</strong></button>
+      <button type="button" data-review="person" aria-pressed="false"><small>03 / CJA</small><strong data-ja="元の8行も復元済み？">Did we recover 8 rows?</strong></button>
+      <button type="button" data-review="edge" aria-pressed="false"><small>04 / Web SDK</small><strong data-ja="HTTP 200なら計測済み？">What does HTTP 200 prove?</strong></button>
     </div>
     <label id="review-stage-control"><span data-ja="調査の進捗">Investigation stage</span>
       <select id="review-stage">
         <option value="1" data-ja="1 · 受付時">1 · Initial report</option>
         <option value="2" data-ja="2 · ログ確認後">2 · Trace reviewed</option>
-        <option value="3" selected data-ja="3 · 修正をテスト後">3 · Fix tested</option>
+        <option value="3" selected data-ja="3 · 修正の検証後">3 · Fix tested</option>
       </select>
     </label>
     <div class="lab-grid review-desk">
@@ -64,7 +64,7 @@
           <h2 id="review-title" tabindex="-1" data-ja="回答の下書き">Draft reply</h2>
           <span id="review-count"></span>
         </div>
-        <p class="lab-note" id="review-help" data-ja="各文の判定を選んでください。記録だけでは判断できなければ「未確認」、記録と食い違えば「矛盾」です。">Choose a verdict for each sentence. Use “Unverified” if the evidence leaves the question open and “Contradicted” if it rules the claim out.</p>
+        <p class="lab-note" id="review-help" data-ja="主張ごとに判定を選んでください。記録だけでは判断できなければ「未確認」、記録と食い違えば「矛盾」です。">Choose a verdict for each claim. Use “Unverified” if the evidence leaves the question open and “Contradicted” if it rules the claim out.</p>
         <p id="review-score" tabindex="-1" role="status" hidden></p>
         <div id="review-claims"></div>
         <div class="lab-actions">

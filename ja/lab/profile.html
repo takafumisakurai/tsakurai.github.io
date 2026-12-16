@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title data-ja="AEPのプロファイル統合 | Takafumi Sakurai" data-en="AEP Profile Simulator | Takafumi Sakurai">AEPのプロファイル統合 | Takafumi Sakurai</title>
-  <meta name="description" content="Adobe Experience Platformのマージポリシーを切り替えて、重複する会員情報で採用される値を比較します。">
+  <meta name="description" content="Adobe Experience Platformの結合ポリシーを切り替え、会員情報が食い違うときにどの値が採用されるかを比べます。">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/profile.css">
@@ -24,7 +24,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://www.tsakurai.com/ja/lab/profile.html">
   <meta property="og:title" content="AEPのプロファイル統合 | Takafumi Sakurai">
-  <meta property="og:description" content="Adobe Experience Platformのマージポリシーを切り替えて、重複する会員情報で採用される値を比較します。">
+  <meta property="og:description" content="Adobe Experience Platformの結合ポリシーを切り替え、会員情報が食い違うときにどの値が採用されるかを比べます。">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/profile.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/profile.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/profile.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/profile.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AEPのプロファイル統合 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/profile.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Adobe Experience Platformのマージポリシーを切り替えて、重複する会員情報で採用される値を比較します。","image":"https://www.tsakurai.com/image/share/profile.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AEPのプロファイル統合 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/profile.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Adobe Experience Platformの結合ポリシーを切り替え、会員情報が食い違うときにどの値が採用されるかを比べます。","image":"https://www.tsakurai.com/image/share/profile.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -43,8 +43,8 @@
     <section class="lab-intro">
       <p class="lab-kicker">Adobe Experience Platform · Real-Time Customer Profile</p>
       <h1 data-ja="AEPのプロファイル統合" data-en="AEP Profile Simulator">AEPのプロファイル統合</h1>
-      <p id="pf-intro" data-ja="CRMではゴールド、店舗ではシルバー。同じ会員が「東京のゴールド会員」に入るかどうか、結合ポリシーごとに比べてみましょう。" data-en="CRM says Gold. The store says Silver. Does this customer belong in the Tokyo Gold audience? Try two merge policies on the same records.">CRMではゴールド、店舗ではシルバー。同じ会員が「東京のゴールド会員」に入るかどうか、結合ポリシーごとに比べてみましょう。</p>
-      <p class="lab-note" data-ja="架空の会員データのみを使います。処理はブラウザー内で完結します。" data-en="This demo runs in your browser with fictional member records.">架空の会員データのみを使います。処理はブラウザー内で完結します。</p>
+      <p id="pf-intro" data-ja="同じ会員でも、CRMではゴールド、店舗ではシルバーと記録されています。「東京のゴールド会員」に該当するかどうか、2つの結合ポリシーで比べてみましょう。" data-en="CRM says Gold. The store says Silver. Does this customer belong in the Tokyo Gold audience? Try two merge policies on the same records.">同じ会員でも、CRMではゴールド、店舗ではシルバーと記録されています。「東京のゴールド会員」に該当するかどうか、2つの結合ポリシーで比べてみましょう。</p>
+      <p class="lab-note" data-ja="架空の会員データのみを使います。処理はブラウザ内で完結します。" data-en="This demo runs in your browser with fictional member records.">架空の会員データのみを使います。処理はブラウザ内で完結します。</p>
     </section>
     <aside class="pf-journey" id="pf-journey" aria-labelledby="pf-origin" hidden>
       <div>
@@ -55,7 +55,7 @@
       </div>
       <a class="lab-button" id="pf-return" href="/lab/identity.html#journey" data-ja="この設定で再訪を試す →" data-en="Replay visit with these settings →">この設定で再訪を試す →</a>
     </aside>
-    <noscript>Enable JavaScript to merge profiles. このデモには JavaScript が必要です。</noscript>
+    <noscript>Enable JavaScript to merge profiles. このデモにはJavaScriptが必要です。</noscript>
     <div class="lab-grid pf-layout">
       <section class="lab-panel pf-sources" aria-labelledby="pf-sources-title">
         <div class="pf-heading">
@@ -77,7 +77,7 @@
           <h2 id="pf-title" data-ja="結合後のプロファイル" data-en="Merged profiles">結合後のプロファイル</h2>
           <code id="pf-id">CRMID M01</code>
         </div>
-        <p class="lab-note" id="pf-instructions" data-ja="列と項目名を選ぶと、採用された値の根拠を下に表示します。各値の下にデータの出所を示しています。" data-en="Select a column and a field to see why a value won. The source appears under each value.">列と項目名を選ぶと、採用された値の根拠を下に表示します。各値の下にデータの出所を示しています。</p>
+        <p class="lab-note" id="pf-instructions" data-ja="列と項目名を選ぶと、その値が採用された理由を確認できます。各値の下にはデータの出所を示しています。" data-en="Select a column and a field to see why the policy chose that value. Each value lists its source below it.">列と項目名を選ぶと、その値が採用された理由を確認できます。各値の下にはデータの出所を示しています。</p>
         <table id="pf-table" aria-labelledby="pf-title" aria-describedby="pf-instructions">
           <thead>
             <tr>
@@ -107,7 +107,7 @@
       <div class="lr-bar">
         <div>
           <h2 id="lab-report-title" data-ja="検証レポート" data-en="Lab report">検証レポート</h2>
-          <p class="lab-note" data-ja="結果を端末に保存するか、同じ条件を再現できるリンクを共有できます。" data-en="Save results locally or share a link to replay these settings.">結果を端末に保存するか、同じ条件を再現できるリンクを共有できます。</p>
+          <p class="lab-note" data-ja="結果を端末に保存できます。同じ設定で試せるリンクも共有できます。" data-en="Save the results to your device or share a link that opens this example with your settings.">結果を端末に保存できます。同じ設定で試せるリンクも共有できます。</p>
         </div>
         <div class="lr-actions">
           <button type="button" class="lab-button secondary" id="lab-share" data-ja="設定リンクをコピー" hidden data-en="Copy settings link">設定リンクをコピー</button>
@@ -124,8 +124,8 @@
     </section>
     <section class="pf-notes" aria-labelledby="pf-notes-title">
       <h2 id="pf-notes-title" data-ja="結合の仕組み" data-en="How the merge works">結合の仕組み</h2>
-      <p data-ja="Timestamp ordered は、Adobe Experience Platform がレコードを取り込んだときに付けるシステム時刻で優先順位を決めます。古いデータでも、後から取り込まれると優先される場合があります。" data-en="Timestamp ordered uses the system time that Adobe Experience Platform assigns at ingestion. A record updated earlier at its source can take priority if it arrives later.">Timestamp ordered は、Adobe Experience Platform がレコードを取り込んだときに付けるシステム時刻で優先順位を決めます。古いデータでも、後から取り込まれると優先される場合があります。</p>
-      <p data-ja="Dataset precedence は、指定したデータセットの順で優先します。この例では3つすべてを対象にし、上位のデータにない項目は、値を持つ次のデータセットから補います。" data-en="Dataset precedence follows a chosen ranking. Here, all three datasets participate. If a field is absent, the next dataset with a value supplies it.">Dataset precedence は、指定したデータセットの順で優先します。この例では3つすべてを対象にし、上位のデータにない項目は、値を持つ次のデータセットから補います。</p>
+      <p data-ja="「取り込み時刻順」（Timestamp ordered）では、Adobe Experience Platformがレコードを取り込んだときに付けるシステム時刻で優先順位を決めます。古いデータでも、後から取り込まれると優先される場合があります。" data-en="The “Timestamp ordered” policy uses the system timestamp Adobe Experience Platform assigns to each record at ingestion. A record updated earlier at its source can take priority if it arrives later.">「取り込み時刻順」（Timestamp ordered）では、Adobe Experience Platformがレコードを取り込んだときに付けるシステム時刻で優先順位を決めます。古いデータでも、後から取り込まれると優先される場合があります。</p>
+      <p data-ja="「データセット優先順」（Dataset precedence）では、指定した順位に従ってデータセットの値を採用します。この例では3つすべてを対象にし、上位のデータにない項目は、値を持つ次のデータセットから補います。" data-en="The “Dataset precedence” policy follows the priority order you set. Here, all three datasets participate. If a field is absent, the next dataset with a value supplies it.">「データセット優先順」（Dataset precedence）では、指定した順位に従ってデータセットの値を採用します。この例では3つすべてを対象にし、上位のデータにない項目は、値を持つ次のデータセットから補います。</p>
       <p data-ja="これは同じCRMIDを持つ3件のレコードを、同日・同一タイムゾーンで比較する簡易モデルです。IDの連結、同時刻の取り込み、配列、明示的な空値、イベントは扱いません。オーディエンス判定はこの画面だけの試算です。" data-en="This model uses three records with one CRMID on the same day in one time zone. It omits identity stitching, ties, arrays, explicit nulls and events. The audience result is a local illustration.">これは同じCRMIDを持つ3件のレコードを、同日・同一タイムゾーンで比較する簡易モデルです。IDの連結、同時刻の取り込み、配列、明示的な空値、イベントは扱いません。オーディエンス判定はこの画面だけの試算です。</p>
       <div class="lab-actions">
         <a id="pf-explore" href="/lab/identity.html" data-ja="この設定でタブレットの再訪を試す →" data-en="Try these settings on a tablet visit →">この設定でタブレットの再訪を試す →</a>
@@ -135,8 +135,8 @@
     </section>
     <!-- public reading -->
     <section class="worked-example">
-      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
-      <p data-ja="会員M01のCRMデータの取り込みを10時に遅らせると、更新時刻は9時5分のままでも、取り込み時刻順のランクはシルバーからゴールドに変わります。データセット優先順でCRMを最優先にすると、ランクはゴールドのままです。" data-en="For member M01, delay CRM ingestion until 10:00. The timestamp-ordered tier changes from Silver to Gold even though the CRM update time stays at 09:05. With CRM first in dataset precedence, the tier stays Gold.">会員M01のCRMデータの取り込みを10時に遅らせると、更新時刻は9時5分のままでも、取り込み時刻順のランクはシルバーからゴールドに変わります。データセット優先順でCRMを最優先にすると、ランクはゴールドのままです。</p>
+      <h2 data-ja="データで見る具体例" data-en="Worked example">データで見る具体例</h2>
+      <p data-ja="会員M01のCRMデータの取り込みを10時に遅らせます。CRMでの更新時刻は9時5分のままでも、「取り込み時刻順」では会員ランクがシルバーからゴールドに変わります。「データセット優先順」でCRMを最優先にすると、取り込み時刻にかかわらずゴールドになります。" data-en="For member M01, delay CRM ingestion until 10:00. The CRM update time is still 09:05, but the timestamp policy now selects Gold instead of Silver. With CRM first in the dataset priority list, the dataset precedence policy selects Gold either way.">会員M01のCRMデータの取り込みを10時に遅らせます。CRMでの更新時刻は9時5分のままでも、「取り込み時刻順」では会員ランクがシルバーからゴールドに変わります。「データセット優先順」でCRMを最優先にすると、取り込み時刻にかかわらずゴールドになります。</p>
     </section>
     <!-- end reading -->
   </main>

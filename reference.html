@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>Solution Design Reference | Takafumi Sakurai</title>
-  <meta name="description" content="Look up the Adobe Analytics events and eVars used by this portfolio. Compare the Web SDK data object with local prop and XDM examples.">
+  <meta name="description" content="Find this site’s Adobe Analytics events and eVars. Compare the fields sent by Web SDK with the prop and XDM examples in the browser.">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/reference.css">
@@ -19,14 +19,14 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/reference.html">
   <meta property="og:title" content="Solution Design Reference | Takafumi Sakurai">
-  <meta property="og:description" content="Look up the Adobe Analytics events and eVars used by this portfolio. Compare the Web SDK data object with local prop and XDM examples.">
+  <meta property="og:description" content="Find this site’s Adobe Analytics events and eVars. Compare the fields sent by Web SDK with the prop and XDM examples in the browser.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/reference.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Solution Design Reference | Takafumi Sakurai">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.tsakurai.com/reference.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Solution Design Reference | Takafumi Sakurai","url":"https://www.tsakurai.com/reference.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Look up the Adobe Analytics events and eVars used by this portfolio. Compare the Web SDK data object with local prop and XDM examples.","image":"https://www.tsakurai.com/image/share/reference.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Solution Design Reference | Takafumi Sakurai","url":"https://www.tsakurai.com/reference.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Find this site’s Adobe Analytics events and eVars. Compare the fields sent by Web SDK with the prop and XDM examples in the browser.","image":"https://www.tsakurai.com/image/share/reference.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -35,7 +35,7 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="このサイトの計測仕様">Measurement on this site</p>
       <h1 data-ja="計測設計リファレンス">Solution Design Reference</h1>
-      <p data-ja="クリックした場所はどの変数に入る？ eVar154 から計測条件と値の例を確認できます。各行を開くと、実装とレポートで確認すべき点がわかります。">Which variable tells you where a visitor clicked? Try eVar154. Open any row to see the mapping, a sample value and what to verify in reporting.</p>
+      <p data-ja="クリックしたリンクの位置は、どの変数に記録されるのでしょうか。まずはeVar154の行を開いてみてください。各行で、変数の割り当てや値の例、実装とレポートでの確認点を調べられます。">Which variable records the location of a link someone clicked? Start with eVar154. Open a row to see the field mapping, a sample value and what to check in the implementation and reports.</p>
       <nav class="lab-actions" aria-label="QA">
         <a href="/lab/har.html#spec" class="lab-button" data-ja="HARと照合する →">Check a HAR →</a>
         <a href="/glossary.html" class="lab-button secondary" data-ja="分析用語辞典">Analytics glossary</a>
@@ -62,13 +62,13 @@
     <div id="ref-list"></div>
     <div class="ref-notes">
       <section>
-        <h2 data-ja="実装と集計を分けて確認">Checking the implementation</h2>
-        <p class="lab-note" data-ja="設計書での eVar151〜162 はテキスト型、配分は最新、有効期限はヒットです。event151〜162 はカウンターです。実際の設定と集計結果は、対象スイートの管理画面と Workspace で照合してください。">The design specifies text eVars 151–162 with last allocation and hit expiration, and counters for events 151–162. Confirm current settings in the destination suite and processed counts in Workspace.</p>
+        <h2 data-ja="実装と集計を分けて確認">Checking the implementation and reports</h2>
+        <p class="lab-note" data-ja="設計上、eVar151〜162はテキスト型で、配分は「最新」、有効期限は「ヒット」です。event151〜162はカウンターです。実際の設定は対象のレポートスイートの管理画面で、集計結果はWorkspaceで確認してください。">The design calls for text values in eVars 151–162, with credit going to the most recent value and expiring after each hit. Events 151–162 are counters. Check the settings in the destination report suite and the counts in Workspace.</p>
         <a href="/lab/qa.html" data-ja="実装チェックリストを開く →">Run the QA checklist →</a>
       </section>
       <section>
-        <h2 data-ja="Web SDK の送信内容">What Web SDK sends</h2>
-        <p class="lab-note" data-ja="Web SDK ラボで実際に送るのは、同意後の固定データ（data.__adobe.analytics）です。ここで示す XDM と prop はブラウザ内で試す変換例です。">With consent, the Web SDK lab sends fixed fields in data.__adobe.analytics. The XDM and prop examples here come from local previews and stay in the browser.</p>
+        <h2 data-ja="Web SDKの送信内容">What the Web SDK sends</h2>
+        <p class="lab-note" data-ja="Web SDKラボでは、計測を許可した場合に限り、あらかじめ決めた値をdata.__adobe.analyticsに入れて送信します。ここで紹介するXDMとpropはブラウザ内で試す変換例です。">With your consent, the Web SDK lab sends predefined values in data.__adobe.analytics. The XDM and prop examples on this page stay in your browser.</p>
         <a href="/lab/xdm.html" data-ja="XDM の変換例を見る →">Try the XDM mapper →</a>
       </section>
     </div>

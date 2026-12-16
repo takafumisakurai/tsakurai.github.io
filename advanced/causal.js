@@ -136,8 +136,8 @@
     root.innerHTML = `<div class="stack">
       <section class="panel stack">
         <h2>${t('01 / What would sales have been without ads?','01 / 広告がなければ売上はどうなったか')}</h2>
-        <p>${t('Region K started a campaign in week 13. Build its counterfactual from three unexposed regions. Adjust the true effect or simulate a local demand surge.',
-          'K地域で第13週から広告配信を開始。未配信の3地域から広告なしの売上を推定します。真の効果や、地域特有の需要増を変えてみてください。')}</p>
+        <p>${t('Region K launched a campaign in week 13. Use three regions where the campaign never ran to estimate sales in K without ads. Adjust the true effect or simulate a local change in demand.',
+          'K地域では第13週から広告配信を始めました。配信しなかった3地域のデータを使い、K地域で広告を出さなかった場合の売上を推定します。広告の真の効果や、K地域だけで起こる需要の変化を調整してみてください。')}</p>
         <div class="controls">
           <label>${t('True lift · sales index','真の効果・売上指数')} <b data-lift></b><input type="range" min="-10" max="20" value="${state.lift ?? 12}" data-amount></label>
           <label>${t('Local demand from week 13','第13週以降の地域需要')}<select data-shock><option value="0">${t('No change','変化なし')}</option><option value="10">+10</option><option value="-10">−10</option></select></label>
@@ -148,22 +148,22 @@
       </section>
       <section class="panel stack">
         <h2>${t('02 / Who actually responds to an offer?','02 / オファーで行動が変わるのは誰か')}</h2>
-        <p>${t('Simulate an October campaign for the same 20,000 September visitors. Change how the offer is assigned while holding every potential purchase fixed.',
-          '9月と同じ2万人を対象に10月の施策をシミュレートします。各人の配信時と非配信時の購買結果を固定して割付方法を変更します。')}</p>
+        <p>${t('Simulate an October campaign for the 20,000 people who visited in September. Change who receives the offer while keeping each person’s purchase decisions with and without the offer fixed.',
+          '9月に訪れた2万人を対象に、10月の施策をシミュレートします。各訪問者が配信を受けた場合と受けなかった場合に購入するかどうかをあらかじめ決め、配信対象の選び方だけを変えます。')}</p>
         <div class="row">${[[t('Randomized A/B','ランダム割付'),'random'],[t('Targeted','行動に基づく配信'),'selection'],[t('Hidden intent','未観測の購入意欲'),'hidden']].map(([label,mode]) =>
           `<button data-mode="${mode}">${label}</button>`).join('')}</div>
         <div data-people class="stack" aria-live="polite"></div>
         <details><summary>${t('How matching and uplift work','マッチングとアップリフトの計算方法')}</summary>
-          <p>${t('Estimate propensity as the fraction targeted in each prior behavior group. Each recipient is matched to all tied controls in that group, with replacement. Weight each group’s purchase-rate difference by the number of recipients to get the estimated effect on the treated (ATT).',
-          '行動層ごとの配信割合を傾向スコアとします。配信者1人に対し同じ層の非配信者全員を同じ重みで復元マッチングします。層別の購入率差を配信人数で加重平均し、配信者に対する平均処置効果（ATT）を推定します。')}</p>
-          <p>${t('Group uplift is a descriptive difference. Interpreting it causally requires overlap and no unmeasured confounding. Small controls can be noisy. The simulator knows both potential outcomes, unlike a real campaign.',
-          '層別アップリフトは購入率の差です。因果効果として扱うには、各層に比較対象がいることと未観測の交絡がないことが必要です。非配信者が少ないと結果は不安定です。このシミュレーションでは両方の潜在結果が分かります。')}</p></details>
+          <p>${t('Group visitors by past behavior. The share who received the offer in each group is its estimated propensity score. Match each recipient with every nonrecipient in the same group, allowing reuse. Average the differences in purchase rates across groups, weighting each by its number of recipients, to estimate the average treatment effect on the treated (ATT).',
+          '過去の行動別にグループを作り、各グループでオファーを受け取った人の割合を傾向スコアとします。受け取った人ごとに、同じグループで受け取らなかった人全員を比較対象とします。各グループの購入率の差を受け取った人数で加重平均し、受け取った人に対する平均処置効果（ATT）を推定します。')}</p>
+          <p>${t('Uplift is the difference in purchase rates within each group. A causal interpretation requires comparable recipients and nonrecipients in every group and no unmeasured confounding. Small control groups make the estimates less stable. In this simulation, we know both potential outcomes for every visitor.',
+          'アップリフトは、同じグループでオファーを受け取った人と受け取らなかった人の購入率の差です。これを因果効果と解釈するには、各グループに比較対象がいて、未観測の交絡がないことが必要です。比較対象が少ないと推定値が不安定になります。この演習では各訪問者の両方の潜在結果が分かっています。')}</p></details>
         <div class="row"><button data-experiment>${t('Inspect September’s assignment →','9月の割付を検証する →')}</button></div>
       </section>
       <section class="panel stack">
         <h2>${t('03 / How much growth can the media mix explain?','03 / 広告による新規顧客の純増を推定する')}</h2>
         <p>${t('A separate 104-week scenario uses the optimizer’s four channels. Fit a marketing mix model and compare estimated incremental customers with the known simulation totals.',
-          '予算最適化と共通の4チャネルを使った別の104週間のシナリオです。マーケティングミックスモデルを推定し、顧客純増数をシミュレーションの真値と比較します。')}</p>
+          '予算最適化の演習と同じ4チャネルについて、別に用意した104週分のデータを分析します。マーケティングミックスモデルで広告による新規顧客の純増数を推定し、シミュレーションで設定した値と比較します。')}</p>
         <div class="controls"><label>${t('Seasonal demand','季節需要')}<select data-season><option value="yes">${t('Include in model','モデルに含める')}</option><option value="no">${t('Omit from model','モデルから除く')}</option></select></label>
           <label>${t('Adstock retention','広告効果の残存率')}<select data-decay><option value="0">0%</option><option value="0.35">35%</option><option value="0.7">70%</option></select></label></div>
         <div data-media class="stack" aria-live="polite"></div>
@@ -171,7 +171,7 @@
           <p>${t('For annualized spend s, carryover a and retention d, use aₜ = d·aₜ₋₁ + (1−d)·sₜ. Regress weekly customers on an intercept, each channel’s saturated response 1−exp(−aₜ/scale), and optionally an annual cosine. Fit by ordinary least squares.',
           '年換算の出稿額をs、持ち越しをa、残存率をdとして、aₜ = d·aₜ₋₁ + (1−d)·sₜ を計算します。週ごとの新規顧客数を切片、各チャネルの飽和曲線 1−exp(−aₜ/scale)、任意の年周期の余弦関数で最小二乗回帰します。')}</p>
           <p>${t('The generator uses 35% retention and seasonal demand. Incrementality assumes zero channel stock from the start in the no-ad scenario. Coefficient ratios scale the optimizer’s response ceilings. Historical fit alone cannot validate a causal effect.',
-          '生成時の残存率は35%で季節需要があります。広告なしの場合は初期の持ち越しもゼロと仮定します。係数比で予算最適化モデルの獲得上限を補正します。過去のデータに適合するだけでは因果性は確認できません。')}</p>
+          'データの生成時には広告効果の残存率を35%とし、季節による需要の変動を織り込みました。広告がない場合は、過去の広告効果の持ち越しもゼロと仮定します。係数比を使うと、予算最適化モデルの獲得人数の上限を補正できます。過去のデータによく合うだけでは、因果関係は確認できません。')}</p>
         </details>
         <div class="row"><button class="primary" data-apply>${t('Apply fitted ratios to budget plan →','係数比を予算最適化に反映する →')}</button></div>
       </section></div>`;
@@ -212,7 +212,7 @@
       el('estimate').innerHTML = `<div class="grid2"><div>${chart}<div class="row small"><span style="color:var(--accent)"><i style="display:inline-block;width:20px;border-top:3px solid;vertical-align:middle"></i> ${observed}</span><span style="color:var(--green)"><i style="display:inline-block;width:20px;border-top:3px dashed;vertical-align:middle"></i> ${expected}</span></div></div>
         <div><h3>${line === 'synthetic' ? t('Donor weights · weeks 1–12','対照地域の重み・第1〜12週') : t('Parallel trends','平行トレンドの仮定')}</h3>${details}
         <p class="small">${t('The mean gap over weeks 13–20 estimates the campaign lift in index points. The shaded area marks the gap.',
-          '第13〜20週の実測値と推定値の平均差が売上指数の上昇幅の推定値です。色を付けた部分が各週の差です。')}</p></div></div>` +
+          '色を付けた部分は、実測値と広告を配信しなかった場合の推定値との差です。第13〜20週の差を平均し、広告による売上指数の変化を推定します。')}</p></div></div>` +
         metrics([[t('Estimated lift','推定効果'),change(m[line])],[t('True lift','真の効果'),change(lift)],[t('Estimation error','推定誤差'),change(m[line] - lift)]]) +
         `<div class="note">${shock ?
           t('The local shock affects only region K and starts with the campaign. Neither method can separate these two causes with these data.',
@@ -244,7 +244,7 @@
             t('Prior buyers were more likely to receive the offer. Matching on prior behavior reduces selection bias, but random error remains.',
               '購入経験者に多く配信されています。過去の行動でマッチングすると選択バイアスが小さくなりますが、偶然による誤差は残ります。') :
             t('Unrecorded purchase intent now increases both targeting and conversion. Matching on visible behavior alone leaves confounding bias.',
-              '記録にない購入意欲が配信確率と購入率の両方を上げます。観測できる行動だけでマッチングしても交絡が残ります。')}</div>`;
+              '記録されていない購入意欲が高い人ほど、オファーを受け取りやすく、購入もしやすい設定です。観測できる行動だけでマッチングしても交絡が残ります。')}</div>`;
     }
 
     function updateMedia() {

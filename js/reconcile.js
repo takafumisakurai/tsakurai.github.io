@@ -53,14 +53,14 @@
   function diagnose(row) {
     if (!row.hits.length) return t(
       'The purchase rule accepted standard checkout only. Enable tracking for express orders.',
-      '購入ルールが通常購入だけを対象にしたため、送信がありません。簡易購入も送信対象に加えます。');
+      '計測ルールの対象が通常購入に限られているため、この注文は送信されませんでした。簡易購入も対象に加えましょう。');
     if (!row.entries.length) return t(
-      'The request went to Test. The report uses Shop. Change the destination to Shop.',
-      '送信先はTestですが、レポートはShopを集計しています。送信先をShopにそろえます。');
+      'The request went to Test, but the report uses data from Shop. Change the destination to Shop.',
+      'この注文の送信先はTestですが、レポートの集計対象はShopです。送信先をShopにそろえましょう。');
     if (row.entries.length > 1) return t(
-      'Tags and Legacy each sent this ID. Disable the legacy tag so only one sender remains.',
-      'Tagsと旧タグが同じ注文IDを1回ずつ送信しました。旧タグを停止して送信元を1つに絞ります。');
-    return t('One Shop request matches one reported purchase for the correct amount.',
+      'Tags and Legacy both sent this order ID. Disable the legacy tag to prevent duplicate requests.',
+      'Tagsと旧タグが同じ注文IDを1回ずつ送信しました。二重送信を防ぐため、旧タグを停止しましょう。');
+    return t('Shop received one request, and the report shows one purchase for the correct amount.',
       'Shopへの送信と集計が各1件で、金額も一致しています。');
   }
 
@@ -84,7 +84,7 @@
     const delta = entries.reduce((sum, entry) => sum + entry.amount, 0) - amount;
     body.append(el('strong', path + ' · ' + yen(amount) + t(' · Difference ', ' · 差額 ') + signed(delta)));
     const log = el('ul', '');
-    if (!hits.length) log.append(el('li', t('No purchase request','購入送信なし')));
+    if (!hits.length) log.append(el('li', t('No purchase request','購入リクエストなし')));
     for (const hit of hits) {
       const match = entries.find(entry => entry.request === hit.request);
       const result = match ? yen(match.amount) : t('Outside Shop', 'Shopの対象外');
@@ -122,7 +122,7 @@
     get('counts').href = '/lab/analyzer.html' + hash;
     get('har').href = '/lab/har-diff.html' + (simple ? '#express' : '');
     get('har').textContent = simple
-      ? t('Compare the two checkout captures →','簡易購入の修正前後を通信で比較する →')
+      ? t('Compare the two checkout captures →','修正前後の簡易購入の通信を比較する →')
       : t('Try another case in HAR Diff →','別の事例でHAR差分を調べる →');
     batch = reconcile(records(state));
     showTotals();

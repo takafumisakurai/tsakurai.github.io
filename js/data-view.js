@@ -164,13 +164,13 @@
     } else if (source) {
       const first = config.allocation === 'original';
       reason = t('The ' + (first ? 'first' : 'most recent') + ' channel in this session came from ' + id(source) + ' at ' + clock(source) + '.',
-        'このセッションで' + (first ? '最初' : '最後') + 'に流入元を記録した' + clock(source) + 'の' + id(source) + 'から値を引き継ぎます。');
+        'このセッションで購入時点までに流入元を' + (first ? '最初' : '最後') + 'に記録したのは、' + clock(source) + 'のイベント' + id(source) + 'です。このイベントの値を引き継ぎます。');
     } else if (config.allocation === 'off') {
       reason = t('Persistence is off and the purchase has no channel of its own.',
         '永続性がオフで、購入イベント自体に流入元がありません。');
     } else if (gap > config.timeout) {
       reason = t('The gap exceeds ' + config.timeout + ' min. This purchase starts a fresh session without a channel.',
-        '間隔が' + config.timeout + '分を超えたため、この購入から新しいセッションが始まり、流入元を引き継ぎません。');
+        '前の操作から' + config.timeout + '分を超えているため、この購入から新しいセッションが始まります。前のセッションの流入元は引き継ぎません。');
     } else {
       reason = t('No channel has been recorded in this session yet.', 'このセッションではまだ流入元が記録されていません。');
     }

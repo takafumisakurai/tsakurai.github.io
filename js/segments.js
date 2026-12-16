@@ -90,9 +90,9 @@
         hit: text('Only the two purchases remain. Even the cart additions in those same visits fall outside this segment.',
           '2件の購入ヒットだけが残ります。同じ訪問でカートに追加した操作も対象外です。'),
         visit: text('Both purchase visits include a product view and a cart addition. B’s support visit the next day stays outside the segment.',
-          '購入があった2回の訪問には、それぞれ商品閲覧とカート追加も含まれます。Bが翌日にサポートを見た訪問は対象外です。'),
-        visitor: text('B bought on day 1, so the support page on day 2 counts too. A’s search before the purchase also counts. Try day 2 alone to see B drop out.',
-          'Bは1日目に購入したため、翌日のサポート閲覧も含まれます。Aの購入前日の検索も対象です。期間を2日目だけにすると、Bは対象外になります。')
+          '購入があった2回の訪問には、それぞれ商品閲覧とカート追加も含まれます。Bが翌日にサポートページを開いた訪問は対象外です。'),
+        visitor: text('B bought an item on day 1, so B’s visit to the support page on day 2 counts too. A’s search the day before buying also counts. Limit the report to day 2 and B no longer qualifies.',
+          'Bは1日目に購入したため、翌日のサポート閲覧も含まれます。Aが購入の前日に行った検索も対象です。期間を2日目だけにすると、Bは対象外になります。')
       }[scope];
     }
     if (action.value === 'help' && period.value === '1') {

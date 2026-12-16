@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>Why do Adobe Analytics visits and CJA sessions differ? | Takafumi Sakurai</title>
-  <meta name="description" content="Compare the person ID and inactivity timeout separately. In this example, the same 12 events yield seven visits by device or three sessions by member.">
+  <meta name="description" content="Check the person ID and the inactivity timeout separately. The same 12 events yield seven visits by device with a 30-minute timeout, but only three sessions by member with a 60-minute timeout.">
   <link rel="canonical" href="https://www.tsakurai.com/insights/analytics-cja-visits.html">
   <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/insights/analytics-cja-visits.html">
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/insights/analytics-cja-visits.html">
@@ -16,10 +16,10 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/insights/analytics-cja-visits.html">
   <meta property="og:title" content="Why do Adobe Analytics visits and CJA sessions differ? | Takafumi Sakurai">
-  <meta property="og:description" content="Compare the person ID and inactivity timeout separately. In this example, the same 12 events yield seven visits by device or three sessions by member.">
+  <meta property="og:description" content="Check the person ID and the inactivity timeout separately. The same 12 events yield seven visits by device with a 30-minute timeout, but only three sessions by member with a 60-minute timeout.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/compare.png">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why do Adobe Analytics visits and CJA sessions differ?","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/combined-dataset","https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview"],"url":"https://www.tsakurai.com/insights/analytics-cja-visits.html","name":"Why do Adobe Analytics visits and CJA sessions differ? | Takafumi Sakurai","inLanguage":"en","description":"Compare the person ID and inactivity timeout separately. In this example, the same 12 events yield seven visits by device or three sessions by member.","image":"https://www.tsakurai.com/image/share/compare.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why do Adobe Analytics visits and CJA sessions differ?","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/combined-dataset","https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview"],"url":"https://www.tsakurai.com/insights/analytics-cja-visits.html","name":"Why do Adobe Analytics visits and CJA sessions differ? | Takafumi Sakurai","inLanguage":"en","description":"Check the person ID and the inactivity timeout separately. The same 12 events yield seven visits by device with a 30-minute timeout, but only three sessions by member with a 60-minute timeout.","image":"https://www.tsakurai.com/image/share/compare.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/discovery.css">
@@ -35,23 +35,23 @@
       <header>
         <a class="lab-kicker" href="/insights.html">Insights / Investigation</a>
         <h1>Why do Adobe Analytics visits and CJA sessions differ?</h1>
-        <p class="lede">Compare the person ID and inactivity timeout separately. In this example, the same 12 events yield seven visits by device or three sessions by member.</p>
+        <p class="lede">Check the person ID and the inactivity timeout separately. The same 12 events yield seven visits by device with a 30-minute timeout, but only three sessions by member with a 60-minute timeout.</p>
         <time class="published" datetime="2026-12-13">13 December 2026</time>
       </header>
       <div class="reading">
-        <section><h2>Follow one member across devices</h2><p>Keep Web + app selected and start with Device ID and 30 minutes on both sides. For action 05, switch only the Customer Journey Analytics (CJA) key to Member ID. The 09:12 app view on D2 now follows the 09:04 web view on D1. Both belong to M1, eight minutes apart.</p></section>
+        <section><h2>Follow one member across devices</h2><p>Select “Web + app” and start with Device ID and a 30-minute timeout in both reports. Select action 05 and change only the Customer Journey Analytics (CJA) person ID to Member ID. M1 viewed a product in a browser on D1 at 09:04 and in the app on D2 at 09:12, eight minutes later. CJA now groups those views into one session, bringing the count down from seven to six.</p></section>
         <table>
-          <caption>The same nine web and three app events grouped three ways</caption>
+          <caption>Three ways to group nine web events and three app events</caption>
           <thead><tr><th scope="col">Grouping key</th><th scope="col">Timeout</th><th scope="col">Visit or session count</th></tr></thead>
           <tbody><tr><th scope="row">3 devices</th><td>30 min</td><td>7</td></tr><tr><th scope="row">2 members</th><td>30 min</td><td>6</td></tr><tr><th scope="row">2 members</th><td>60 min</td><td>3</td></tr></tbody>
         </table>
         <a class="lab-button" href="/lab/compare.html#sim1.compare.all.device.30.5">Compare the 12 events →</a>
-        <section><h2>Find the gap that changes a session</h2><p>Select action 08. M1 added an item to the cart at 09:16 and started checkout at 09:53. The 37-minute gap starts a new session at 30 minutes. Set the timeout to 60 minutes and the two actions stay together. Two other gaps, 41 and 50 minutes, also stop splitting sessions.</p></section><section><h2>Check the connection and the data view</h2><p>Compare the datasets and Person ID fields in the CJA connection, then check the timeout and session-start metrics in the data view. Every sample row already has both IDs. The lab fixes the Analytics side at device ID and 30 minutes and models only inactivity. It cannot establish how your implementation links devices.</p></section>
+        <section><h2>Find the gaps that split sessions</h2><p>Select action 08. M1 added an item to the cart at 09:16 and started checkout at 09:53. The 37-minute gap puts checkout in a new session under the 30-minute rule. Extend the timeout to 60 minutes and both actions fall in the same session. Two other gaps, 41 and 50 minutes, also fall below the new threshold. That leaves three sessions.</p></section><section><h2>Check the connection and the data view</h2><p>In your CJA connection, check which datasets and Person ID fields you use. In the data view, check the timeout and any metrics that start a new session. In the lab, every event has both IDs. Adobe Analytics uses Device ID and a 30-minute timeout. Only inactivity can split a session for the same ID. Check separately how your implementation links activity across devices.</p></section>
         <section class="references"><h2>Adobe documentation</h2>
           <ul class="directory"><li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-connections/combined-dataset" rel="noopener noreferrer" target="_blank">Adobe CJA · Combined event datasets ↗</a></li>
           <li><a href="https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-dataviews/create-dataview" rel="noopener noreferrer" target="_blank">Adobe CJA · Data view session settings ↗</a></li></ul>
         </section>
-        <a class="return" href="/insights.html#people">← Back to field notes</a>
+        <a class="return" href="/insights.html#people">← Back to Insights</a>
       </div>
     </article>
   </main>

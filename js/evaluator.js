@@ -11,9 +11,9 @@
     purchase: {
       question: ['“Can we trust the order count in production now?”', '「本番の注文件数はもう正しいですか？」'],
       records: [
-        [['Order audit','注文の照合'], ['The store recorded 100 orders. The tag sent 83 purchases and skipped all 17 express orders.', '注文台帳は100件。タグは83件を送信し、簡易購入17件をすべて除外していました。']],
-        [['Test report','検証結果'], ['After the rule change, all 100 test orders matched the test report by ID.', 'ルール変更後、検証用の注文100件すべてが検証レポートとID単位で一致しました。']],
-        [['Release log','リリース記録'], ['The production site still uses the original rule. Approval is pending. The team has given no date for recovering historical data.', '本番は変更前のルールのまま、公開承認待ちです。過去データの補完時期は示されていません。']]
+        [['Order audit','注文の照合'], ['The store recorded 100 orders. The tag sent 83 purchase events and skipped all 17 express orders.', '台帳には100件の注文があります。タグは83件の購入イベントを送信し、簡易購入17件をすべて除外していました。']],
+        [['Test report','検証結果'], ['After the rule change, all 100 test order IDs matched the IDs in the report.', 'ルール変更後に注文IDを照合したところ、テスト用の注文100件すべてがレポートと一致しました。']],
+        [['Release log','リリース記録'], ['The production site still uses the original rule. Approval is pending. The team has given no date for recovering historical data.', '変更は承認待ちで、本番では従来のルールを使用しています。過去データの補完時期は示されていません。']]
       ],
       claims: [
         {text:['The tracking rule excluded 17 express purchases.', '計測ルールが簡易購入17件を除外していました。'], key:'supported', ref:1,
@@ -25,8 +25,8 @@
         {text:['The missing 17 orders will appear in your report tomorrow.', '明日には不足分の17件もレポートに反映されます。'], key:'unverified', ref:3,
           why:['The record gives no recovery schedule. A release date alone would not establish one.', '過去分の補完予定は不明です。ルールの公開予定が決まっても、過去分の取り扱いは別途確認が必要です。']}
       ],
-      revision:['Your store recorded all 100 orders. The tracking rule skipped 17 express purchases. All 100 matched in our test, and the original rule is still live while we await approval. After release, we will compare new order IDs with the report. We will also check whether the 17 earlier purchases can be recovered.',
-        '注文台帳には100件すべてが記録されています。計測ルールが簡易購入17件を除外していました。修正後の検証では100件すべてが一致しましたが、本番は承認待ちで変更前の状態です。公開後に新しい注文をIDごとに照合し、過去の17件を補完できるかも別途確認します。']
+      revision:['Your store recorded all 100 orders. The tracking rule skipped 17 express purchases. All 100 orders matched in our test. The original rule remains in production while we await approval for the change. After release, we will compare new order IDs with the report. We will also check whether the 17 earlier purchases can be recovered.',
+        '注文台帳には100件すべてが記録されています。計測ルールが簡易購入17件を除外していました。修正後の検証では100件すべてが一致しましたが、本番への反映は承認待ちです。公開後に新しい注文をIDごとに照合し、過去の17件を補完できるかも別途確認します。']
     },
     edge: {
       question:['“We saw HTTP 200. Should we send the purchase again?”','「HTTP 200が返りました。購入イベントを再送すべきですか？」'],
@@ -43,7 +43,7 @@
         {text:['The datastream routed the request to your production report suite.', 'データストリームは本番レポートスイートに転送しました。'], key:'unverified', ref:2,
           why:['The datastream name does not establish which Analytics destination it uses.', 'データストリーム名だけではAnalyticsの転送先を特定できません。']},
         {text:['Your report now counts P-081 exactly once.', 'レポートにはP-081がちょうど1件計上されています。'], key:'unverified', ref:3,
-          why:['The report has yet to be checked. A response code cannot establish the final count.', 'レポートは未確認です。応答コードだけでは最終的な計上件数は分かりません。']}
+          why:['We have yet to check the report. The HTTP status alone cannot tell us how many times the order was counted.', 'レポートは未確認です。応答コードだけでは最終的な計上件数は分かりません。']}
       ],
       revision:['We saw a single purchase request for P-081 at 10:32 JST and an HTTP 200 response from Edge. We still need to verify the destination and check the order in the report. Please hold off on resending while we do that to avoid counting the purchase twice.',
         '10時32分（日本時間）に注文P-081を1回送信し、EdgeからHTTP 200の応答を受けたことを確認しました。続いて転送先を確認し、対象レポートで注文を照合します。二重計上を避けるため、確認が終わるまで再送はお待ちください。']
@@ -52,8 +52,8 @@
       question:['“Does the new count mean we recovered the skipped events?”', '「件数が戻ったので、スキップされた行も復元できたのでしょうか？」'],
       records: [
         [['Original batch A','元のバッチA'], ['AEP stored 80 event rows. CJA added 72 and skipped eight with an empty Person ID field.', 'AEPに80行を格納。CJAは72行を追加し、Person IDの項目が空だった8行をスキップしました。']],
-        [['Sandbox batch B','検証用のバッチB'], ['With the corrected mapping, CJA added all 80 rows of a new batch. No rows were skipped.', 'マッピングを修正し、新しいバッチを検証すると、CJAの追加は80行で、スキップは0行でした。']],
-        [['Follow-up','再確認'], ['Batch A still shows 72 additions. The review covered only A and B.', 'バッチAの追加は今も72行です。調査対象はバッチAとBの2つです。']]
+        [['Sandbox batch B','検証用のバッチB'], ['With the corrected mapping, CJA added all 80 rows of a new batch. No rows were skipped.', 'マッピングを修正したところ、CJAは新しいバッチの80行をすべて追加し、1行もスキップしませんでした。']],
+        [['Follow-up','再確認'], ['Batch A still shows 72 additions. The review covered only A and B.', 'バッチAで追加された行数は72行のままです。調査対象はバッチAとBの2つです。']]
       ],
       claims: [
         {text:['All of your other batches have complete Person IDs.', 'ほかのすべてのバッチでPerson IDが埋まっています。'], key:'unverified', ref:3,
@@ -63,10 +63,10 @@
         {text:['All 80 rows in the new test batch were added.', '検証用の新しいバッチでは80行すべてが追加されました。'], key:'supported', ref:2,
           why:['Batch B had 80 additions and zero skips after the mapping change.', 'マッピング修正後、バッチBでは80行を追加し、スキップは0行でした。']},
         {text:['The original batch now has all 80 rows in CJA.', '元のバッチも現在はCJAに80行すべて追加されています。'], key:'contradicted', ref:3,
-          why:['A still has 72 additions. The successful 80-row import belongs to B.', 'バッチAは今も追加72行です。80行すべてが追加されたのはバッチBです。']}
+          why:['A still has 72 additions. The successful 80-row import belongs to B.', 'バッチAで追加された行数は72行のままです。80行すべてが追加されたのはバッチBです。']}
       ],
-      revision:['CJA skipped eight rows in the original batch because they lacked a Person ID. After correcting the mapping in the sandbox, we saw all 80 rows of a new batch added. The original batch still shows 72. We will check the recovery options for those eight rows and review other batches for the same issue.',
-        '元のバッチではPerson IDのない8行がスキップされました。検証環境でマッピングを修正したところ、新しいバッチは80行すべて追加されました。元のバッチは今も追加72行です。対象の8行を復元できるかを確認し、ほかのバッチでも同じ問題が起きていないか調査します。']
+      revision:['CJA skipped eight rows in the original batch because they lacked a Person ID. After we corrected the mapping in the sandbox, CJA added all 80 rows of a new batch. The original batch still shows only 72 rows. We will check the recovery options for those eight rows and review other batches for the same issue.',
+        '元のバッチではPerson IDのない8行がスキップされました。検証環境でマッピングを修正したところ、新しいバッチは80行すべて追加されました。元のバッチから追加された行数は72行のままです。対象の8行を復元できるかを確認し、ほかのバッチでも同じ問題が起きていないか調査します。']
     },
     duplicate: {
       question: window.SupportCases.duplicate.question,
@@ -79,7 +79,7 @@
         {text:['Each click changed the cart twice.', 'クリックごとにカートが2回更新されました。'],key:'contradicted',ref:2,
           why:['Each click changed the cart once. Two senders measured that same change.', 'カート更新は1クリックに1回です。2つの送信元が同じ更新を記録しました。']},
         {text:['The test reduced the 48 measured additions to 24.', '検証環境で追加の計測は48件から24件になりました。'], key:'supported',ref:3,
-          why:['The test kept the cart updates and removed one sender.', 'カートの更新を維持したまま送信元を1つにしました。']},
+          why:['In the test, we disabled one tracking call and kept the cart updates intact.', 'カートの更新を維持したまま送信元を1つにしました。']},
         {text:['Every prior month was affected by this issue.', '過去のすべての月で同じ問題が起きていました。'], key:'unverified',ref:1,
           why:['The evidence covers one batch only. Check other periods before estimating past impact.', '確認したのは1つのバッチです。過去の影響は期間ごとに調べる必要があります。']},
         {text:['The historical report still shows the duplicate additions.', '過去のレポートには重複した追加分が残っています。'], key:'supported',ref:3,
@@ -92,7 +92,7 @@
   // Stages 1 and 2 use precisely the evidence visible in the Assistant.
   // A diagnosis is unverified until the trace actually establishes it.
   const contradictions = {
-    purchase:['Only 83 orders were confirmed by the store.', '店舗の注文確定は83件でした。'],
+    purchase:['Only 83 orders were confirmed by the store.', '店舗側で確定した注文は83件だけでした。'],
     duplicate:['The shopping cart recorded 48 updates.', 'カート自体が48回更新されました。'],
     person:['The original connection received all 80 rows.', '元の接続には80行すべてが追加されました。']
   };
@@ -106,7 +106,7 @@
       question:ticket.question, records, revision:ticket.reply[stage-1],
       claims:[
         {text:ticket.facts[1],key:reviewed ? 'supported' : 'unverified',ref:stage,
-          why:reviewed ? ['The trace documents this cause for the batch.', '調査ログからこのバッチでの原因を確認できます。']
+          why:reviewed ? ['The trace shows what caused the discrepancy in this batch.', '調査ログからこのバッチでの原因を確認できます。']
             : ['Counts alone cannot identify the cause. Check the trace first.', '件数だけでは原因を特定できません。ログを確認しましょう。']},
         {text:contradictions[id],key:'contradicted',ref:1,
           why:['Compare the two counts in the initial report. They describe different stages.', '受付時の2つの件数は異なる段階の記録です。どちらの数字か確認してください。']},

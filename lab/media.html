@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>Media Analytics Lab | Takafumi Sakurai</title>
-  <meta name="description" content="Play an original 24-second track, skip ahead and test a buffer stall. Compare the playhead with listening time and inspect a local Adobe Analytics example for each event.">
+  <meta name="description" content="Play a 24-second track, skip ahead and simulate buffering. Compare your position in the track with elapsed playback time and preview the Adobe Analytics variables for each event.">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/media.css">
@@ -20,7 +20,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/lab/media.html">
   <meta property="og:title" content="Media Analytics Lab | Takafumi Sakurai">
-  <meta property="og:description" content="Play an original 24-second track, skip ahead and test a buffer stall. Compare the playhead with listening time and inspect a local Adobe Analytics example for each event.">
+  <meta property="og:description" content="Play a 24-second track, skip ahead and simulate buffering. Compare your position in the track with elapsed playback time and preview the Adobe Analytics variables for each event.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/media.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="Adobe Analytics · 音声の計測">Adobe Analytics · Audio</p>
       <h1>Media Analytics Lab</h1>
-      <p data-ja="最後まで再生したら、曲のすべてを聴いたことになるでしょうか。再生後すぐに8秒進めて、再生位置と実際の再生時間を比べてみましょう。">Does reaching the end mean you heard the whole track? Press play, skip ahead eight seconds and compare the playhead with playback time.</p>
+      <p data-ja="再生位置が曲の最後に達したら、曲を全部聴いたといえるでしょうか。再生を始めてすぐに8秒進め、再生位置と実際に再生した時間を比べてみましょう。">Does reaching the end mean you heard the whole track? Press play, skip ahead eight seconds and compare your position in the track with the time you’ve spent listening.</p>
     </section>
     <noscript>Enable JavaScript to play the track. 再生には JavaScript が必要です。</noscript>
     <section class="lab-panel ma-player" aria-labelledby="ma-song">
@@ -81,18 +81,18 @@
         <div><dt data-ja="記録した通過点">Milestones</dt><dd id="ma-count">0 / 4</dd></div>
       </dl>
       <ol id="ma-marks"></ol>
-      <p class="lab-note" data-ja="各通過点は再生中に通ると1回だけ記録します。早送りで飛ばした位置は、巻き戻して再生すると記録できます。実再生時間は繰り返し再生した部分も含み、一時停止と読み込み待ちは除きます。">A milestone counts once when playback crosses it. Rewind to play through a skipped mark. Played time includes repeats and excludes pauses and buffering.</p>
+      <p class="lab-note" data-ja="再生中に各通過点に達すると、その時点で1回だけ記録します。早送りで飛ばした位置は、巻き戻して再生すると記録できます。実再生時間は繰り返し再生した部分も含み、一時停止と読み込み待ちは除きます。">Each milestone counts the first time you play through it. To record a milestone you skipped, rewind and play that part again. Playback time includes repeats and excludes pauses and buffering.</p>
     </section>
     <div class="lab-grid">
       <section class="lab-panel" aria-labelledby="ma-log-title">
         <h2 id="ma-log-title" data-ja="イベントログ">Event log</h2>
         <p class="lab-note" data-ja="直近の40件を新しい順に表示します。イベントを選ぶと、その時点の計測値を確認できます。">Select an event to inspect its values. The latest 40 appear here, newest first.</p>
-        <p id="ma-empty" data-ja="再生またはシークで記録を開始します。">Play or seek to record the first event.</p>
+        <p id="ma-empty" data-ja="再生するか、再生位置を変えると記録が始まります。">Play or seek to record the first event.</p>
         <ol id="ma-log"></ol>
       </section>
       <section class="lab-panel" aria-labelledby="ma-preview-title">
         <h2 id="ma-preview-title" data-ja="Adobe Analytics 送信例">Adobe Analytics preview</h2>
-        <p class="lab-note" data-ja="この演習用のカスタムリンク変数です。eVar21は曲名、22は再生位置、23は実再生時間、24は読み込み待ちの累計秒数です。">Example custom link variables for this exercise. eVar21 holds the track title. eVars 22–24 hold position, played time and total buffering in seconds.</p>
+        <p class="lab-note" data-ja="この演習用のカスタムリンク変数です。eVar21は曲名、22は再生位置、23は実再生時間、24は読み込み待ちの累計秒数です。">This example uses custom link variables. eVar21 stores the track title. eVar22, eVar23 and eVar24 record the position, playback time and total buffering time in seconds, respectively.</p>
         <pre id="ma-preview" class="lab-log" tabindex="0" aria-labelledby="ma-preview-title"></pre>
         <button type="button" class="lab-button secondary" id="ma-follow" hidden data-ja="最新のイベントに戻る">Follow latest event</button>
       </section>

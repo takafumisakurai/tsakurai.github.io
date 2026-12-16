@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-  <title>11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？ | Takafumi Sakurai</title>
-  <meta name="description" content="同じキーを使った過去の注文にも新しい分類値が適用されます。11月に分類を変更すると、9月の総注文数が変わらなくても、メール経由のセグメントに入る注文は増減します。">
+  <title>11月の分類変更で、9月のメール経由の注文が増えたのはなぜ？ | Takafumi Sakurai</title>
+  <meta name="description" content="Adobe Analyticsでは、同じトラッキングコードを使った過去の注文にも新しい分類値が適用されます。この例では、9月の総注文数は35件のまま、メール経由に分類される注文が5件から13件に増えます。">
   <link rel="canonical" href="https://www.tsakurai.com/ja/insights/classification-history.html">
   <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/insights/classification-history.html">
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/insights/classification-history.html">
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://www.tsakurai.com/ja/insights/classification-history.html">
-  <meta property="og:title" content="11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？ | Takafumi Sakurai">
-  <meta property="og:description" content="同じキーを使った過去の注文にも新しい分類値が適用されます。11月に分類を変更すると、9月の総注文数が変わらなくても、メール経由のセグメントに入る注文は増減します。">
+  <meta property="og:title" content="11月の分類変更で、9月のメール経由の注文が増えたのはなぜ？ | Takafumi Sakurai">
+  <meta property="og:description" content="Adobe Analyticsでは、同じトラッキングコードを使った過去の注文にも新しい分類値が適用されます。この例では、9月の総注文数は35件のまま、メール経由に分類される注文が5件から13件に増えます。">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/classification.png">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/ja/docs/analytics/components/classifications/sets/set/rules","https://experienceleague.adobe.com/ja/docs/analytics/components/classifications/legacy-classifications/classifications-rulebuilder/classification-quickstart-rules"],"url":"https://www.tsakurai.com/ja/insights/classification-history.html","name":"11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？ | Takafumi Sakurai","inLanguage":"ja","description":"同じキーを使った過去の注文にも新しい分類値が適用されます。11月に分類を変更すると、9月の総注文数が変わらなくても、メール経由のセグメントに入る注文は増減します。","image":"https://www.tsakurai.com/image/share/classification.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"11月の分類変更で、9月のメール経由の注文が増えたのはなぜ？","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/ja/docs/analytics/components/classifications/sets/set/rules","https://experienceleague.adobe.com/ja/docs/analytics/components/classifications/legacy-classifications/classifications-rulebuilder/classification-quickstart-rules"],"url":"https://www.tsakurai.com/ja/insights/classification-history.html","name":"11月の分類変更で、9月のメール経由の注文が増えたのはなぜ？ | Takafumi Sakurai","inLanguage":"ja","description":"Adobe Analyticsでは、同じトラッキングコードを使った過去の注文にも新しい分類値が適用されます。この例では、9月の総注文数は35件のまま、メール経由に分類される注文が5件から13件に増えます。","image":"https://www.tsakurai.com/image/share/classification.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/discovery.css">
@@ -34,19 +34,19 @@
     <article class="investigation">
       <header>
         <a class="lab-kicker" href="/ja/insights.html">検証ノート / 技術解説</a>
-        <h1>11月にAdobe Analyticsの分類を変えると9月のメール経由の注文数まで変わるのはなぜ？</h1>
-        <p class="lede">同じキーを使った過去の注文にも新しい分類値が適用されます。11月に分類を変更すると、9月の総注文数が変わらなくても、メール経由のセグメントに入る注文は増減します。</p>
+        <h1>11月の分類変更で、9月のメール経由の注文が増えたのはなぜ？</h1>
+        <p class="lede">Adobe Analyticsでは、同じトラッキングコードを使った過去の注文にも新しい分類値が適用されます。この例では、9月の総注文数は35件のまま、メール経由に分類される注文が5件から13件に増えます。</p>
         <time class="published" datetime="2026-12-13">2026年12月13日</time>
       </header>
       <div class="reading">
-        <section><h2>キーの抽出期間とレポート期間を分ける</h2><p>ラボでは、11月に登場した em- で始まるコードを「メール」に分類します。em-hello は11月の5件と9月の8件で使われています。このコードの分類が「ソーシャル」から「メール」に変わると、9月の8件もセグメントに加わります。9月の総注文数は35件のままです。</p></section>
+        <section><h2>キーの抽出期間とレポート期間を分けて考える</h2><p>この演習では、11月に使われたコードのうち、先頭が「em-」のものを「メール」に分類します。「em-hello」を使った注文は11月に5件、9月に8件あります。このコードの分類を「ソーシャル」から「メール」に変えると、9月の8件もメール経由のセグメントに加わります。9月の総注文数は35件のままです。</p></section>
         <table>
-          <caption>架空の注文100件で、11月に登場したキーを上書きした場合のメール経由の注文数</caption>
+          <caption>11月に使われたコードの分類を変える前と後のメール経由の注文数（全100件）</caption>
           <thead><tr><th scope="col">レポート期間</th><th scope="col">変更前</th><th scope="col">変更後</th></tr></thead>
           <tbody><tr><th scope="row">9月</th><td>5件</td><td>13件</td></tr><tr><th scope="row">10月</th><td>6件</td><td>13件</td></tr><tr><th scope="row">11月</th><td>8件</td><td>17件</td></tr><tr><th scope="row">3か月合計</th><td>19件</td><td>43件</td></tr></tbody>
         </table>
         <a class="lab-button" href="/ja/lab/classification.html#sim1.classification.em-.email.1.replace.email.1">9月の注文をコード別に追う →</a>
-        <section><h2>元のコードで件数を確かめる</h2><p>9月を選んだまま、ヒット単位の条件を「元のコードが em- で始まる」にすると、変更前後とも20件です。「チャネル ＝ メール」に戻し、キーの抽出期間を10〜11月に広げます。10月に2件あった em-fall も更新対象となり、9月のメール経由の注文がさらに7件増えます。</p></section><section><h2>分類表の変更履歴を照合する</h2><p>実環境ではトラッキングコードごとに新旧の分類値を比べ、分類セットのルールが適用される範囲とルックバックを確認します。ここでの「チャネル」は独自の分類列です。ラボは1注文1コードで従来の上書き設定を簡略化し、処理の遅延や複数ルールの競合を省いています。</p></section>
+        <section><h2>元のトラッキングコードで件数を確かめる</h2><p>9月を選んだまま、ヒット単位の条件を「元のコードが em- で始まる」にすると、変更前も変更後も20件です。条件を「チャネル ＝ メール」に戻し、キーの抽出期間を10〜11月に広げます。10月の注文2件で使われた「em-fall」も更新対象になり、9月のメール経由の注文がさらに7件増えます。</p></section><section><h2>分類の変更履歴を確認する</h2><p>実環境では、トラッキングコードごとに新旧の分類値を比べ、分類セットでルールが適用される範囲とキーの抽出期間（ルックバック）を確認してください。この演習では「チャネル」を独自の分類列とし、1件の注文に1つのコードを記録しています。従来の上書き設定を簡略化し、処理の遅延や複数のルールの競合は考慮していません。</p></section>
         <section class="references"><h2>アドビ公式資料</h2>
           <ul class="directory"><li><a href="https://experienceleague.adobe.com/ja/docs/analytics/components/classifications/sets/set/rules" rel="noopener noreferrer" target="_blank">Adobe Analytics · 分類セットのルール ↗</a></li>
           <li><a href="https://experienceleague.adobe.com/ja/docs/analytics/components/classifications/legacy-classifications/classifications-rulebuilder/classification-quickstart-rules" rel="noopener noreferrer" target="_blank">Adobe Analytics · 従来の分類ルールと過去の集計 ↗</a></li></ul>

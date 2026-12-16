@@ -35,7 +35,7 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="手動検証 · Adobe Analytics / Web SDK">Manual checks · Adobe Analytics / Web SDK</p>
       <h1 data-ja="実装チェックリスト">Implementation QA Checklist</h1>
-      <p data-ja="このサイトのテスト計測を別タブで確認し、実際に観測した結果を記録します。通信の成功とレポートへの反映を個別に判定します。">Run a test in a separate tab and record what you observe. Check browser delivery and report processing separately.</p>
+      <p data-ja="別のタブでこのサイトの計測をテストし、結果を記録します。通信が成功したか、レポートに反映されたかをそれぞれ確認してください。">Run a test in another tab and record what you observe. Check what the browser sent, then verify what appeared in the report.</p>
     </section>
     <noscript>Enable JavaScript to use the checklist. チェックには JavaScript が必要です。</noscript>
     <div class="qa-layout">
@@ -47,12 +47,12 @@
           <div role="status" id="qa-counts"></div>
           <p class="lab-note" data-ja="移動や再読み込みの前に CSV を保存してください。記録は外部に送信しません。メモに個人情報や生の通信データを含めないでください。">Save a CSV before leaving or reloading. Entries stay on this device. Keep personal details and raw requests out of notes.</p>
           <div class="lab-actions">
-            <button id="qa-csv" class="lab-button" data-ja="CSV 保存">Save CSV</button>
+            <button id="qa-csv" class="lab-button" data-ja="CSV を保存">Save CSV</button>
             <button id="qa-print" class="lab-button secondary" data-ja="印刷 / PDF">Print / PDF</button>
             <button id="qa-import" class="lab-button secondary" aria-describedby="qa-format" data-ja="CSV から再開">Resume from CSV</button>
           </div>
           <input id="qa-file" type="file" accept=".csv,text/csv" aria-labelledby="qa-import" hidden>
-          <p class="lab-note" id="qa-format" data-ja="このページで保存した日英いずれかの CSV（UTF-8、64 KiB まで）を端末内で読み込みます。">Reopen a Japanese or English CSV saved here, locally on your device (UTF-8, up to 64 KiB).</p>
+          <p class="lab-note" id="qa-format" data-ja="このページで保存した日英いずれかの CSV（UTF-8、64 KiB まで）を端末内で読み込みます。">Reopen a CSV you saved from this page in English or Japanese. Your browser reads the file locally (UTF-8, up to 64 KiB).</p>
           <p id="qa-message" role="status"></p>
           <div id="qa-replacing" hidden>
             <p id="qa-warning" data-ja="現在の判定とメモを CSV の内容で置き換えますか？">Replace the current results and notes with this CSV?</p>
@@ -90,7 +90,7 @@
         <p id="qa-empty" hidden data-ja="表示する未解決項目はありません。">No open checks in this view.</p>
         <div class="lab-actions">
           <a href="/reference.html" data-ja="計測設計リファレンス →">Solution Design Reference →</a>
-          <a href="/lab/har.html#spec" data-ja="HAR と仕様を照合 →">Check HAR against specs →</a>
+          <a href="/lab/har.html#spec" data-ja="HAR と仕様を照合 →">Compare a HAR with the specification →</a>
           <a href="/lab/har-diff.html" data-ja="修正前後の HAR を比較 →">Compare two HAR files →</a>
           <a href="/lab/troubleshoot.html" data-ja="原因を調べる →">Troubleshoot a failure →</a>
         </div>

@@ -173,17 +173,17 @@
     const top = ranking[0];
     const same = a === d && top;
     if (ja) {
-      const evidence = 'ご共有いただいた集計では、操作' + a + '件に対し、送信試行は' + b + '件、受理は' + c + '件、レポートへの反映は' + d + '件でした。';
+      const evidence = 'お知らせいただいた集計では、操作' + a + '件に対し、送信試行は' + b + '件、受理は' + c + '件、レポートへの反映は' + d + '件でした。';
       const next = top
-        ? (same ? '操作数とレポート件数の合計は一致しますが、内訳に差があります。' : '') + '件数だけで原因は特定できないため、まず' + checks[top.label].next[1]
-        : '各段階の件数は一致しています。次に、個々のイベントが正しく対応しているかを照合します。';
+        ? (same ? '操作の総数とレポートの件数は一致しますが、内訳に差があります。' : '') + '件数だけで原因は特定できないため、まず' + checks[top.label].next[1]
+        : '各段階の件数は一致しています。次に、各段階のイベントを1件ずつ照合します。';
       return 'お問い合わせありがとうございます。\n\n' + evidence + '\n\n' + next + '確認結果がまとまり次第、改めてご報告いたします。';
     }
     const evidence = 'The counts you shared show ' + quantity(a,'action') + ', ' + quantity(b,'send attempt')
       + ', ' + quantity(c,'accepted event') + ' and ' + quantity(d,'reported event') + '.';
     const next = top
       ? (same ? 'The overall totals match, but the individual counts differ. ' : '') + 'We cannot identify the cause from counts alone. We will first ' + checks[top.label].next[0] + '.'
-      : 'Counts agree at each stage. We will next check whether the individual events correspond across stages.';
+      : 'The counts match at every stage. Next, we will check that we can trace each event from the original action to the report.';
     return 'Thank you for reaching out.\n\n' + evidence + '\n\n' + next + ' We will follow up with our findings.';
   }
 
@@ -213,11 +213,11 @@
         [cart ? t('Reported adds','追加の集計') : t('Rows added','追加した行数'),after],
         [t('Difference','差分'), (after > before ? '+' : '') + (after-before)]);
       finding = cart
-        ? t('Two additions were reported per update on average. Check whether two senders handled the same click ID.',
-          '更新1回あたり、平均2件が集計されています。同じクリックIDを複数の処理が送っていないか確認します。')
-        : t('Eight rows are missing from this connection. Compare the skipped rows with the configured Person ID field.',
-          '接続への追加が8行少なくなっています。スキップされた行を、Person IDに選んだ項目と照合します。');
-      limit = t('The two totals alone cannot establish the cause. Follow this sample into the investigation.',
+        ? t('The report shows an average of two additions per update. Check whether two scripts tracked the same click ID.',
+          'カートの更新1回あたり、平均2件の追加が計上されています。複数の処理が同じクリックIDでイベントを送信していないか確認します。')
+        : t('The connection has eight fewer rows than the dataset. Check whether the field selected as the Person ID is empty in any skipped rows.',
+          'CJAの接続に追加された行数は元のデータより8行少なくなっています。スキップされた行で、Person IDに指定した項目が空になっていないか確認します。');
+      limit = t('These two counts alone cannot establish the cause. Continue with the same sample to see what the records show.',
         '2つの件数だけでは原因を確定できません。同じ架空の事例で調査を続けます。');
       back.href = cart ? '/lab/case-study.html#duplicate' : '/lab/flow.html#person';
       back.textContent = cart ? t('Inspect the senders','送信元を調べる') : t('Trace the data flow','データの流れを追う');
@@ -235,7 +235,7 @@
       if (sent > reported) gaps.push(t('The report counts ' + (sent-reported) + ' fewer purchases than requests.', '送信より集計が' + (sent-reported) + '件少なくなっています。'));
       if (reported === orders) gaps.push(t('Matching totals can hide duplicates and missing purchases. Check each order ID.', '合計が一致しても欠損と重複が相殺されることがあります。注文IDごとに確認してください。'));
       finding = gaps.join(t(' ',''));
-      limit = t('The sample has no receipt log, so the accepted count is unknown. Only observed totals are compared. The four-stage model is off.',
+      limit = t('This sample has no record of how many events were accepted. The tool compares only the available counts and skips the four-stage model.',
         '受理の記録がないため、受理数は不明です。4段階のモデルは使わず、記録のある件数だけを比較しています。');
       byId('reconcile-link').href = back.href = '/lab/reconcile.html' + hash;
       back.textContent = t('Compare the same order IDs','同じ注文IDで突合する');
