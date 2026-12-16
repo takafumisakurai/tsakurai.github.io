@@ -11,21 +11,21 @@
 
 <body>
 
-    <h1>Happy Kensho Site2</h1>
+    <h1>時刻の比較と画像の複製</h1>
 
-    <p>Happy.Happy.Happy2</p>
+    <p>同じ時刻を日本標準時と協定世界時で見比べます。次に、画像をクリックして複製してみましょう。</p>
     <!DOCTYPE html>
     <html lang="ja">
 
     <head>
         <meta charset="UTF-8">
-        <title>JSTとUTCの時刻表示</title>
+        <title>時刻の比較と画像の複製 | SignalScope Lab</title>
     </head>
 
     <body>
         <h1>現在時刻</h1>
-        <p>JST（日本標準時）: <span id="jst"></span></p>
-        <p>UTC: <span id="utc"></span></p>
+        <p>日本標準時（JST）：<span id="jst"></span></p>
+        <p>協定世界時（UTC）：<span id="utc"></span></p>
         <script>
             function updateClocks() {
                 // 現在の日時を取得（ローカル時刻）
@@ -50,14 +50,14 @@
 
         <head>
             <meta charset="UTF-8">
-            <title>画像クリックで増殖！</title>
+            <title>時刻の比較と画像の複製 | SignalScope Lab</title>
         </head>
 
         <body>
-            <h1>画像をクリックすると増えるよ</h1>
+            <h1>ロゴをクリックすると画像が1枚増えます</h1>
             <div id="img-container">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Bitcoin.svg/800px-Bitcoin.svg.png"
-                    alt="Bitcoinロゴ" width="100" id="bitcoin-img" style="cursor:pointer;">
+                    alt="Bitcoin のロゴ" width="100" id="bitcoin-img" style="cursor:pointer;">
             </div>
 
             <script>
@@ -68,7 +68,7 @@
                 function addImage() {
                     const img = document.createElement('img');
                     img.src = imgSrc;
-                    img.alt = "Bitcoinロゴ";
+                    img.alt = "Bitcoin のロゴ";
                     img.width = 100;
                     img.style.cursor = "pointer";
                     img.onclick = addImage; // 新しい画像にもクリックイベントを追加
@@ -83,7 +83,7 @@
         </html>
         <a href="/3.html">
             <img src="https://sato-icons.com/wp/wp-content/uploads/2020/10/%E6%AC%A1%E3%81%AB%E9%80%B2%E3%82%80%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B36.png"
-                width="50" alt="次に進むアイコン">
+                width="50" alt="次のテストへ（リンクの種類）">
 
     </body>
 

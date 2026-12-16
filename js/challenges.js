@@ -33,13 +33,13 @@
         [['The purchase rule filters out express checkout.', '購入ルールの条件で簡易購入が対象から外れた。'],
           ['The rule received 100 events but required standard checkout. The 17 express orders never produced a purchase request.', 'ルールは100件を受け取りましたが、通常購入だけが条件を満たしました。簡易購入17件は購入リクエストを送る前に除外されました。']],
         [['Analytics is still processing 17 purchase hits.', '購入ヒット17件がまだ集計されていない。'],
-          ['The browser attempted only 83 purchase requests. Waiting cannot recover the other 17.', 'ブラウザが送信を試みた購入リクエストは83件だけです。残りの17件は待っても反映されません。']]
+          ['The browser tried to send only 83 purchase requests. Waiting for processing will not recover the other 17.', 'ブラウザが送信を試みた購入リクエストは83件だけです。残りの17件は待っても反映されません。']]
       ],
       correct: 1,
       steps: [
         ['Place one test order through each checkout flow and trace its order ID.', '検証環境で両方の購入方法を1回ずつ試し、注文IDを追跡します。'],
         ['Include both checkout types in the test rule while keeping the consent check.', '同意条件を保ったまま、テスト用ルールに両方の購入方法を含めます。'],
-        ['Check for one purchase request per order, then reconcile Orders after processing.', '注文ごとに購入リクエストが1回出たことを確認し、集計後に注文数を照合します。']
+        ['Check that the browser sends one purchase request per order. After processing, compare the Orders metric with the store records.', '注文ごとに購入リクエストが1回だけ送信されることを確認し、集計後に台帳とレポートの注文件数を照合します。']
       ]
     },
     {
@@ -66,7 +66,7 @@
         [['The Adobe Tags rule ran twice per click.', 'Adobe Tags の同じルールが毎回2回実行された。'],
           ['The rule ran 24 times. In Network, only one request in each pair came from Tags.', 'ルールの実行は24回です。通信ログで各ペアのうち Tags から送られたのは1件だけです。']],
         [['A legacy script and Tags both sent scAdd.', '既存スクリプトと Tags がそれぞれ scAdd を送信した。'],
-          ['One cart change reached two senders. The legacy handler sent the first hit and Tags sent another nine milliseconds later in the sample.', '1回のカート更新を2つの処理が計測しました。例では既存処理が送信した9ミリ秒後に Tags も送信しています。']]
+          ['Two scripts tracked the same cart update. In the sample, the legacy script sent the first hit and Tags sent another nine milliseconds later.', '1回のカート更新を2つの処理が計測しました。例では既存処理が送信した9ミリ秒後に Tags も送信しています。']]
       ],
       correct: 2,
       steps: [
@@ -77,16 +77,16 @@
     },
     {
       title: ['Lost Campaign', '消えた流入コード'],
-      story: ['Forty first-time visitors land from a newsletter. Just 12 visits carry the tracking code spring. What distinguishes the other 28?',
-        'メールから初訪問が40件ありました。トラッキングコード spring が付いた訪問は12件です。残り28件との違いを探しましょう。'],
+      story: ['Forty people visit the site for the first time through a newsletter link. Only 12 visits have the tracking code spring. What sets the other 28 apart?',
+        'メールのリンクから40人が初めてサイトを訪れました。トラッキングコード spring が付いた訪問は12件です。残り28件との違いを探しましょう。'],
       metrics: [[40,'Newsletter visits','メール経由の訪問'],[12,'Visits with spring','spring が付いた訪問']],
       evidence: [
         { rows: [['Landing hits','40 · HTTP 200'],['Campaign value','spring × 12'],['Campaign omitted','28']],
-          note: ['The landing hit arrived for every visit. Inspect the field that differs between the two groups.', '全訪問のランディングヒットは到着しています。2グループで異なる項目に着目してください。'] },
+          note: ['The landing hit arrived for every visit. Inspect the field that differs between the two groups.', 'どの訪問でも最初のヒットは届いています。2グループで異なる項目に着目してください。'] },
         { rows: [['Email link A','/shop?cid=spring × 12'],['Email link B','/shop?utm_campaign=spring × 28'],['Redirects','0']],
           note: ['The landing page captured these query strings intact before the rule ran.', 'どちらのクエリ文字列もそのままランディングページに届き、ルール実行前に記録されました。'] },
         { rows: [['Read parameter','cid'],['Destination','s.campaign'],['Fallback','none']],
-          note: ['The site’s rule reads one query parameter. No other rule sets Tracking Code.', 'このサイトでルールが読むパラメーターは1つです。ほかにトラッキングコードを設定する処理はありません。'] },
+          note: ['The site’s rule reads one query parameter. No other rule sets Tracking Code.', 'このサイトのルールが読み取るクエリパラメーターは1つだけです。ほかにトラッキングコードを設定する処理はありません。'] },
         { rows: [['Before landing','40 granted'],['At landing','40 granted'],['Denied','0']],
           note: ['Every test browser allowed collection before the first hit.', 'すべての検証用ブラウザで初回ヒットの前に計測が許可されていました。'] },
         { rows: [['Visits','40'],['Tracking Code · spring','12'],['No value','28']],
@@ -95,7 +95,7 @@
       hint: ['Compare the query keys on email links A and B with the exact key used by Tags.', 'メール内のリンクA・Bのパラメーター名と、Tags が読む名前を照合しましょう。'],
       choices: [
         [['The rule reads cid only. Link B uses utm_campaign.', 'ルールは cid だけを参照し、リンクBは utm_campaign を使っている。'],
-          ['The 28 visits on link B have a campaign value under a different key. Their hits arrived without s.campaign.', 'リンクBの28訪問は、別のキーにキャンペーン値が入っています。ヒット自体は届きましたが、s.campaign が空でした。']],
+          ['The 28 visits on link B have a campaign value under a different key. Their hits arrived without s.campaign.', 'リンクBを経由した28件の訪問では、別のキーにキャンペーンの値が入っています。ヒット自体は届きましたが、s.campaign が空でした。']],
         [['A redirect removed the code from link B.', 'リダイレクトでリンクBのコードが消えた。'],
           ['There were no redirects. The landing record still includes utm_campaign=spring.', 'リダイレクトはなく、ランディング時の記録に utm_campaign=spring が残っています。']],
         [['The second group declined analytics.', 'リンクBの利用者が計測を拒否した。'],
@@ -115,7 +115,7 @@
       metrics: [[20,'Checkout starts','実際の決済開始'],[12,'Reported starts','計測された決済開始']],
       evidence: [
         { rows: [['Checkout hits','12 · HTTP 200'],['Failed requests','0'],['Sample B · 14:08:07','page view only']],
-          note: ['The eight late visitors sent later page views, but their logs contain no checkout requests.', '残りの8人も後のページビューは送信しましたが、決済開始リクエストはありません。'] },
+          note: ['The other eight visitors have page views later in their sessions, but their logs show no checkout requests.', '残りの8人のログには、その後のページビューは記録されていますが、決済開始リクエストはありません。'] },
         { rows: [['checkout_start','20'],['Sample B · 14:08:02','checkout_start'],['Sample B · 14:08:07','page_view']],
           note: ['Each person started checkout once. The application records the action locally before deciding whether to send it.', '決済開始は各人1回です。このアプリは操作をローカルに記録してから送信可否を判断します。'] },
         { rows: [['Trigger','checkout_start × 20'],['Site gate','consent === granted'],['Queue / replay','off / off']],
@@ -125,18 +125,18 @@
         { rows: [['Checkouts','12'],['Visits with page views','20'],['Segment','none']],
           note: ['The report includes all processed visits for the batch. A later page view can appear without an earlier checkout.', '処理済みの全訪問を対象にしています。後のページビューがあっても、先の決済開始が記録されているとは限りません。'] }
       ],
-      hint: ['Place the three timestamps for sample B in order. Which choice was in force at 14:08:02?', 'サンプルBの3つの時刻を並べてみましょう。14:08:02 の時点の同意状態は何ですか。'],
+      hint: ['Place the three timestamps for sample B in order. What was the consent status at 14:08:02?', 'サンプルBの3つの時刻を並べてみましょう。14:08:02 の時点の同意状態は何ですか。'],
       choices: [
         [['Eight checkout requests failed during delivery.', '8件の決済開始リクエストが通信エラーになった。'],
           ['The log shows only 12 attempts, all successful. Inspect what prevented the other sends.', '通信を試みたのは12件で、すべて正常応答です。他の8件で送信前に何が起きたか確認しましょう。']],
-        [['Eight starts preceded consent and the site discards them.', '8件は同意前の操作で、このサイトでは後から送信しない。'],
-          ['In sample B checkout began at 14:08:02 and permission arrived three seconds later. That timing matches all eight gaps under the site’s own rule.', 'サンプルBでは14:08:02に決済を開始し、3秒後に同意しました。このサイトのルールに照らすと、同意前に操作した8人分の差と一致します。']],
+        [['Eight visitors started checkout before giving consent, so the site discarded those events.', '8件は同意前の操作で、このサイトでは後から送信しない。'],
+          ['In sample B, checkout began at 14:08:02. The visitor gave consent three seconds later. Under this site’s rule, that order of events explains all eight missing checkout starts.', 'サンプルBでは14:08:02に決済を開始し、3秒後に同意しました。このサイトのルールに照らすと、同意前に操作した8人分の差と一致します。']],
         [['The rule missed eight checkout events in the data layer.', 'ルールがデータレイヤーの決済開始を8件取りこぼした。'],
           ['Tags received all 20 triggers. The later permission check determined which ones could be sent.', 'Tags は全20件を受け取っています。その後の同意判定で送信対象が決まりました。']]
       ],
       correct: 1,
       steps: [
-        ['Compare the action and consent timestamps on the same test session.', '同一の検証セッションで操作時刻と同意時刻を比べます。'],
+        ['Compare the action and consent timestamps in the same test session.', '同一の検証セッションで操作時刻と同意時刻を比べます。'],
         ['Test pending, declined and granted states separately. Confirm the configured policy for each.', '未選択、拒否、許可を別々に再現し、各状態で設定どおりに動くか確認します。'],
         ['Compare the 12 eligible starts with the 12 reported ones. Preserve the consent gate and no-replay policy.', '同意判定と再送しない方針を保ち、計測対象の12件とレポートの12件を照合します。']
       ]
@@ -144,7 +144,7 @@
     {
       title: ['Midnight Split', '日付の境界'],
       story: ['A store exported 12 orders for June 10. Analytics shows nine for that date. Can you account for three orders without sending anything again?',
-        '6月10日の注文エクスポートには12件あります。同日の Analytics には9件です。再送せずに残り3件の行方を説明できますか。'],
+        '6月10日分のデータを出力すると、注文は12件ありました。同日の Analytics のレポートでは9件です。再送せずに残り3件の行方を説明できますか。'],
       metrics: [[12,'June 10 · Store export','6月10日 · 注文出力'],[9,'June 10 · Analytics','6月10日 · Analytics']],
       evidence: [
         { rows: [['Purchase hits','12 · HTTP 200'],['06/10 · 00:00–14:59 UTC','9'],['06/10 · 15:00–23:59 UTC','3']],
@@ -164,14 +164,14 @@
           ['The tag log lists 12 distinct purchase IDs. Check both dates in the report.', 'タグの記録には12種類の購入IDがあります。レポートの両日を確認してください。']],
         [['Three orders are still waiting for a successful request.', '3件はまだ正常に送信されていない。'],
           ['All 12 requests got a response, and both reporting days together account for all 12 orders.', '12件とも正常応答を受け、レポートの2日分を足すと12件になります。']],
-        [['Three UTC orders fall on the next day in Tokyo.', 'UTC で同日の3件が東京では翌日に入る。'],
+        [['Three orders placed on June 10 in UTC fall on June 11 in Tokyo.', 'UTC では6月10日の注文のうち、3件が東京時間では翌日になる。'],
           ['June 10 at 15:00 UTC is June 11 at 00:00 in Tokyo. The three later purchases appear on June 11, matching the two-day total of 12.', 'UTC の6月10日15時は東京の6月11日0時です。それ以降の3件は11日に集計され、2日分の合計は12件で一致します。']]
       ],
       correct: 2,
       steps: [
         ['Confirm the time zone of each system and inspect an order near the date boundary.', '各システムのタイムゾーンを確認し、日付境界付近の注文を調べます。'],
-        ['Regroup the export in Tokyo time. For example, 16:30 UTC becomes 01:30 the next day.', '注文出力を東京時間で集計し直します。例えば UTC 16:30 は翌日1:30です。'],
-        ['Compare equal intervals and confirm nine plus three. Leave the suite settings and collected data intact.', '期間をそろえて9件と3件の内訳を照合します。スイート設定や収集済みのデータはそのままにします。']
+        ['Regroup the export in Tokyo time. For example, 16:30 UTC becomes 01:30 the next day.', '出力した注文データを東京時間で集計し直します。例えば UTC 16:30 は翌日1:30です。'],
+        ['Compare the same time period and verify that the two daily counts of nine and three account for all 12 orders. Leave the suite settings and collected data intact.', '期間をそろえて9件と3件の内訳を照合します。スイート設定や収集済みのデータはそのままにします。']
       ]
     }
   ];

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title data-ja="アトリビューションの比較 | Takafumi Sakurai" data-en="Attribution Playground | Takafumi Sakurai">アトリビューションの比較 | Takafumi Sakurai</title>
-  <meta name="description" content="購入前の接点と集計対象期間を変え、初回接触や最終接触など5種類のモデルで売上の配分を比較します。">
+  <meta name="description" content="購入前の接点や集計対象期間を変え、初回接触や最終接触など5つのモデルで売上の配分を比べます。">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/attribution.css">
@@ -23,7 +23,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://www.tsakurai.com/ja/lab/attribution.html">
   <meta property="og:title" content="アトリビューションの比較 | Takafumi Sakurai">
-  <meta property="og:description" content="購入前の接点と集計対象期間を変え、初回接触や最終接触など5種類のモデルで売上の配分を比較します。">
+  <meta property="og:description" content="購入前の接点や集計対象期間を変え、初回接触や最終接触など5つのモデルで売上の配分を比べます。">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/attribution.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/attribution.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/attribution.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/attribution.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"アトリビューションの比較 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/attribution.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"購入前の接点と集計対象期間を変え、初回接触や最終接触など5種類のモデルで売上の配分を比較します。","image":"https://www.tsakurai.com/image/share/attribution.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"アトリビューションの比較 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/attribution.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"購入前の接点や集計対象期間を変え、初回接触や最終接触など5つのモデルで売上の配分を比べます。","image":"https://www.tsakurai.com/image/share/attribution.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -42,7 +42,7 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="Adobe Analytics · 貢献度の比較" data-en="Adobe Analytics · Channel credit">Adobe Analytics · 貢献度の比較</p>
       <h1 data-ja="アトリビューションの比較" data-en="Attribution Playground">アトリビューションの比較</h1>
-      <p data-ja="1人の顧客が複数のチャネルを経由して購入しました。注文金額をどのチャネルに割り当てるか、5つのモデルで比べてみましょう。" data-en="One shopper places one order after five interactions. Change their path and see how five models split the revenue.">1人の顧客が複数のチャネルを経由して購入しました。注文金額をどのチャネルに割り当てるか、5つのモデルで比べてみましょう。</p>
+      <p data-ja="ある顧客が5つの接点を経て商品を購入しました。購入までの経路を変え、5つのモデルでチャネルごとの配分額を比べてみましょう。" data-en="A shopper places an order after five interactions. Change the path to purchase and see how five models split the revenue across channels.">ある顧客が5つの接点を経て商品を購入しました。購入までの経路を変え、5つのモデルでチャネルごとの配分額を比べてみましょう。</p>
     </section>
     <section class="lab-panel" id="path-editor" aria-labelledby="path-label">
       <div class="at-row">
@@ -98,7 +98,7 @@
       <div class="lr-bar">
         <div>
           <h2 id="lab-report-title" data-ja="検証レポート" data-en="Lab report">検証レポート</h2>
-          <p class="lab-note" data-ja="結果を端末に保存できます。共有リンクには注文金額、接点と配分条件が含まれます。" data-en="Save results locally. The link includes the order value, touchpoints and model settings.">結果を端末に保存できます。共有リンクには注文金額、接点と配分条件が含まれます。</p>
+          <p class="lab-note" data-ja="結果を端末に保存できます。共有リンクには注文金額、接点、配分条件が含まれます。" data-en="Save results locally. The link includes the order value, touchpoints and model settings.">結果を端末に保存できます。共有リンクには注文金額、接点、配分条件が含まれます。</p>
         </div>
         <div class="lr-actions">
           <button type="button" class="lab-button secondary" id="lab-share" data-ja="設定リンクをコピー" hidden data-en="Copy settings link">設定リンクをコピー</button>
@@ -115,8 +115,8 @@
     </section>
     <section class="at-method">
       <h2 data-ja="この例の前提" data-en="Reading the comparison">この例の前提</h2>
-      <p data-ja="架空の訪問者1人の注文を対象に、購入までの経過時間で判定します。期間の境界を含め、対象の接点に配分した後でチャネルごとに合算します。接点がなければ全額が未割り当てになります。" data-en="The example uses one fictional visitor and includes touches at the exact window boundary. Each eligible interaction gets a weight before repeated channels are combined. If nothing qualifies, the full amount is unassigned.">架空の訪問者1人の注文を対象に、購入までの経過時間で判定します。期間の境界を含め、対象の接点に配分した後でチャネルごとに合算します。接点がなければ全額が未割り当てになります。</p>
-      <p class="lab-note" data-ja="表示額は各チャネルの小数部分が大きい順に端数を配り、円単位で合計を合わせています。レポート時の配分を学ぶための簡易モデルです。" data-en="The display assigns leftover yen to the largest fractional remainders to preserve the order total. This is a simplified reporting example.">表示額は各チャネルの小数部分が大きい順に端数を配り、円単位で合計を合わせています。レポート時の配分を学ぶための簡易モデルです。</p>
+      <p data-ja="購入時点からさかのぼり、ルックバック期間の開始時点も含めて接点を抽出します。各モデルで接点ごとに金額を配分し、チャネル別に合算します。対象の接点がなければ、全額が未割り当てになります。" data-en="The lookback window includes touchpoints exactly at the cutoff. Each model assigns a weight to every eligible touchpoint, then adds up the shares for each channel. If no touchpoints qualify, the entire order value is unassigned.">購入時点からさかのぼり、ルックバック期間の開始時点も含めて接点を抽出します。各モデルで接点ごとに金額を配分し、チャネル別に合算します。対象の接点がなければ、全額が未割り当てになります。</p>
+      <p class="lab-note" data-ja="表示額の合計を注文金額に合わせるため、各チャネルの配分額は1円未満を切り捨て、端数が大きいチャネルから順に1円ずつ加えます。" data-en="To keep the total equal to the order value, the simulator rounds each share down to whole yen and distributes any remaining yen to the channels with the largest fractional remainders.">表示額の合計を注文金額に合わせるため、各チャネルの配分額は1円未満を切り捨て、端数が大きいチャネルから順に1円ずつ加えます。</p>
       <div class="lab-actions">
         <a href="/ja/lab/evar.html" data-ja="eVarの有効期限と配分も試す →" data-en="Explore eVar expiration and allocation →">eVarの有効期限と配分も試す →</a>
         <a href="https://experienceleague.adobe.com/ja/docs/analytics/analyze/analysis-workspace/attribution/models" data-ja="Adobe公式資料 · アトリビューション ↗" target="_blank" rel="noopener noreferrer" data-en="Adobe documentation on attribution ↗">Adobe公式資料 · アトリビューション ↗</a>
@@ -124,8 +124,8 @@
     </section>
     <!-- public reading -->
     <section class="worked-example">
-      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
-      <p data-ja="「メールから再訪する例」で30日間の線形配分を確認します。12,000円の注文を5回の接点に均等配分すると、1回あたり2,400円です。メールは3回登場するので7,200円が割り当てられます。" data-en="Choose “Repeat email visits” and inspect Linear attribution over 30 days. Each of the five touches earns ¥2,400 of the ¥12,000 order. Email accounts for three touches, so it receives ¥7,200.">「メールから再訪する例」で30日間の線形配分を確認します。12,000円の注文を5回の接点に均等配分すると、1回あたり2,400円です。メールは3回登場するので7,200円が割り当てられます。</p>
+      <h2 data-ja="データで見る具体例" data-en="Worked example">データで見る具体例</h2>
+      <p data-ja="「メールから再訪する例」を選び、ルックバック期間を30日間にして「Linear（線形）」の結果を見ます。12,000円の注文を5つの接点に均等に配分すると、1接点あたり2,400円です。メール経由の接点は3つあるので、合計7,200円が割り当てられます。" data-en="Choose “Repeat email visits” and look at the Linear model with a 30-day lookback window. It splits the ¥12,000 order evenly across five touchpoints at ¥2,400 each. Three of those touchpoints came from Email, so Email gets credit for ¥7,200.">「メールから再訪する例」を選び、ルックバック期間を30日間にして「Linear（線形）」の結果を見ます。12,000円の注文を5つの接点に均等に配分すると、1接点あたり2,400円です。メール経由の接点は3つあるので、合計7,200円が割り当てられます。</p>
     </section>
     <!-- end reading -->
   </main>

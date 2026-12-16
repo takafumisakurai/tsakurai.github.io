@@ -27,11 +27,11 @@
         <section id="commerce" aria-labelledby="commerceTitle">
             <div class="commerce-links">
                 <span class="lab-kicker">Adobe Analytics · AppMeasurement</span>
-                <a href="/lab/shop.html" data-ja="4商品の模擬ショップで買い物する →">Browse the four-item shop →</a>
+                <a href="/lab/shop.html" data-ja="模擬ショップで4種類の商品を試す →">Browse the four-item shop →</a>
                 <a href="#catalog" data-ja="実装カタログ ↓">Implementation catalog ↓</a>
             </div>
             <h1 id="commerceTitle">E-commerce Sandbox</h1>
-            <p class="commerce-intro" data-ja="商品閲覧から購入までの 4 つの操作と、Adobe Analytics のイベントを見比べられます。実際の注文や決済は発生しません。">Follow four steps from product view to purchase and see the Adobe Analytics events for each. No real orders or payments.</p>
+            <p class="commerce-intro" data-ja="商品を見てから購入するまでの4つのステップで、どの Adobe Analytics イベントが発生するかを確認します。実際の注文や決済は発生しません。">Follow a demo order from product view to purchase. See which Adobe Analytics event each of the four steps triggers. No order is placed or payment taken.</p>
 
             <div class="commerce-layout">
                 <article class="commerce-shop" aria-labelledby="commerceName">
@@ -126,7 +126,7 @@
                     <p class="commerce-fixture"><span data-ja="商品データ">Products</span> <code>;LAB-SKU-001;1;19800</code></p>
                     <details class="commerce-mapping">
                         <summary data-ja="想定される計測内容">Expected event mapping</summary>
-                        <p data-ja="各操作で event160 に以下のイベントを加えます。下段はカスタムリンク名です。">Each action pairs event160 with a native event and a custom link name.</p>
+                        <p data-ja="各ステップで event160 と、以下の標準イベントを組み合わせます。各イベント名の下には、対応するカスタムリンク名を示しています。">Each step pairs event160 with a standard commerce event. The corresponding custom link name appears below each event.</p>
                         <dl>
                             <dt>prodView</dt><dd>ts:commerce_product_view</dd>
                             <dt>scAdd</dt><dd>ts:commerce_cart_add</dd>
@@ -134,8 +134,8 @@
                             <dt>purchase</dt><dd>ts:commerce_purchase_complete</dd>
                         </dl>
                     </details>
-                    <p class="commerce-footnote" data-ja="各操作時点の状態です。計測に同意しなくても操作できます。SDK の呼び出しは受信の保証ではありません。">Status at each click. You can try every step without consent. An SDK call does not confirm delivery.</p>
-                    <p id="commerceLocal" hidden data-ja="再生中は追加の計測を行いません。">Local replay · No new commerce events are sent.</p>
+                    <p class="commerce-footnote" data-ja="操作ごとに計測状況を表示します。計測を許可しなくてもすべての操作を試せます。SDK の呼び出しだけでは、データの受信は確認できません。">The log shows the status of each click. You can try every step with measurement off. An SDK call alone cannot confirm delivery.</p>
+                    <p id="commerceLocal" hidden data-ja="もう一度試しても、購入デモのイベントは再送されません。">Local replay · No new commerce events are sent.</p>
                 </aside>
             </div>
         </section>
@@ -147,7 +147,7 @@
             </div>
             <p class="lab-kicker" data-ja="実装カタログ">Implementation catalog</p>
             <h2 id="catalogTitle">Adobe Analytics</h2>
-            <p class="commerce-intro" data-ja="サイト内検索やフォームの操作を試し、AppMeasurement のイベント名を確認できます。入力値や検索条件はこの画面内だけで使います。">Try a search or a form submission and inspect the corresponding AppMeasurement event. Text fields and search filters stay on this page.</p>
+            <p class="commerce-intro" data-ja="サイト内検索やフォームの操作を試し、AppMeasurement のイベント名を確認できます。入力値や検索条件はこの画面内だけで使います。">Try a search or a form submission and inspect the corresponding AppMeasurement event. The text you enter and the filters you select stay on this page.</p>
             <nav class="test-nav" aria-labelledby="catalogTitle">
                 <a href="1.html" data-ja="01 · ブラウザ">01 · Browser</a>
                 <a href="2.html" data-ja="02 · 時刻">02 · Time</a>
@@ -161,7 +161,7 @@
                 <a href="#campaign" data-ja="キャンペーン流入">Campaign Landing</a>
                 <a href="#internal-search" data-ja="サイト内検索の計測">Internal Search</a>
                 <a href="#spa" data-ja="SPA とコンポーネント">SPA / Component Events</a>
-                <a href="#consent" data-ja="同意とAPIエラー">Site-wide measurement</a>
+                <a href="#consent" data-ja="計測設定と API エラー">Site-wide measurement</a>
                 <a href="#form" data-ja="フォーム">Form Funnel</a>
                 <a href="#account" data-ja="アカウント">Account Lifecycle</a>
                 <a href="#media" data-ja="メディアの再生">Media Progress</a>
@@ -171,7 +171,7 @@
             <div class="catalog-shortcuts">
                 <details id="transitionParams">
                     <summary data-ja="ページ遷移パラメーター">Navigation parameters</summary>
-                    <p class="lab-note" data-ja="検証ページ間のリンクに付く値を表示します。値がない場合は「—」と表示します。これらの値は Analytics の変数には設定しません。">Inspect the parameters passed between test pages. A dash marks a missing value. These parameters stay out of Analytics dimensions.</p>
+                    <p class="lab-note" data-ja="テストページ間のリンクに付くパラメーターです。値がない項目には「—」を表示します。これらの値を Analytics の変数に設定することはありません。">Inspect the parameters passed between test pages. A dash marks a missing value. The page does not assign these values to Analytics variables.</p>
                     <dl class="transition-params" id="transitionParamState">
                         <dt>aa_from</dt><dd id="aa_from">—</dd>
                         <dt>aa_to</dt><dd id="aa_to">—</dd>
@@ -186,7 +186,7 @@
             <div class="grid lab-grid">
                 <article id="impl" tabindex="-1" class="panel lab-panel">
                     <h3 id="implementationTitle" data-ja="実装方式のラベル">Implementation labels</h3>
-                    <p data-ja="このページの SDK は AppMeasurement です。ボタンは検証用のラベルだけを変更します。実際の Web SDK は別ページで検証できます。">Both buttons log a sample label. This page always uses AppMeasurement. Try the separate lab to test the Web SDK.</p>
+                    <p data-ja="どちらのボタンを押しても、計測には AppMeasurement を使います。変わるのはログのラベルだけです。Web SDK の動作は専用のラボで確認できます。">Both buttons use AppMeasurement. Only the label in the log changes. To try the Web SDK itself, open the Web SDK Lab.</p>
                     <a href="/lab/web-sdk.html" data-ja="Web SDK ラボへ →">Web SDK Lab →</a>
                     <div class="tracking-actions lab-actions" role="group" aria-labelledby="implementationTitle">
                         <button class="button lab-button" id="modeAppMeasurement">AppMeasurement</button>
@@ -208,7 +208,7 @@
 
                 <article id="internal-search" tabindex="-1" class="panel lab-panel">
                     <h3 data-ja="サイト内検索">Internal Search</h3>
-                    <p data-ja="検索結果が 0 件のときと、それ以外のイベントを試せます。">Compare the events for searches with and without results.</p>
+                    <p data-ja="検索結果がある場合と0件の場合で、記録されるイベントを比較します。">Compare the events for searches with and without results.</p>
                     <form class="mini-form" id="searchForm">
                         <label for="searchTerm" data-ja="検索語">Search term</label>
                         <input id="searchTerm" type="search" value="analytics">
@@ -225,7 +225,7 @@
 
                 <article id="spa" tabindex="-1" class="panel lab-panel">
                     <h3 data-ja="SPA とコンポーネント">SPA / Component Events</h3>
-                    <p data-ja="仮想ページビューとモーダルのイベントを模擬します。">Simulate a virtual page view or a modal event.</p>
+                    <p data-ja="画面の切り替えに伴う仮想ページビューと、モーダルを開いたときのイベントを再現します。">Simulate a virtual page view or the event that fires when a modal opens.</p>
                     <div class="tracking-actions lab-actions">
                         <button class="button lab-button" id="routeAButton" data-ja="ルート A">Route A</button>
                         <button class="button button-secondary lab-button secondary" id="routeBButton" data-ja="ルート B">Route B</button>
@@ -237,7 +237,7 @@
                 <article id="consent" tabindex="-1" class="panel lab-panel">
                     <h3 data-ja="サイト全体の計測設定">Site-wide measurement</h3>
                     <div class="site-consent">
-                        <p id="siteConsentNotice" data-ja="以下のボタンで、このブラウザでのサイト全体の Adobe Analytics と Adobe Target の設定が実際に変わります。選択は 180 日間保存され、許可を取り消すとページが再読み込みされる場合があります。">These buttons change your actual Adobe Analytics and Adobe Target preferences across this site in this browser for 180 days. Withdrawing consent may reload the page.</p>
+                        <p id="siteConsentNotice" data-ja="このボタンを押すと、サイト全体の Adobe Analytics と Adobe Target の計測設定が実際に変わります。設定はこのブラウザに180日間保存されます。許可を取り消すと、ページが再読み込みされる場合があります。">These buttons change your Adobe Analytics and Adobe Target settings across this site. Your browser saves your choice for 180 days. Withdrawing consent may reload the page.</p>
                         <p id="siteConsentState" role="status"></p>
                         <a href="/privacy.html" data-ja="プライバシー・計測設定">Privacy &amp; measurement</a>
                         <div class="tracking-actions lab-actions">
@@ -250,7 +250,7 @@
 
                 <article id="form" tabindex="-1" class="panel lab-panel">
                     <h3 data-ja="フォーム">Form Funnel</h3>
-                    <p data-ja="フォーム開始、入力エラー、送信成功を模擬します。メールアドレスの入力は不要です。">Simulate form start, validation error and success. No personal email needed.</p>
+                    <p data-ja="入力開始、入力エラー、送信成功の3つのイベントを試せます。メールアドレスはサンプルのままで構いません。">Simulate starting a form, triggering a validation error and submitting it successfully. Use the sample email address.</p>
                     <div class="scenario-stack">
                         <label for="leadEmail" data-ja="サンプルのメールアドレス">Sample email address</label>
                         <input id="leadEmail" type="email" value="lab@example.com" autocomplete="off">
@@ -290,7 +290,7 @@
 
                 <article id="placement" tabindex="-1" class="panel lab-panel">
                     <h3 data-ja="同じ文言のボタン">Repeated button labels</h3>
-                    <p data-ja="同名のボタンを押すと、配置の違いを画面下のログで確認できます。">Compare three identical labels by placement in the on-page log.</p>
+                    <p data-ja="3つの「詳しく見る」を順に押し、操作ログの zone でボタンの位置を見分けてみましょう。">Click each “Learn more” button. Compare the zone values in the log to see which button you clicked.</p>
                     <div class="zone-row">
                         <button class="button button-secondary lab-button secondary activity-cta" data-zone="hero" data-ja="詳しく見る">Learn more</button>
                         <button class="button button-secondary lab-button secondary activity-cta" data-zone="product" data-ja="詳しく見る">Learn more</button>
@@ -300,14 +300,14 @@
 
                 <article id="data-layer" tabindex="-1" class="panel panel-wide lab-panel">
                     <h3 data-ja="データレイヤーの例">Data Layer Snapshot</h3>
-                    <p data-ja="digitalData のサンプルを表示します。Analytics へ送るデータとは異なります。">Generate a sample digitalData object for local inspection. The JSON stays on this page.</p>
+                    <p data-ja="digitalData オブジェクトのサンプルを生成します。表示される JSON は Analytics に送信されません。">Generate a sample digitalData object for local inspection. The JSON stays on this page.</p>
                     <button class="button lab-button" id="dataLayerButton" data-ja="サンプルを生成">Generate sample</button>
                     <pre class="data-layer-output" id="dataLayerOutput">{}</pre>
                 </article>
 
                 <article class="panel panel-wide lab-panel tracking-console" id="catalog-log">
                     <h3 data-ja="カタログの操作ログ">Catalog event log</h3>
-                    <p data-ja="操作名と計測 API の呼び出し状態を表示します。通信やレポート反映は別途ご確認ください。">Review catalog actions and SDK calls. Check network delivery and reporting separately.</p>
+                    <p data-ja="操作名と SDK の呼び出し状況を表示します。データが届いたか、レポートに反映されたかは別途確認してください。">Review catalog actions and SDK calls. Check network delivery and reporting separately.</p>
                     <p class="tracking-status" id="tracking-status" role="status"><span data-ja="まだ操作はありません。">No actions yet.</span></p>
                     <ol class="tracking-log" id="tracking-log"></ol>
                     <a href="#catalog" data-ja="実装カタログの先頭へ ↑">Back to catalog ↑</a>

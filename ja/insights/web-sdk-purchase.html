@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-  <title>Web SDK移行後にAdobe Analyticsの購入件数が減るのはなぜ？ | Takafumi Sakurai</title>
-  <meta name="description" content="まず data.__adobe.analytics.events を確認します。この値がXDM由来のイベント一式を置き換えるため、指定した一覧から purchase が抜けると購入を集計できません。">
+  <title>Web SDKへの移行後、Adobe Analyticsの購入件数が減ったのはなぜ？ | Takafumi Sakurai</title>
+  <meta name="description" content="まず data.__adobe.analytics.events を確認します。このフィールドを指定すると、XDMから取得したイベントの一覧がすべて置き換わります。指定した一覧に purchase がなければ、その注文は集計されません。">
   <link rel="canonical" href="https://www.tsakurai.com/ja/insights/web-sdk-purchase.html">
   <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/insights/web-sdk-purchase.html">
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/insights/web-sdk-purchase.html">
@@ -15,11 +15,11 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://www.tsakurai.com/ja/insights/web-sdk-purchase.html">
-  <meta property="og:title" content="Web SDK移行後にAdobe Analyticsの購入件数が減るのはなぜ？ | Takafumi Sakurai">
-  <meta property="og:description" content="まず data.__adobe.analytics.events を確認します。この値がXDM由来のイベント一式を置き換えるため、指定した一覧から purchase が抜けると購入を集計できません。">
+  <meta property="og:title" content="Web SDKへの移行後、Adobe Analyticsの購入件数が減ったのはなぜ？ | Takafumi Sakurai">
+  <meta property="og:description" content="まず data.__adobe.analytics.events を確認します。このフィールドを指定すると、XDMから取得したイベントの一覧がすべて置き換わります。指定した一覧に purchase がなければ、その注文は集計されません。">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/migration.png">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Web SDK移行後にAdobe Analyticsの購入件数が減るのはなぜ？","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/ja/docs/analytics/implementation/aep-edge/data-var-mapping","https://experienceleague.adobe.com/ja/docs/analytics/implementation/vars/page-vars/products"],"url":"https://www.tsakurai.com/ja/insights/web-sdk-purchase.html","name":"Web SDK移行後にAdobe Analyticsの購入件数が減るのはなぜ？ | Takafumi Sakurai","inLanguage":"ja","description":"まず data.__adobe.analytics.events を確認します。この値がXDM由来のイベント一式を置き換えるため、指定した一覧から purchase が抜けると購入を集計できません。","image":"https://www.tsakurai.com/image/share/migration.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Web SDKへの移行後、Adobe Analyticsの購入件数が減ったのはなぜ？","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/ja/docs/analytics/implementation/aep-edge/data-var-mapping","https://experienceleague.adobe.com/ja/docs/analytics/implementation/vars/page-vars/products"],"url":"https://www.tsakurai.com/ja/insights/web-sdk-purchase.html","name":"Web SDKへの移行後、Adobe Analyticsの購入件数が減ったのはなぜ？ | Takafumi Sakurai","inLanguage":"ja","description":"まず data.__adobe.analytics.events を確認します。このフィールドを指定すると、XDMから取得したイベントの一覧がすべて置き換わります。指定した一覧に purchase がなければ、その注文は集計されません。","image":"https://www.tsakurai.com/image/share/migration.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/discovery.css">
@@ -34,19 +34,19 @@
     <article class="investigation">
       <header>
         <a class="lab-kicker" href="/ja/insights.html">検証ノート / 技術解説</a>
-        <h1>Web SDK移行後にAdobe Analyticsの購入件数が減るのはなぜ？</h1>
-        <p class="lede">まず data.__adobe.analytics.events を確認します。この値がXDM由来のイベント一式を置き換えるため、指定した一覧から purchase が抜けると購入を集計できません。</p>
+        <h1>Web SDKへの移行後、Adobe Analyticsの購入件数が減ったのはなぜ？</h1>
+        <p class="lede">まず data.__adobe.analytics.events を確認します。このフィールドを指定すると、XDMから取得したイベントの一覧がすべて置き換わります。指定した一覧に purchase がなければ、その注文は集計されません。</p>
         <time class="published" datetime="2026-12-13">2026年12月13日</time>
       </header>
       <div class="reading">
-        <section><h2>簡易購入の注文を1件追う</h2><p>注文M102の移行前後の送信内容を比べます。この店では購入完了画面の表示をevent7で記録します。Web SDKでは xdm.commerce.purchases.value が1でも、別のルールがdata側にevent7だけを指定しています。その結果、簡易購入2件から purchase が消え、通常購入1件だけが残ります。</p></section>
+        <section><h2>簡易購入の注文を1件追う</h2><p>注文M102について、移行前のAppMeasurementと移行後のWeb SDKが送信した内容を比べます。この店では、購入完了画面の表示をevent7で記録しています。Web SDKの送信内容では xdm.commerce.purchases.value が1です。ところが、簡易購入時に動く別のルールがdataオブジェクトのイベント一覧をevent7だけに書き換えます。このため簡易購入2件の purchase が消え、通常購入の1件しか集計されません。</p></section>
         <table>
-          <caption>架空の注文3件で、前の修正を残したまま1項目ずつ変更した結果</caption>
+          <caption>架空の注文3件を使い、設定を1項目ずつ修正して再集計した結果</caption>
           <thead><tr><th scope="col">設定</th><th scope="col">注文数</th><th scope="col">売上</th></tr></thead>
-          <tbody><tr><th scope="row">移行直後</th><td>1件</td><td>1,200円</td></tr><tr><th scope="row">イベントをXDMに統一</th><td>3件</td><td>4,580円</td></tr><tr><th scope="row">金額を行合計に修正</th><td>3件</td><td>8,180円</td></tr><tr><th scope="row">実際の購入方法を使用</th><td>3件</td><td>8,180円</td></tr></tbody>
+          <tbody><tr><th scope="row">移行直後</th><td>1件</td><td>1,200円</td></tr><tr><th scope="row">イベントをXDMに統一</th><td>3件</td><td>4,580円</td></tr><tr><th scope="row">単価を行合計に変更</th><td>3件</td><td>8,180円</td></tr><tr><th scope="row">実際の購入方法を記録</th><td>3件</td><td>8,180円</td></tr></tbody>
         </table>
         <a class="lab-button" href="/ja/lab/migration.html#sim1.migration.partial.unit.fixed.1">注文M102を調べる →</a>
-        <section><h2>注文数と売上を順に照合する</h2><p>イベントで「XDMだけを使用」を選び、「3件を再検証」を押します。件数は戻りますが、売上はまだ3,600円不足しています。注文M103は単価2,400円の商品を2点購入しているため、priceTotalには行合計の4,800円を入れます。「行合計」に切り替えると、同じく2点購入したM101の金額も直ります。</p></section><section><h2>合計が一致したら購入方法で内訳を確認する</h2><p>売上が8,180円に戻った段階でも、eVar5が移行前と一致するのは1件だけです。standardへの固定を外し、「XDMの購入方法を使用」で再検証します。ラボは1注文1ヒットで、変数の持続、処理ルール、重複排除を省いています。実環境では送信先のレポートスイートでテスト注文IDと購入方法を照合します。</p></section>
+        <section><h2>注文数が一致しても売上が合わない理由を調べる</h2><p>「簡易購入のイベント」で「XDMだけを使用」を選び、「3件を再検証」を押します。注文数は元に戻りますが、売上はまだ3,600円足りません。注文M103は単価2,400円の商品2点なので、priceTotalには合計4,800円を指定します。「単価」から「行合計」に切り替えると、注文M101で漏れていた2点目の1,200円も加わります。</p></section><section><h2>売上が一致したら購入方法別の内訳を確かめる</h2><p>売上が8,180円に戻っても、eVar5の値が移行前と一致するのは3件のうち1件だけです。購入方法がすべて「standard」になっているので、「XDMの購入方法を使用」に切り替えて再検証します。この演習では1件の注文を1ヒットとして扱い、変数の持続、処理ルール、重複排除は考慮していません。実環境では、送信先のレポートスイートでテスト注文のIDと購入方法を照合してください。</p></section>
         <section class="references"><h2>アドビ公式資料</h2>
           <ul class="directory"><li><a href="https://experienceleague.adobe.com/ja/docs/analytics/implementation/aep-edge/data-var-mapping" rel="noopener noreferrer" target="_blank">Adobe Analytics · データオブジェクトのフィールドマッピング ↗</a></li>
           <li><a href="https://experienceleague.adobe.com/ja/docs/analytics/implementation/vars/page-vars/products" rel="noopener noreferrer" target="_blank">Adobe Analytics · 商品の数量と金額 ↗</a></li></ul>

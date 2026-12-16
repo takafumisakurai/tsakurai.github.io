@@ -99,7 +99,7 @@
       if (blocked || baseline[group] === null) partial = true;
       if (blocked || names.size === 0) {
         const message = document.createElement('li');
-        message.textContent = blocked ? text('Access unavailable', '取得できません') : text('No visible names', '読み取れる名前なし');
+        message.textContent = blocked ? text('Access unavailable', '取得できません') : text('No visible names', '取得できる項目なし');
         list.append(message);
         continue;
       }
@@ -113,9 +113,9 @@
       counts.added + ' added · ' + counts.removed + ' removed · ' + counts.same + ' unchanged',
       '追加 ' + counts.added + ' 件 · 削除 ' + counts.removed + ' 件 · 変化なし ' + counts.same + ' 件'
     );
-    byId('snapshot-diff').textContent = summary + (partial ? text(' · Incomplete comparison', ' · 一部比較不可') : '');
+    byId('snapshot-diff').textContent = summary + (partial ? text(' · Incomplete comparison', ' · 一部の項目は比較できません') : '');
     byId('snapshot-time').textContent = live
-      ? text('Baseline ', '基準 ') + baseline.time + text(' → Latest ', ' → 直近 ') + latest.time
+      ? text('Baseline ', '基準 ') + baseline.time + text(' → Latest ', ' → 最新 ') + latest.time
       : text('Example · Before → After', 'サンプル · 変更前 → 変更後');
     renderChoice();
   }

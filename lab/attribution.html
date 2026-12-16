@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title data-ja="アトリビューションの比較 | Takafumi Sakurai">Attribution Playground | Takafumi Sakurai</title>
-  <meta name="description" content="Compare five ways of crediting a single order. Change the touchpoints, window and half-life to see what each channel earns.">
+  <meta name="description" content="Compare how five attribution models split the revenue from one order. Adjust the touchpoints, lookback window and half-life to see each channel’s share.">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/attribution.css">
@@ -22,7 +22,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/lab/attribution.html">
   <meta property="og:title" content="Attribution Playground | Takafumi Sakurai">
-  <meta property="og:description" content="Compare five ways of crediting a single order. Change the touchpoints, window and half-life to see what each channel earns.">
+  <meta property="og:description" content="Compare how five attribution models split the revenue from one order. Adjust the touchpoints, lookback window and half-life to see each channel’s share.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/attribution.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/attribution.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/attribution.html">
   <link rel="canonical" href="https://www.tsakurai.com/lab/attribution.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Attribution Playground | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/attribution.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Compare five ways of crediting a single order. Change the touchpoints, window and half-life to see what each channel earns.","image":"https://www.tsakurai.com/image/share/attribution.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Attribution Playground | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/attribution.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Compare how five attribution models split the revenue from one order. Adjust the touchpoints, lookback window and half-life to see each channel’s share.","image":"https://www.tsakurai.com/image/share/attribution.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -41,7 +41,7 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="Adobe Analytics · 貢献度の比較">Adobe Analytics · Channel credit</p>
       <h1 data-ja="アトリビューションの比較">Attribution Playground</h1>
-      <p data-ja="1人の顧客が複数のチャネルを経由して購入しました。注文金額をどのチャネルに割り当てるか、5つのモデルで比べてみましょう。">One shopper places one order after five interactions. Change their path and see how five models split the revenue.</p>
+      <p data-ja="ある顧客が5つの接点を経て商品を購入しました。購入までの経路を変え、5つのモデルでチャネルごとの配分額を比べてみましょう。">A shopper places an order after five interactions. Change the path to purchase and see how five models split the revenue across channels.</p>
     </section>
     <section class="lab-panel" id="path-editor" aria-labelledby="path-label">
       <div class="at-row">
@@ -97,7 +97,7 @@
       <div class="lr-bar">
         <div>
           <h2 id="lab-report-title" data-ja="検証レポート">Lab report</h2>
-          <p class="lab-note" data-ja="結果を端末に保存できます。共有リンクには注文金額、接点と配分条件が含まれます。">Save results locally. The link includes the order value, touchpoints and model settings.</p>
+          <p class="lab-note" data-ja="結果を端末に保存できます。共有リンクには注文金額、接点、配分条件が含まれます。">Save results locally. The link includes the order value, touchpoints and model settings.</p>
         </div>
         <div class="lr-actions">
           <button type="button" class="lab-button secondary" id="lab-share" data-ja="設定リンクをコピー" hidden>Copy settings link</button>
@@ -114,8 +114,8 @@
     </section>
     <section class="at-method">
       <h2 data-ja="この例の前提">Reading the comparison</h2>
-      <p data-ja="架空の訪問者1人の注文を対象に、購入までの経過時間で判定します。期間の境界を含め、対象の接点に配分した後でチャネルごとに合算します。接点がなければ全額が未割り当てになります。">The example uses one fictional visitor and includes touches at the exact window boundary. Each eligible interaction gets a weight before repeated channels are combined. If nothing qualifies, the full amount is unassigned.</p>
-      <p class="lab-note" data-ja="表示額は各チャネルの小数部分が大きい順に端数を配り、円単位で合計を合わせています。レポート時の配分を学ぶための簡易モデルです。">The display assigns leftover yen to the largest fractional remainders to preserve the order total. This is a simplified reporting example.</p>
+      <p data-ja="購入時点からさかのぼり、ルックバック期間の開始時点も含めて接点を抽出します。各モデルで接点ごとに金額を配分し、チャネル別に合算します。対象の接点がなければ、全額が未割り当てになります。">The lookback window includes touchpoints exactly at the cutoff. Each model assigns a weight to every eligible touchpoint, then adds up the shares for each channel. If no touchpoints qualify, the entire order value is unassigned.</p>
+      <p class="lab-note" data-ja="表示額の合計を注文金額に合わせるため、各チャネルの配分額は1円未満を切り捨て、端数が大きいチャネルから順に1円ずつ加えます。">To keep the total equal to the order value, the simulator rounds each share down to whole yen and distributes any remaining yen to the channels with the largest fractional remainders.</p>
       <div class="lab-actions">
         <a href="/lab/evar.html" data-ja="eVarの有効期限と配分も試す →">Explore eVar expiration and allocation →</a>
         <a href="https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/models" data-ja="Adobe公式資料 · アトリビューション ↗" target="_blank" rel="noopener noreferrer">Adobe documentation on attribution ↗</a>
@@ -123,8 +123,8 @@
     </section>
     <!-- public reading -->
     <section class="worked-example">
-      <h2 data-ja="模擬データで分かること">Worked example</h2>
-      <p data-ja="「メールから再訪する例」で30日間の線形配分を確認します。12,000円の注文を5回の接点に均等配分すると、1回あたり2,400円です。メールは3回登場するので7,200円が割り当てられます。">Choose “Repeat email visits” and inspect Linear attribution over 30 days. Each of the five touches earns ¥2,400 of the ¥12,000 order. Email accounts for three touches, so it receives ¥7,200.</p>
+      <h2 data-ja="データで見る具体例">Worked example</h2>
+      <p data-ja="「メールから再訪する例」を選び、ルックバック期間を30日間にして「Linear（線形）」の結果を見ます。12,000円の注文を5つの接点に均等に配分すると、1接点あたり2,400円です。メール経由の接点は3つあるので、合計7,200円が割り当てられます。">Choose “Repeat email visits” and look at the Linear model with a 30-day lookback window. It splits the ¥12,000 order evenly across five touchpoints at ¥2,400 each. Three of those touchpoints came from Email, so Email gets credit for ¥7,200.</p>
     </section>
     <!-- end reading -->
   </main>

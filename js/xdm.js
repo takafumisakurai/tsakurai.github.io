@@ -64,7 +64,7 @@
       if (typeof value !== 'string' || !value.trim()) {
         reject('Every value must be a nonempty string.', '値はすべて空でない文字列にしてください。');
       }
-      if (name in input) reject('Remove duplicate variables with and without s.', 's. の有無だけが異なる変数の重複を解消してください。');
+      if (name in input) reject('Use each variable only once, with or without the s. prefix.', 's. の有無だけが異なる変数の重複を解消してください。');
       if (['pageURL','linkURL','referrer'].includes(name)) {
         let url;
         try { url = new URL(value); } catch { /* Validated below. */ }
@@ -129,7 +129,7 @@
     // Analytics data.events replaces the entire event set derived from XDM.
     if (tokens.length && dataOnly) write('s.events', dataPrefix + 'events', tokens.join(','));
     if (input.purchaseID && (!seen.has('purchase') || !/^[a-zA-Z0-9]{1,20}$/.test(input.purchaseID))) {
-      reject('Use purchaseID with purchase and 1–20 alphanumeric characters.', 'purchaseID は purchase と一緒に、半角英数字1〜20文字で指定してください。');
+      reject('Include the purchase event when you specify purchaseID. Use 1–20 letters or digits for the ID.', 'purchaseID は purchase と一緒に、半角英数字1〜20文字で指定してください。');
     }
     if (input.currencyCode && !/^[A-Z]{3}$/.test(input.currencyCode)) {
       reject('Use a three-letter currency code such as JPY.', '通貨は JPY などの英大文字3文字で指定してください。');
@@ -153,7 +153,7 @@
       });
       if (dataOnly) write('s.products', dataPrefix + 'products', input.products);
       else write('s.products', 'xdm.productListItems', items);
-      notes.push(text('Use the full line total for each product. The mapper never multiplies price by quantity.', '各商品の金額は行合計として扱います。数量は掛けません。'));
+      notes.push(text('Enter the total for each product line. The mapper assumes the amount already includes the quantity.', '各商品には、単価に数量を掛けた合計金額を入力してください。数量を掛ける処理は行いません。'));
     }
 
     for (const name of names) {
@@ -210,7 +210,7 @@
     copy.disabled = true;
     el('explanation').textContent = route.value === 'data'
       ? text('This version keeps the hit in data.__adobe.analytics for migration. It creates no XDM fields.', '移行用にヒットを data.__adobe.analytics にまとめます。XDMの項目は生成しません。')
-      : text('XDM paths assume the matching field groups. Each value takes one route because Analytics data can override XDM, including the entire event set.', '対応するXDMフィールドグループを前提にしています。Analytics data はイベント全体も含めてXDMの値を上書きできるため、各値の出力先は1つに絞っています。');
+      : text('The XDM paths assume your schema includes the corresponding field groups. The mapper writes each value to a single destination because Analytics data can override XDM values, including the full set of events.', 'スキーマに対応するXDMフィールドグループがあることを前提としています。Analytics data がイベント全体を含むXDMの値を上書きすることがあるため、各値の出力先を1つに絞っています。');
     let result;
     try { result = convert(source.value, route.value, text); }
     catch (error) {

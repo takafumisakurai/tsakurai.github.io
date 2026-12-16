@@ -21,7 +21,7 @@
         <section class="lab-intro">
             <p class="lab-kicker">Adobe PDF Embed API</p>
             <h1>PDF Embed</h1>
-            <p data-ja="PDFを開いてページをめくったり、拡大したりして、ビューアーで発生するイベントを確認できます。">Open a PDF, turn a page or zoom in, then check the events the viewer records.</p>
+            <p data-ja="サンプル PDF を開き、ページをめくったり拡大したりしてみましょう。計測を許可すると、各操作に対応するイベントがログに表示されます。">Open the sample PDF and try turning a page or zooming in. If you allow measurement, you can see each event in the log.</p>
         </section>
 
         <section class="lab-panel" aria-labelledby="sample-title">
@@ -29,7 +29,7 @@
                 <div class="pdf-cover" aria-hidden="true">PDF</div>
                 <div class="pdf-title">
                     <h2 id="sample-title">Bodea Brochure</h2>
-                    <p class="lab-note" data-ja="Adobeのサンプル全7ページ。設定は不要です。">A seven-page sample from Adobe. No setup required.</p>
+                    <p class="lab-note" data-ja="Adobe のサンプル PDF（全7ページ）です。設定は不要です。">A seven-page sample from Adobe. No setup required.</p>
                 </div>
                 <div class="lab-actions">
                     <button type="button" class="lab-button" id="open-pdf" data-ja="サンプルですぐ試す">Try the sample</button>
@@ -42,7 +42,7 @@
                 <form id="pdf-form">
                     <div class="lab-grid">
                         <label>
-                            <span data-ja="Adobe API クライアントID">Adobe API client ID</span>
+                            <span data-ja="Adobe API クライアント ID">Adobe API client ID</span>
                             <input type="text" id="client-id" placeholder="YOUR_ADOBE_CLIENT_ID" spellcheck="false" required>
                         </label>
                         <label>
@@ -59,7 +59,7 @@
                             </select>
                         </label>
                         <label>
-                            <span data-ja="初期表示">Initial zoom</span>
+                            <span data-ja="表示時の倍率">Initial zoom</span>
                             <select id="view-mode">
                                 <option value="FIT_WIDTH" selected>FIT_WIDTH</option>
                                 <option value="FIT_PAGE">FIT_PAGE</option>
@@ -72,7 +72,7 @@
                         <label><input type="checkbox" id="allow-download"> <span data-ja="ダウンロードを許可">Allow downloads</span></label>
                         <label><input type="checkbox" id="allow-print"> <span data-ja="印刷を許可">Allow printing</span></label>
                     </div>
-                    <p class="lab-note" data-ja="このドメインで使えるクライアントIDと、ブラウザーからの読み込みを許可した公開PDFを指定してください。">Use a client ID registered for this domain and a public PDF that allows cross-origin access.</p>
+                    <p class="lab-note" data-ja="このドメイン用に登録したクライアント ID と、別のオリジンからの読み込みを許可した公開 PDF の URL を指定してください。">Use a client ID registered for this domain and a public PDF that allows cross-origin access.</p>
                     <div class="lab-actions">
                         <button type="submit" class="lab-button" id="render-btn" data-ja="この設定で表示">Open with these settings</button>
                         <button type="button" class="lab-button secondary" id="sample-urls" data-ja="サンプルのURLに戻す">Restore sample URL</button>
@@ -86,7 +86,7 @@
 
         <section class="lab-panel pdf-events" aria-labelledby="log-title">
             <h2 id="log-title" data-ja="イベントログ">Event log</h2>
-            <p class="lab-note" data-ja="読み込み状況を表示します。計測を許可すると、ページ移動やズームなどの操作もここに表示されます。">Follow the loading progress here. If you allow measurement, you’ll also see events such as page views and zooms.</p>
+            <p class="lab-note" data-ja="読み込み状況を表示します。計測を許可すると、ページ移動やズームなどの操作もここに表示されます。">The log shows when the PDF loads. With measurement enabled, it also records page views and changes in zoom level.</p>
             <pre id="log" class="lab-log" role="log" tabindex="0" aria-labelledby="log-title"></pre>
         </section>
     </main>

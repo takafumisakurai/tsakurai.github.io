@@ -37,13 +37,13 @@
       </g><path d="M395 0h25" stroke="#88899f"/><circle cx="395" r="2.7" fill="${color}"/>
       <text x="431" y="-6" font-size="15" fill="#54576e">${title}</text><text x="431" y="18" font-weight="600" font-size="18" fill="#191a2b">¥${fmt(total)}</text></g>`;
     });
-    return `<figure><svg viewBox="0 0 555 398" role="img" aria-label="${t('Ledger ¥12,000,000. Analytics ¥9,156,000. CJA ¥11,016,000.','台帳1,200万円、Analytics 915万6,000円、CJA 1,101万6,000円。')}">${layers.reverse().join('')}</svg><figcaption>${t('One cell per order. Gray marks a missing amount.','1マスが1注文。グレーは金額が集計されなかった注文です。')}</figcaption></figure>`;
+    return `<figure><svg viewBox="0 0 555 398" role="img" aria-label="${t('Ledger ¥12,000,000. Analytics ¥9,156,000. CJA ¥11,016,000.','台帳1,200万円、Analytics 915万6,000円、CJA 1,101万6,000円。')}">${layers.reverse().join('')}</svg><figcaption>${t('One cell per order. Gray marks a missing amount.','1マスが1件の注文を表します。グレーは売上に計上されなかった注文です。')}</figcaption></figure>`;
   }
   function home(){
     page.innerHTML=`<section class="hero">
       <div><div class="kicker">Advanced Lab &nbsp; / &nbsp; Kinu Market</div>
-      <h1>${t('One store.<br><em>Three totals.</em>','同じ売上に、<br><em>3つの集計結果。</em>')}</h1>
-      <p>${t('Kinu Market booked ¥12 million in sales. Analytics is 23.7% short and CJA is 8.2% short. Find out what happened to the same 1,000 orders.','架空のECサイト「Kinu Market」の売上は1,200万円。集計すると、Analyticsは23.7%、CJAは8.2%少なくなります。1,000件の注文を追い、違いの理由を探ってください。')}</p>
+      <h1>${t('One store.<br><em>Three totals.</em>','同じ注文から、<br><em>3つの売上額。</em>')}</h1>
+      <p>${t('Kinu Market recorded ¥12 million in sales. Adobe Analytics reports 23.7% less and CJA reports 8.2% less. Trace the same 1,000 orders to find out why.','架空のECサイト「Kinu Market」の受注台帳に記録された売上は1,200万円です。ところが、Adobe Analyticsの売上は台帳より23.7%、CJAの売上は8.2%少なくなっています。1,000件の注文をたどり、差額の原因を調べましょう。')}</p>
       <div class="row"><a class="cta primary" href="${route('incident')}">${t('Start the investigation','障害調査を始める')} &nbsp; →</a><a href="${route('engineering')}">${t('Explore the data','データを見る')}</a></div></div>
       ${figure()}</section>
       <section><div class="between directory-title"><h2>${t('Investigations','上級演習')}<small id="count">10</small></h2>
@@ -51,7 +51,7 @@
       <div class="case-grid">${labs.map((l,i)=>`<a class="case-link" data-group="${l.group}" href="${route(l.id)}">
         <span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" color="#513ecd">${icons[i]}</svg></span>
         <div><div class="kicker">${l.no} &nbsp; / &nbsp; ${l.method}</div><h3>${name(l)}</h3><p>${t(l.enText,l.jaText)}</p></div><span class="arrow" aria-hidden="true">↗</span></a>`).join('')}</div></section>
-      <p class="note small">${t('All data are simulated. Inputs and calculations stay in this tab. Reloading clears the exercises. The models are independent of Adobe.','合成データを使った独自の教育用モデルです。入力と計算はこのタブの中で完結し、再読み込みでリセットされます。Adobeの公式製品ではありません。')}</p>`;
+      <p class="note small">${t('All data are simulated. Inputs and calculations stay in this tab. Reloading clears the exercises. The models are independent of Adobe.','架空のデータを使った独自の学習用モデルです。入力と計算はこのタブ内で行い、ページを再読み込みすると演習は初期状態に戻ります。Adobeの公式製品ではありません。')}</p>`;
     page.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{
       const v=b.dataset.topic;
       let n=0;
@@ -69,7 +69,7 @@
       <div class="row">${sourceButton(l.id)}<button data-test-model="${l.id}">${t('Run model check','モデルを検算')}</button><output aria-live="polite" class="small mono"></output></div>`;
   }
   function research(){
-    page.innerHTML=title(t('Research notes','計算方法と検証ノート'),t('Each investigation has a testable prediction. Run the reference model, inspect its limits and compare the source with the result.','各演習の計算方法と期待値をまとめました。初期条件で検算し、モデルの限界とソースコードを確認できます。'));
+    page.innerHTML=title(t('Research notes','計算方法と検証ノート'),t('Run each model with its default settings and compare the result with the expected value. Review the assumptions, limitations and source code.','各演習の計算方法と、初期設定で得られるはずの値をまとめました。計算結果と照らし合わせながら、モデルの前提や限界、ソースコードを確認できます。'));
     root.innerHTML=`<div class="method-row">${labs.map(l=>`<details class="panel"><summary>${l.no} &nbsp; ${name(l)}</summary><p class="intro-copy">${t(l.enText,l.jaText)}</p><br>${method(l)}<p style="margin-top:20px"><a href="${route(l.id)}">${t('Open exercise','演習を開く')} →</a></p></details>`).join('')}</div>`;
   }
   function check(id){
@@ -89,7 +89,7 @@
     }
   }
   const quantities=[
-    ['Overlapping omissions · ¥','両方の未計上額（円）'],['Relative lift · %','相対変化率（%）'],['Email change · ¥','メール経由の変化（円）'],['Groups · 20,000 members','2万人の統合結果（組）'],['Revenue · ¥','計上売上（円）'],['Rounded effect','推定効果（四捨五入）'],['Change point · index','変化点（添字）'],['K0002 · events','K0002の接点数'],['Full marks · reference','満点の模範回答数'],['Net contribution · ¥10k','利益（万円）']
+    ['Missing from both reports · ¥','両方の未計上額（円）'],['Relative lift · %','相対変化率（%）'],['Change in email revenue · ¥','メール経由の変化（円）'],['Groups · 20,000 members','会員2万人の統合後のグループ数'],['Revenue · ¥','計上売上（円）'],['Rounded effect','推定効果（四捨五入）'],['Change point · index','変化点（添字）'],['K0002 · events','K0002の接点数'],['Full marks · reference','満点の模範回答数'],['Net contribution · ¥10k','利益（万円）']
   ];
   function testModel(id,out){
     const start=performance.now();
@@ -109,18 +109,18 @@
     a.download='kinu-'+filename+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
   }
   function engineering(){
-    page.innerHTML=title(t('Data & engineering','データと実装'),t('Inspect the synthetic store, reproduce a result and run a local timing check. No analytics SDK or remote database is used here.','架空の店舗のデータを確認し、ブラウザ内で計算結果と処理時間を測れます。外部データベースや計測SDKは使用しません。'));
+    page.innerHTML=title(t('Data & engineering','データと実装'),t('Explore the fictional store’s data, reproduce the results and measure how long each calculation takes. This page uses no analytics SDK or remote database.','架空の店舗のデータを使ってブラウザ内で計算結果を再現し、処理時間を測定できます。外部データベースや計測SDKは使用しません。'));
     root.innerHTML=`<section class="panel stack"><div class="kicker">Kinu Market &nbsp; / &nbsp; 2026.09 &nbsp; / &nbsp; JST</div>
       <h2>${t('One cohort, two feeds','共通の母集団と2つの集計経路')}</h2>
       ${ctx.metrics([[t('Assigned','割付人数'),'20,000'],[t('Buyers','購入者'),'980'],[t('Receipts','注文件数'),'1,000'],[t('Revenue','受注売上'),'¥12,000,000']])}
-      <p>${t('Seed 260901 creates the same receipts on every run. Join orders.person to cohort.id. Twenty buyers place a second order. Ledger pairs balance at ¥24,000 within a cause, so revenue and order loss rates match by design.','乱数シード260901で毎回同じデータを作ります。注文のpersonと実験参加者のidで結合してください。購入者のうち20人は2回購入しています。原因ごとに平均単価を12,000円にそろえたため、欠落率は金額と件数で一致します。')}</p>
-      <div class="grid2"><div class="note"><b>Adobe Analytics</b><p>${t('Browser → tag → purchase key → report. Consent is mandatory.','ブラウザ → タグ → 購入キー → レポート。同意未確認の注文は対象外です。')}</p></div><div class="note"><b>Customer Journey Analytics</b><p>${t('Authorized accounting feed → dataset → view. Late rows and exclusions matter.','承認済み会計データ → データセット → ビュー。遅延とフィルターが作用します。')}</p></div></div>
-      <p>${t('The labs share IDs and receipt values. Journey touchpoints, monthly revisions, regional marketing scenarios and support prompts add independent synthetic evidence. Only explicit handoffs carry model results forward.','会員IDと注文金額を共有し、購買経路の接点、月次改定、マーケティング施策、回答例は演習別に補います。モデルの結果は連携ボタンなどで明示的に渡します。')}</p>
+      <p>${t('The random seed 260901 generates the same orders each time. Join orders.person to cohort.id to match orders to buyers. Twenty buyers placed a second order. Each category averages ¥12,000 per order, so the same percentage of orders and revenue goes unreported.','乱数シード260901で毎回同じデータを作ります。注文のpersonと実験参加者のidで結合してください。購入者のうち20人は2回購入しています。原因ごとに平均単価を12,000円にそろえたため、欠落率は金額と件数で一致します。')}</p>
+      <div class="grid2"><div class="note"><b>Adobe Analytics</b><p>${t('Browser → tag → purchase key → report. Consent is mandatory.','ブラウザ → タグ → 購入キー → レポート。同意未確認の注文は対象外です。')}</p></div><div class="note"><b>Customer Journey Analytics</b><p>${t('Approved accounting feed → dataset → data view. Late arrivals and filters affect which orders appear in the report.','承認済みの会計データ → データセット → データビュー。データの到着が遅れたり、フィルターで除外されたりすると、集計額が変わります。')}</p></div></div>
+      <p>${t('The exercises share member IDs and order amounts. Each adds its own simulated touchpoints, reporting changes, regional campaigns or support cases. Results carry over only when you choose to share them between exercises.','会員IDと注文金額は各演習で共通です。購入までの接点、月次レポートの変更履歴、地域別の施策、問い合わせの内容は演習ごとに用意しています。結果を別の演習に引き継ぐには、連携ボタンなどを使います。')}</p>
       <div class="row"><button data-csv="orders">${t('Ledger','注文台帳')} ↓ CSV</button><button data-csv="cohort">${t('Cohort','参加者')} ↓ CSV</button>${sourceButton('core')}</div>
       <p class="small muted">${t('The ledger includes the answer key in reason and cjaReason.','注文台帳のreasonとcjaReasonには調査の答えが含まれます。')}</p>
       </section><section class="panel stack"><h2>${t('Reproducibility checks','再現性の検証')}</h2>
-      <p>${t('Compare a fresh calculation with a fixed expectation for each model. Timing is the mean of three runs on this device, excluding rendering. These checks do not affect your exercise settings.','初期条件での計算値を固定の期待値と比較します。時間はこの端末で描画を除いた3回の平均です。演習中の設定には影響しません。')}</p>
-      <div><button class="primary" id="run-all">${t('Run all ten checks','10本をまとめて検算')}</button></div>
+      <p>${t('Compare a fresh calculation with a fixed expectation for each model. Timing is the mean of three runs on this device, excluding rendering. These checks do not affect your exercise settings.','初期設定で再計算し、あらかじめ求めた値と比較します。処理時間はこの端末で3回測定した平均値で、画面の描画時間は含みません。演習中の設定には影響しません。')}</p>
+      <div><button class="primary" id="run-all">${t('Run all ten checks','10件すべてを検算')}</button></div>
       <div class="table-wrap"><table><thead><tr><th>${t('Lab','演習')}</th><th>${t('Observed / expected · mean time','計算値と期待値・平均時間')}</th><th>${t('Implementation','実装')}</th></tr></thead>
       <tbody>${labs.map(l=>`<tr><td><a href="${route(l.id)}">${name(l)}</a></td><td><output data-sample="${l.id}">—</output></td><td>${sourceButton(l.id)}</td></tr>`).join('')}</tbody></table></div><p role="status" id="validation"></p></section>`;
     $('#run-all').onclick=()=>{

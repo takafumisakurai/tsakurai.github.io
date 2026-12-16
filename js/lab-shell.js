@@ -99,8 +99,8 @@
     themeButton.setAttribute('aria-label',text('Dark mode','ダークモード'));
     const panel = document.getElementById('measurement-consent');
     if (panel) {
-      panel.setAttribute('aria-label',text('Analytics consent','計測の同意'));
-      const labels = ['許可するとAdobe Analyticsで閲覧や操作を計測し、Adobe Targetで表示をテストします。選択は180日間保存され、拒否してもサイトは利用できます。','計測を許可','拒否','詳細と設定'];
+      panel.setAttribute('aria-label',text('Analytics consent','計測への同意'));
+      const labels = ['計測を許可すると、Adobe Analyticsで閲覧や操作を記録し、Adobe Targetで表示内容をテストします。選択は180日間保存されます。拒否してもサイトは利用できます。','計測を許可','拒否','詳細と設定'];
       Array.from(panel.children).forEach((el, i) => {
         if (!el.dataset.en) el.dataset.en = el.textContent;
         el.textContent = text(el.dataset.en, labels[i] || el.dataset.en);
@@ -145,7 +145,7 @@
     'Edge応答エラー':'Edge response error', 'SDK起動エラー':'SDK startup error',
     '通信の詳細を記録する（再読み込み）':'Record network diagnostics (reload)',
     '公開ライブラリを使用するページでも、実装サンプルはLabへ集計します。Lab / QAは検証用の区分で、自動操作の判定ではありません。SDKの呼び出し成功と、レポートへの反映は別に確認します。':
-      'Lab examples use the Lab report suite, including pages with production libraries. Lab / QA identifies test traffic. It does not detect automated visits. Check report processing separately after an SDK call.',
+      'The demos send data to the Lab report suite even on pages that load the production library. The Lab / QA label identifies test traffic, regardless of whether a person or an automated test generated it. After calling the SDK, check the report separately.',
     '同意状態を確認しています':'Checking your choice…', '計測を許可しました':'Measurement enabled.',
     '計測を停止しました':'Measurement stopped.', '計測を停止しています':'Measurement is off.',
     'Web SDKを読み込んでいます':'Loading the Web SDK…',
@@ -238,8 +238,8 @@
         sdk.textContent = text('No tracking SDK', '計測 SDK なし');
         transport.textContent = text('No requests to Adobe', '計測リクエストなし');
         processing.textContent = text('No live report', '実集計なし');
-        note.textContent = text('This page runs locally even if you allow measurement on other pages.',
-          '他のページで計測を許可していても、このページから計測データを送信することはありません。');
+        note.textContent = text('This demo runs in your browser and sends no measurement data, even if you allow measurement on other pages.',
+          '他のページで計測を許可していても、このページから計測データは送信されません。');
         return;
       }
 
@@ -283,7 +283,7 @@
       note.textContent = target ?
         text('Check the activity report in Target to confirm conversions.',
           '成果が集計されたかどうかは Target のアクティビティレポートで確認してください。') :
-        text('Confirm the event and time range in the intended Analytics report suite.',
+        text('In the intended Analytics report suite, check whether the event appears in the expected time range.',
           '集計結果は、対象のレポートスイートでイベントと期間を指定して確認してください。');
     }
     render();

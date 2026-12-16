@@ -170,8 +170,8 @@
         '抽出期間内に該当するコードはすべて、選択したチャネルに分類済みです。');
     }
     if (!delta) {
-      return t('The mapping changed, but the selected orders still pass or fail the segment as before. Check the period and the hit condition.',
-        '分類表に変更がありますが、選択期間内でセグメントへの出入りはありません。レポート期間とヒット条件を確認しましょう。');
+      return t('The classifications changed, but the same orders still qualify for this segment. Check the report period and the hit condition.',
+        '分類は変わりましたが、選択した期間内でセグメントに含まれる注文は変わっていません。レポート期間とヒット条件を確認しましょう。');
     }
     const example = rows.find(r => r.delta);
     const last = title(example.orders.map(Boolean).lastIndexOf(true));
@@ -180,8 +180,8 @@
     const movement = t(example.code + ' was last seen in ' + last + '. Its new label changes the ' + title(period) + ' count by ' + signed(example.delta) + '. ',
       example.code + ' は' + last + 'に登場したため、更新対象です。このコードの分類変更で、' + title(period) + 'のセグメント内の注文は' + count + '件' + change + '。');
     return movement + (earlier
-      ? t('Across all changed codes, the shift in months before the lookback is ' + signed(earlier) + '. Earlier orders share the same keys.',
-        '変更した全コードで、抽出期間より前の注文だけでも' + signed(earlier) + '件の増減があります。過去の注文も同じキーを参照するためです。')
+      ? t('Orders before the lookback period share the same codes. The net change for those months is ' + signed(earlier) + '.',
+        '同じコードを使った過去の注文にも新しい分類が適用されるため、抽出期間より前の月だけで' + signed(earlier) + '件の増減があります。')
       : t('Check the original codes to confirm that the same orders are still present.',
         '元のコードごとに確認すると、記録された注文数は変わっていません。'));
   }

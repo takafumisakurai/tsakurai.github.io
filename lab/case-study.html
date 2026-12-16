@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Interactive Case Study | Takafumi Sakurai</title>
-  <meta name="description" content="Investigate two fictional analytics incidents. Edit a test rule, replay the evidence, check for regressions and draft a customer update in English or Japanese.">
+  <meta name="description" content="Investigate two fictional analytics incidents. Edit a test rule, replay the events, check for regressions and draft a customer update in English or Japanese.">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/case-study.css">
@@ -19,14 +19,14 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/lab/case-study.html">
   <meta property="og:title" content="Interactive Case Study | Takafumi Sakurai">
-  <meta property="og:description" content="Investigate two fictional analytics incidents. Edit a test rule, replay the evidence, check for regressions and draft a customer update in English or Japanese.">
+  <meta property="og:description" content="Investigate two fictional analytics incidents. Edit a test rule, replay the events, check for regressions and draft a customer update in English or Japanese.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/case-study.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Interactive Case Study | Takafumi Sakurai">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.tsakurai.com/lab/case-study.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Interactive Case Study | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/case-study.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Investigate two fictional analytics incidents. Edit a test rule, replay the evidence, check for regressions and draft a customer update in English or Japanese.","image":"https://www.tsakurai.com/image/share/case-study.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Interactive Case Study | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/case-study.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Investigate two fictional analytics incidents. Edit a test rule, replay the events, check for regressions and draft a customer update in English or Japanese.","image":"https://www.tsakurai.com/image/share/case-study.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -35,7 +35,7 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="技術サポート · 2つの演習">Support engineering · Two incidents</p>
       <h1>Interactive Case Study</h1>
-      <p data-ja="お客様の問い合わせを受け、計測のずれを調査します。テスト用ルールを修正して検証し、確認できた範囲をお客様に報告しましょう。">Take a support case from the first customer question to a tested fix. Change a rule, replay the events and explain what you verified.</p>
+      <p data-ja="お客様の問い合わせを受け、計測のずれを調査します。テスト用ルールを修正して検証し、確認できた範囲をお客様に報告しましょう。">Investigate a customer’s report of missing or duplicate events. Edit a tracking rule, replay the events and explain what the test confirmed.</p>
     </section>
     <noscript>Enable JavaScript to run this exercise. この演習には JavaScript が必要です。</noscript>
     <div id="study" hidden>
@@ -81,7 +81,7 @@
           <h2 id="study-heading" tabindex="-1"></h2>
           <p id="study-instructions"></p>
           <div id="study-intake">
-            <h3 data-ja="検証で確認すること">Acceptance criteria</h3>
+            <h3 data-ja="合格条件">Acceptance criteria</h3>
             <ul id="study-goals"></ul>
           </div>
           <div id="study-diagnosis" hidden>
@@ -99,7 +99,7 @@
               <label><input id="study-second" type="checkbox"><span id="study-second-text"></span></label>
               <label><input id="study-once" type="checkbox"><span id="study-once-text"></span></label>
             </div>
-            <p class="lab-note" data-ja="計測の同意がある場合に限り、テスト用ルールを実行します。この条件は固定です。">The test requires consent before any send. This check is fixed.</p>
+            <p class="lab-note" data-ja="計測の同意がある場合に限り、テスト用ルールを実行します。この条件は固定です。">The test rule always checks for consent before sending an event. You cannot disable this check.</p>
             <pre class="lab-log" id="study-preview"></pre>
           </div>
           <div id="study-tests" hidden>
@@ -113,7 +113,7 @@
               <button id="study-en" type="button" lang="en">English</button>
               <button id="study-ja" type="button" lang="ja">日本語</button>
             </div>
-            <label for="study-draft" class="lab-note" data-ja="編集用の下書きです。架空の情報だけを使用してください。">Editable draft. Use fictional information only.</label>
+            <label for="study-draft" class="lab-note" data-ja="編集用の下書きです。架空の情報だけを使用してください。">Edit the draft using fictional details only.</label>
             <textarea id="study-draft" rows="11" maxlength="5000" autocomplete="off" spellcheck="false"></textarea>
             <div class="lab-actions">
               <button type="button" id="study-copy" class="lab-button secondary" data-ja="文面をコピー">Copy draft</button>
@@ -140,7 +140,7 @@
     </div>
   </main>
   <footer class="lab-footer">
-    <a href="/lab/incident.html" data-ja="17件の欠損を通しで検証 →">Full investigation · 17 missing orders →</a>
+    <a href="/lab/incident.html" data-ja="注文17件の計測漏れを最初から調べる →">Full investigation · 17 missing orders →</a>
     <a href="/lab/tags.html">Adobe Tags Simulator →</a>
     <a href="/insights.html#missing-orders" data-ja="検証ノートを読む →">Read the field note →</a>
     <a href="/sitemap_with_titles.html" data-ja="サイトマップ">Site map</a>

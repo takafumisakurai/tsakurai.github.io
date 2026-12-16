@@ -7,8 +7,8 @@
   const csv = get('csv'), file = get('file'), list = get('issues');
   const text = (en, ja) => document.documentElement.lang === 'ja' ? ja : en;
   const prompts = {
-    empty: ['Ready for a feed', 'CSVを入力してください'],
-    edited: ['Ready to validate', '検証ボタンで内容を確認できます'],
+    empty: ['Choose a sample or add a CSV file', 'サンプルを選ぶか、CSVを入力してください'],
+    edited: ['Ready to validate', '「検証する」を押して内容を確認してください'],
     reading: ['Reading locally…', 'ファイルを読み込み中…'],
     size: ['The CSV exceeds 2 MiB.', 'CSVのサイズが2 MiBを超えています。'],
     encoding: ['Choose a readable UTF-8 file.', '読み取り可能なUTF-8のCSVを選択してください。']
@@ -27,7 +27,7 @@
     const {rows, columns, errors, warnings, issues, truncated} = result;
     status.textContent = errors || warnings
       ? text(quantity(errors, 'error') + ' · ' + quantity(warnings, 'warning'), 'エラー ' + errors + '件 · 警告 ' + warnings + '件')
-      : text('No issues found', '指摘はありません');
+      : text('No issues found', '問題は見つかりませんでした');
     counts.textContent = text(quantity(rows, 'data row') + ' · ' + quantity(columns, 'column'), 'データ ' + rows + '行 · ' + columns + '列')
       + (truncated ? text(' · Showing the first 100 issues', ' · 先頭100件を表示') : '');
     for (const issue of issues) {

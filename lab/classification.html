@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title data-ja="分類ルールと過去の集計 | Takafumi Sakurai">Classification Simulator | Takafumi Sakurai</title>
-  <meta name="description" content="Try a campaign classification rule on 100 fictional orders. Compare the keys selected for review and the orders included in a historical hit segment.">
+  <meta name="description" content="Apply a classification rule to 100 sample orders. See why changing the channel for a campaign code in November can affect September’s results.">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/classification.css">
@@ -22,7 +22,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/lab/classification.html">
   <meta property="og:title" content="Classification Simulator | Takafumi Sakurai">
-  <meta property="og:description" content="Try a campaign classification rule on 100 fictional orders. Compare the keys selected for review and the orders included in a historical hit segment.">
+  <meta property="og:description" content="Apply a classification rule to 100 sample orders. See why changing the channel for a campaign code in November can affect September’s results.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/classification.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/classification.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/classification.html">
   <link rel="canonical" href="https://www.tsakurai.com/lab/classification.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Classification Simulator | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/classification.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Try a campaign classification rule on 100 fictional orders. Compare the keys selected for review and the orders included in a historical hit segment.","image":"https://www.tsakurai.com/image/share/classification.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Classification Simulator | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/classification.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Apply a classification rule to 100 sample orders. See why changing the channel for a campaign code in November can affect September’s results.","image":"https://www.tsakurai.com/image/share/classification.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -41,7 +41,7 @@
     <section class="lab-intro">
       <p class="lab-kicker">Adobe Analytics · Classifications</p>
       <h1 data-ja="分類ルールと過去の集計">Classification Simulator</h1>
-      <p data-ja="11月に分類を見直すと、9月のメール経由の注文数まで変わるのはなぜでしょうか。架空の注文100件で、同じキャンペーンコードが複数の月に登場した場合を試せます。">Why would a November classification change affect September’s email orders? Follow the same campaign codes across three months and 100 fictional orders.</p>
+      <p data-ja="11月に分類を見直すと、9月のメール経由の注文数まで変わるのはなぜでしょうか。3か月分の架空の注文100件を使い、同じキャンペーンコードがどの月に使われたかを追ってみましょう。">Why would a November classification change affect September’s email orders? Follow the same campaign codes across three months and 100 fictional orders.</p>
     </section>
     <noscript>This demo needs JavaScript. このデモにはJavaScriptが必要です。</noscript>
     <div class="lab-grid cl-grid">
@@ -84,7 +84,7 @@
             <option value="blank" data-ja="未分類のみ更新">Fill blanks only</option>
           </select>
         </label>
-        <p class="lab-note" data-ja="各操作で元の分類から再計算します。抽出期間内に登場したキーを判定し、変更した分類をそのキーの全期間に適用します。">Each edit starts from the original labels. A key seen during the lookback can receive a new label wherever that key appears in the report.</p>
+        <p class="lab-note" data-ja="設定を変えるたびに、元の分類から再計算します。抽出期間内に使われたコードの分類を変更すると、そのコードを使った過去の注文すべてに新しい分類が適用されます。">Each edit starts from the original labels. When a code appears in the lookback period, its new label applies to every order with that code, even outside the period.</p>
       </section>
       <section class="lab-panel cl-report" aria-labelledby="cl-report-heading">
         <h2 id="cl-report-heading" data-ja="セグメント内の注文数">Orders in segment</h2>
@@ -117,7 +117,7 @@
         <span id="cl-affected"></span>
       </div>
       <p id="cl-why"></p>
-      <p class="lab-note" id="cl-caption" data-ja="各月の数字は元の注文数です。網掛けの月に登場したコードを判定し、右端に選択期間でのセグメント内の増減を示します。">Monthly counts show the original orders. Shaded months define the key lookback. The final column shows the change in segment orders for the selected report period.</p>
+      <p class="lab-note" id="cl-caption" data-ja="各月の数字は元の注文数です。網掛けの月に使われたコードが判定対象です。右端の列には、選択したレポート期間にセグメント内の注文数が何件増減したかを示します。">Monthly counts show the original orders. Shaded months define the key lookback. The final column shows the change in segment orders for the selected report period.</p>
       <div class="cl-table" role="region" tabindex="0" aria-labelledby="cl-key-heading">
         <table aria-describedby="cl-caption">
           <thead>
@@ -140,7 +140,7 @@
       <div class="lr-bar">
         <div>
           <h2 id="lab-report-title" data-ja="検証レポート">Lab report</h2>
-          <p class="lab-note" data-ja="結果を端末に保存するか、同じ条件を再現できるリンクを共有できます。">Save results locally or share a link to replay these settings.</p>
+          <p class="lab-note" data-ja="結果を端末に保存できます。同じ設定で試せるリンクも共有できます。">Save the results to your device or share a link that opens this example with your settings.</p>
         </div>
         <div class="lr-actions">
           <button type="button" class="lab-button secondary" id="lab-share" data-ja="設定リンクをコピー" hidden>Copy settings link</button>
@@ -157,8 +157,8 @@
     </section>
     <aside class="cl-method">
       <h2 data-ja="このモデルの前提">How this model works</h2>
-      <p class="lab-note" data-ja="「チャネル」はこの例の独自の分類列です。1件の注文を1ヒットとし、各ヒットにはキャンペーンコードを1つ記録します。変数の持続、取り込みの遅延、複数ルールの優先順位は扱いません。コードと注文数を固定し、変更前と変更後の対応表で同じセグメント条件を評価します。">Channel is a custom classification column in this exercise. Each order is a single hit with one campaign code. The model omits persistence, processing delays and rule priority. It uses the same codes, orders and hit condition with two versions of a lookup table.</p>
-      <p class="lab-note" data-ja="11月末時点の直近1〜3暦月をキーの抽出期間とします。上書きと未分類のみの比較は従来のルールビルダーを参考にした教材用の設定です。現行の分類セットの操作画面や処理手順は異なります。計算はブラウザ内で完結します。">The exercise uses one to three calendar months ending in November. The two update policies illustrate legacy Rule Builder behavior. Current classification sets have their own controls and processing workflow. All calculations run locally.</p>
+      <p class="lab-note" data-ja="「チャネル」はこの演習用に作成した分類列です。1件の注文を1ヒットとし、各ヒットにはキャンペーンコードを1つ記録します。変数の持続、取り込みの遅延、複数ルールの優先順位は扱いません。コードと注文数を固定し、変更前と変更後の対応表で同じセグメント条件を評価します。">Channel is a custom classification column in this exercise. Each order is a single hit with one campaign code. The model omits persistence, processing delays and rule priority. It uses the same codes, orders and hit condition with two versions of a lookup table.</p>
+      <p class="lab-note" data-ja="抽出期間は11月を含む直近1〜3か月です。2つの更新方法は従来のルールビルダーを参考にしています。現行の分類セットとは操作画面や処理手順が異なります。計算はブラウザ内で完結します。">The exercise uses one to three calendar months ending in November. The two update policies illustrate legacy Rule Builder behavior. Current classification sets have their own controls and processing workflow. All calculations run locally.</p>
       <div class="lab-actions">
         <a href="https://experienceleague.adobe.com/en/docs/analytics/components/classifications/sets/set/rules" id="cl-doc-rules" target="_blank" rel="noopener noreferrer" data-ja="Adobe · 分類セットのルール ↗">Adobe · Classification sets rules ↗</a>
         <a href="https://experienceleague.adobe.com/en/docs/analytics/components/classifications/legacy-classifications/classifications-rulebuilder/classification-quickstart-rules" id="cl-doc-legacy" target="_blank" rel="noopener noreferrer" data-ja="Adobe · 従来のルールと過去の集計 ↗">Adobe · Legacy rules and historical reports ↗</a>
@@ -166,9 +166,9 @@
     </aside>
     <!-- public reading -->
     <section class="worked-example">
-      <h2 data-ja="模擬データで分かること">Worked example</h2>
-      <p data-ja="11月に使われた「em-」で始まるコードの分類を「メール」に上書きすると、9月のメール経由の注文も5件から13件に増えます。9月の8件にも同じ「em-hello」というコードが使われていたためです。">Reclassify the em- codes seen in November as Email, replacing existing values. September’s Email segment grows from 5 to 13 orders because eight September orders used the same em-hello code.</p>
-      <a href="/insights/classification-history.html" data-ja="条件と結果の解説を読む →">Read the full investigation →</a>
+      <h2 data-ja="データで見る具体例">Worked example</h2>
+      <p data-ja="11月に使われた「em-」で始まるコードに「メール」を割り当て、「既存の値も上書き」を選びます。すると、9月のメール経由の注文も5件から13件に増えます。9月の8件にも、11月と同じ「em-hello」というコードが使われていたためです。">Assign Email to codes that start with em- and appeared in November. Choose “Replace existing values” and check September. The Email segment grows from 5 to 13 orders because eight September orders used the same code, em-hello.</p>
+      <a href="/insights/classification-history.html" data-ja="集計条件と結果の解説を読む →">Read the full investigation →</a>
     </section>
     <!-- end reading -->
   </main>

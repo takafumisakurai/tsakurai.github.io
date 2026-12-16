@@ -39,14 +39,14 @@
   const channels = ['Search', 'Display', 'Social', 'Email'];
   const dates = [1, 2, 4, 7, 11, 15, 20, 24, 31];
   const revisions = [
-    ['Processing rule', '処理ルール', 'Normalize late campaign codes on arrival.', '後着分のコードを受信時に正規化。'],
-    ['Late records', '遅延データ', 'Import the delayed September batch.', '9月の遅延分を取り込む。'],
-    ['Classification', '分類', 'Correct the legacy campaign lookup.', '旧コードの対応表を修正。'],
-    ['Segment', 'セグメント', 'Include the previously excluded orders.', '除外していた注文も集計。'],
-    ['Identity', 'ID 統合', 'Link prior touches across devices.', '別端末での初回接触を統合。'],
-    ['Data view', 'データビュー', 'Extend the session gap from 30 to 60 min.', 'セッション間隔を30分から60分に延長。'],
-    ['Attribution', '売上配分', 'Credit the first touch in each session.', 'セッションの初回接触に配分。'],
-    ['Corrections', 'データ修正', 'Remove orders marked as refunded.', '返金済みの注文を除外。']
+    ['Processing rule', '処理ルール', 'Normalize late campaign codes on arrival.', '遅れて届いたキャンペーンコードを受信時に正規化します。'],
+    ['Late records', '遅延データ', 'Import the delayed September batch.', '取り込みが遅れた9月分のデータを追加します。'],
+    ['Classification', '分類', 'Correct the legacy campaign lookup.', '旧キャンペーンコードの対応表を修正します。'],
+    ['Segment', 'セグメント', 'Include the previously excluded orders.', '除外していた注文も集計に含めます。'],
+    ['Identity', 'ID統合', 'Link prior touches across devices.', '別の端末での過去の接点をひも付けます。'],
+    ['Data view', 'データビュー', 'Extend the session gap from 30 to 60 min.', 'セッションのタイムアウトを30分から60分に延ばします。'],
+    ['Attribution', '売上配分', 'Credit the first touch in each session.', 'セッション内の最初の接点に売上を配分します。'],
+    ['Corrections', 'データ修正', 'Remove orders marked as refunded.', '返金済みの注文を除外します。']
   ];
 
   // Extra metadata is generated from immutable order IDs so sorting or filtering
@@ -131,7 +131,7 @@
       </section>
       <section class="panel stack">
         <h2>${t('Which changes mattered?','どの変更が影響したか')}</h2>
-        <p>${t('Switch off a revision to rewind it. Compare its effect in isolation with its average contribution across every possible order of changes.','変更をオフにして巻き戻せます。各変更を単独で適用した結果と、すべての適用順序で平均した寄与額を比較してください。')}</p>
+        <p>${t('Turn off a revision to undo it. Compare its effect on its own with its average contribution across all possible sequences of changes.','チェックを外すと、その変更を取り消せます。各変更を単独で適用した場合の増減額と、すべての適用順序で平均した寄与額を比べてください。')}</p>
         <div class="table-wrap">
           <table class="hist-revisions">
             <thead><tr><th>${t('Revision','変更')}</th><th class="hist-detail">${t('Scope','対象')}</th><th>${t('Alone','単独')}</th><th>${t('Shapley','寄与額')}</th></tr></thead>
@@ -142,8 +142,8 @@
         </div>
         <p class="note" data-proof></p>
         <details><summary>${t('Why is the first change worth zero in isolation?','最初の変更だけでは売上が変わらない理由')}</summary>
-          <p>${t('Only the delayed batch arrives after the new rule. Without the rule its campaign codes are unmapped. The rule never rewrites a processed row. The lookup and the reporting view can reinterpret historical events.','新ルールの対象は変更後に届く遅延分だけです。ルールがなければ後着分のコードは未分類となります。既存行は書き換えません。分類とレポート設定は過去のイベントにも適用します。')}</p>
-          <p>${t('A prior touch needs both a matching identity and a short enough gap. It can receive credit only with first touch enabled. Switch to All channels to separate revenue changes from reallocations.','初回接触への配分には、IDの一致、時間条件、初回配分ルールがそろう必要があります。「全チャネル」で売上自体の変化と配分の移動を区別できます。')}</p>
+          <p>${t('Only the delayed batch arrives after the new rule. Without the rule its campaign codes are unmapped. The rule never rewrites a processed row. The lookup and the reporting view can reinterpret historical events.','新ルールの対象は、ルール変更後に遅れて届いたデータだけです。ルールがないと、そのデータのコードは未分類になります。処理済みのデータは書き換わりません。一方、分類やレポート設定の変更は過去のイベントにも適用されます。')}</p>
+          <p>${t('A prior touch needs both a matching identity and a short enough gap. It can receive credit only with first touch enabled. Switch to All channels to separate revenue changes from reallocations.','以前の接点に売上を配分するには、IDが一致し、同じセッション内に収まり、初回接触への配分が有効になっている必要があります。「全チャネル」に切り替えると、売上総額の変化とチャネル間の配分の変化を区別できます。')}</p>
           <p>${t('For n active changes and subset S excluding i, weight the marginal gain of i by |S|! (n−|S|−1)! / n!. This allocates interactions, not causal effects. Integer yen use largest-remainder rounding.','有効な変更数を n、変更 i を除く部分集合を S とし、i の増分を |S|! (n−|S|−1)! / n! で加重平均します。相互作用の配分であり因果効果ではありません。円単位への丸めは最大剰余法です。')}</p>
           <p>${t('This independent scenario adds fictional prior touches, legacy codes and refunds to the Kinu orders. It combines reporting concepts from different tools.','この独自モデルでは、架空の初回接触、旧コード、返金をKinuの注文に加え、複数の分析製品の考え方を組み合わせています。')}</p>
         </details>
@@ -152,7 +152,7 @@
         <h2>${t('Trace one order','注文を1件追跡')}</h2>
         <div class="row">
           <select data-order aria-label="${t('Order','注文番号')}"></select>
-          <button data-next>${t('Next affected order','次の変動注文')}</button>
+          <button data-next>${t('Next affected order','影響を受けた次の注文')}</button>
           <button data-engine>${t('Open in the processing engine →','処理エンジンで開く →')}</button>
         </div>
         <div data-trace></div>
@@ -210,7 +210,7 @@
       </svg>`;
       el('[data-step]').setAttribute('aria-valuetext',date(s.step));
       const revision = revisions[s.step-1];
-      el('[data-annotation]').textContent = t('Range ','表示範囲 ') + jpy(lo)+' – '+jpy(hi)+' · '+date(s.step)+' · '+ (revision ? ((s.enabled & (1 << (s.step-1))) ? t(revision[2],revision[3]) : t('Revision disabled','変更オフ')) : t('September close','9月締め'));
+      el('[data-annotation]').textContent = t('Range ','表示範囲 ') + jpy(lo)+' – '+jpy(hi)+' · '+date(s.step)+' · '+ (revision ? ((s.enabled & (1 << (s.step-1))) ? t(revision[2],revision[3]) : t('Revision disabled','変更を適用せず')) : t('September close','9月締め'));
       revisions.forEach((_,i) => {
         const bit = 1 << i;
         const v = shares[i], pct = Math.abs(v) / max * 50;

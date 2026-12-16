@@ -72,8 +72,8 @@
   let batch=before;
   function ledger() {
     batch=step<2 ? before : run(rules);
-    $('mode').textContent=step<2 ? t('Before','修正前') : t('Test run','検証環境');
-    $('count').replaceChildren(node('b',batch.counts.ok),node('span',t('/ 100 matched once','/ 100 件が1回ずつ一致')));
+    $('mode').textContent=step<2 ? t('Before','修正前') : t('Test run','検証結果');
+    $('count').replaceChildren(node('b',batch.counts.ok),node('span',t('/ 100 orders counted once','/ 100件を1回ずつ集計')));
     $('map').replaceChildren(...batch.rows.map((row,i)=>{
       const mark=node('i',null,row.status);
       mark.title=row.id;
@@ -92,8 +92,8 @@
       $('results').append(div);
     };
     line('HAR · purchase',before.purchases,batch.purchases);
-    line(t('Report revenue','レポート売上'),yen(before.sales),yen(batch.sales));
-    line(t('Missing / extra IDs','欠損 / 重複 ID'),before.counts.missing+' / 0',batch.counts.missing+' / '+batch.counts.extra);
+    line(t('Reported revenue','レポート上の売上'),yen(before.sales),yen(batch.sales));
+    line(t('Missing / duplicate IDs','欠損 / 重複したID'),before.counts.missing+' / 0',batch.counts.missing+' / '+batch.counts.extra);
   }
   function alternatives() {
     const corrected=step>=2 && batch.valid;
@@ -102,7 +102,7 @@
       ['/lab/har.html#express',t('Original HAR','元のHARを解析')],
       ['/lab/tags.html'+sample,'Adobe Tags Simulator'],
       ['/lab/har-diff.html#express',t('Compare HAR files','修正前後のHARを比較')],
-      ['/lab/reconcile.html'+sample,t('Match order IDs','注文IDを突合')],
+      ['/lab/reconcile.html'+sample,t('Match order IDs','注文IDを照合')],
       ['/lab/analyzer.html'+sample,'AI Log Analyzer'],
       ['/lab/assistant.html#purchase-'+(corrected?3:step?2:1),'AI Support Assistant'],
       ['/lab/evaluator.html#purchase-'+(corrected?3:step?2:1),'AI Answer Evaluator'],
@@ -122,13 +122,13 @@
   function render() {
     const names=[t('Trace','通信'),t('Diagnose','原因'),t('Repair','修正'),t('Verify','検証'),t('Reply','報告')];
     const titles=[
-      t('Where do the counts split?','どの時点で件数が変わった？'),
-      t('Why did express orders disappear?','簡易購入の送信がない理由は？'),
+      t('Where do the counts first differ?','どの段階で件数に差が出た？'),
+      t('Why were express orders missing?','簡易購入が送信されなかったのはなぜ？'),
       t('Test the purchase rule','購入ルールを検証する'),
       t('Did the fix work?','修正後の記録を照合する'),
       t('What can you tell the customer?','お客様に報告できることは？')
     ];
-    const next=[t('Inspect the rule →','ルールを調べる →'),t('Check diagnosis →','原因を確認する →'),t('Verify IDs →','注文IDを検証する →'),t('Review the draft →','回答案を評価する →'),reported?t('Start over','最初から'):t('Check and prepare reply','評価して回答を作成')];
+    const next=[t('Inspect the rule →','ルールを調べる →'),t('Check diagnosis →','原因を確認する →'),t('Verify IDs →','注文IDを検証する →'),t('Review the draft →','回答案を評価する →'),reported?t('Start over','最初から'):t('Check answers and draft reply','選択内容を確認して回答を作成')];
     $('steps').replaceChildren(...names.map((name,i)=>{
       const el=node('li',name,i<step?'done':'');
       if(i===step) el.setAttribute('aria-current','step');
@@ -152,20 +152,20 @@
           t('Orders → Sent → Reported','台帳 → 送信 → 集計'));
       }
       metric('HAR · HTTP 200',batch.okResponses+' / '+batch.purchases);
-      add('Only the requests that were sent could receive a response. Check what happened before transmission.',
-        'HTTP応答があるのは送信した分だけです。送信前の条件を確認しましょう。','ic-evidence');
+      add('All 83 requests received HTTP 200. What happened to the other 17 orders before the browser could send them?',
+        '送信した83件はすべてHTTP 200でした。残りの17件が送信されなかった理由を、ルールの条件から探りましょう。','ic-evidence');
     } else if(step===1) {
       metric('order_complete',batch.orders);
       metric(t('Measurement consent','計測に同意'),batch.orders+' / '+batch.orders);
       metric(t('Rule condition','ルールの条件'),"checkoutType === 'standard'");
-      [t('The store cancelled 17 orders.','17件の注文が取り消された。'),
+      [t('The store canceled 17 orders.','17件の注文が取り消された。'),
        t('The rule excluded express checkout.','簡易購入がルールの対象外だった。'),
-       t('The browser sent all 100. The report is late.','全100件が送信済みで集計が遅れている。')].forEach((label,i)=>{
+       t('The browser sent all 100 requests. The report has yet to catch up.','全100件が送信済みで集計が遅れている。')].forEach((label,i)=>{
         choice('radio','cause',diagnosis===i,label,()=>{diagnosis=i;});
       });
     } else if(step===2) {
-      add('Replay both checkout paths. Receipts P-007 and P-084 reload once each. The consent check stays in place.',
-        '両方の購入経路を再現します。P-007とP-084の完了画面は各1回再読み込みします。計測の同意条件は維持します。');
+      add('Replay both checkout paths. The simulation reloads the confirmation pages for P-007 and P-084 once each and still checks for consent.',
+        '通常購入と簡易購入を再現し、P-007とP-084の注文完了画面をそれぞれ1回再読み込みします。計測への同意は引き続き確認します。');
       const labels=[t('Include standard checkout','通常購入を含める'),t('Include express checkout','簡易購入を含める'),t('Count each order ID only once','同じ注文IDは1回だけ計測する')];
       keys.forEach((key,i)=>choice('checkbox',key,rules[key],labels[i],on=>{
         rules[key]=on;
@@ -180,25 +180,25 @@
     } else if(step===3) {
       add('The corrected test run uses exactly the same order IDs and values as the original run.',
         '修正後の検証に使った注文IDと金額は、修正前と同じです。');
-      metric(t('Purchase requests in the HAR','HARの購入送信'),before.purchases+' → '+batch.purchases);
-      metric(t('IDs with one purchase each','各1件だけ集計されたID'),batch.counts.ok+' / '+batch.orders);
+      metric(t('Purchase requests in the HAR','HAR内の購入リクエスト'),before.purchases+' → '+batch.purchases);
+      metric(t('IDs with one purchase each','1回だけ集計された注文ID'),batch.counts.ok+' / '+batch.orders);
       metric(t('Ledger / report','台帳 / レポート'),yen(batch.book)+' / '+yen(batch.sales));
       metric(t('Extra sends on reload','再読み込みでの追加送信'),batch.counts.extra);
       add('This confirms the fix in the test environment. It does not change historical reports.',
         '修正の効果は検証環境で確認できました。過去のレポートは変わっていません。','ic-evidence');
     } else if (!reported) {
       add('Review this sample AI draft. Select every statement the evidence supports.',
-        'AI回答のサンプルを確認し、証拠と一致する文をすべて選んでください。');
+        'AIが作成した回答案を読み、調査結果から裏付けられる文をすべて選んでください。');
       [t('The rule excluded 17 express purchases.','計測ルールが簡易購入17件を対象外にしていた。'),
-       t('The fix has been deployed to production.','本番環境への修正を完了した。'),
-       t('All 100 IDs matched once in the test report.','検証環境で100件のIDが各1回集計された。'),
+       t('The fix has been deployed to production.','修正を本番環境に反映した。'),
+       t('All 100 IDs matched once in the test report.','検証環境では100件の注文IDを1回ずつ集計できた。'),
        t('The 17 past events have been restored.','過去の未送信17件を復元した。')].forEach((label,i)=>{
         choice('checkbox','claim'+i,claims.has(i),label,on=>on?claims.add(i):claims.delete(i));
       });
     } else {
       add('Ready for review · Sample reply','評価完了 · お客様への回答例');
-      add('All 100 orders were confirmed. The tracking rule skipped the 17 express purchases. After we updated the rule in testing, all 100 order IDs matched the report once each, including our receipt reload checks. We will verify new orders after release approval. The original 17 events have not been restored.',
-        '100件すべての注文が成立しています。簡易購入17件は計測ルールの対象外でした。検証環境で条件を修正したところ、全100件の注文IDが各1回集計され、完了画面の再読み込みでも重複しませんでした。承認を経て本番反映後、新しい注文を照合します。過去の17件はまだ補完していません。','ic-evidence');
+      add('All 100 orders were confirmed in the store ledger. The tracking rule excluded the 17 express orders. We updated the rule in our test environment, and each order ID appeared exactly once in the report, even after we reloaded two confirmation pages. Once the change is approved and live, we’ll check new orders against the ledger. The 17 missing events have not been restored.',
+        '台帳で100件すべての注文を確認しました。このうち簡易購入の17件が計測ルールの対象から漏れていました。検証環境で条件を修正したところ、100件すべてが1回ずつ集計され、注文完了画面を再読み込みしても重複はありませんでした。承認を得て修正を本番環境に反映した後、新しい注文を台帳と照合します。過去のレポートで欠けている17件は、まだ補完していません。','ic-evidence');
       const link=node('a',t('Try drafting with on-device AI →','端末内AIで回答を作成する →'));
       link.href='/lab/assistant.html#purchase-3';
       panel.append(link);
@@ -223,12 +223,12 @@
   $('reset').addEventListener('click',reset);
   $('next').addEventListener('click',()=>{
     if (step===1 && diagnosis!==1) {
-      message(diagnosis===-1?t('Choose one cause.','原因を1つ選んでください。'):t('All 100 orders completed, but only 83 requests left the browser. Look at the condition.','注文は100件成立し、送信は83件でした。ルールの条件を確認しましょう。'));
+      message(diagnosis===-1?t('Choose one cause.','原因を1つ選んでください。'):t('The store confirmed all 100 orders, but the browser sent only 83 requests. Check the rule condition.','確定した注文は100件ですが、送信されたリクエストは83件です。ルールの条件を確認しましょう。'));
     } else if (step===2 && !batch.valid) {
-      message(batch.counts.missing?t('Some orders are missing. Check both checkout paths.','欠損があります。両方の購入経路を確認してください。'):t('A receipt reload generated a second purchase. Check repeated IDs.','再読み込みで購入が再送されました。同じ注文IDの扱いを確認してください。'));
+      message(batch.counts.missing?t('Some orders are missing. Check both checkout paths.','未計上の注文があります。両方の購入経路を確認してください。'):t('A receipt reload generated a second purchase. Check repeated IDs.','再読み込みで購入が再送されました。同じ注文IDの扱いを確認してください。'));
     } else if (step===4 && !reported) {
       if (claims.size!==2 || !claims.has(0) || !claims.has(2)) {
-        message(t('Check the scope. The test verified the fix, but neither production nor past data changed.','検証環境で確認できた範囲を見直してください。本番反映も過去分の補完も未実施です。'));
+        message(t('The test confirmed the fix. Production and historical data are still unchanged.','修正の効果を確認したのは検証環境だけです。本番環境への反映や過去のデータの補完はまだ行っていません。'));
       } else {
         reported=true;
         render();

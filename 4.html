@@ -21,7 +21,7 @@
         <section class="lab-intro">
             <p class="lab-kicker">Adobe Analytics · AppMeasurement</p>
             <h1 data-ja="ページ遷移">Page transitions</h1>
-            <p data-ja="どのリンクからこのページに来たかを確認します。カスタムリンクとカタログへのリンクを開き、移動先のURLを比べてみましょう。">See which link brought you here. Then follow a custom link or continue to the catalog to compare how the URL changes.</p>
+            <p data-ja="どのリンクからこのページを開いたかを確認します。次に、カスタムリンクとカタログへのリンクで、移動先の URL にどんな違いがあるかを見比べます。">See which link brought you here. Then compare the destination URLs for the custom link and the catalog link.</p>
         </section>
 
         <nav class="test-nav" aria-label="Adobe Analytics">
@@ -35,8 +35,8 @@
 
         <div class="lab-grid">
             <section class="lab-panel">
-                <h2 data-ja="このページへの遷移">Arrival details</h2>
-                <p class="lab-note" data-ja="遷移元、移動先、リンクの位置を示すURLパラメーターです。直接開いた場合は「—」と表示します。">These URL parameters identify the source, destination and link position. A dash indicates a missing parameter.</p>
+                <h2 data-ja="移動元の確認">Arrival details</h2>
+                <p class="lab-note" data-ja="URL パラメーターから、移動元のページ、移動先、リンクの位置がわかります。値がない項目には「—」を表示します。">These URL parameters identify the source, destination and link position. A dash indicates a missing parameter.</p>
                 <dl class="transition-params">
                     <dt>aa_from</dt><dd id="aa_from">—</dd>
                     <dt>aa_to</dt><dd id="aa_to">—</dd>
@@ -57,7 +57,7 @@
 
         <section class="lab-panel tracking-console">
             <h2 data-ja="操作ログ">Activity log</h2>
-            <p class="lab-note" data-ja="直近6件を新しい順に表示します。許可した場合は検証用のイベントが送信されます。SDK の呼び出しだけでは受信や集計は確認できません。">The latest six actions appear first. With permission, these events go to the lab. An SDK call alone cannot confirm delivery or reporting.</p>
+            <p class="lab-note" data-ja="直近6件の操作を新しい順に表示します。計測を許可すると、イベントを検証環境に送信します。SDK の呼び出しだけでは、受信やレポートへの反映は確認できません。">The log shows your last six actions, newest first. If you allow measurement, the page sends these events to the lab. An SDK call alone cannot confirm delivery or reporting.</p>
             <p class="tracking-status" id="tracking-status" role="status"><span data-ja="操作するとイベント名と計測の状態が表示されます。">Try an action to see its event name and measurement status.</span></p>
             <ol class="tracking-log" id="tracking-log"></ol>
         </section>
@@ -65,7 +65,7 @@
         <section class="lab-panel bench-heading">
             <div>
                 <h2 data-ja="次のテスト">Next test</h2>
-                <p class="lab-note" data-ja="キャンペーン、サイト内検索、仮想ページビュー、同意の検証に進みます。カタログの冒頭で新しい遷移パラメーターを確認できます。">Open the tests for campaigns, site search, virtual page views and consent. Check the new arrival parameters at the top of the catalog.</p>
+                <p class="lab-note" data-ja="カタログの冒頭で遷移パラメーターを確認し、キャンペーンやサイト内検索、仮想ページビューの計測を試します。計測設定の変更はサイト全体に反映されます。">Check the navigation parameters at the top of the catalog, then try campaign, site search and virtual page view events. Changes to measurement settings apply across the site.</p>
             </div>
             <a class="button button-secondary lab-button secondary" href="5.html?codex=6f6c85b&amp;aa_nav=signalscope_p4_to_p5_cta&amp;aa_from=4.html&amp;aa_to=5.html&amp;aa_slot=cta#catalog" data-ja="実装カタログ →">Implementation catalog →</a>
         </section>

@@ -54,7 +54,7 @@
       get('origin').textContent = t('No profile selected for this visit','再訪者のプロファイルは未選択');
       get('context').textContent = t(
         'The tablet did not resolve to one member. Use Aki’s separate record below to practice merging fields.',
-        'タブレットから会員を1人に絞り込めませんでした。ここでは独立したAkiの例で属性の結合を試せます。');
+        'タブレットの利用者を1人に絞り込めませんでした。ここでは別の例として、Akiの会員情報を使って属性の結合を試せます。');
       get('replay').textContent = t('The offer stays on hold.', '再訪時の案内は保留のままです。');
       return;
     }
@@ -189,8 +189,8 @@
       ? t('Only ' + name + ' supplies this field.', 'この項目に値があるのは' + name + 'だけです。')
       : method === 'time'
         ? t(name + ' arrived last among records with this field, at ' + candidates[0].ingested + '.',
-          'この項目を持つレコードのうち、最後に取り込まれたのは' + candidates[0].ingested + 'の' + name + 'です。')
-        : t(name + ' is the highest ranked dataset with this field (rank ' + rank + ').',
+          'この項目を持つレコードのうち、最後に取り込まれたのは' + name + 'のレコードです。取り込み時刻は' + candidates[0].ingested + 'です。')
+        : t(name + ' is the highest-ranked dataset with this field (rank ' + rank + ').',
           'この項目を持つデータのうち、優先順位が最も高いのは' + rank + '位の' + name + 'です。');
     const alternatives = candidates.slice(1).map(r => sourceName(r.id) + ' (' + valueName(r.values[selected]) + ')');
     get('reason').textContent = why + (alternatives.length
@@ -200,10 +200,10 @@
     get('summary').textContent = (count === 0
       ? t('Both methods return the same values.', 'どちらの方法でも4項目の値は一致します。')
       : t(count === 1 ? 'One value differs.' : count + ' values differ.', '2つの方法で' + count + '項目の値が異なります。')) +
-      (same ? t(result.matches ? ' Both qualify for Tokyo Gold.' : ' Both fall outside Tokyo Gold.',
-        result.matches ? 'どちらも東京のゴールド会員に該当します。' : 'どちらも東京のゴールド会員の対象外です。') :
-        t(' Only ' + methodName(model.time.matches ? 'time' : 'priority') + ' qualifies for Tokyo Gold.',
-          methodName(model.time.matches ? 'time' : 'priority') + 'だけが東京のゴールド会員に該当します。'));
+      (same ? t(result.matches ? ' The member qualifies for Tokyo Gold under both policies.' : ' Neither policy includes this member in Tokyo Gold.',
+        result.matches ? 'どちらのポリシーでも、この会員は東京のゴールド会員に該当します。' : 'どちらのポリシーでも、この会員は東京のゴールド会員の対象外です。') :
+        t(' The member qualifies for Tokyo Gold only under the “' + methodName(model.time.matches ? 'time' : 'priority') + '” policy.',
+          methodName(model.time.matches ? 'time' : 'priority') + 'の場合だけ、この会員は東京のゴールド会員に該当します。'));
   }
 
   for (const id of [...methodIds, 'delay']) get(id).addEventListener('change', render);

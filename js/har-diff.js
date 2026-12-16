@@ -210,13 +210,13 @@
       const added = result.fields.filter(f=>f.state==='new').length;
       const partial = result.services.some(s=>s.a.partial || s.b.partial);
       if (express) {
-        message = t('Purchase sends rose from 83 to 100. Does each order appear exactly once? The counts alone cannot tell.',
-          '購入の送信は83件から100件に増えました。全注文を1回ずつ計測できたかは件数だけでは判断できません。');
+        message = t('Purchase requests rose from 83 to 100. Check the order IDs to see whether each order appears exactly once.',
+          '購入リクエストは83件から100件に増えました。全注文を1回ずつ計測できたかは件数だけでは判断できません。');
       } else if (spec) {
         message=t('The second capture restores eVar155 and sends event160 once. Check the QA panel for value changes that field counts miss.',
           '修正後は eVar155 を追加し、event160 の送信を1回にしました。件数に表れない値の変更は上の仕様照合で確認できます。');
       } else if (example) {
-        message = t('Sample checkout · One fewer repeat candidate. We detected eVar4 only before the fix and eVar9 only after. Was that switch intentional?',
+        message = t('Sample checkout · The number of possible repeats fell by one. We detected eVar4 only before the fix and eVar9 only after. Was that switch intentional?',
           '購入サンプル · 重複候補は1件減りました。eVar4は修正前のみ、eVar9は修正後のみ検出しました。意図した変更か確認しましょう。');
       } else {
         message = t('Recognized field and event names by service · Before only '+missing+' · After only '+added+'.',
@@ -232,8 +232,8 @@
       drawList();
     } else if (captures.before.data || captures.after.data) {
       message = captures.before.data
-        ? t('A is ready. Choose the after capture in B to compare.', '修正前のAを読み込みました。Bに修正後のHARを追加してください。')
-        : t('B is ready. Choose the before capture in A to compare.', '修正後のBを読み込みました。Aに修正前のHARを追加してください。');
+        ? t('A is ready. Add the HAR file recorded after the fix to B to compare the two.', '修正前のAを読み込みました。Bに修正後のHARを追加してください。')
+        : t('B is ready. Add the HAR file recorded before the fix to A to compare the two.', '修正後のBを読み込みました。Aに修正前のHARを追加してください。');
     }
     get('status').textContent = message;
   }

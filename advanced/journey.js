@@ -135,28 +135,28 @@
         </label>
       </div>
       <div class="row">
-        <button id="jr-missing" aria-pressed="${s.omit}">${t('Drop cart event','カート追加を欠損させる')}</button>
-        <button id="jr-example">${t('Shared browser example','共有ブラウザーの例')}</button>
+        <button id="jr-missing" aria-pressed="${s.omit}">${t('Omit the add-to-cart event','カート追加の記録を除く')}</button>
+        <button id="jr-example">${t('Shared browser example','共有ブラウザの例')}</button>
         <button data-moment="45">10:45</button><button data-moment="90">11:30</button>
       </div>
       <div id="jr-context" class="small mono"></div>
       <div id="jr-summary" aria-live="polite"></div>
       <section class="panel stack">
         <h2>${t('Reconstructed path','復元した経路')}</h2>
-        <p class="small muted">${t('Filled circles are included. Open circles are withheld. The line shows sequence, not proof of a single shopper. Numbers match the evidence below.', '塗りつぶした点が採用した記録、白抜きの点が除外した記録です。線は順序を示し、同一人物とは限りません。番号は下の証拠と対応します。')}</p>
+        <p class="small muted">${t('Filled circles mark the records we included. Open circles mark those we excluded. The line shows the sequence of events, which may involve more than one shopper. The numbers correspond to the records below.', '塗りつぶした点は採用した記録、白抜きの点は除外した記録です。線は操作の順序を示しますが、すべて同じ人の操作とは限りません。番号は下の表と対応しています。')}</p>
         <div id="jr-chart"></div><div class="note" id="jr-note"></div>
         <div id="jr-compare"></div>
       </section>
       <section class="panel stack">
         <h2>${t('Evidence for each link','紐付けの根拠')}</h2>
-        <p class="small muted">${t('P = member, E and N = browser before and after a new cookie, A = app, B = saved basket, R = receipt. A repeated event ID counts once.', 'Pは会員、EとNはCookie更新前後のブラウザー、Aはアプリ、Bは保存したカート、Rはレシートです。同じイベントIDは一度だけ数えます。')}</p>
+        <p class="small muted">${t('P = member, E and N = browser before and after a new cookie, A = app, B = saved basket, R = receipt. A repeated event ID counts once.', 'Pは会員、EとNはCookie更新前後のブラウザ、Aはアプリ、Bは保存したカート、Rはレシートです。同じイベントIDは一度だけ数えます。')}</p>
         <div id="jr-table" class="table-wrap"></div>
         <p id="jr-count" class="small mono"></p>
         <div class="row"><button id="jr-identity">${t('Inspect this member →','会員のID統合を確認 →')}</button>
           <button id="jr-processing">${t('Trace this order →','注文の処理を確認 →')}</button></div>
         <details><summary>${t('What the simulation assumes','このモデルの前提')}</summary>
-          <p>${t('The order ID, account, date, final channel and value come from the shared ledger. The earlier visit, basket handoff and store collection are synthetic extensions. A pickup is a fulfilment event, never a second purchase. Times are JST.','注文ID、会員、日付、最終チャネル、金額は共通の台帳を使います。先行する訪問、カート引き継ぎ、店頭での受け取りはこの演習で追加した架空の記録です。受け取りは二重に売上に含めません。時刻は日本時間です。')}</p>
-          <p>${t('Start with a known member. At each replay time, search all records received so far for a shortest chain of matching IDs. The guarded rule blocks any key claimed by two members and excludes other accounts. A linked row is a candidate, not a confirmed action. First touch uses the earliest matched campaign by event time.', '指定会員を起点に、再生時刻までに受信した記録を幅優先探索し、IDで結べる最短経路を求めます。競合除外では複数の会員が利用したキーと別会員の行を使いません。間接照合は候補であり、行動の確証ではありません。初回接触は発生時刻が最も早い広告流入を採用します。')}</p>
+          <p>${t('The shared ledger supplies the order ID, member, date, final channel and amount. This exercise adds a fictional earlier visit, a saved cart transfer and an in-store pickup. Picking up an order does not count as another purchase. All times are in JST.','注文ID、会員、日付、最終チャネル、金額は共通の受注台帳から取得します。購入前の訪問、カートの引き継ぎ、店頭での受け取りは、この演習で追加した架空の記録です。店頭での受け取りは新たな購入として数えません。時刻は日本時間です。')}</p>
+          <p>${t('Start with a known member. At each point in the replay, search the records received so far for the shortest chain of matching IDs. Excluding disputed links removes keys shared by multiple members and records tied to other accounts. An indirect link can suggest who took an action, but it cannot prove it. The earliest matched campaign by event time gets first-touch credit.', '指定した会員を起点に、再生時刻までに届いた記録から、IDでつながる最短経路を幅優先探索で求めます。「競合リンクを除外」では、複数の会員が使ったキーと別の会員の記録を除きます。間接的に照合できても、本人の行動とは断定できません。初回接触には、照合できたキャンペーンのうち発生時刻が最も早いものを採用します。')}</p>
         </details>
       </section>
     </div>`;
@@ -181,13 +181,13 @@
         [t('Payment observed','決済確認額'),paid ? amount : '—']]);
       get('chart').innerHTML = chart(r,s,t);
       const notes = [];
-      if (o.reason === 'consent') notes.push(t('Consent is unknown. Only operational records are available. No browser or app events are joined.', '同意状態が不明のため、業務記録だけを表示します。ブラウザーやアプリの記録は結合しません。'));
-      if (r.risky) notes.push(t('Another member’s sign-out entered this path. Compare with the rule that blocks disputed keys.', '別会員のログアウトが混入しました。競合リンクを除外した場合と比較してください。'));
-      else if (r.disputed.size) notes.push(t('Two members used the same browser. Withhold the anonymous landing until another identifier resolves it.', '同じブラウザーを2人の会員が使っています。別のIDで確認できるまで匿名の流入は保留です。'));
-      if (r.gap) notes.push(t('The basket was saved but no matching add has arrived. Check late events before inferring a missing step.', 'カート保存に対応する追加操作が見当たりません。欠損と判断する前に遅着を確認してください。'));
+      if (o.reason === 'consent') notes.push(t('Consent is unknown. Only operational records are available. No browser or app events are joined.', '同意状態が不明のため、業務記録だけを表示します。ブラウザやアプリの記録は結合しません。'));
+      if (r.risky) notes.push(t('Another member’s sign-out appears in this path. See what changes when you exclude disputed links.', '別の会員のログアウト記録が混ざっています。「競合リンクを除外」を選んだ場合と比較してください。'));
+      else if (r.disputed.size) notes.push(t('Two members used this browser. Leave the anonymous visit unassigned until another ID identifies the visitor.', '2人の会員が同じブラウザを使っています。匿名の訪問は、別のIDで本人を確認できるまで照合を保留します。'));
+      if (r.gap) notes.push(t('The cart was saved, but we have no record of an item being added. Check for delays before concluding that the event is missing.', 'カートの保存記録はありますが、商品を追加した記録が見当たりません。記録が欠けていると判断する前に、到着が遅れていないか確認してください。'));
       if (s.sort === 'received' && r.included.some((e,i)=>i && e.at < r.included[i-1].at))
-        notes.push(t('A late record changes the apparent sequence. Sort by event time to restore it.', '遅着で順番が逆転しました。発生時刻順に戻して確認してください。'));
-      if (!notes.length) notes.push(t('Compare 10:45 with 11:30. Which steps arrived after payment? Try dropping the cart event and replaying the same window.', '10:45と11:30を比較し、決済後に届いた操作を探してください。カート追加を欠損させて同じ時間帯を再生できます。'));
+        notes.push(t('An event arrived late. Sort by event time to see the order in which the actions took place.', '記録が遅れて届いたため、操作の順序が入れ替わっています。発生時刻順に並べ直して確認してください。'));
+      if (!notes.length) notes.push(t('Compare 10:45 with 11:30. Which events arrived after payment? Omit the add-to-cart event and replay the same period.', '10:45と11:30の記録を比較し、決済後に届いたイベントを探してください。次に、カート追加の記録を除いて同じ時間帯を再生してみましょう。'));
       get('note').textContent = notes.join(' ');
       get('compare').innerHTML = `<div class="table-wrap"><table><thead><tr>
         <th>${t('Rule','ルール')}</th><th>${t('Included','採用')}</th><th>${t('Conflicts','競合')}</th><th>${t('First touch','初回接触')}</th></tr></thead>
@@ -202,7 +202,7 @@
           <td style="color:${color(row)}">${t(...text[row.verdict])}</td>
           <td class="mono">${row.path.join(' → ') || '—'}</td></tr>`).join('') ||
           `<tr><td colspan="7">${t('No records received yet.','未受信です。')}</td></tr>`}</tbody></table>`;
-      get('count').textContent = t(`${r.pending} pending receipts · ${r.retries} repeats removed`,`未到着 ${r.pending}件 · 重複除外 ${r.retries}件`);
+      get('count').textContent = t(`${r.pending} events pending · ${r.retries} duplicates removed`,`未到着 ${r.pending}件 · 重複除外 ${r.retries}件`);
     }
     function pick(order) {
       s.order = shared.orderId = order.id;

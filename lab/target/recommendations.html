@@ -20,22 +20,22 @@
   <header data-lab-header></header>
   <main class="lab-main" data-scenario="recommendations">
     <section class="lab-intro">
-      <p class="lab-kicker"><a href="/lab/target/" data-ja="← Target一覧">← Target activities</a> · 07 / 07</p>
+      <p class="lab-kicker"><a href="/lab/target/" data-ja="← Target アクティビティ一覧">← Target activities</a> · 07 / 07</p>
       <h1 data-ja="Recommendations">Recommendations</h1>
-      <p data-ja="サンプル商品を選んで、Targetがどの商品をおすすめするかを確認します。">Choose a sample product and check which items Target recommends.</p>
+      <p data-ja="サンプル商品を選び、Target がおすすめする商品を確認します。">Choose a sample product and check which items Target recommends.</p>
     </section>
-    <noscript>Enable JavaScript to test delivery. 検証にはJavaScriptが必要です。</noscript>
+    <noscript>Enable JavaScript to test delivery. 検証には JavaScript が必要です。</noscript>
     <div class="lab-grid target-grid">
       <section class="controls panel lab-panel" aria-labelledby="settings-heading">
         <h2 id="settings-heading" data-ja="配信設定">Delivery settings</h2>
-        <p data-ja="計測を許可するとAdobe Targetから体験を取得します。このページから本番のAnalyticsへの送信はありません。設定の変更はこのサイトの他のタブにも反映されます。">Allow measurement to request an experience from Adobe Target. This page sends no production Analytics events. Your choice applies across tabs on this site.</p>
+        <p data-ja="計測を許可すると、Adobe Target に配信をリクエストします。このページから Adobe Analytics の本番環境にイベントを送ることはありません。計測設定は、このサイトを開いているほかのタブにも反映されます。">If you allow measurement, this page requests an experience from Adobe Target. It sends no events to the production Analytics report suite. Your choice applies across all tabs for this site.</p>
         <div class="lab-actions">
           <button id="allow" class="lab-button" data-ja="計測を許可">Allow measurement</button>
-          <button id="deny" class="lab-button secondary" data-ja="拒否・同意を撤回">Decline or withdraw</button>
+          <button id="deny" class="lab-button secondary" data-ja="拒否または同意を撤回">Decline or withdraw consent</button>
         </div>
         <p id="status" role="status">Checking your choice…</p>
         <div class="selection">
-          <label for="product" data-ja="検証商品">Sample product</label>
+          <label for="product" data-ja="サンプル商品">Sample product</label>
           <select id="product" aria-describedby="selection-note">
             <option value="notebook">Lab Notebook</option>
             <option value="mug">Lab Mug</option>
@@ -43,7 +43,7 @@
             <option value="pen">Lab Pen</option>
           </select>
           <p class="lab-note"><code>entity.id = <span id="shop-item-id">ts-lab-notebook</span></code> · <a id="shop-link" href="/lab/shop.html" data-ja="模擬ショップで表示">View in sample shop</a></p>
-          <p id="selection-note" class="lab-note" data-ja="選択後に「配信を再確認」を押します。選んだ商品の情報だけをTargetの商品カタログへ送ります。">Choose an item and check delivery again. Only the selected product goes to the Target catalog.</p>
+          <p id="selection-note" class="lab-note" data-ja="商品を選んで「配信を再確認」を押します。Target の商品カタログには、選んだ商品の情報だけを送信します。">Choose a product, then select “Check delivery again”. The lab sends details of only that product to the Target catalog.</p>
         </div>
         <div class="lab-actions">
           <button id="request" class="lab-button secondary" disabled data-ja="配信を再確認">Check delivery again</button>
@@ -57,21 +57,21 @@
       <div class="delivery">
         <section class="experiment" aria-label="Adobe Target">
           <div id="target-primary" class="stage">
-            <p class="lab-kicker eyebrow"><span class="fallback-en">Default experience</span><span class="fallback-ja">デフォルトの体験</span></p>
-            <h2 id="mvt-heading"><span class="fallback-en">Experience preview</span><span class="fallback-ja">検証する体験を待っています。</span></h2>
-            <p><span class="fallback-en">Offers from Target appear here.</span><span class="fallback-ja">Targetのオファーが届くと、この領域に表示します。</span></p>
+            <p class="lab-kicker eyebrow"><span class="fallback-en">Default experience</span><span class="fallback-ja">標準のエクスペリエンス</span></p>
+            <h2 id="mvt-heading"><span class="fallback-en">Experience preview</span><span class="fallback-ja">エクスペリエンスのプレビュー</span></h2>
+            <p><span class="fallback-en">Offers from Target appear here.</span><span class="fallback-ja">Target から届いたオファーをここに表示します。</span></p>
           </div>
         </section>
         <section class="panel lab-panel">
           <h2 data-ja="検証結果">Results</h2>
           <div class="metrics">
-            <div><small data-ja="受信した提案">Received</small><strong id="proposal-count">0</strong></div>
-            <div><small data-ja="表示">Displayed</small><strong id="render-count">0</strong></div>
-            <div><small data-ja="成果送信">Conversions</small><strong id="conversion-count">0</strong></div>
+            <div><small data-ja="受信数">Received</small><strong id="proposal-count">0</strong></div>
+            <div><small data-ja="表示数">Displayed</small><strong id="render-count">0</strong></div>
+            <div><small data-ja="成果送信数">Conversions</small><strong id="conversion-count">0</strong></div>
           </div>
-          <p class="lab-note" data-ja="提案の受信、表示、成果送信を区別します。Edge応答の確認後、Targetのレポートへの反映を別途確認してください。">These counts track proposals, displays and conversions. After an Edge response, check Target reporting separately.</p>
+          <p class="lab-note" data-ja="受信数と表示数は直近の配信リクエストの結果です。成果送信数は、ページを開いてから Edge が正常に応答した成果イベントの累計です。集計結果は Target のレポートで確認してください。">Received and Displayed reflect the latest request. The conversion total includes each successful Edge response to a conversion event since the page loaded. Verify the results in the Target report.</p>
           <details>
-            <summary id="log-label" data-ja="Target検証ログ">Target activity log</summary>
+            <summary id="log-label" data-ja="Target の検証ログ">Target activity log</summary>
             <pre id="results" class="lab-log" tabindex="0" aria-labelledby="log-label">[]</pre>
           </details>
         </section>
@@ -79,11 +79,11 @@
     </div>
     <aside class="testing-note">
       <h2 data-ja="確認のポイント">What to check</h2>
-      <p data-ja="通常配信では同じ訪問者に同じ体験が表示される場合があります。特定の体験を指定するには、Targetの「アクティビティ QA」を使います。通常配信に戻るには「Target QAを終了」を選びます。">A returning visitor may see the same experience. Use Activity QA in Target to inspect a specific one. Select “Exit Target QA” to return to regular delivery.</p>
+      <p data-ja="再訪時も同じエクスペリエンスが表示されることがあります。特定のエクスペリエンスを確認するには、Target の「アクティビティ QA」を使います。通常配信に戻るには「Target QAを終了」を選びます。">You may see the same experience on a return visit. Use Activity QA in Target to preview a specific experience. Select “Exit Target QA” to return to regular delivery.</p>
     </aside>
     <nav class="related" aria-labelledby="related-heading">
       <h2 id="related-heading" class="lab-kicker" data-ja="関連するラボ">Related labs</h2>
-      <a href="/lab/target/" data-ja="Target一覧">All Target activities</a>
+      <a href="/lab/target/" data-ja="Target アクティビティ一覧">All Target activities</a>
       <a href="/lab/web-sdk.html">Web SDK Lab</a>
       <a href="/1.html" data-ja="ブラウザ情報とクリック計測">Browser information and clicks</a>
       <a href="/#target-feed-validator" data-ja="Target Feed Validatorを試す">Try Target Feed Validator</a>

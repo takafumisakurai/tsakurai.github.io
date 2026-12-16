@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Compare two sanitized HAR captures in your browser. Check Adobe request counts, HTTP responses, possible repeats and changes to recognized fields.">
+  <meta name="description" content="Compare two sanitized HAR captures in your browser. Check request counts, HTTP responses, potential duplicates and changes to the fields Adobe receives.">
   <title>HAR Diff Analyzer | Takafumi Sakurai</title>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
@@ -26,7 +26,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/lab/har-diff.html">
   <meta property="og:title" content="HAR Diff Analyzer | Takafumi Sakurai">
-  <meta property="og:description" content="Compare two sanitized HAR captures in your browser. Check Adobe request counts, HTTP responses, possible repeats and changes to recognized fields.">
+  <meta property="og:description" content="Compare two sanitized HAR captures in your browser. Check request counts, HTTP responses, potential duplicates and changes to the fields Adobe receives.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/har-diff.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -40,11 +40,11 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="通信の比較 · ブラウザ内で処理">Request comparison · Runs locally</p>
       <h1>HAR Diff Analyzer</h1>
-      <p data-ja="購入の二重送信を直したとき、必要な変数まで消えていませんか？ 2つのHARを比較し、修正前後の通信を1件ずつ確認できます。">Did fixing a repeated purchase request also remove an important variable? Compare two captures and inspect the requests on either side.</p>
+      <p data-ja="購入の二重送信を直したとき、必要な変数まで消えていませんか？ 2つのHARを比較し、修正前後の通信を1件ずつ確認できます。">Did the fix for duplicate purchase requests also remove a variable you need? Compare two HAR files and inspect the requests before and after the change.</p>
     </section>
     <noscript>Enable JavaScript to analyze captures. HAR解析にはJavaScriptが必要です。</noscript>
     <div class="hd-help">
-      <p class="lab-note" id="hd-guide" data-ja="機密情報を除いた検証用HARを各欄に1つずつ選択、またはドロップします。各8 MiB・10,000件まで。HARは送信・保存せず、取得したURLや値も表示しません。">Drop or choose one sanitized test .har per side, up to 8 MiB and 10,000 entries each. HARs stay in memory. Captured URLs and values stay hidden.</p>
+      <p class="lab-note" id="hd-guide" data-ja="機密情報を取り除いた検証用HARファイルを各欄で選ぶか、ドラッグ＆ドロップしてください。1ファイルあたり8 MiB、10,000件までです。ファイルは送信・保存せず、記録されたURLや値も表示しません。">Choose a sanitized test HAR file or drag it into a slot. Use one file per slot. Each file can contain up to 10,000 entries and must be 8 MiB or smaller. Files stay in memory, and the tool hides captured URLs and values.</p>
       <div class="lab-actions">
         <button type="button" class="lab-button secondary" id="hd-demo" data-ja="重複送信の例">Duplicate send</button>
         <button type="button" class="lab-button secondary" id="hd-express" data-ja="17件欠損の例">17 missing orders</button>
@@ -86,19 +86,19 @@
       <div id="har-spec" class="lab-grid"></div>
       <details class="hs-rules">
         <summary data-ja="照合する項目と期待値">Fields and expected values</summary>
-        <p data-ja="AppMeasurement はホームの「主な作品」から「消えた17件の注文」を開きます。Web SDK はラボのテストクリックです。全件で eVar158=true、eVar161=qa を確認します。">Open the missing orders project from Selected projects on the QA home page. In the Web SDK lab, send one test click. All four checks expect eVar158=true and eVar161=qa.</p>
+        <p data-ja="AppMeasurement は、検証用ホームの「主な作品」から「Technical Support Lab」を開いて確認します。Web SDK の検証では、ラボでテストクリックを1回送信します。全件で eVar158=true、eVar161=qa を確認します。">On the QA home page, open Technical Support Lab under Selected projects. In the Web SDK lab, send one test click. All four checks expect eVar158=true and eVar161=qa.</p>
         <ul>
           <li>A2 · event151 · <code>eVar151=portfolio, eVar152=page_view, pageName=tsakurai:portfolio</code></li>
           <li>A3 · event152 · <code>eVar151=portfolio, eVar152=navigation_click, eVar154=projects, eVar155=incident</code></li>
           <li>W2 · event151 · <code>eVar151=lab, eVar152=web_sdk_page_view</code></li>
           <li>W3 · event160 · <code>eVar151=lab, eVar152=web_sdk_click, eVar154=web-sdk-lab-button, linkType=o</code></li>
         </ul>
-        <p data-ja="項目の検出にはイベント番号または eVar152 を使います。Web SDK は data.__adobe.analytics の各イベントを個別に確認します。複数回の操作や匿名化による値の変更も、重複候補や不一致の原因になります。">Detection uses the event number or eVar152. Checks run on each Web SDK data.__adobe.analytics object separately. Repeated actions or redaction can explain apparent repeats or differences.</p>
+        <p data-ja="項目の検出にはイベント番号または eVar152 を使います。Web SDK は data.__adobe.analytics の各イベントを個別に確認します。複数回の操作や匿名化による値の変更も、重複候補や不一致の原因になります。">Detection uses the event number or eVar152. Checks run on each Web SDK data.__adobe.analytics object separately. Repeating an action or redacting a value can produce an apparent duplicate or mismatch.</p>
       </details>
-      <p class="lab-note" data-ja="未検出は対象の通信内で見つからなかった項目です。記録の欠落やイベントの混在で判定できない場合は保留します。同意、送信先、Workspace への反映は別に確認してください。">Missing items were not found in the selected capture. Partial or conflicting data can leave a check inconclusive. Verify consent, routing and Workspace reporting separately.</p>
+      <p class="lab-note" data-ja="「未検出」は、対象の通信に該当する項目が見つからなかったことを示します。記録の欠落やイベントの混在で判定できない場合は保留します。同意、送信先、Workspace への反映は別に確認してください。">“Missing” means the item was absent from the selected capture. Partial or conflicting data can leave a check inconclusive. Verify consent, routing and Workspace reporting separately.</p>
       <div class="hs-share">
         <button id="har-export" type="button" class="lab-button" aria-describedby="har-privacy" data-ja="共有用CSVを保存" disabled>Save summary CSV</button>
-        <p class="lab-note" id="har-privacy" data-ja="両欄の通信件数、エラー件数、仕様上の項目名と判定を出力します。ファイル名、URL、Cookie、ID、送信値は含みません。">Exports service counts, errors, expected field names and findings for both slots. No filenames, URLs, cookies, visitor IDs or captured values.</p>
+        <p class="lab-note" id="har-privacy" data-ja="両欄の通信件数、エラー件数、仕様上の項目名と判定を出力します。ファイル名、URL、Cookie、ID、送信値は含みません。">The CSV lists request counts by service, errors, expected field names and findings for both captures. It excludes filenames, URLs, cookies, visitor IDs and captured values.</p>
       </div>
       <div class="lab-actions hs-links">
         <a id="har-reference" href="/reference.html" data-ja="計測設計を確認 ↗">Measurement reference ↗</a>
@@ -108,7 +108,7 @@
     </details>
     <div id="hd-views" role="group" aria-label="Capture view">
       <button id="hd-inspect-before" type="button" aria-controls="har-timeline"><span aria-hidden="true">A</span><span data-ja="修正前を調べる">Inspect before</span></button>
-      <button id="hd-compare" type="button" aria-controls="hd-comparison"><span aria-hidden="true">A → B</span><span data-ja="差分を比較">Compare both</span></button>
+      <button id="hd-compare" type="button" aria-controls="hd-comparison"><span aria-hidden="true">A → B</span><span data-ja="前後を比較">Compare both</span></button>
       <button id="hd-inspect-after" type="button" aria-controls="har-timeline"><span aria-hidden="true">B</span><span data-ja="修正後を調べる">Inspect after</span></button>
     </div>
     <div id="har-timeline" hidden>
@@ -149,11 +149,11 @@
         <section class="lab-panel" aria-labelledby="hd-volume">
           <h2 id="hd-volume" data-ja="サービス別の通信">Requests by service</h2>
           <div class="hd-summary" id="hd-services"></div>
-          <p class="lab-note" data-ja="数値は修正前 → 修正後の順です。HTTPの正常応答だけでは、レポートへの反映は確認できません。">Numbers run from before to after. A successful HTTP response alone cannot confirm reporting.</p>
+          <p class="lab-note" data-ja="数値は修正前 → 修正後の順です。HTTPの正常応答だけでは、レポートへの反映は確認できません。">The first count is from before the fix and the second is from after it. A successful HTTP response alone cannot tell you whether an event reached a report.</p>
         </section>
         <section class="lab-panel" aria-labelledby="hd-fields">
           <h2 id="hd-fields" data-ja="項目とイベント">Fields and events</h2>
-          <p class="lab-note" data-ja="項目ごとに、検出した通信の件数を示します。同じ通信で複数回検出しても1件です。下線付きの件数を選ぶと、該当する通信を開けます。">Each request counts once per recognized name. Select an underlined count to inspect those requests.</p>
+          <p class="lab-note" data-ja="項目ごとに、検出した通信の件数を示します。同じ通信で複数回検出しても1件です。下線付きの件数を選ぶと、該当する通信を開けます。">Each count shows how many requests contained the field or event, even if it appeared more than once in a request. Select an underlined count to inspect those requests.</p>
           <div class="hd-controls">
             <div role="group" aria-label="Filter fields and events by service" id="hd-filters">
               <button type="button" id="hd-all" data-ja="すべて">All</button>
@@ -161,7 +161,7 @@
               <button type="button" id="hd-edge">Web SDK</button>
               <button type="button" id="hd-target">Target</button>
             </div>
-            <label><input type="checkbox" id="hd-changed" checked><span data-ja="変化ありのみ">Changes only</span></label>
+            <label><input type="checkbox" id="hd-changed" checked><span data-ja="変更ありのみ">Changes only</span></label>
           </div>
           <p id="hd-count" class="lab-note" role="status"></p>
           <div id="hd-list"></div>
@@ -174,14 +174,14 @@
       </div>
     </div>
     <div class="hd-next" id="hd-case" hidden>
-      <p data-ja="架空の注文100件で、通常購入83件と簡易購入17件の両方を送信するようにした例です。次は注文IDと照らし合わせ、1件ずつ計上されたか確認します。">The sample replays 100 orders with tracking enabled for both checkout routes. Check each order ID to verify that all 83 standard and 17 express orders were counted once.</p>
-      <a href="/lab/reconcile.html#express-fixed" data-ja="修正後の注文を突合 →">Reconcile the test orders →</a>
+      <p data-ja="通常購入83件と簡易購入17件の両方を計測対象にして、架空の注文100件を再現しました。注文IDごとに照合し、各注文が1回ずつ計上されたか確認しましょう。">The sample replays 100 orders with tracking enabled for both checkout routes. Check each order ID to verify that all 83 standard and 17 express orders were counted once.</p>
+      <a href="/lab/reconcile.html#express-fixed" data-ja="修正後の注文を照合 →">Reconcile the test orders →</a>
     </div>
     <details class="lab-panel har-method">
       <summary data-ja="検出方法と制限">How detection works</summary>
       <p data-ja="GETとPOSTのうち、Analyticsの /b/ss/、Web SDKの /ee/ 配下の interact と collect、Targetの /rest/v1/delivery に合う通信を候補として表示します。独自パスなどは対象外です。Web SDK経由のTarget配信はWeb SDKとして表示します。">This view recognizes GET and POST requests matching Analytics /b/ss/, Web SDK interact and collect under /ee/, and Target /rest/v1/delivery. Custom paths can be missed. Target calls through Web SDK appear under Web SDK.</p>
-      <p data-ja="行番号は元のHARの順番です。開始時刻の早い順に並べ、棒の位置と長さはページ内の最初の開始から最後の終了までの時間に対する比率で示します。開始時刻や所要時間が不明な場合は棒を省きます。">Row numbers refer to the original HAR. The list is sorted by start time. Each bar spans a request within the interval from the first start to the last finish on the current page. Missing times leave the bar blank.</p>
-      <p data-ja="同じ宛先・方式・送信内容の通信が1秒以内に続くと後の行に印を付けます。リクエストIDなど一部の差を無視するため、再試行や正当な連続操作を含む場合があります。HTTP 400以上、応答コード不明も確認対象です。2xxでも集計への反映は別途確認してください。">A second matching send within one second gets a repeat flag. Comparison uses destination, method and payload, ignoring some changing fields such as request IDs. Retries and legitimate actions can also match. HTTP 400 and above or missing status codes are flagged. Check reporting separately even for a 2xx response.</p>
+      <p data-ja="通信は開始時刻順に並び、行番号は元のHARと同じです。棒の位置は開始時刻、長さは所要時間を示します。時間軸の範囲は、このページで最も早い開始時刻から最も遅い終了時刻までです。開始時刻や所要時間が不明な場合は棒を省きます。">Requests appear in order of start time and retain their original HAR row numbers. Each bar shows when a request started and how long it took. The timeline spans the earliest start to the latest finish on this page. Requests with missing timing data have no bar.</p>
+      <p data-ja="宛先、HTTPメソッド、送信内容が一致する通信が1秒以内に続くと、2件目の行に印を付けます。リクエストIDなど一部の差を無視するため、再試行や正当な連続操作を含む場合があります。HTTP 400以上、応答コード不明も確認対象です。2xxでも集計への反映は別途確認してください。">The analyzer flags a second matching request within one second as a possible repeat. It compares the destination, method and payload, ignoring fields that can change, such as request IDs. Retries and legitimate actions can also match. HTTP 400 and above or missing status codes are flagged. Check reporting separately even for a 2xx response.</p>
       <p data-ja="表示するのは許可した変数名やイベント名、XDMの既知の項目のみです。アーカイブ内のCookieやヘッダー、レスポンス本文は調査しません。大きな送信内容や未対応の形式は解析を省略します。">Only recognized variable names, event names and XDM fields are shown. The analyzer ignores cookies, headers and response bodies. Large or unsupported request payloads can be skipped.</p>
       <div class="lab-actions">
         <a href="https://experienceleague.adobe.com/en/docs/analytics/implementation/validate/debugging" target="_blank" rel="noopener noreferrer">Adobe Analytics ↗</a>
@@ -191,9 +191,9 @@
     </details>
     <details class="lab-panel hd-notes">
       <summary data-ja="比較の方法と制限">How to interpret the comparison</summary>
-      <p data-ja="同じ操作・同じ記録範囲で比較してください。Analyticsの /b/ss/、Web SDKの /ee/ 配下の interact と collect、Targetの /rest/v1/delivery のGET・POSTが対象です。独自パスや未対応の形式は検出できない場合があります。">Record the same action over comparable windows. This tool checks GET and POST requests to Analytics /b/ss/, Web SDK interact and collect under /ee/, and Target /rest/v1/delivery. Custom paths or unsupported formats can be missed.</p>
-      <p data-ja="同じ宛先、方式、送信内容の通信が1秒以内に続くと重複候補に数えます。一部の可変IDは除外します。再試行や正当な連続操作も含まれます。">Repeat candidates are matching requests within a second, based on destination, method and payload, ignoring some changing IDs. Retries and legitimate actions can also match.</p>
-      <p data-ja="比較はサービス単位の集計です。個別の通信どうしを対応付けません。既知の項目名だけを対象とし、値の違いや未対応の項目は判定しません。1件につき最大48項目で、大きな本文や読み取れないデータは解析を省略します。">Each service is compared in aggregate. Requests are not paired individually. Only recognized names are counted, up to 48 per request. Value changes and unrecognized fields are outside scope. Large or unreadable payloads may be skipped.</p>
+      <p data-ja="同じ操作・同じ記録範囲で比較してください。Analyticsの /b/ss/、Web SDKの /ee/ 配下の interact と collect、Targetの /rest/v1/delivery のGET・POSTが対象です。独自パスや未対応の形式は検出できない場合があります。">Record the same action before and after the change, using similar time windows. This tool checks GET and POST requests to Analytics /b/ss/, Web SDK interact and collect under /ee/, and Target /rest/v1/delivery. Custom paths or unsupported formats can be missed.</p>
+      <p data-ja="宛先、HTTPメソッド、送信内容が一致する通信が1秒以内に続くと、重複候補として数えます。リクエストごとに変わる一部のIDは比較から除きます。再試行や正当な連続操作も含まれます。">Two requests within one second of each other may be duplicates if their destinations, methods and payloads match. The comparison ignores some IDs that change between requests. Retries and legitimate actions can also match.</p>
+      <p data-ja="サービスごとの合計を比較します。個々の通信を1対1で照合する機能はありません。既知の項目名だけを対象とし、値の違いや未対応の項目は判定しません。1件につき最大48項目で、大きな本文や読み取れないデータは解析を省略します。">The tool compares totals by service without pairing individual requests. It counts up to 48 recognized field and event names per request. It ignores changes in values and skips unrecognized fields. Large or unreadable payloads may be skipped.</p>
     </details>
     <div class="lab-actions hd-links">
       <a href="/lab/incident.html" data-ja="注文17件の計測漏れを調べる →">Investigate 17 missing orders →</a>

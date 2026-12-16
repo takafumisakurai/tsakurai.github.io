@@ -106,14 +106,14 @@
   });
 
   function hint(batch) {
-    if (batch.pass) return t('Every order has one send. All four control events stayed silent.', '全注文で1件ずつ送信し、対照テスト4件の送信もゼロです。');
+    if (batch.pass) return t('The rules sent each order once. None of the four control events triggered a request.', '100件の注文を1回ずつ送信できました。対照テスト4件では送信はありませんでした。');
     if (batch.blocked < batch.checks) return t('A purchase was sent at checkout start. Check the event on each sender.', '購入開始時に送信されています。送信するルールのイベントを確認しましょう。');
     if (batch.duplicate) return t('Two rules send the same purchase. Keep only one send action.', '2つのルールが同じ購入を送信しています。送信を1つにまとめましょう。');
     const path = batch.results.express.sends === 0 ? 'express' : 'standard';
     const reason = batch.results[path].steps.map(step => step.outcome);
     const pathName = path === 'express' ? t('Express', '簡易購入') : t('Standard', '通常購入');
-    if (reason.includes('excluded')) return pathName + t(' orders miss a condition. Check which paths each rule allows.', 'が条件から外れています。両ルールの対象を確認しましょう。');
-    if (reason.includes('unmatched')) return t('A rule listens for checkout start. Check which event should trigger the purchase.', '購入開始を待つルールがあります。どのイベントで購入を記録すべきか確認しましょう。');
+    if (reason.includes('excluded')) return pathName + t(' orders fail a rule condition. Check which checkout paths each rule allows.', 'が条件から外れています。両ルールの対象を確認しましょう。');
+    if (reason.includes('unmatched')) return t('A rule listens for checkout start. Check which event should trigger the purchase.', '購入開始時に実行されるルールがあります。どのイベントで購入を記録すべきか確認しましょう。');
     if (reason.includes('empty') && reason.includes('prepared')) return t('Send runs before Prepare. Try reversing the rule order.', 'データ作成より先に送信が実行されます。順序を逆にしてみましょう。');
     if (reason.includes('empty')) return t('No rule prepares the purchase payload. Add a Prepare action before sending.', '購入データが作成されません。送信前にデータを作成しましょう。');
     return t('The payload is ready but no rule sends it. Check the actions.', 'データは作成済みですが送信されません。アクションを確認しましょう。');

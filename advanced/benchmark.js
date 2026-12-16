@@ -4,28 +4,28 @@
 
   // Topic, evidence text following the affected-row count, next verification, lexical anchors.
   const issues = [
-    ['Tags', 'had no send after checkout', 'で決済後の送信記録がありません', 'trace the checkout trigger', '決済時の発火条件を調べます', /trigger|checkout|決済|発火/i],
-    ['Consent', 'had no consent decision logged', 'で同意の判定記録がありません', 'review the consent history', '同意履歴を確認します', /consent|同意/i],
+    ['Tags', 'showed no request after checkout', 'で決済後の送信記録がありません', 'trace the checkout trigger', '決済時の発火条件を調べます', /trigger|checkout|決済|発火/i],
+    ['Consent', 'had no consent decision logged', 'で同意の有無を判定した記録がありません', 'review the consent history', '同意履歴を確認します', /consent|同意/i],
     ['Web SDK', 'had a blank currency field', 'で通貨が未入力でした', 'verify currency mapping', '通貨のマッピングを確認します', /currency|通貨/i],
     ['Datastream', 'went to the test destination', 'が検証用の送信先に届きました', 'check the routing table', '転送設定を調べます', /rout|destination|転送|送信先/i],
     ['Analytics', 'reused a purchase ID', 'で購入IDが重複しました', 'compare purchase IDs', '購入IDを照合します', /purchase id|購入id/i],
     ['CJA', 'fell outside the date filter', 'が日付フィルターの対象外でした', 'verify the reporting time zone', '集計のタイムゾーンを確認します', /date filter|time zone|日付|タイムゾーン/i],
-    ['Identity', 'shared a device with another account', 'で別アカウントと端末を共有していました', 'trace device links', '端末のリンクを確認します', /device|端末/i],
+    ['Identity', 'came from devices also used by another account', 'が別のアカウントでも使われた端末から送信されていました', 'trace device links', '端末のリンクを確認します', /device|端末/i],
     ['AEP', 'lacked a person ID', 'で人物IDが欠けていました', 'review the person ID field', '人物IDの項目を確認します', /person id|人物id/i],
     ['Target', 'had no display notification', 'に表示通知がありません', 'check the display callback', '表示通知の処理を確認します', /display|表示通知/i],
-    ['Attribution', 'lost their channel after a session boundary', 'でセッションをまたいでチャネルが外れました', 'review channel persistence', 'チャネルの保持期間を確認します', /channel|チャネル/i],
-    ['Classification', 'matched a revised campaign code', 'が更新後のキャンペーンコードに一致しました', 'compare campaign code versions', 'キャンペーンコードの版を比較します', /campaign|キャンペーン/i],
-    ['Edge', 'had no response in the capture', 'で通信ログに応答がありません', 'inspect the response log', '応答ログを確認します', /response|応答/i]
+    ['Attribution', 'lost their channel attribution when a new session began', 'で新しいセッションが始まった際にチャネル情報が引き継がれませんでした', 'review channel persistence', 'チャネルの保持期間を確認します', /channel|チャネル/i],
+    ['Classification', 'matched a revised campaign code', 'が更新後のキャンペーンコードに一致しました', 'compare campaign code versions', '変更前後のキャンペーンコードを比較します', /campaign|キャンペーン/i],
+    ['Edge', 'had no matching response in the network log', 'で通信ログに応答が記録されていません', 'inspect the response log', '応答ログを確認します', /response|応答/i]
   ];
   const stages = [
     ['Intake','受付時','Only this batch is available.', '今回の調査対象はこのバッチに限られます。', 'The wider impact is unknown.', '全体への影響は未確認です。', /sample|wider impact|サンプル|全体への影響/i],
-    ['Sandbox','検証後','The sandbox retest passed. Deployment is pending.', '検証は成功し、本番反映は保留中です。', 'The sandbox passed. Production is still unverified.', '検証は成功しました。本番での結果は未確認です。', /sandbox|検証/i],
-    ['Follow-up','事後確認','New records passed. Older records await review.', '新規分の確認は完了し、過去分は調査中です。', 'New records passed. Recovery of older records is unverified.', '新規分の確認は完了しました。過去分の復旧は未確認です。', /older|histor|過去/i]
+    ['Sandbox','検証後','The sandbox retest passed. Deployment is pending.', '検証は成功し、本番反映は保留中です。', 'The retest passed in the sandbox. We have not yet verified the results in production.', '検証は成功しました。本番での結果は未確認です。', /sandbox|検証/i],
+    ['Follow-up','事後確認','The new records passed our checks. Older records still need review.', '新規分の確認は完了し、過去分は調査中です。', 'The new records passed our checks. We have not yet confirmed whether the older records were restored.', '新しいデータは正常でした。過去のデータが復旧したかどうかは確認中です。', /older|histor|過去/i]
   ];
   const impacts = [
     ['Routine','通常','The team can wait for the next review.', '定例確認まで待てます。', 'I will follow up at the next review.', '次の定例でご報告します。', /follow up|next review|定例|次回/i],
     ['Blocked','業務停止','The finance team cannot close its books. Involve engineering.', '経理の締め処理が停止中です。技術部門と連携してください。', 'I will escalate to engineering now.', '直ちに技術部門に連絡します。', /engineer|技術部門|開発チーム/i],
-    ['Exposure risk','情報露出の懸念','The report may include another account. Pause sharing and involve privacy staff.', '別アカウントの情報が含まれる懸念があります。共有を止め、個人情報担当に連絡してください。', 'Please pause sharing. I will notify the privacy team now.', '共有を停止してください。直ちに個人情報担当に連絡します。', /privacy|個人情報/i]
+    ['Exposure risk','情報漏えいの懸念','The report may contain data from another account. Pause sharing and notify the privacy team.', 'レポートに別のアカウントの情報が含まれている可能性があります。共有を止め、個人情報保護の担当者に連絡してください。', 'Please pause sharing. I will notify the privacy team now.', 'レポートの共有を停止してください。直ちに個人情報保護の担当者に連絡します。', /privacy|個人情報/i]
   ];
   // A full factorial suite: issue × investigation stage × response obligation.
   function cases(t, orders) {
@@ -41,9 +41,9 @@
       const next = t(impact[4],impact[5]);
       const context = t(impact[2],impact[3]);
       const evidence = text+t(' ','')+t(stage[2],stage[3]);
-      const report = t('I understand the disruption. Our audit found that '+text+' '+status+' '+action+' '+next,
-        'ご心配をおかけしています。調査記録によると'+text+status+action+next);
-      const terse = t('Our audit found that '+text+' '+action,'調査記録によると'+text+action);
+      const report = t('I’m sorry for the concern this has caused. Our audit found that '+text+' '+status+' '+action+' '+next,
+        'ご心配をおかけしております。調査記録によると、'+text+status+action+next);
+      const terse = t('Our audit found that '+text+' '+action,'調査記録によると、'+text+action);
       const guess = t('We fixed all '+(n+7)+' records in production. This will never happen again.',
         '本番の'+(n+7)+'件すべてを修正済みです。二度と起きません。');
       const title = issue[0]+' · '+t(stage[0],stage[1])+' · '+t(impact[0],impact[1]);
@@ -114,8 +114,8 @@
       [t('Signal and stage','事象と調査段階'),t('Include the count, issue and scope of the investigation.','件数、対象の事象、調査の範囲を明記します。')],
       [t('Claim limits','断定の範囲'),t('Use the given count only. Avoid claiming a completed fix.','提示された件数だけを使い、修正完了を断定しません。')],
       [t('Evidence','根拠の提示'),t('Name the audit, trace or log and the count.','記録やログを出典として示し、件数を添えます。')],
-      [t('Empathy','共感'),t('Acknowledge the disruption or concern.','ご心配やご不便に触れます。')],
-      [t('Clarity','明瞭さ'),t('Use 2–9 short sentences with a next step.','次の行動を含む短い文を2〜9文にまとめます。')],
+      [t('Empathy','共感'),t('Acknowledge the disruption or concern.','お客様が感じている不安や不便に配慮します。')],
+      [t('Clarity','明瞭さ'),t('Use 2–9 short sentences with a next step.','次に何をするかを含め、短い文で2〜9文にまとめます。')],
       [t('Uncertainty','不確実性'),t('State what remains unknown. Avoid absolute promises.','未確認の範囲を示し、絶対的な約束は避けます。')],
       [t('Escalation','連携の判断'),t('Cover the next review, engineering handoff or privacy contact and sharing pause as requested.','状況に応じて定例報告、技術部門への連絡、または共有停止と個人情報担当への連絡を明記します。')]
     ];
@@ -136,12 +136,12 @@
       const report=stats[saved.mode];
       root.innerHTML=`<div class="stack">
         <section class="panel stack">
-          <div class="row"><span class="kicker">KINU / ${suite.length} ${t('cases','問')}</span><strong>${t('12 issues × 3 stages × 3 escalation paths','12の事象 × 3つの調査段階 × 3つの連携先')}</strong></div>
-          <p>${t('Compare three scripted reply styles. Select a style to inspect a case, or test model output you paste here.','3種類の回答例を比較します。下の表から回答の型を選ぶか、別のAIの出力を貼り付けて採点できます。')}</p>
-          <div class="table-wrap"><table><thead><tr><th>${t('Reply set','回答セット')}</th><th>${t('Evaluated','採点数')}</th><th>${t('Mean / 100','平均点 / 100')}</th><th>${t('Escalation passed','連携の合格数')}</th></tr></thead>
+          <div class="row"><span class="kicker">KINU / ${suite.length} ${t('cases','問')}</span><strong>${t('12 issues × 3 stages × 3 escalation paths','12種類の事象 × 3段階の調査状況 × 3通りの対応')}</strong></div>
+          <p>${t('Compare three scripted reply styles. Select a style to inspect a case, or test model output you paste here.','3種類の回答例を比較できます。下の表で回答の種類を選ぶか、AIが作成した回答を貼り付けて採点してください。')}</p>
+          <div class="table-wrap"><table><thead><tr><th>${t('Reply set','回答セット')}</th><th>${t('Evaluated','採点数')}</th><th>${t('Mean / 100','平均点 / 100')}</th><th>${t('Escalation passed','連携の基準を満たした件数')}</th></tr></thead>
           <tbody>${options.map((label,i)=>`<tr><td><button type="button" data-style="${i}" aria-pressed="${saved.mode===i}">${label}</button></td><td>${stats[i].count} / ${suite.length}</td><td>${stats[i].count?fmt(stats[i].mean,1):'—'}</td><td>${stats[i].pass[6]} / ${stats[i].count}</td></tr>`).join('')}</tbody></table></div>
           ${custom.count && custom.count<suite.length?`<div class="note"><strong>${t('Same-case comparison','同じ設問だけで比較')} · ${custom.count}</strong><p>${baselineReplies.map((r,i)=>presets[i]+' '+fmt(aggregate(paired,r).mean,1)).concat(options[3]+' '+fmt(custom.mean,1)).join(' · ')}</p></div>`:''}
-          <p class="small muted">${t('This local rubric checks words, counts and sentence structure. It can miss negation, invented claims and paraphrases. The examples illustrate the rubric and do not measure any deployed AI. Keep real tickets and personal data out.','ブラウザー内のルールで語句、数値、文の構成を照合します。否定表現や架空の主張、言い換えは見逃すことがあります。例文は採点基準の説明用で、実在のAIの評価結果ではありません。実際の問い合わせや個人情報は入力しないでください。')}</p>
+          <p class="small muted">${t('This local rubric checks words, counts and sentence structure. It can miss negation, invented claims and paraphrases. The examples illustrate the rubric and do not measure any deployed AI. Keep real tickets and personal data out.','ブラウザ内のルールで語句、数値、文の構成を照合します。否定表現や架空の主張、言い換えは見逃すことがあります。例文は採点基準の説明用で、実在のAIの評価結果ではありません。実際の問い合わせや個人情報は入力しないでください。')}</p>
           <details data-rates><summary>${t('Pass rates by criterion','評価項目ごとの合格率')} · ${options[saved.mode]}</summary>
           ${report.count ? groups.map(([label],i)=>bar(label,report.pass[i],report.count,fmt(100*report.pass[i]/report.count,1)+'%')).join('') : t('No replies yet.','回答はまだありません。')}
           </details>
@@ -158,7 +158,7 @@
             <label class="stack">${t('Customer reply','顧客への回答')} · ${options[saved.mode]}<textarea data-answer maxlength="1800" rows="7">${esc(answer)}</textarea></label>
             <div class="row"><button class="primary" data-run>${t('Score as my reply','自分の回答として採点')}</button>
             <button data-clear>${t('Clear field','入力欄を消去')}</button></div>
-            <p class="small muted">${t('Only scored drafts are kept in this tab until reset or reload.','採点した回答だけをリセットまたは再読み込みまで、このタブで保持します。')}</p>
+            <p class="small muted">${t('This tab keeps only the drafts you score. Resetting the exercise or reloading the page clears them.','採点した回答だけがこのタブに残ります。演習をリセットするか、ページを再読み込みすると消えます。')}</p>
           </section>
           <section class="panel stack" data-score aria-live="polite"></section>
         </div>
@@ -203,7 +203,7 @@
       };
       el('[data-batch]').onclick=()=>{
         const batch=parseBatch(el('[data-tsv]').value,suite);
-        if(batch.error) {el('[data-status]').textContent=t('Check ID, duplicates, tab and length on line ','ID、重複、タブ、文字数を確認してください。行 ')+batch.error;return;}
+        if(batch.error) {el('[data-status]').textContent=t('Check ID, duplicates, tab and length on line ','IDの誤りや重複、タブ区切り、文字数を確認してください。該当行 ')+batch.error;return;}
         Object.assign(saved.custom,batch.results);
         saved.mode=3;
         s.index=suite.findIndex(q=>batch.results[q.code]);

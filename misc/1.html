@@ -12,25 +12,25 @@
 
 <body>
 
-    <h1>Happy Kensho Site</h1>
+    <h1>ブラウザ情報とクリック回数</h1>
 
-    <p>Happy.Happy.Happy</p>
-    <p>あいうえお</p>
-    <p>abcde</p>
+    <p>このページでは、ブラウザ情報の取得とボタンのクリックをテストできます。</p>
+    <p>下の文字列は、このブラウザが返すユーザーエージェントです。</p>
+    <p>端末の種類やブラウザのバージョンが省略される場合があります。</p>
 
     <!DOCTYPE html>
     <html lang="ja">
 
     <head>
         <meta charset="UTF-8">
-        <title>User Agent の取得サンプル</title>
+        <title>ブラウザ情報とクリック回数 | SignalScope Lab</title>
     </head>
 
     <body>
         <p id="ua"></p>
         <script>
             const ua = navigator.userAgent;
-            document.getElementById('ua').textContent = `あなたの User Agent は ${ua}`;
+            document.getElementById('ua').textContent = `ユーザーエージェント：${ua}`;
         </script>
 
         <!DOCTYPE html>
@@ -41,14 +41,14 @@
 
         <head>
             <meta charset="UTF-8">
-            <title>Dogecoin ロゴ埋め込みサンプル</title>
+            <title>ブラウザ情報とクリック回数 | SignalScope Lab</title>
         </head>
 
         <body>
-            <h1>Dogecoin ロゴとボタン</h1>
-            <img src="https://upload.wikimedia.org/wikipedia/en/d/d0/Dogecoin_Logo.png" alt="Dogecoin Logo" width="200">
+            <h1>ボタンのクリックを数える</h1>
+            <img src="https://upload.wikimedia.org/wikipedia/en/d/d0/Dogecoin_Logo.png" alt="Dogecoin のロゴ" width="200">
             <br>
-            <button id="myButton">クリックしてね！</button>
+            <button id="myButton">クリック回数を増やす</button>
             <p>クリック回数：<span id="count">0</span></p>
             <script>
                 let count = 0;
@@ -60,7 +60,7 @@
 
             <a href="/2.html">
                 <img src="https://sato-icons.com/wp/wp-content/uploads/2020/10/%E6%AC%A1%E3%81%AB%E9%80%B2%E3%82%80%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B36.png"
-                    width="50" alt="次に進むアイコン">
+                    width="50" alt="次のテストへ（時刻とクリック）">
             </a>
         </body>
 

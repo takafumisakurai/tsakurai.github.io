@@ -253,9 +253,9 @@
     size:['Choose a CSV no larger than 64 KiB.','64 KiB 以内の CSV を選んでください。'],
     type:['Choose a .csv file.','拡張子が .csv のファイルを選んでください。'],
     read:['Could not read the file. Choose a UTF-8 CSV.','読み込めませんでした。UTF-8 の CSV を選んでください。'],
-    invalid:['Choose an unedited CSV saved here with all 12 checks. Your entries are unchanged.','ここで保存した未編集の全12項目の CSV を選んでください。現在の記録は変更していません。'],
-    restored:['Restored all 12 results and notes by ID. The steps shown are current.','ID ごとに全12項目の判定とメモを復元しました。手順は最新版を表示しています。'],
-    cancelled:['Kept your current entries.','現在の記録を維持しました。']
+    invalid:['Choose an unedited CSV exported from this page with all 12 checks. Your current entries are unchanged.','このページで保存した全12項目を含む CSV を、編集せずに読み込んでください。現在の記録は変更していません。'],
+    restored:['Restored results and notes for all 12 checks. The checklist shows the latest instructions.','ID ごとに全12項目の判定とメモを復元しました。手順は最新版を表示しています。'],
+    cancelled:['Kept your current entries.','現在の記録をそのまま残しました。']
   };
   function notify(key){
     message=key;

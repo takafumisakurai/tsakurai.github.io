@@ -8,13 +8,13 @@
     const container = byId('adobe-dc-view');
     const log = byId('log');
     const messages = {
-        loading: ['Loading Adobe viewer…', 'Adobeビューアーを読み込んでいます…'],
+        loading: ['Loading Adobe viewer…', 'Adobe のビューアーを読み込んでいます…'],
         opening: ['Opening PDF…', 'PDFを開いています…'],
         ready: ['PDF opened.', 'PDFを開きました。'],
-        client: ['Enter a client ID for this domain.', 'このドメインのクライアントIDを入力してください。'],
-        url: ['Enter an HTTP or HTTPS URL for the PDF.', 'PDFのURLをhttpまたはhttpsで指定してください。'],
-        sdk: ['Adobe viewer unavailable. Check your connection and reload the page.', 'Adobeビューアーを読み込めません。通信環境を確認してページを再読み込みしてください。'],
-        preview: ['Could not open the PDF. Check the document permissions and client ID.', 'PDFを開けません。ファイルのアクセス権とクライアントIDを確認してください。']
+        client: ['Enter a client ID for this domain.', 'このドメイン用に登録したクライアント ID を入力してください。'],
+        url: ['Enter an HTTP or HTTPS URL for the PDF.', 'PDF の URL は http:// または https:// で始めてください。'],
+        sdk: ['Adobe viewer unavailable. Check your connection and reload the page.', 'Adobe のビューアーを読み込めません。通信環境を確認してページを再読み込みしてください。'],
+        preview: ['Could not open the PDF. Check the document permissions and client ID.', 'PDFを開けません。ファイルのアクセス権とクライアント IDを確認してください。']
     };
     let state;
 

@@ -164,17 +164,17 @@
     s.id=orders.find(o=>o.id===shared.orderId)?.id || s.id || orders.find(o=>o.reason==='duplicate').id;
     s.step ??= 6;
     const stages = [
-      ['Raw events','生イベント','Two touches and one checkout per order, sorted by minute.','1注文あたり接触2件と購入1件を時刻順に処理。'],
-      ['Collection','収集','Check consent, completion trigger, destination and currency. Pending consent is always held.','同意、発火条件、送信先、通貨を確認。同意未確定は常に保留。'],
-      ['Processing rules','処理ルール','Map the action to a purchase or touch, normalize campaign codes, and set the purchase key.','購入と接触を区別し、キャンペーンコードを正規化して購入キーを設定。'],
-      ['Visitor ID','訪問者の識別','Use a simulated device identifier or join devices on a known member ID.','架空の端末IDか、端末を横断する会員IDを使用。'],
-      ['Session','セッション','Start a new session after a gap strictly longer than the timeout.','前回から設定時間を超えた場合に新セッションを開始。'],
-      ['eVar persistence','eVarの保持','Carry campaign values and their ordered touch history until expiry.','有効期限までキャンペーンの値と接触順を保持。'],
-      ['Deduplication','重複排除','Keep the first purchase for each key across the whole batch. Disabling this check admits retries.','全期間で同一キーの購入を最初の1件に限定。無効にすると再送も集計。'],
-      ['Classification','分類','Map the two-letter campaign prefix to a channel, or keep the exact campaign code.','コードの先頭2文字でチャネルに分類するか元のコードを保持。'],
-      ['Segment','セグメント','Filter by device at the event level after building the visitor history.','訪問履歴の構築後、イベントの端末で絞り込み。'],
-      ['Attribution','売上配分','Credit each included purchase to its eligible touches. No touch means unassigned.','対象購入の売上を有効な接触に配分。接触がなければ未割当。'],
-      ['Report','集計','Sum the credits across all purchases. The allocated total must equal reported revenue.','全購入の配分額を合算。合計がレポート売上と一致することを検算。']
+      ['Raw events','処理前のイベント','Two touches and one checkout per order, sorted by minute.','注文ごとに2件の接点と1件の購入を時刻順に処理します。'],
+      ['Collection','収集','Check consent, completion trigger, destination and currency. Pending consent is always held.','同意の有無、発火条件、送信先、通貨を確認し、同意が不明な注文は常に保留します。'],
+      ['Processing rules','処理ルール','Map the action to a purchase or touch, normalize campaign codes, and set the purchase key.','購入と接点を区別し、キャンペーンコードを正規化して購入キーを設定します。'],
+      ['Visitor ID','訪問者の識別','Use a simulated device identifier or join devices on a known member ID.','架空の端末IDか、端末間で共通の会員IDを使います。'],
+      ['Session','セッション','Start a new session after a gap strictly longer than the timeout.','前回のイベントからの経過時間が設定値を超えると、新しいセッションを開始します。'],
+      ['eVar persistence','eVarの保持','Carry campaign values and their ordered touch history until expiry.','有効期限までキャンペーンの値と接点の履歴を順番に保持します。'],
+      ['Deduplication','重複排除','Keep the first purchase for each key across the whole batch. Disabling this check admits retries.','処理対象のデータ全体で、同じ購入キーの最初の1件だけを集計します。無効にすると再送分も集計されます。'],
+      ['Classification','分類','Map the two-letter campaign prefix to a channel, or keep the exact campaign code.','コードの先頭2文字でチャネルに分類するか、元のコードをそのまま使います。'],
+      ['Segment','セグメント','Filter by device at the event level after building the visitor history.','訪問履歴を作成した後、イベントごとに端末の種類で絞り込みます。'],
+      ['Attribution','売上配分','Credit each included purchase to its eligible touches. No touch means unassigned.','売上を対象の接点に配分します。接点がない場合は未割当とします。'],
+      ['Report','集計','Sum the credits across all purchases. The allocated total must equal reported revenue.','すべての購入の配分額を合計し、レポートの売上と一致するか確認します。']
     ];
     const controls = [
       ['intake',t('Collection','収集'),[['observed',t('As recorded','記録どおり')],['fixed',t('Fix tag, route, currency','タグ・送信先・通貨を修正')]]],
@@ -237,14 +237,14 @@
           <details>
             <summary>${t('Rules and limitations','前提と制約')}</summary>
             <p>${t('This independent batch model adds two synthetic campaign views before each purchase. A device ID combines a member ID with a device class. Visits can overlap when a member has more than one order.','独自の一括処理モデルです。各購入前に架空のキャンペーンページ閲覧を2件追加。端末IDには会員IDと端末種別を使い、同じ会員の複数注文で接触履歴が重なる場合があります。')}</p>
-            <p>${t('The eVar retains the last campaign. First and linear credit use the retained touch list over the same expiry window. Linear splits include repeated touches and allocate spare yen in order.','eVarには直近の値を保持。初回・均等配分では同じ有効期間内の接触リストを利用。均等配分は接触の重複を含め、端数の円を先着順に配ります。')}</p>
+            <p>${t('The eVar retains the last campaign. First-touch and linear attribution use the same history of touchpoints until the eVar expires. Linear attribution counts repeated touches separately and distributes leftover yen one at a time, starting with the earliest touch.','eVarは直近のキャンペーンを保持します。初回接触と均等配分では、同じ有効期間内の接点を使います。均等配分では同じチャネルへの複数の接触も個別に数え、割り切れずに残った金額は古い接点から順に1円ずつ配分します。')}</p>
             <p>${t('A repaired run models future behavior, with no backfill or live data collection. This teaching pipeline simplifies Adobe Analytics processing and does not reproduce its internal implementation.','修正は今後の処理を想定した試算です。実データの収集や過去データの書き換えは行いません。Adobe Analyticsの処理を簡略化した学習モデルです。')}</p>
           </details>
         </section>
         <section class="panel stack">
           <h2>${t('Run a local load test','処理性能を実測')}</h2>
           <p class="muted small">${t('Repeat this batch in isolated partitions with the current settings. Each partition starts with empty visitor and purchase histories. Timing includes scheduling and excludes worker startup and transfer.',
-            '現在の設定で同じデータを繰り返し処理します。各回の訪問・購入履歴は空から開始します。実測時間には処理の待機時間を含め、ワーカーの起動やデータ転送は除きます。')}</p>
+            '現在の設定で同じデータを繰り返し処理します。処理を始めるたびに訪問履歴と購入履歴をリセットします。実測時間には処理の待機時間を含め、ワーカーの起動やデータ転送は除きます。')}</p>
           <div class="row">
             <select data-rounds aria-label="${t('Number of events','イベント数')}">
               ${[10,50,100].map(n=>`<option value="${n}">${fmt(n*events.length)}${t(' events','件')} · ${n} × ${fmt(events.length)}</option>`).join('')}
@@ -368,7 +368,7 @@
       note.hidden=!(s.id==='K0491' && Number(s.p.timeout)===5);
       note.textContent=t(
         'K0491 closes eight minutes after its second touch. Why can Email still receive credit with a five-minute timeout? Check the time of the K0530 view. Both orders share a visitor.',
-        'K0491は2回目の接触から8分後に成立します。5分設定でもメールに売上が付くのはなぜでしょうか。訪問者が同じK0530の閲覧時刻を確認してください。');
+        'K0491は2回目の接触から8分後に成立します。タイムアウトを5分にしても、メールに売上が配分されるのはなぜでしょうか。訪問者が同じK0530の閲覧時刻を確認してください。');
       inspect();
     }
     root.querySelectorAll('[data-pref]').forEach(node=>{node.onchange=()=>{s.p[node.dataset.pref]=node.value;update();};});

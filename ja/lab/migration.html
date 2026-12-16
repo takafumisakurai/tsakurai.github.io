@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="AppMeasurementとWeb SDKの記録を模擬注文で照合し、件数や金額、購入経路のずれを修正します。">
+  <meta name="description" content="サンプルの注文を使ってAppMeasurementとWeb SDKの記録を照合し、注文数や金額、購入方法のずれを修正します。">
   <title data-ja="Web SDK移行の検証 | Takafumi Sakurai" data-en="Web SDK Migration Lab | Takafumi Sakurai">Web SDK移行の検証 | Takafumi Sakurai</title>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
@@ -24,7 +24,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://www.tsakurai.com/ja/lab/migration.html">
   <meta property="og:title" content="Web SDK移行の検証 | Takafumi Sakurai">
-  <meta property="og:description" content="AppMeasurementとWeb SDKの記録を模擬注文で照合し、件数や金額、購入経路のずれを修正します。">
+  <meta property="og:description" content="サンプルの注文を使ってAppMeasurementとWeb SDKの記録を照合し、注文数や金額、購入方法のずれを修正します。">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/migration.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/migration.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/migration.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/migration.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Web SDK移行の検証 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/migration.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"AppMeasurementとWeb SDKの記録を模擬注文で照合し、件数や金額、購入経路のずれを修正します。","image":"https://www.tsakurai.com/image/share/migration.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Web SDK移行の検証 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/migration.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"サンプルの注文を使ってAppMeasurementとWeb SDKの記録を照合し、注文数や金額、購入方法のずれを修正します。","image":"https://www.tsakurai.com/image/share/migration.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -43,8 +43,8 @@
     <section class="lab-intro">
       <p class="lab-kicker">AppMeasurement → Web SDK</p>
       <h1 data-ja="Web SDK移行の検証" data-en="Web SDK Migration Lab">Web SDK移行の検証</h1>
-      <p data-ja="注文は同じ3件なのに、Web SDKへの移行後は売上が少なく集計されました。購入イベント、金額、購入方法の設定を見直し、移行前の結果を再現しましょう。" data-en="Reported revenue fell after migration, even though the same three orders went through. Check the purchase event, price and checkout method, then replay the orders to match the original results.">注文は同じ3件なのに、Web SDKへの移行後は売上が少なく集計されました。購入イベント、金額、購入方法の設定を見直し、移行前の結果を再現しましょう。</p>
-      <p class="lab-note" data-ja="架空の注文をブラウザー内で計算します。Adobeへの送信や設定変更はありません。" data-en="This simulation uses fictional orders in your browser. It sends no hits and changes no Adobe settings.">架空の注文をブラウザー内で計算します。Adobeへの送信や設定変更はありません。</p>
+      <p data-ja="注文は同じ3件なのに、Web SDKへの移行後はレポート上の売上が減りました。購入イベント、金額、購入方法の設定を見直し、移行前の結果を再現しましょう。" data-en="Reported revenue fell after migration, even though the same three orders went through. Check the purchase event, price and checkout method, then replay the orders to match the original results.">注文は同じ3件なのに、Web SDKへの移行後はレポート上の売上が減りました。購入イベント、金額、購入方法の設定を見直し、移行前の結果を再現しましょう。</p>
+      <p class="lab-note" data-ja="架空の注文データをブラウザ内で集計します。Adobeにデータを送信したり、設定を変更したりすることはありません。" data-en="This simulation uses fictional orders in your browser. It sends no hits and changes no Adobe settings.">架空の注文データをブラウザ内で集計します。Adobeにデータを送信したり、設定を変更したりすることはありません。</p>
     </section>
     <noscript>Enable JavaScript to replay the orders. 再検証にはJavaScriptが必要です。</noscript>
     <section class="lab-panel" aria-labelledby="mig-heading">
@@ -84,7 +84,7 @@
     </section>
     <section class="lab-panel" id="mig-trace" aria-labelledby="mig-trace-heading">
       <h2 id="mig-trace-heading" data-ja="注文を選んで原因を調べる" data-en="Trace an order">注文を選んで原因を調べる</h2>
-      <p class="lab-note" data-ja="左が移行前のAppMeasurement、右が再検証時のWeb SDKの値です。" data-en="Read each pair from left to right, from the original AppMeasurement hit to the latest Web SDK replay.">左が移行前のAppMeasurement、右が再検証時のWeb SDKの値です。</p>
+      <p class="lab-note" data-ja="左が移行前のAppMeasurement、右が再検証時のWeb SDKの値です。" data-en="Compare the original AppMeasurement hit on the left with the latest Web SDK replay on the right.">左が移行前のAppMeasurement、右が再検証時のWeb SDKの値です。</p>
       <div class="mig-orders" role="group" aria-labelledby="mig-trace-heading">
         <button type="button" aria-pressed="false" id="mig-order-0"></button>
         <button type="button" aria-pressed="true" id="mig-order-1"></button>
@@ -106,13 +106,13 @@
         <a class="lab-button secondary" id="mig-legacy" href="/lab/xdm.html">XDM Mapper →</a>
         <a id="mig-web" href="/lab/web-sdk.html">Web SDK →</a>
       </div>
-      <p class="lab-note" data-ja="選択中の架空の注文IDだけを引き継ぎます。Web SDK では修正後の例を表示します。注文情報の送信はありません。計測を許可済みの場合は、Web SDK ページの表示を Lab に送信します。" data-en="Only the selected sample ID carries over. Web SDK shows the corrected example. No order data is sent. With consent, opening the Web SDK page sends a page view to Lab.">選択中の架空の注文IDだけを引き継ぎます。Web SDK では修正後の例を表示します。注文情報の送信はありません。計測を許可済みの場合は、Web SDK ページの表示を Lab に送信します。</p>
+      <p class="lab-note" data-ja="選択中の架空の注文IDだけを引き継ぎます。Web SDKのページでは修正後の例を表示します。注文情報は送信しません。計測に同意している場合は、Web SDKのページを開くと、ラボ環境にページビューを送信します。" data-en="Only the selected sample ID carries over. Web SDK shows the corrected example. No order data is sent. With consent, opening the Web SDK page sends a page view to Lab.">選択中の架空の注文IDだけを引き継ぎます。Web SDKのページでは修正後の例を表示します。注文情報は送信しません。計測に同意している場合は、Web SDKのページを開くと、ラボ環境にページビューを送信します。</p>
     </section>
     <section id="lab-report" data-report="migration" aria-labelledby="lab-report-title" hidden>
       <div class="lr-bar">
         <div>
           <h2 id="lab-report-title" data-ja="検証レポート" data-en="Lab report">検証レポート</h2>
-          <p class="lab-note" data-ja="結果を端末に保存するか、同じ条件を再現できるリンクを共有できます。" data-en="Save results locally or share a link to replay these settings.">結果を端末に保存するか、同じ条件を再現できるリンクを共有できます。</p>
+          <p class="lab-note" data-ja="結果を端末に保存できます。同じ設定で試せるリンクも共有できます。" data-en="Save the results to your device or share a link that opens this example with your settings.">結果を端末に保存できます。同じ設定で試せるリンクも共有できます。</p>
         </div>
         <div class="lr-actions">
           <button type="button" class="lab-button secondary" id="lab-share" data-ja="設定リンクをコピー" hidden data-en="Copy settings link">設定リンクをコピー</button>
@@ -129,7 +129,7 @@
     </section>
     <section class="mig-method" aria-labelledby="mig-model">
       <h2 id="mig-model" data-ja="計算方法と制限" data-en="How the replay works">計算方法と制限</h2>
-      <p data-ja="1注文は1ヒットで、購入完了画面の表示をevent7で記録します。purchaseを含む場合に限り、注文1件、商品の数量、行合計を加算します。eVar5はヒットごとに移行前と同じ値かを調べます。" data-en="Each order has one hit. The store uses event7 for receipt views. Only hits with purchase contribute an order, units and line revenue. The eVar5 check compares values on the same hit across implementations.">1注文は1ヒットで、購入完了画面の表示をevent7で記録します。purchaseを含む場合に限り、注文1件、商品の数量、行合計を加算します。eVar5はヒットごとに移行前と同じ値かを調べます。</p>
+      <p data-ja="注文1件を1ヒットとし、購入完了画面の表示をevent7で記録します。purchaseを含むヒットだけを対象に、注文数、販売点数、売上を集計します。eVar5はヒットごとに移行前と同じ値かを調べます。" data-en="Each order has one hit. The store uses event7 for receipt views. Only hits that include purchase count toward orders, units sold and revenue. The eVar5 check compares values on the same hit across implementations.">注文1件を1ヒットとし、購入完了画面の表示をevent7で記録します。purchaseを含むヒットだけを対象に、注文数、販売点数、売上を集計します。eVar5はヒットごとに移行前と同じ値かを調べます。</p>
       <p data-ja="この例では、data.__adobe.analytics に events があればXDM由来のイベント一式を置き換え、eVar5 があれば同じ変数を上書きします。金額はすべて円です。変数の永続化、処理ルール、重複排除は扱いません。実環境では送信先とレポートも照合してください。" data-en="Under data.__adobe.analytics, the events field replaces the full XDM event list and eVar5 overrides the corresponding dimension. All prices are in JPY. Persistence, processing rules and deduplication are outside the replay. Verify the destination and reports separately in a real migration.">この例では、data.__adobe.analytics に events があればXDM由来のイベント一式を置き換え、eVar5 があれば同じ変数を上書きします。金額はすべて円です。変数の永続化、処理ルール、重複排除は扱いません。実環境では送信先とレポートも照合してください。</p>
       <div class="mig-links">
         <strong>Adobe Experience League</strong>
@@ -145,9 +145,9 @@
     </section>
     <!-- public reading -->
     <section class="worked-example">
-      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
-      <p data-ja="簡易購入のイベントをdataでevent7だけに上書きすると、2件のpurchaseが消えます。「XDMだけを使用」で再検証すると注文は3件に戻ります。さらにpriceTotalを行合計にすると、売上も8,180円に戻ります。" data-en="With only event7 in data, the override drops purchase from both express orders. Select “Use XDM alone” for express events and replay to recover all three purchases. Use line totals for priceTotal to bring revenue back to ¥8,180.">簡易購入のイベントをdataでevent7だけに上書きすると、2件のpurchaseが消えます。「XDMだけを使用」で再検証すると注文は3件に戻ります。さらにpriceTotalを行合計にすると、売上も8,180円に戻ります。</p>
-      <a href="/ja/insights/web-sdk-purchase.html" data-ja="条件と結果の解説を読む →" data-en="Read the full investigation →">条件と結果の解説を読む →</a>
+      <h2 data-ja="データで見る具体例" data-en="Worked example">データで見る具体例</h2>
+      <p data-ja="簡易購入のイベントとしてdataでevent7だけを指定すると、XDMのイベント一覧が上書きされ、2件ともpurchaseが消えます。「XDMだけを使用」を選んで再検証すると、注文数は3件に戻ります。さらにpriceTotalを「行合計（単価 × 数量）」に変更して再検証すると、売上も8,180円に戻ります。" data-en="When data specifies only event7, it replaces the XDM event list and removes purchase from both express orders. Select “Use XDM alone” for express events and replay the orders. All three purchases now appear. Set priceTotal to the line total and replay again to bring revenue back to ¥8,180.">簡易購入のイベントとしてdataでevent7だけを指定すると、XDMのイベント一覧が上書きされ、2件ともpurchaseが消えます。「XDMだけを使用」を選んで再検証すると、注文数は3件に戻ります。さらにpriceTotalを「行合計（単価 × 数量）」に変更して再検証すると、売上も8,180円に戻ります。</p>
+      <a href="/ja/insights/web-sdk-purchase.html" data-ja="集計条件と結果の解説を読む →" data-en="Read the full investigation →">集計条件と結果の解説を読む →</a>
     </section>
     <!-- end reading -->
   </main>

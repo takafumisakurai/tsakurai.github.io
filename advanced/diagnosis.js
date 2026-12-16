@@ -168,10 +168,10 @@
   const tests=[
     ['Any Analytics shortfall?','Analyticsの計上不足はあるか'],
     ['Any CJA shortfall?','CJAの計上不足はあるか'],
-    ['Any missing send attempts?','未送信の注文はあるか'],
+    ['Were any orders never sent?','未送信の注文はあるか'],
     ['Any missed checkout triggers?','決済タグの発火漏れはあるか'],
-    ['Any purchase ID collisions?','購入IDの衝突はあるか'],
-    ['Any missing consent decisions?','同意の判定漏れはあるか'],
+    ['Did two orders use the same purchase ID?','複数の注文で同じ購入IDが使われたか'],
+    ['Is consent unconfirmed for any orders?','同意を確認できない注文はあるか'],
     ['Any orders routed elsewhere?','別の送信先に届いた注文はあるか'],
     ['Any invalid currency fields?','通貨項目の不備はあるか'],
     ['Any late rows at cutoff?','締め時点で未到着の行はあるか'],
@@ -214,7 +214,7 @@
       </svg>
       <p class="small muted">${t('R1–R10 are synthetic reference batches. Dots flag unusual days. The dashed line marks an estimated shift.','R1〜R10は比較用の架空データです。点は異常日の目印で、破線は推定変化点です。')}</p>
       <details><summary>${t('Daily rates and change test','日ごとの割合と変化点の判定')}</summary>
-      <p>${t('Count orders with a lower reported value. Each day is flagged when its binomial upper tail under the reference rate is below 1%. This screen has no multiple-testing correction.','注文ごとに台帳を下回った件数を数えます。基準率を使った二項分布の上側確率が1%未満なら異常日とします。多重検定の補正はしていません。')} ${t('Reference','基準率')} ${pct(rate)}.</p>
+      <p>${t('Count orders with a lower reported value. Each day is flagged when its binomial upper tail under the reference rate is below 1%. This screen has no multiple-testing correction.','レポートの計上額が台帳の金額を下回る注文を日別に数えます。基準率に基づく二項分布で、その件数以上になる確率が1%未満の日を異常と判定します。多重検定の補正は行いません。')} ${t('Reference','基準率')} ${pct(rate)}.</p>
       <p>${t('The best single split has at least four periods per side. Show it if twice the log-likelihood gain exceeds 2 ln(N) for N orders. This diagnostic is separate from the fault ranking.','両側に4期間以上ある分割のうち対数尤度が最大のものを選びます。対数尤度の改善幅の2倍が 2 ln(N) を超えた場合のみ変化点を表示します。N は総注文数です。原因の順位付けとは別の判定です。')} 2Δℓ = ${fmt(change.gain,2)} · 2 ln(N) = ${fmt(change.penalty,2)}</p>
       <div class="table-wrap" style="max-height:18rem"><table><thead><tr><th>${t('Period','期間')}</th><th>${t('Short / total','不足 / 総数')}</th><th>${t('Rate','割合')}</th><th>${t('Flag','異常')}</th></tr></thead><tbody>
       ${values.map(b=>`<tr><th>${b.label}</th><td>${b.loss} / ${b.n}</td><td>${pct(b.rate)}</td><td>${b.flag?'●':'—'}</td></tr>`).join('')}
@@ -268,12 +268,12 @@
         <button data-all>${t('Run all probes','全項目を検査')}</button><button data-restart>${t('Use initial evidence','初期の証拠に戻す')}</button>
        </div>
        ${metrics([[t('Orders','注文数'),fmt(rows.length)],[t('Analytics short','Analyticsの不足'),fmt(evidence[0].count)],[t('CJA short','CJAの不足'),fmt(evidence[1].count)],[t('Probes used','検査済み'),observed.length+' / '+tests.length]])}
-       ${changed.length?`<div class="note" role="status">${t('What-if mode. Starred results differ from the order audit. Metrics and daily rates still show the original data.','仮定を変更中です。* は照合した事実と異なる設定です。件数と日別グラフは元のデータのままです。')}</div>`:''}
+       ${changed.length?`<div class="note" role="status">${t('What-if mode. Starred results differ from the order audit. Metrics and daily rates still show the original data.','仮定を変更しています。* が付いた項目は元データの照合結果と異なります。件数と日別グラフは引き続き元のデータを表示します。')}</div>`:''}
        <div class="grid2">
          <section class="panel stack">
           <h3>${t('Which faults could coexist?','どの要因が併発しているか')}</h3>
           ${ranking.map(({i,p})=>bar(title(i),p,1,pct(p),i===top?'var(--accent)':'var(--muted)')).join('')}
-          <p class="small muted">${t('Each bar is a marginal probability under the assumed model. Multiple faults can coexist. These estimates have no production calibration.','各棒は仮定したモデルでの周辺確率です。複数の要因が同時に起こるため、合計は100%になりません。実データによる校正はしていません。')}</p>
+          <p class="small muted">${t('Each bar shows the estimated probability of one fault. Several faults can occur together, so their probabilities can add up to more than 100%. The estimates have not been calibrated against production data.','各棒は、このモデルで推定した原因ごとの発生確率です。複数の障害が同時に起こり得るため、合計が100%を超える場合があります。実データによる校正は行っていません。')}</p>
          </section>
          <section class="panel stack">
           <div class="kicker">${t('Next probe','次の検査')} · ${fmt(model.entropy,2)} ${t('bits of uncertainty','ビットの不確実性')}</div>
@@ -289,11 +289,11 @@
         <div class="row"><h3>${t('Evidence impact','証拠ごとの寄与')}</h3>
           <label>${t('Hypothesis','仮説')} ${select('inspect',optionList,s.inspect??-1)}</label></div>
         <p>${title(selected)} · ${t('Prior','事前')} ${pct(model.priors[selected])} → ${t('Posterior','事後')} <strong>${pct(model.post[selected])}</strong></p>
-        <p class="muted small">${t('Change in percentage points when a probe is included, holding the others fixed. These effects need not add up.','各検査だけを外したときと比べた確率の変化です。他の証拠を固定するため、単純に足し合わせることはできません。')}</p>
+        <p class="muted small">${t('Each value shows how many percentage points the estimated probability changes when you include that check and hold all others fixed. The changes need not add up to the total shift.','ほかの検査結果を固定したまま、各検査の結果を加えたときに、推定確率が何ポイント変わるかを示します。各項目を合計しても、全体の変化とは一致しない場合があります。')}</p>
         <div class="table-wrap"><table><thead><tr><th>${t('Probe','検査')}</th><th>${t('Observed','結果')}</th><th>Δ pp</th><th>${t('Audit rows','該当件数')}</th></tr></thead>
         <tbody>${effects.map(({j,delta})=>`<tr><td>${q(j)}</td><td>${result(j)}</td><td>${delta>=.00005?'+':''}${fmt(Math.abs(delta)<.00005?0:100*delta,2)}</td><td>${evidence[j].count}</td></tr>`).join('')}</tbody></table></div>
         <details data-open="probes"><summary>${t('Choose another probe or test an assumption','検査を選択・仮定を変更')}</summary>
-          <p>${t('Choose Audit to read the fixture. Yes or No overrides the audit. Blank removes that observation.','「照合」は元データの検査結果です。「あり」「なし」で仮定を変更し、空欄でその検査を除外します。')}</p>
+          <p>${t('Choose Audit to use the results from the sample data. Select Yes or No to override them, or leave the field blank to omit the observation.','「照合」は元データの検査結果です。「あり」「なし」で仮定を変更し、空欄でその検査を除外します。')}</p>
           <div class="table-wrap"><table><thead><tr><th>${t('Probe','検査')}</th><th>${t('Input','入力')}</th><th>${t('Gain','利得')} (bit)</th></tr></thead>
           <tbody>${tests.map((_,j)=>{
             const prob=model.probes.find(v=>v.j===j);
@@ -316,8 +316,8 @@
         <label>${t('Daily series','日別集計')} ${select('product',[['aa','Analytics'],['cja','CJA']],s.product)}</label></div>
         ${chart(rows,s.product,t,fmt)}
        </section>
-       <details data-open="assumptions"><summary>${t('Fault network and assumptions','故障モデルと仮定')}</summary>
-        <p>${t('We enumerate all 256 combinations of eight initially independent faults. A probe turns positive with probability 1 − 0.985 × ∏(1 − wᵢ) over active faults. The table lists nonzero weights. Each probe uses a binary result, so one hit and one hundred hits count alike.','8つの独立した事前確率から256通りの組み合わせを列挙します。検査が陽性となる確率は、発生中の要因について 1 − 0.985 × ∏(1 − wᵢ) とします。表はゼロ以外の重みです。陽性・陰性だけを使うため、該当件数が1件でも100件でも扱いは同じです。')}</p>
+       <details data-open="assumptions"><summary>${t('Fault network and assumptions','障害のモデルと前提条件')}</summary>
+        <p>${t('We enumerate all 256 combinations of eight initially independent faults. A probe turns positive with probability 1 − 0.985 × ∏(1 − wᵢ) over active faults. The table lists nonzero weights. Each probe uses a binary result, so one hit and one hundred hits count alike.','8種類の障害がそれぞれ独立に発生すると仮定し、全256通りの組み合わせを調べます。発生中の障害の重みを使って、検査で異常が見つかる確率を 1 − 0.985 × ∏(1 − wᵢ) で求めます。表にはゼロ以外の重みを示しています。異常の有無だけで判定するため、該当件数が1件でも100件でも扱いは同じです。')}</p>
         <p>${t('Tests assume conditional independence given all faults. Related logs may overstate confidence. The audit simulates probes from known row labels. Ranking uses the resulting observations only.','各検査は原因の組み合わせを固定すると独立になると仮定します。ログの相関により確信度が過大になることがあります。検査は既知の行ラベルで再現し、順位は検査結果だけから計算します。')}</p>
         <div class="table-wrap"><table><thead><tr><th>${t('Fault','要因')}</th><th>${t('Prior','事前確率')}</th><th>${t('Links to probes','検査への重み')}</th></tr></thead><tbody>
           ${labels.map((_,i)=>`<tr><th>${title(i)}</th><td>${pct(model.priors[i])}</td><td>${links.map((row,j)=>row[i]?q(j)+' '+row[i]:'').filter(Boolean).join('<br>')}</td></tr>`).join('')}

@@ -16,21 +16,21 @@ ROOT = Path(__file__).resolve().parents[1]
 # Live sending fixtures, sample storefronts and file-comparison utilities stay out of search.
 PRIVATE = {'xdm','har-diff','web-sdk','shop','media'}
 JP = {
-    'incident': ('消えた17件の注文', '100件の注文のうち、レポートに載ったのは83件。Adobe Tagsの条件を調べ、注文IDと金額の再照合から顧客への回答までを体験できます。'),
-    'reconcile': ('注文IDの突合', '合計件数が一致しても、欠損と重複は相殺されます。模擬注文の台帳と送信記録、レポートをIDごとに照合できます。'),
-    'evar': ('eVarの配分と有効期限', 'Adobe AnalyticsのeVarの配分と有効期限を切り替え、2回の訪問と3件の購入でどのプロモーションに売上が付くかを比較します。'),
-    'classification': ('分類ルールと過去の集計', 'Adobe Analyticsの分類ルールを変更し、過去100件の注文からセグメントに含まれる対象がどう変わるかを確かめます。'),
-    'profile': ('AEPのプロファイル統合', 'Adobe Experience Platformのマージポリシーを切り替えて、重複する会員情報で採用される値を比較します。'),
-    'data-view': ('CJAのデータビュー', 'Customer Journey Analyticsのセッションの区切り方を変え、チャネル別の売上がどう変わるかを比べます。'),
-    'flow': ('Web SDKからCJAまでのデータの流れ', 'Web SDK、Edge、AEP、CJAを通る購入データを段階ごとに追跡し、どこでレポートとの差が生じるかを試せます。'),
-    'tags': ('Adobe Tagsの発火条件', 'Adobe Tagsの条件と実行順を変更して、簡易購入の欠落と二重送信の原因を調べます。'),
-    'attribution': ('アトリビューションの比較', '購入前の接点と集計対象期間を変え、初回接触や最終接触など5種類のモデルで売上の配分を比較します。'),
-    'migration': ('Web SDK移行の検証', 'AppMeasurementとWeb SDKの記録を模擬注文で照合し、件数や金額、購入経路のずれを修正します。'),
-    'segments': ('セグメントの範囲を比較', 'ヒット、訪問、訪問者ごとに抽出されるデータを比較し、セグメントの範囲が集計に与える影響を確認します。'),
-    'compare': ('Adobe AnalyticsとCJAの比較', '同じ行動履歴を使い、ユーザーIDとセッション設定で訪問者や訪問の集計がどう変わるかを調べます。'),
+    'incident': ('消えた17件の注文', '受注台帳の注文100件のうち、レポートに載ったのは83件です。Adobe Tagsの設定を見直し、修正後の注文IDと金額を照合して、お客様への回答を作成します。'),
+    'reconcile': ('注文IDの突合', '台帳とレポートの注文数が同じでも、計上漏れと重複が隠れていることがあります。受注台帳、送信記録、レポートを注文IDごとに照合します。'),
+    'evar': ('eVarの配分と有効期限', 'Adobe AnalyticsでeVarの配分方法と有効期限を変え、2回の訪問で発生した3件の購入がどのプロモーションの売上になるかを比べます。'),
+    'classification': ('分類ルールと過去の集計', '100件の注文データを使い、Adobe Analyticsの分類ルールを変えると、過去のどの注文がセグメントに含まれるようになるかを調べます。'),
+    'profile': ('AEPのプロファイル統合', 'Adobe Experience Platformの結合ポリシーを切り替え、会員情報が食い違うときにどの値が採用されるかを比べます。'),
+    'data-view': ('CJAのデータビュー', 'Customer Journey Analyticsでセッションの区切り方を変えると、チャネル別の売上がどう変わるかを確かめます。'),
+    'flow': ('Web SDKからCJAまでのデータの流れ', 'Web SDKからEdge、AEPを経てCJAに届くまでの購入データを追い、どの段階で注文数に差が生じるかを調べます。'),
+    'tags': ('Adobe Tagsの発火条件', 'Adobe Tagsの発火条件とルールの実行順を変え、簡易購入が計測されない原因や、注文が二重に送信される原因を調べます。'),
+    'attribution': ('アトリビューションの比較', '購入前の接点や集計対象期間を変え、初回接触や最終接触など5つのモデルで売上の配分を比べます。'),
+    'migration': ('Web SDK移行の検証', 'サンプルの注文を使ってAppMeasurementとWeb SDKの記録を照合し、注文数や金額、購入方法のずれを修正します。'),
+    'segments': ('セグメントの範囲を比較', 'ヒット、訪問、訪問者の各コンテナで抽出されるデータを比べ、セグメントの範囲が集計に与える影響を確かめます。'),
+    'compare': ('Adobe AnalyticsとCJAの比較', '同じ行動履歴を使い、IDの種類や無操作時間の設定によってAdobe Analyticsの訪問数とCJAのセッション数に差が出る理由を調べます。'),
 }
 assert JP.keys() == OUTCOMES.keys()
-JP['insights'] = ('検証ノート', 'Adobe Analytics、CJA、Web SDKで注文数や売上がずれる原因を調べます。模擬データで再現できる技術解説と、このサイトの計測を検証した記録です。')
+JP['insights'] = ('検証ノート', 'Adobe Analytics、CJA、Web SDKで注文数や売上がずれる原因を調べます。サンプルデータで試せる事例と、このサイトで実際に起きた計測トラブルの調査記録を紹介します。')
 CHECK = '--check' in sys.argv
 def save(path,s):
     if path.exists() and path.read_text()==s: return
@@ -84,13 +84,13 @@ def reading(s, slug, lang):
     else:
         example, jp = OUTCOMES[slug]
         block = f'''    <section class="worked-example">
-      <h2 data-ja="模擬データで分かること">Worked example</h2>
+      <h2 data-ja="データで見る具体例">Worked example</h2>
       <p data-ja="{escape(jp)}">{escape(example, quote=False)}</p>'''
         for key, item in ARTICLES.items():
             if not item.get('advanced') and slug == item['lab']:
                 route = localized(article_path(key), lang)
                 block += f'''
-      <a href="{route}" data-ja="条件と結果の解説を読む →">Read the full investigation →</a>'''
+      <a href="{route}" data-ja="集計条件と結果の解説を読む →">Read the full investigation →</a>'''
         block += '\n    </section>'
         if ja:
             block = translate(block)
@@ -112,8 +112,8 @@ def advanced_japanese(template):
     # Reuse the live Japanese exercise labels and summaries for the static document.
     raw = (ROOT/'advanced/research.js').read_text().split('Advanced.catalog = ', 1)[1]
     cases, _ = json.JSONDecoder().raw_decode(raw)
-    title = 'Adobe AnalyticsとCJAの売上差異・A/Bテストの上級演習 | Takafumi Sakurai'
-    summary = '架空のECサイトの注文1,000件を使い、受注台帳とAdobe Analytics、CJAで売上が合わない原因や、A/Bテストで購入率が逆転する理由を調べます。'
+    title = 'Adobe AnalyticsとCJAの売上比較・A/Bテストの上級演習 | Takafumi Sakurai'
+    summary = '架空のECサイトの注文1,000件を使って、Adobe AnalyticsやCJAの売上が受注台帳と合わない原因や、A/Bテストで購入率が逆転する理由を調べます。'
     url = BASE + '/ja/advanced.html'
     s = template.replace('<html lang="en">', '<html lang="ja">')
     s = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', s)
@@ -132,16 +132,16 @@ def advanced_japanese(template):
     s = s.replace('>Close<','>閉じる<').replace('>Source<','>ソースコード<')
     s = s.replace('aria-label="Case studies"','aria-label="事例解説"')
     s = re.sub(r'(data-ja="([^"]+)" href=")/insights/([^"]+)">[^<]+</a>', r'\1/ja/insights/\3">\2</a>',s)
-    intro = """<h1>売上差異とA/Bテストを調べる上級演習</h1>
-      <p>架空の店舗Kinu Marketの売上は1,200万円。Adobe Analyticsでは915万6,000円、CJAでは1,101万6,000円です。同じ1,000件の注文を使って、集計の違いを検証します。</p>
-      <noscript>演習の操作にはJavaScriptを有効にしてください。</noscript>"""
+    intro = """<h1>売上のずれとA/Bテストの逆転を検証する上級演習</h1>
+      <p>架空のECサイト「Kinu Market」の受注台帳によると、注文は1,000件、売上は計1,200万円です。ところが、Adobe Analyticsでは915万6,000円、CJAでは1,101万6,000円です。注文を1件ずつたどり、差額の原因を調べます。</p>
+      <noscript>演習を始めるにはJavaScriptを有効にしてください。</noscript>"""
     s = re.sub(r'<h1>Advanced Lab</h1>.*?</noscript>', intro, s, flags=re.S)
     for slug, _, name, _, text, *_ in cases:
         article = f'<article id="{slug}"><h2><a href="#{slug}">{escape(name)}</a></h2><p>{escape(text)}</p></article>'
         s,n = re.subn(f'<article id="{slug}">.*?</article>', lambda _:article, s)
         assert n == 1, slug
-    s = s.replace('Compare historical revisions, selection bias, identity assumptions and uncertainty.', '集計の変更履歴、選択バイアス、IDの統合と推定の不確実性を比較します。')
-    return s.replace('Reproduce the shared ledger, inspect the source and compare timings.', '台帳を再生成し、ソースコードと実行時間を確認できます。')
+    s = s.replace('Find out why past totals change and how selection bias, identity rules and uncertainty affect the results.', '過去の集計が変わる理由を調べます。選択バイアスやIDの統合方法、推定の不確実性が分析結果に与える影響も検証します。')
+    return s.replace('Recreate the order ledger, inspect the source code and compare run times.', '同じ受注台帳を再現し、ソースコードを確認して実行時間を比べます。')
 
 
 advanced = ROOT/'advanced.html'
@@ -175,7 +175,7 @@ for card in sorted((ROOT/'image/share').glob('*.png')):
         urls.append(path)
     if '<meta name="description"' not in s:
         description={'shop':'Compare sample products and inspect a simulated checkout in your browser.',
-                     'web-sdk':'Preview XDM events locally or test a consented Web SDK request in the lab.'}[slug]
+                     'web-sdk':'Preview XDM events in your browser. If you allow measurement, you can also send a test request with the Web SDK.'}[slug]
         s=s.replace('</title>',f'</title>\n  <meta name="description" content="{description}">',1)
     if slug in OUTCOMES:
         # Use the same localized names for static pages, old ?lang=ja links
@@ -198,11 +198,11 @@ for card in sorted((ROOT/'image/share').glob('*.png')):
         urls.append('/ja'+path)
 # This index only points at canonical, publicly searchable HTML pages.
 guide = ['# Takafumi Sakurai', '',
-         'Interactive labs and technical notes on Adobe Analytics, Customer Journey Analytics, Adobe Experience Platform and Web SDK. The exercises use synthetic data. The engineering notes distinguish simulations from observations on this site.', '',
+         'Explore Adobe Analytics, Customer Journey Analytics, Adobe Experience Platform and the Web SDK through interactive labs and technical notes. The exercises use simulated data. The engineering notes also document tracking issues observed on this site.', '',
          '## Home and guides', '']
 for lang in ('en', 'ja'):
     for path,label in [('/', '日本語ガイド' if lang == 'ja' else 'Home'),
-                       ('/insights.html', '検証ノート' if lang == 'ja' else 'Field notes')]:
+                       ('/insights.html', '検証ノート' if lang == 'ja' else 'Insights')]:
         guide.append(f'- [{label}]({BASE+localized(path,lang)})')
 guide.append(f'- [上級演習]({BASE}/ja/advanced.html)')
 guide += ['', '## Investigations', '']

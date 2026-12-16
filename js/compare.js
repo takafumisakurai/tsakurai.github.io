@@ -102,9 +102,9 @@
     const reason = row.gap === null
       ? text('First action for ' + row.id + '.', row.id + 'の最初の操作です。')
       : text(row.id + ' was idle for ' + row.gap + ' min. ' +
-          (row.start ? 'New ' : 'Same ') + unit + ' with a ' + view.timeout + ' min timeout.',
+          'With a ' + view.timeout + '-minute timeout, this action ' + (row.start ? 'starts a new ' : 'belongs to the same ') + unit + '.',
         row.id + 'の前回の操作から' + row.gap + '分。' + view.timeout + '分' +
-          (row.start ? 'を超えたので新しい' : '以内なので同じ') + unit + 'に数えます。');
+          (row.start ? 'を超えたので新しい' : '以内なので同じ') + unit + 'として集計します。');
     byId(prefix + '-explain').textContent = kind + ' ' + pad(row.group) + ' · ' + reason;
   }
 
@@ -128,11 +128,11 @@
       text(minutes + ' min inactivity', '無操作時間' + minutes + '分');
 
     // Isolate the effect of the ID first, then the timeout, on the same input.
-    const start = text('At 30 min, the device ID gives ' + aa.count + ' visits. ',
-      '端末ID・30分では' + aa.count + '訪問。');
-    const byKey = member ? text('Using the member ID at 30 min gives ' + sameTimeout.count + ' sessions. ',
+    const start = text('With a 30-minute timeout, Adobe Analytics groups actions by device ID into ' + aa.count + ' visits. ',
+      '端末IDと無操作時間30分で集計すると' + aa.count + '訪問。');
+    const byKey = member ? text('At the same timeout, CJA groups actions by member ID into ' + sameTimeout.count + ' sessions. ',
       '会員IDに切り替え、30分のまま集計すると' + sameTimeout.count + 'セッション。') : '';
-    const byTime = minutes !== 30 ? text('With a ' + minutes + ' min timeout, CJA counts ' + cja.count + ' sessions.',
+    const byTime = minutes !== 30 ? text('With a ' + minutes + '-minute timeout, CJA counts ' + cja.count + (cja.count === 1 ? ' session.' : ' sessions.'),
       '無操作時間を' + minutes + '分に変えると' + cja.count + 'セッションです。') : '';
     const equal = !member && minutes === 30 ? text('Both views use the same ID and timeout, so every group matches.',
       'IDと無操作時間が共通なので、すべての区切りが一致します。') : '';

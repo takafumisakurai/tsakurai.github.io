@@ -22,7 +22,7 @@
         <section class="lab-intro">
             <p class="lab-kicker">Adobe Analytics · AppMeasurement</p>
             <h1 data-ja="時刻とクリック">Time and clicks</h1>
-            <p data-ja="日本標準時と協定世界時を見比べます。画像をクリックして増やし、画面の枚数と操作ログを照合してみましょう。">Compare the same moment in Tokyo and UTC. Add a copy of the image, then compare the event log with the number of images on screen.</p>
+            <p data-ja="日本標準時と協定世界時を見比べます。次に、画像をクリックして複製し、画面上の枚数と操作ログの記録を照合します。">Compare Japan Standard Time (JST) with Coordinated Universal Time (UTC). Then click the image to duplicate it and check the count against the activity log.</p>
         </section>
 
         <nav class="test-nav" aria-label="Adobe Analytics">
@@ -37,7 +37,7 @@
         <div class="lab-grid">
             <section class="lab-panel">
                 <h2 data-ja="現在時刻">Current time</h2>
-                <p class="lab-note" data-ja="同じ瞬間を日本標準時と協定世界時で表示します。ボタンを押すと、画面内のログに両方の時刻が残ります。">These clocks show one instant in two time zones. Record both readings in the local log.</p>
+                <p class="lab-note" data-ja="「時刻を記録」を押すと、その時点の JST と UTC が操作ログに残ります。">Select “Log both times” to record both readings for the same instant in the activity log.</p>
                 <div class="time-list">
                     <p class="time-row"><span class="time-label">JST</span><span id="jst"></span></p>
                     <p class="time-row"><span class="time-label">UTC</span><span id="utc"></span></p>
@@ -65,7 +65,7 @@
 
         <section class="lab-panel tracking-console">
             <h2 data-ja="操作ログ">Activity log</h2>
-            <p class="lab-note" data-ja="直近6件を新しい順に表示します。許可した場合は検証用のイベントが送信されます。SDK の呼び出しだけでは受信や集計は確認できません。">The latest six actions appear first. With permission, these events go to the lab. An SDK call alone cannot confirm delivery or reporting.</p>
+            <p class="lab-note" data-ja="直近6件の操作を新しい順に表示します。計測を許可すると、イベントを検証環境に送信します。SDK の呼び出しだけでは、受信やレポートへの反映は確認できません。">The log shows your last six actions, newest first. If you allow measurement, the page sends these events to the lab. An SDK call alone cannot confirm delivery or reporting.</p>
             <p class="tracking-status" id="tracking-status" role="status"><span data-ja="操作するとイベント名と計測の状態が表示されます。">Try an action to see its event name and measurement status.</span></p>
             <ol class="tracking-log" id="tracking-log"></ol>
         </section>
@@ -81,18 +81,18 @@
                     <button type="button" id="tz-jst" aria-pressed="true" data-ja="レポート · JST">Report · JST</button>
                 </div>
             </div>
-            <p class="lab-note" data-ja="6月10日（UTC）の架空の注文を、集計する地域を変えて見比べます。注文を選ぶと同じ時刻を両方の地域で確認できます。">Regroup a fictional June 10 UTC export by local date. Select an order to compare both timestamps.</p>
+            <p class="lab-note" data-ja="6月10日（UTC）のサンプル注文を、UTC と JST でそれぞれ日別に集計します。注文を選ぶと、両方のタイムゾーンで注文時刻を確認できます。">Compare daily counts in UTC and JST for sample orders placed on June 10 UTC. Select an order to see its timestamp in both time zones.</p>
             <div class="tz-summary" id="tz-summary" role="status" aria-atomic="true">
                 <div><span data-ja="6月10日">June 10</span><strong id="tz-today"></strong></div>
                 <div><span data-ja="6月11日">June 11</span><strong id="tz-tomorrow"></strong></div>
-                <div><span data-ja="注文IDの合計">Unique orders</span><strong id="tz-total"></strong></div>
+                <div><span data-ja="注文数（重複を除く）">Unique orders</span><strong id="tz-total"></strong></div>
             </div>
             <div id="tz-orders"></div>
             <p id="tz-detail" role="status" aria-atomic="true"></p>
-            <p class="lab-note" id="tz-boundary" data-ja="UTCの6月10日15:00は東京の6月11日0:00です。この時刻以降の3件は、東京では翌日に入ります。注文を再送する必要はありません。">June 10 at 15:00 UTC is midnight on June 11 in Tokyo. The three orders at or after this cutoff belong to the next Tokyo day. No resend is needed.</p>
+            <p class="lab-note" id="tz-boundary" data-ja="6月10日15:00（UTC）は、日本では6月11日0:00です。この時刻以降の3件は、日本時間では6月11日分として集計されます。注文データの再送は不要です。">At 15:00 UTC on June 10, it’s already midnight on June 11 in Tokyo. The three orders placed at or after that time count toward June 11 in JST. There’s no need to resend them.</p>
             <div class="lab-actions">
-                <a href="/insights.html#date-window" data-ja="集計期間のそろえ方 →">Align the date windows →</a>
-                <a href="/lab/challenges.html#case-5" data-ja="日付の境界を調査する →">Investigate the midnight split →</a>
+                <a href="/insights.html#date-window" data-ja="集計期間のそろえ方 →">Match reporting periods →</a>
+                <a href="/lab/challenges.html#case-5" data-ja="日付の境界を調査する →">Check the date cutoff →</a>
             </div>
         </section>
 

@@ -87,7 +87,7 @@
           }
           cell = text.slice(begin, pos).replace(/""/g, '"');
           if (pos === text.length) {
-            syntax('Close the quoted field with a double quote.', '引用符で囲んだ項目の末尾に閉じる二重引用符を追加してください。');
+            syntax('Close the quoted field with a double quote.', '項目の末尾に二重引用符を追加して、引用を閉じてください。');
           } else {
             pos++;
             if (pos < text.length && !newline() && text[pos] !== ',') {
@@ -192,7 +192,7 @@
           error(line, field, 'Add a column name or remove the extra comma.', '列名を入力するか、余分なカンマを削除してください。');
         } else if (columns.has(name)) {
           const first = columns.get(name) + 1;
-          error(line, field, 'Column name repeats column ' + first + '. Rename it.', first + '列目と同じ列名です。別の名前にしてください。');
+          error(line, field, 'This column has the same name as column ' + first + '. Rename it.', first + '列目と同じ列名です。別の名前にしてください。');
         } else {
           columns.set(name, index);
           if (!name.startsWith('entity.') || name === 'entity.') {
@@ -224,7 +224,7 @@
     function checkId(line, id) {
       const field = 'entity.id';
       if (!id.trim()) {
-        error(line, field, 'Enter a product ID.', '商品 ID を入力してください。');
+        error(line, field, 'Enter a product ID.', '商品IDを入力してください。');
       } else if (/[^A-Za-z0-9_.~-]/.test(id)) {
         error(line, field, 'Remove spaces and URL-sensitive characters. Try an ID like SKU-01.',
           '空白や URL エンコードが必要な文字を除き、SKU-01 のような ID を使ってください。');
@@ -266,7 +266,7 @@
           if (!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(value)) {
             const notify = name === 'entity.value' ? error : warn;
             notify(line, name, 'For numeric values, use a decimal point as in 15.99.',
-              '数値は 15.99 のように小数点にピリオドを使って入力してください。');
+              '15.99 のように、小数点にはピリオドを使ってください。');
           }
         } else if (name === 'entity.categoryId') {
           if (exceeds(value, 250)) warn(line, name, 'Keep the category list within 250 characters to avoid truncation.',

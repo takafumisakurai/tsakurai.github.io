@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title data-ja="消えた17件の注文 | Takafumi Sakurai">Technical Support Lab | Takafumi Sakurai</title>
-  <meta name="description" content="Investigate 17 missing purchases, test an Adobe Tags rule, reconcile the same 100 synthetic orders and review a customer reply.">
+  <meta name="description" content="Find out why 17 orders are missing from a report. Test an Adobe Tags rule, check all 100 sample orders by ID and review a draft reply to the customer.">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/incident.css">
@@ -22,7 +22,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/lab/incident.html">
   <meta property="og:title" content="Technical Support Lab | Takafumi Sakurai">
-  <meta property="og:description" content="Investigate 17 missing purchases, test an Adobe Tags rule, reconcile the same 100 synthetic orders and review a customer reply.">
+  <meta property="og:description" content="Find out why 17 orders are missing from a report. Test an Adobe Tags rule, check all 100 sample orders by ID and review a draft reply to the customer.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/incident.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/incident.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/incident.html">
   <link rel="canonical" href="https://www.tsakurai.com/lab/incident.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Technical Support Lab | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/incident.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Investigate 17 missing purchases, test an Adobe Tags rule, reconcile the same 100 synthetic orders and review a customer reply.","image":"https://www.tsakurai.com/image/share/incident.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Technical Support Lab | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/incident.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Find out why 17 orders are missing from a report. Test an Adobe Tags rule, check all 100 sample orders by ID and review a draft reply to the customer.","image":"https://www.tsakurai.com/image/share/incident.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -41,7 +41,7 @@
     <section class="lab-intro">
       <p class="lab-kicker">Technical Support Lab &nbsp; / &nbsp; Case 01</p>
       <h1 data-ja="消えた17件の注文">17 missing orders</h1>
-      <p data-ja="「注文は100件成立したのに、レポートには83件しかありません。残りの注文はどうなりましたか？」">“We confirmed 100 orders, but only 83 appear in our report. What happened to the other 17?”</p>
+      <p data-ja="「注文は100件確定したのに、レポートには83件しか載っていません。残りの17件はどうなったのでしょうか？」">“We confirmed 100 orders, but only 83 appear in our report. What happened to the other 17?”</p>
     </section>
     <noscript>Enable JavaScript to investigate. JavaScriptを有効にしてください。</noscript>
     <div class="ic-progress">
@@ -78,14 +78,14 @@
     <aside class="ic-tools">
       <div>
         <h2 data-ja="同じ事例を別のツールで調べる">Explore the same case</h2>
-        <p class="lab-note" data-ja="すべて架空のデータです。各ツールでは、この事例の修正前または修正後のサンプルを再現します。">These tools recreate the original or corrected sample. Every order is fictional.</p>
+        <p class="lab-note" data-ja="すべて架空のデータです。各ツールで、計測ルールを修正する前または後のデータを調べられます。">Each tool lets you inspect a sample from before or after the fix. All orders are fictional.</p>
       </div>
       <div id="ic-links"></div>
     </aside>
     <!-- public reading -->
     <section class="worked-example">
-      <h2 data-ja="模擬データで分かること">Worked example</h2>
-      <p data-ja="注文P-084を追うと、通常購入だけを対象にしたルールから簡易購入17件が漏れたことが分かります。両方の購入を対象にして注文IDごとに1回だけ数えると、完了画面を2回再読み込みしても集計は100件です。">Trace order P-084. It is the first of 17 express orders that the standard checkout rule skips. Include both checkout paths and count each order ID once to recover all 100 orders, even after two receipt reloads.</p>
+      <h2 data-ja="データで見る具体例">Worked example</h2>
+      <p data-ja="P-084は、計測ルールの対象から漏れた簡易購入17件のうち、最初の注文です。通常購入と簡易購入の両方を対象にして、同じ注文IDは1回だけ数えます。これで、P-007とP-084の注文完了画面を再読み込みしても、集計結果は100件のままです。">Start with P-084, the first of 17 express orders the tracking rule missed. Include both checkout paths and count each order ID only once. The report now shows all 100 orders, even after you reload the confirmation pages for P-007 and P-084.</p>
     </section>
     <!-- end reading -->
   </main>

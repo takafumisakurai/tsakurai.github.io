@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-  <title>Adobe Analyticsの計測を調べる日本語ガイド | Takafumi Sakurai</title>
-  <meta name="description" content="注文数や売上が合わない原因を調べる日本語ガイドです。Adobe Analytics、Web SDK、CJAの演習と技術解説を、所要時間や調査したい内容から選べます。">
+  <title>Adobe Analyticsの計測トラブルを調べる日本語ガイド | Takafumi Sakurai</title>
+  <meta name="description" content="Adobe Analytics、Web SDK、CJAで注文数や売上が合わない原因を調べます。所要時間や知りたい内容から、演習や技術解説を選べます。">
   <link rel="canonical" href="https://www.tsakurai.com/ja/">
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/">
   <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/">
@@ -14,10 +14,10 @@
   <meta property="og:url" content="https://www.tsakurai.com/ja/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:title" content="Adobe Analyticsの計測を調べる日本語ガイド | Takafumi Sakurai">
-  <meta property="og:description" content="注文は100件、レポートには83件。原因の調査から顧客への報告までを体験できます。時間別のコースと、計測のずれを解説する記事も用意しています。">
+  <meta property="og:title" content="Adobe Analyticsの計測トラブルを調べる日本語ガイド | Takafumi Sakurai">
+  <meta property="og:description" content="注文は100件、レポートには83件。架空の注文データを使って、計測漏れの原因を調べ、修正を検証してお客様に結果を伝えるまでの流れを体験できます。">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/incident.png">
-  <meta property="og:image:alt" content="Technical Support Lab。注文の計測漏れをドットで示した図。">
+  <meta property="og:image:alt" content="注文を点で表し、計測されなかった注文を空白で示した図">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
@@ -29,7 +29,7 @@
   <script defer src="/js/guide-jp.js"></script>
   <script defer src="/js/discovery.js"></script>
   <!-- public catalog -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://www.tsakurai.com/ja/","inLanguage":"ja","name":"Adobe Analyticsの計測を調べる日本語ガイド | Takafumi Sakurai","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://www.tsakurai.com/ja/","inLanguage":"ja","name":"Adobe Analyticsの計測トラブルを調べる日本語ガイド | Takafumi Sakurai","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -39,30 +39,30 @@
       <div>
         <p class="lab-kicker"><span lang="en">Adobe Analytics</span> &nbsp; / &nbsp; 日本語ガイド</p>
         <h1>注文は100件。<br>集計は<em>83件。</em></h1>
-        <p>残りの17件はどこで消えたのでしょうか。架空の注文データを使って、原因の特定から計測ルールの修正、顧客への報告までを体験できます。</p>
+        <p>残りの17件が集計されなかったのはなぜでしょうか。架空の注文データで原因を調べ、計測ルールを修正し、お客様に結果を報告します。</p>
         <a class="primary lab-button" href="/ja/lab/incident.html">消えた17件を調査する →</a>
       </div>
       <canvas width="1160" height="928" aria-hidden="true"></canvas>
     </div>
     <div class="jp-paths">
       <section>
-        <h2>時間で選ぶ体験コース</h2>
-        <a href="/start.html?lang=ja#tour-3"><span class="duration">3分</span><span>正常なページが404と記録される理由を探る</span></a>
+        <h2>所要時間で選ぶ体験コース</h2>
+        <a href="/start.html?lang=ja#tour-3"><span class="duration">3分</span><span>正常なページが404と記録された理由を探る</span></a>
         <a href="/start.html?lang=ja#tour-5"><span class="duration">5分</span><span>計測漏れを直し、AIの回答を検証する</span></a>
-        <a href="/start.html?lang=ja#tour-15"><span class="duration">15分</span><span>タグの発火から売上集計までの5問を解く</span></a>
+        <a href="/start.html?lang=ja#tour-15"><span class="duration">15分</span><span>タグの発火から売上集計まで、5つの演習を試す</span></a>
       </section>
       <section>
         <h2>技術解説を読む</h2>
         <a href="/ja/insights/web-sdk-purchase.html">Web SDKへの移行後、なぜ購入件数が減ったのか</a>
         <a href="/ja/insights/classification-history.html">11月の分類変更で、なぜ9月の集計が変わるのか</a>
         <a href="/ja/insights/analytics-cja-visits.html">Adobe Analyticsの訪問数とCJAのセッション数が違う理由</a>
-        <a href="/ja/insights/segment-containers.html">購入セグメントにサポートページが含まれる理由</a>
+        <a href="/ja/insights/segment-containers.html">購入セグメントにサポートページの閲覧が含まれる理由</a>
         <a href="/ja/insights.html">すべての技術解説と検証ノートを見る</a>
       </section>
     </div>
   <a class="advanced-entry" href="/ja/advanced.html">
     <svg viewBox="0 0 86 62" aria-hidden="true"><path d="M3 40 44 25 83 40 42 55Z" fill="currentColor" opacity=".3"/><path d="M3 29 44 14 83 29 42 44Z" fill="currentColor" opacity=".5"/><path d="M3 18 44 3 83 18 42 33Z" fill="currentColor"/></svg>
-    <span><b>Advanced Lab</b><span data-ja="売上が23.7%合わない理由を探る。架空のECサイトで試す10の上級演習。">売上が23.7%合わない理由を探る。架空のECサイトで試す10の上級演習。</span></span>
+    <span><b>Advanced Lab</b><span data-ja="レポートの売上が台帳より23.7%少ないのはなぜ？ 架空のECサイトで試す10の演習。">レポートの売上が台帳より23.7%少ないのはなぜ？ 架空のECサイトで試す10の演習。</span></span>
     <strong><span data-ja="上級演習へ">上級演習へ</span> →</strong>
   </a>
 
@@ -71,16 +71,16 @@
       <div>
         <a href="/lab/troubleshoot.html?lang=ja">症状から調査手順を選ぶ</a>
         <a href="/lab/har.html?lang=ja">HARでAdobeのリクエストを調べる</a>
-        <a href="/ja/lab/reconcile.html">注文IDで欠損と重複を突き止める</a>
+        <a href="/ja/lab/reconcile.html">注文IDで計上漏れと重複を見つける</a>
         <a href="/ja/lab/tags.html">Adobe Tagsの発火順を確認する</a>
-        <a href="/ja/lab/migration.html">Web SDKへの移行前後を照合する</a>
+        <a href="/ja/lab/migration.html">Web SDKへの移行前後で注文データを照合する</a>
         <a href="/ja/lab/flow.html">Web SDKからCJAまでのデータの流れを追う</a>
         <a href="/lab/evaluator.html?lang=ja">AIの回答と調査記録を照合する</a>
         <a href="/?lang=ja#projects">トップページの主な作品を見る</a>
       </div>
     </section>
     <section id="lab" class="jp-row">
-      <div><p class="lab-kicker">02 &nbsp; / &nbsp; 検証</p><h2>集計の違いを試す</h2></div>
+      <div><p class="lab-kicker">02 &nbsp; / &nbsp; 検証</p><h2>集計結果を比べる</h2></div>
       <div>
         <a href="/ja/lab/evar.html">Adobe AnalyticsのeVarの有効期限を変える</a>
         <a href="/ja/lab/classification.html">分類ルールが過去の集計に与える影響を調べる</a>
@@ -88,18 +88,18 @@
         <a href="/ja/lab/profile.html">AEPのプロファイル統合を試す</a>
         <a href="/ja/lab/compare.html">Analyticsの訪問数とCJAのセッション数を比べる</a>
         <a href="/ja/lab/segments.html">セグメントの範囲を変える</a>
-        <a href="/ja/lab/attribution.html">5種類の売上配分を比較する</a>
+        <a href="/ja/lab/attribution.html">5つのモデルで売上の配分を比べる</a>
         <a href="/?lang=ja#lab">計測ラボの一覧を開く</a>
       </div>
     </section>
     <section id="insights" class="jp-row">
       <div><p class="lab-kicker">03 &nbsp; / &nbsp; 実装</p><h2>このサイトの計測</h2></div>
       <div>
-        <a href="/health.html?lang=ja">自動テストと実通信の検証記録</a>
+        <a href="/health.html?lang=ja">自動テストの結果と実際の通信の検証記録</a>
         <a href="/reference.html?lang=ja">eVar、イベント、XDMの設計リファレンス</a>
-        <a href="/glossary.html?lang=ja">分析用語を調べてデモで試す</a>
+        <a href="/glossary.html?lang=ja">分析用語の意味をデモで確かめる</a>
         <a href="/lab/qa.html?lang=ja">AnalyticsとWeb SDKの実装チェックリスト</a>
-        <a href="/traffic.html?lang=ja">入口別にクリック数を比較する</a>
+        <a href="/traffic.html?lang=ja">リンクの掲載位置別にクリック数を比べる</a>
         <a href="/changelog.html?lang=ja">更新履歴</a>
       </div>
     </section>

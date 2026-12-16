@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; worker-src blob:">
-<title>Adobe AnalyticsとCJAの売上差異・A/Bテストの上級演習 | Takafumi Sakurai</title>
-<meta name="description" content="架空のECサイトの注文1,000件を使い、受注台帳とAdobe Analytics、CJAで売上が合わない原因や、A/Bテストで購入率が逆転する理由を調べます。">
+<title>Adobe AnalyticsとCJAの売上比較・A/Bテストの上級演習 | Takafumi Sakurai</title>
+<meta name="description" content="架空のECサイトの注文1,000件を使って、Adobe AnalyticsやCJAの売上が受注台帳と合わない原因や、A/Bテストで購入率が逆転する理由を調べます。">
 <link rel="canonical" href="https://www.tsakurai.com/ja/advanced.html">
 <meta property="og:url" content="https://www.tsakurai.com/ja/advanced.html">
-<meta property="og:title" content="Adobe AnalyticsとCJAの売上差異・A/Bテストの上級演習 | Takafumi Sakurai">
-<meta property="og:description" content="架空のECサイトの注文1,000件を使い、受注台帳とAdobe Analytics、CJAで売上が合わない原因や、A/Bテストで購入率が逆転する理由を調べます。">
+<meta property="og:title" content="Adobe AnalyticsとCJAの売上比較・A/Bテストの上級演習 | Takafumi Sakurai">
+<meta property="og:description" content="架空のECサイトの注文1,000件を使って、Adobe AnalyticsやCJAの売上が受注台帳と合わない原因や、A/Bテストで購入率が逆転する理由を調べます。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.tsakurai.com/image/share/incident.png">
 <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/discovery.css">
 <link rel="stylesheet" href="/advanced/lab.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Adobe AnalyticsとCJAの売上差異・A/Bテストの上級演習 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/advanced.html","inLanguage":"ja","description":"架空のECサイトの注文1,000件を使い、受注台帳とAdobe Analytics、CJAで売上が合わない原因や、A/Bテストで購入率が逆転する理由を調べます。","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Adobe AnalyticsとCJAの売上比較・A/Bテストの上級演習 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/advanced.html","inLanguage":"ja","description":"架空のECサイトの注文1,000件を使って、Adobe AnalyticsやCJAの売上が受注台帳と合わない原因や、A/Bテストで購入率が逆転する理由を調べます。","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
 <script defer src="/advanced/core.js"></script>
 <script defer src="/advanced/research.js"></script>
 <script defer src="/advanced/incident.js"></script>
@@ -47,31 +47,31 @@
 <main id="content" tabindex="-1">
   <div id="page">
     <section id="home" class="page-title stack">
-      <h1>売上差異とA/Bテストを調べる上級演習</h1>
-      <p>架空の店舗Kinu Marketの売上は1,200万円。Adobe Analyticsでは915万6,000円、CJAでは1,101万6,000円です。同じ1,000件の注文を使って、集計の違いを検証します。</p>
-      <noscript>演習の操作にはJavaScriptを有効にしてください。</noscript>
+      <h1>売上のずれとA/Bテストの逆転を検証する上級演習</h1>
+      <p>架空のECサイト「Kinu Market」の受注台帳によると、注文は1,000件、売上は計1,200万円です。ところが、Adobe Analyticsでは915万6,000円、CJAでは1,101万6,000円です。注文を1件ずつたどり、差額の原因を調べます。</p>
+      <noscript>演習を始めるにはJavaScriptを有効にしてください。</noscript>
     </section>
     <section class="stack">
-      <article id="incident"><h2><a href="#incident">売上の計測障害を調査する</a></h2><p>経営会議まであと3時間。売上の差額をSQLで調べ、修正を試し、顧客と経営層に報告します。</p></article>
-      <article id="experiment"><h2><a href="#experiment">CVRが20%改善。全員に配信する？</a></h2><p>B案の表示ログが2,000人分欠けています。割付時の母集団に戻し、改善の根拠を検証します。</p></article>
-      <article id="history"><h2><a href="#history">先月の売上が変わった理由</a></h2><p>先月のレポートを巻き戻し、8つの変更が重なったときの寄与額を分解します。</p></article>
-      <article id="identity"><h2><a href="#identity">共有端末で何人がひとりに見える？</a></h2><p>最大100万人のIDを統合し、別人の誤統合と同一人物の分断を測ります。</p></article>
-      <article id="processing"><h2><a href="#processing">生イベントから売上を再集計する</a></h2><p>3,000イベントを11段階で処理。各段階の入力と出力を追い、1件の金額が変わる箇所を確かめます。</p></article>
-      <article id="causal"><h2><a href="#causal">広告がなくても買っていた人は？</a></h2><p>無作為配信とターゲティングを比較し、合成コントロールと広告効果の推定を試します。</p></article>
-      <article id="diagnosis"><h2><a href="#diagnosis">次に何を調べるべきか</a></h2><p>証拠を一つずつ追加し、原因候補の確率と、次に調べる価値が高い項目を更新します。</p></article>
+      <article id="incident"><h2><a href="#incident">売上の計測障害を調査する</a></h2><p>経営会議まであと3時間。売上に23.7%の差が出た原因をSQLで調べ、修正の効果を確かめてから顧客と経営層に報告します。</p></article>
+      <article id="experiment"><h2><a href="#experiment">購入率が20%上昇。B案を採用する？</a></h2><p>B案の表示ログが2,000人分欠けています。テストに割り付けた全員を分母にして、購入率を比べ直します。</p></article>
+      <article id="history"><h2><a href="#history">先月の売上が変わった理由</a></h2><p>先月のレポートに加わった8つの変更を再現し、それぞれが売上の増減にどれだけ寄与したかを計算します。</p></article>
+      <article id="identity"><h2><a href="#identity">端末を共有すると、何人が同じ人に見える？</a></h2><p>最大100万人のIDを照合し、別人を同一人物と判定したケースや、同じ人を別人と判定したケースを数えます。</p></article>
+      <article id="processing"><h2><a href="#processing">イベントログから売上を再集計する</a></h2><p>3,000件のイベントを11段階で処理します。注文を1件選び、どの段階で計上額が変わるかを確かめます。</p></article>
+      <article id="causal"><h2><a href="#causal">広告がなくても買っていた人は？</a></h2><p>広告を無作為に配信した場合と、対象者を絞った場合を比較します。地域別のデータから合成対照群を作り、広告の効果を推定します。</p></article>
+      <article id="diagnosis"><h2><a href="#diagnosis">次に何を調べるべきか</a></h2><p>調査結果を一つずつ加えて原因ごとの確率を更新し、次に何を調べれば候補を絞り込めるかを判断します。</p></article>
       <article id="journey"><h2><a href="#journey">断片的なログから購買経路を復元</a></h2><p>遅れて届くログと共有端末の記録をたどり、本人だと確認できる接点を切り分けます。</p></article>
-      <article id="benchmark"><h2><a href="#benchmark">AIの顧客回答を108問で評価</a></h2><p>事実の裏付け、説明の仕方、エスカレーションを検証。1件の下書きも複数回答も採点できます。</p></article>
+      <article id="benchmark"><h2><a href="#benchmark">AIが書いた顧客向けの回答を108問で評価</a></h2><p>回答の根拠や語調、エスカレーションの判断を確認します。下書きは1件ずつでも、まとめてでも採点できます。</p></article>
       <article id="optimizer"><h2><a href="#optimizer">10億円をどう配分する？</a></h2><p>4チャネルの広告予算を最適化し、2,000回のシミュレーションで利益の振れ幅を調べます。</p></article>
     </section>
-    <h2 id="research">検証ノート</h2><p>集計の変更履歴、選択バイアス、IDの統合と推定の不確実性を比較します。</p>
-    <h2 id="engineering">データと実装</h2><p>台帳を再生成し、ソースコードと実行時間を確認できます。</p>
+    <h2 id="research">検証ノート</h2><p>過去の集計が変わる理由を調べます。選択バイアスやIDの統合方法、推定の不確実性が分析結果に与える影響も検証します。</p>
+    <h2 id="engineering">データと実装</h2><p>同じ受注台帳を再現し、ソースコードを確認して実行時間を比べます。</p>
   </div>
   <div id="workspace"></div>
   <div id="notes"></div>
   <nav id="case-guides" class="row method-row" aria-label="事例解説">
     <a data-article="analytics-revenue-gap" data-en="Reconcile the revenue gap" data-ja="売上差額の内訳を読む" href="/ja/insights/analytics-revenue-gap.html">売上差額の内訳を読む</a>
     <span aria-hidden="true">·</span>
-    <a data-article="ab-test-reversal" data-en="Explain the A/B test reversal" data-ja="A/Bテストの逆転を読み解く" href="/ja/insights/ab-test-reversal.html">A/Bテストの逆転を読み解く</a>
+    <a data-article="ab-test-reversal" data-en="Explain the A/B test reversal" data-ja="A/Bテストの結果が逆転した理由を読む" href="/ja/insights/ab-test-reversal.html">A/Bテストの結果が逆転した理由を読む</a>
   </nav>
 </main>
 <dialog id="code"><div class="between"><h2>ソースコード</h2><button type="button" autofocus>閉じる</button></div><pre></pre></dialog>

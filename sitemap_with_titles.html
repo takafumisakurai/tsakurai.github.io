@@ -28,7 +28,7 @@
           <li><a href="/health.html" data-ja="計測の検証状況">Measurement health</a></li>
           <li><a href="/reference.html" data-ja="計測設計リファレンス">Solution Design Reference</a></li>
           <li><a href="/glossary.html" data-ja="分析用語辞典">Analytics Glossary</a></li>
-          <li><a href="/lab/har.html#spec" data-ja="HARと計測仕様の照合">HAR specification check</a></li>
+          <li><a href="/lab/har.html#spec" data-ja="HARと計測仕様の照合">Check HAR data against the tracking plan</a></li>
           <li><a href="/lab/qa.html" data-ja="実装チェックリスト">Implementation QA Checklist</a></li>
           <li><a href="/lab/troubleshoot.html" data-ja="計測トラブルの切り分け">Troubleshooting Decision Tree</a></li>
           <li><a href="/traffic.html" data-ja="ホームのクリック分析">Portfolio clicks</a></li>
@@ -46,12 +46,12 @@
           <li><a href="/architecture.html" data-ja="このサイトの仕組み">How This Site Works</a></li>
           <li><a href="/#projects" data-ja="主な作品">Selected projects</a></li>
           <li><a href="/#lab" data-ja="計測ラボ">Analytics lab</a></li>
-          <li><a href="/insights/web-sdk-purchase.html" data-ja="Web SDK移行後の購入漏れ">Missing purchases after migration</a></li>
+          <li><a href="/insights/web-sdk-purchase.html" data-ja="Web SDK移行後の購入件数の減少">Missing purchases after migration</a></li>
           <li><a href="/insights/analytics-cja-visits.html" data-ja="訪問数とセッション数の違い">Comparing visit and session counts</a></li>
-          <li><a href="/insights/analytics-revenue-gap.html" data-ja="受注台帳と売上が合わない理由">Reconciling Analytics and CJA revenue</a></li>
-          <li><a href="/insights/ab-test-reversal.html" data-ja="A/Bテストで購入率が逆転する理由">When an A/B test reverses</a></li>
+          <li><a href="/insights/analytics-revenue-gap.html" data-ja="レポートの売上が受注台帳と合わない理由">Reconciling Analytics and CJA revenue</a></li>
+          <li><a href="/insights/ab-test-reversal.html" data-ja="A/Bテストで購入率が逆転する理由">Why an A/B test result reversed</a></li>
           <li><a href="/insights/segment-containers.html" data-ja="購入セグメントの範囲">Purchase segment containers</a></li>
-          <li><a href="/insights/classification-history.html" data-ja="過去の注文と分類の変更">Reclassifying past orders</a></li>
+          <li><a href="/insights/classification-history.html" data-ja="分類の変更と過去の注文数">Reclassifying past orders</a></li>
           <li><a href="/#insights" data-ja="ホームの検証ノート">Featured notes</a></li>
           <li><a href="/insights.html" data-ja="検証ノート全10本">All 10 notes</a></li>
           <li><a href="/#about" data-ja="連絡先">Contact</a></li>
@@ -67,7 +67,7 @@
           <li><a href="/lab/challenges.html">Debugging Challenge</a></li>
           <li><a href="/lab/analyzer.html">AI Log Analyzer</a></li>
         </ul>
-        <h3 class="lab-kicker" data-ja="ホームで試す">Try on the home page</h3>
+        <h3 class="lab-kicker" data-ja="トップページで試す">Try these on the homepage</h3>
         <ul class="directory">
           <li><a href="/#trace-classifier">Trace Classifier</a></li>
           <li><a href="/#event-inspector">Event Inspector</a></li>
@@ -126,14 +126,14 @@
         </ul>
       </section>
       <section class="lab-panel">
-        <h2 data-ja="連携した演習">Connected exercises</h2>
+        <h2 data-ja="関連する演習">Related exercises</h2>
         <ul class="directory">
           <li><a href="/lab/incident.html" data-ja="消えた17件の注文">Technical Support Lab</a></li>
           <li><a href="/lab/shop.html" data-ja="模擬ショップ">Sample Shop</a></li>
           <li><a href="/lab/media.html" data-ja="メディア計測ラボ">Media Analytics Lab</a></li>
           <li><a href="/lab/identity.html#journey" data-ja="再訪とプロファイル統合">Customer Identity</a></li>
           <li><a href="/lab/data-view.html#analysis" data-ja="同じデータで集計を比較">CJA Analysis</a></li>
-          <li><a href="/lab/web-sdk.html#fpid-title" data-ja="FPID と再訪">FPID on a return visit</a></li>
+          <li><a href="/lab/web-sdk.html#fpid-title" data-ja="再訪時のFPID">FPID on a return visit</a></li>
           <li><a href="/lab/web-sdk.html#offer-title" data-ja="オファーの表示を比べる">Compare two offers</a></li>
           <li><a href="/2.html#timezone" data-ja="タイムゾーンと注文日">Order time zones</a></li>
         </ul>
@@ -141,15 +141,15 @@
       <section class="lab-panel">
         <h2 data-ja="実装カタログ">Implementation catalog</h2>
         <ul class="directory">
-          <li><a href="/5.html#impl" data-ja="SDK ラベル">Implementation labels</a></li>
+          <li><a href="/5.html#impl" data-ja="SDKの識別ラベル">Implementation labels</a></li>
           <li><a href="/5.html#campaign" data-ja="キャンペーン流入">Campaign Landing</a></li>
           <li><a href="/5.html#internal-search" data-ja="サイト内検索の計測">Internal Search</a></li>
-          <li><a href="/5.html#spa" data-ja="SPA とコンポーネント">SPA / Component Events</a></li>
-          <li><a href="/5.html#consent" data-ja="同意とAPIエラー">Site-wide measurement</a></li>
+          <li><a href="/5.html#spa" data-ja="SPAとコンポーネントのイベント">SPA / Component Events</a></li>
+          <li><a href="/5.html#consent" data-ja="同意とAPIエラー">Consent and API errors</a></li>
           <li><a href="/5.html#form" data-ja="フォーム">Form Funnel</a></li>
           <li><a href="/5.html#account" data-ja="アカウント">Account Lifecycle</a></li>
           <li><a href="/5.html#media" data-ja="メディアの再生">Media Progress</a></li>
-          <li><a href="/5.html#placement" data-ja="同じ文言のボタン">Repeated button labels</a></li>
+          <li><a href="/5.html#placement" data-ja="同じ文言のボタンを区別する">Repeated button labels</a></li>
           <li><a href="/5.html#data-layer" data-ja="データレイヤーの例">Data Layer Snapshot</a></li>
           <li><a href="/5.html#catalog-log" data-ja="カタログの操作ログ">Catalog event log</a></li>
         </ul>

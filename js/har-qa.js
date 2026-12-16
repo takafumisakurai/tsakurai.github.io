@@ -191,8 +191,8 @@
         recognized=true;
         totals.push(phase+' · '+matched+' / '+checks.length+t(' matched',' 項目一致'));
       } else {
-        panel.append(node('p',t('No site QA events recognized. Choose a test path above to check for missing events.',
-          'このサイトの対象イベントは見つかりません。上の検証対象を指定すると欠損を確認できます。')));
+        panel.append(node('p',t('The analyzer found no QA events for this site. Choose a test path above to see which events are missing.',
+          'このサイトの検証用イベントが見つかりませんでした。上で検証対象を選ぶと、どのイベントが不足しているか確認できます。')));
       }
       for (const {rule,count,state,missing,different} of checks) {
         const row=node('div');

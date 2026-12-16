@@ -35,17 +35,17 @@
     field('rule').value = latest ? 'latest' : 'all';
     field('device').textContent = ecid ? fpid + ' · ' + ecid : text('No ID read','IDの読み取りなし');
     set('reason', ...{
-      keep:['Both cookies survived the last visit.', '前回のFPIDとECIDを引き継ぎます。'],
+      keep:['Both cookies remain from the previous visit.', '前回のFPIDとECIDを引き継ぎます。'],
       restore:['The original FPID restores E02 in this example.', 'この例では残ったFPIDからE02を復元します。'],
       renew:['A new FPID is issued. The ECID cookie still holds E02.', 'FPIDは再発行し、残ったECIDのE02を使います。'],
       clear:['Both IDs are new. Earlier links stay with E02.', 'どちらも新規発行します。以前のリンクはE02に残ります。'],
-      deny:['The simulated visit stops before reading or issuing IDs.', 'この訪問ではIDを読み取らず、発行もしません。']
+      deny:['The simulation stops before it reads or issues any IDs.', 'この訪問ではIDを読み取らず、発行もしません。']
     }[visit]);
     field('open').href = '/lab/profile.html' + modelAPI.encode(state);
     field('method').disabled = !paired;
     if (!paired) {
       set('owner', ...{
-        blocked:['No lookup','照合なし'], new:['New browser ID','新しいブラウザーID'],
+        blocked:['No lookup','照合なし'], new:['New browser ID','新しいブラウザID'],
         anonymous:['No account','会員とのリンクなし'], conflict:['Aki + Ren','Aki + Ren']
       }[status]);
       set('link', ...{
@@ -61,14 +61,14 @@
         blocked:['Try allowing measurement in step 01.', '手順01で計測を許可した場合と比べましょう。'],
         new:['Keep just the FPID in step 01 to recover E02.', '手順01でFPIDだけを残すとE02に戻ります。'],
         anonymous:['Add a tablet sign-in above.', '上のグラフでタブレットのログインを追加しましょう。'],
-        conflict:['Try “Latest per ECID” in step 02 to keep one account per browser.', '手順02で「ECIDごとに直近のみ」を選んで、各ブラウザーに1人だけを残しましょう。']
+        conflict:['Try “Latest per ECID” in step 02 to keep one account per browser.', '手順02で「ECIDごとに直近のみ」を選んで、各ブラウザに1人だけを残しましょう。']
       }[status]);
       set('open','Inspect a separate example →','別の会員例で結合を試す →');
       return;
     }
 
     field('owner').textContent = people[member] + ' · M0' + (member + 1);
-    if (latest) set('link','The most recent tablet sign-in wins.', 'タブレットの直近のログインを採用します。');
+    if (latest) set('link','The tablet links to the last member who signed in on it.', 'タブレットの直近のログインを採用します。');
     else set('link','Only one account is linked to E02.', 'E02につながる会員は1人だけです。');
     const {tier,city} = result.fields;
     const label = value => text(value, {Gold:'ゴールド', Silver:'シルバー', Tokyo:'東京', Osaka:'大阪'}[value]);
@@ -125,19 +125,19 @@
       const owners = state.sharedBrowsers.map(b => 'E0' + (b + 1) + ' → ' + names(state.active[b])).join(' / ');
       explanation = text(
         owners + '. Only the latest sign-in on each browser counts here. Earlier sign-ins remain in the history.',
-        owners + '。各ブラウザーで最後にログインした会員だけに接続しています。以前のログインも履歴に残ります。'
+        owners + '。各ブラウザで最後にログインした会員だけに接続しています。以前のログインも履歴に残ります。'
       );
     } else if (state.links > state.groups) {
-      result = text('One account spans browsers', '複数のブラウザーで同じ会員ID');
+      result = text('One account spans browsers', '複数のブラウザで同じ会員ID');
       explanation = text(
         'The same member ID connects multiple browsers. No browser is shared yet. Try a different account on the tablet.',
-        '同じ会員IDで複数のブラウザーがつながりました。まだ共有はありません。タブレットに別の会員でログインしてみましょう。'
+        '同じ会員IDで複数のブラウザがつながりました。まだ共有はありません。タブレットに別の会員でログインしてみましょう。'
       );
     } else {
-      result = events.length ? text('No shared browsers', '共有ブラウザーなし') : text('No sign-ins yet', 'ログイン履歴なし');
+      result = events.length ? text('No shared browsers', '共有ブラウザなし') : text('No sign-ins yet', 'ログイン履歴なし');
       explanation = text(
         'Sign in on two browsers as Aki, then sign in on one of them as Ren. Compare the two rules.',
-        'Akiで2つのブラウザーにログインし、片方でRenにもログインしてもらいましょう。2つのルールを比較できます。'
+        '2つのブラウザでAkiとしてログインし、片方でRenとしてログインします。2つのルールで結果を比べてみましょう。'
       );
     }
     get('result').textContent = result;

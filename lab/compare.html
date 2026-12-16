@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare visits and sessions across the same sample events by changing the ID and inactivity threshold.">
+  <meta name="description" content="Use the same 12 events to compare Adobe Analytics visits with CJA sessions. Change the ID and session timeout to see why the counts differ.">
   <meta name="referrer" content="no-referrer">
   <title data-ja="Adobe AnalyticsとCJAの比較 | Takafumi Sakurai">Analytics vs CJA | Takafumi Sakurai</title>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
@@ -22,7 +22,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/lab/compare.html">
   <meta property="og:title" content="Analytics vs CJA | Takafumi Sakurai">
-  <meta property="og:description" content="Compare visits and sessions across the same sample events by changing the ID and inactivity threshold.">
+  <meta property="og:description" content="Use the same 12 events to compare Adobe Analytics visits with CJA sessions. Change the ID and session timeout to see why the counts differ.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/compare.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/compare.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/compare.html">
   <link rel="canonical" href="https://www.tsakurai.com/lab/compare.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Analytics vs CJA | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/compare.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Compare visits and sessions across the same sample events by changing the ID and inactivity threshold.","image":"https://www.tsakurai.com/image/share/compare.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Analytics vs CJA | Takafumi Sakurai","url":"https://www.tsakurai.com/lab/compare.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Use the same 12 events to compare Adobe Analytics visits with CJA sessions. Change the ID and session timeout to see why the counts differ.","image":"https://www.tsakurai.com/image/share/compare.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -41,7 +41,7 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="計測ラボ · 集計の仕組み">Analytics lab · Counting visits</p>
       <h1 data-ja="Adobe AnalyticsとCJAの比較">Analytics vs CJA</h1>
-      <p data-ja="2人が3台の端末で買い物をしました。同じ12件の操作を、Adobe Analytics と Customer Journey Analytics（CJA）の2通りの設定で集計してみましょう。">Two shoppers, three devices, twelve actions. See how Adobe Analytics and Customer Journey Analytics (CJA) can group the same activity differently.</p>
+      <p data-ja="2人が3台の端末で買い物をしました。同じ12件の操作をAdobe AnalyticsとCustomer Journey Analytics（CJA）で集計し、訪問やセッションの区切り方を比べてみましょう。">Two shoppers, three devices, twelve actions. See how Adobe Analytics and Customer Journey Analytics (CJA) can group the same activity differently.</p>
       <p class="lab-note" data-ja="架空のデータを使った簡易モデルです。計算はブラウザ内で完結します。">This simplified model runs in your browser using fictional data.</p>
     </section>
 
@@ -114,7 +114,7 @@
       </div>
       <p id="breakdown" role="status" aria-atomic="true"></p>
       <details id="records">
-        <summary data-ja="元データと各操作の集計先">Source rows and group assignments</summary>
+        <summary data-ja="元データと各操作の集計先">Visits and sessions by action</summary>
         <div class="scroll" tabindex="0" role="region" aria-labelledby="compare-caption">
           <table>
             <caption id="compare-caption" data-ja="各行を選ぶと、両方の図でその操作を追えます。訪問とセッションには開始順に番号を付けています。">Select a row to find it on both charts. Visit and session numbers follow start order.</caption>
@@ -137,7 +137,7 @@
       <div class="lr-bar">
         <div>
           <h2 id="lab-report-title" data-ja="検証レポート">Lab report</h2>
-          <p class="lab-note" data-ja="結果を端末に保存するか、同じ条件を再現できるリンクを共有できます。">Save results locally or share a link to replay these settings.</p>
+          <p class="lab-note" data-ja="結果を端末に保存できます。同じ設定で試せるリンクも共有できます。">Save the results to your device or share a link that opens this example with your settings.</p>
         </div>
         <div class="lr-actions">
           <button type="button" class="lab-button secondary" id="lab-share" data-ja="設定リンクをコピー" hidden>Copy settings link</button>
@@ -155,7 +155,7 @@
     <section class="method">
       <h2 data-ja="このモデルの前提">How the model works</h2>
       <p data-ja="すべての行に端末ID（D）と会員ID（M）が記録済みです。M1はD1とD2、M2はD3を使います。ここではAdobe Analyticsの訪問者IDに端末IDを使います。CJAは接続で選ぶ人物IDに応じて行をまとめます。端末同士を自動で結び付ける処理は行いません。">Every row already has a device ID (D) and a member ID (M). M1 uses D1 and D2. M2 uses D3. This example uses the device ID as the Adobe Analytics visitor ID. CJA groups rows by the Person ID selected for the connection. There is no automatic identity stitching here.</p>
-      <p data-ja="両方の入力を同じ経路に絞り、1行を1ヒット・1イベントとして時系列で集計します。各IDの初回と、前回からの間隔が指定時間を超えた時に新しい区切りを作ります。実環境ではCJAのデータビューでセッション条件を設定できます。この例では無操作時間以外の終了条件を省いています。">The channel selection limits the input before grouping. Both views count one row per action. Each ID starts a group on its first action and again when the gap since its previous action exceeds the selected timeout. CJA defines session settings in a data view. This example omits other ways of ending a visit or session.</p>
+      <p data-ja="どちらも、選択した経路のデータを時系列で集計します。1行をAdobe Analyticsでは1ヒット、CJAでは1イベントと数えます。IDごとの最初の操作と、前の操作から指定時間を超えて間が空いたときに、新しい訪問またはセッションが始まります。実環境ではCJAのデータビューでセッション条件を設定できます。この例では無操作時間以外の終了条件を省いています。">The channel selection limits the input before grouping. Both views count one row per action. For each ID, the first action starts a new visit or session. Another begins when the gap between actions exceeds the timeout. CJA defines session settings in a data view. This example omits other ways of ending a visit or session.</p>
       <details>
         <summary data-ja="Adobe公式資料">Adobe documentation</summary>
         <ul>
@@ -172,9 +172,9 @@
     </section>
     <!-- public reading -->
     <section class="worked-example">
-      <h2 data-ja="模擬データで分かること">Worked example</h2>
-      <p data-ja="Webとアプリの全12イベントを対象にします。無操作時間を30分にそろえると、端末IDでは7訪問、会員IDでは6セッションです。会員IDのまま60分に延ばすと、3セッションにまとまります。">Use all 12 web and app events. At a 30-minute timeout, grouping by device yields seven visits and grouping by member yields six sessions. Keep Member ID and extend the timeout to 60 minutes to see those six sessions merge into three.</p>
-      <a href="/insights/analytics-cja-visits.html" data-ja="条件と結果の解説を読む →">Read the full investigation →</a>
+      <h2 data-ja="データで見る具体例">Worked example</h2>
+      <p data-ja="Webとアプリの全12イベントを対象にし、無操作時間を30分にそろえます。端末IDで集計するAdobe Analyticsでは7訪問、会員IDで集計するCJAでは6セッションです。CJAの人物IDを「会員ID」のままにして無操作時間を60分に延ばすと、6セッションが3セッションにまとまります。">Include all 12 web and app events. With a 30-minute timeout, Adobe Analytics counts seven visits by device ID and CJA counts six sessions by member ID. Keep Member ID selected and extend the CJA timeout to 60 minutes. The six sessions merge into three.</p>
+      <a href="/insights/analytics-cja-visits.html" data-ja="集計条件と結果の解説を読む →">Read the full investigation →</a>
     </section>
     <!-- end reading -->
   </main>

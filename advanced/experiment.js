@@ -87,27 +87,27 @@
     root.innerHTML = `<div class="stack">
       <section class="panel stack">
         <div class="row"><h2>${t('01 / Audit the dashboard','01 / ダッシュボードを検証する')}</h2></div>
-        <p>${t('September · Kinu Market assigned each visitor once. The dashboard divides distinct buyers from the ledger by people with a display event. Switch the denominator before recommending a rollout.',
-          '9月、Kinu Marketでは訪問者を1人1回だけ割り付けました。ダッシュボードは受注台帳の購入者数を表示ログの人数で割っています。展開を判断する前に分母を切り替えてください。')}</p>
+        <p>${t('In September, Kinu Market assigned each visitor to A or B once. The dashboard divides the number of distinct buyers in the ledger by the number of visitors with a display record. Change the denominator before deciding whether to roll out B.',
+          '9月にKinu Marketを訪れた人を、1人につき1回だけAかBに割り付けました。ダッシュボードでは、受注台帳の購入者数を表示ログに残っている訪問者数で割って購入率を求めています。Bを採用するか決める前に、分母を切り替えてみてください。')}</p>
         <div class="row">${[t('Display log','表示ログ'), t('All assignments','全割付ユーザー')].map((v,i) => `<button data-base="${i}">${v}</button>`).join('')}</div>
         <div data-audit class="stack" aria-live="polite"></div>
         <details><summary>${t('Replay display logging with partial recovery','表示ログの一部が復旧した場合を再現する')}</summary>
           <p>${t('Restore a fraction of the 2,000 missing display records in a separate replay. Keep all 480 B buyers in the numerator. Does a passing SRM test prove that logging is complete?',
-            '別の再現実験で欠損した表示記録2,000人分の一部を復旧します。Bの購入者480人は全員分子に残します。SRM検定で有意差がなくなれば、計測は完全でしょうか。')}</p>
+            '欠けていた2,000人分の表示ログを一部復旧した場合を試します。分子はBの購入者480人のままです。SRM検定で有意な偏りが検出されなくなれば、ログに漏れがないと言えるでしょうか。')}</p>
           <label>${t('Recovered records','復旧率')} <b data-restored></b>
             <input type="range" data-recover min="0" max="100" step="1" value="${state.recover ?? 95}"></label>
           <div data-replay aria-live="polite"></div>
         </details>
         <details><summary>${t('Trace missing display events by visitor ID','表示ログの欠損を訪問者IDで追う')} · ${fmt(lost.length)}</summary>
-          <p>${t('Original log, first six missing IDs. A missing record alone cannot establish whether a variation appeared on screen.',
+          <p>${t('Here are the first six IDs missing from the original display log. A missing record alone cannot establish whether a variation appeared on screen.',
           '元のログで欠けているIDの先頭6件です。ログの欠損だけでは、実際に画面に表示されたかどうかは分かりません。')}</p>
           <div class="table-wrap"><table><thead><tr><th>ID</th><th>${t('Day','日')}</th><th>${t('Assignment','割付')}</th><th>${t('Display','表示記録')}</th><th>${t('Purchased','購入')}</th></tr></thead><tbody>
           ${lost.slice(0,6).map(r => `<tr><td class="mono">${esc(r.id)}</td><td>${r.day}</td><td>${esc(r.group)}</td><td>—</td><td>${r.purchased ? t('Yes','あり') : t('No','なし')}</td></tr>`).join('')}</tbody></table></div>
           <p>${t('Buyers with no display record','表示記録のない購入者')} · ${fmt(lost.filter(x => x.purchased).length)}</p></details>
       </section>
-      <section class="panel stack"><h2>${t('02 / Reverse the comparison','02 / 集計の逆転を読み解く')}</h2>
-        <p>${t('B trails overall but leads on both devices. Reweight the two arms to the same device mix.',
-          '全体ではBが下回り、端末別ではどちらもBが上回ります。両群の端末構成を同じ比率にそろえてください。')}</p>
+      <section class="panel stack"><h2>${t('02 / Why the result reverses','02 / 集計の逆転を読み解く')}</h2>
+        <p>${t('B has a lower purchase rate overall but a higher rate on both mobile and desktop. Give both groups the same mix of devices and compare again.',
+          'Bの購入率は全体ではAより低いのに、モバイルでもパソコンでもAを上回っています。両群のモバイル比率をそろえて比べてみてください。')}</p>
         <div class="table-wrap"><table><thead><tr><th>${t('All assigned','全割付')}</th><th>A</th><th>B</th><th>B − A</th></tr></thead><tbody>
           ${[...segments,full].map((pair,i) => `<tr><th>${i === 2 ? t('Overall','全体') : name(i)}</th>${pair.map(r => `<td>${pct(rate(r))}<br><small>${fmt(r.k)} / ${fmt(r.n)}</small></td>`).join('')}<td>${pp(rate(pair[1]) - rate(pair[0]))}</td></tr>`).join('')}
         </tbody></table></div>
@@ -119,18 +119,18 @@
         <div class="row"><button data-causal>${t('Explore selection bias →','選択バイアスを検証する →')}</button></div>
       </section>
       <div class="grid2">
-        <section class="panel stack"><h2>${t('03 / Plan a repeat','03 / 再実験を設計する')}</h2>
+        <section class="panel stack"><h2>${t('03 / Plan the next test','03 / 再実験を設計する')}</h2>
           <label>${t('Minimum detectable increase above 5%','基準の5%から検出したい最小の上昇幅')} <b data-effect></b>
           <input type="range" min="1" max="20" value="${state.mde ?? 5}" data-mde></label>
           <div data-plan></div>
-          <p class="small muted">${t('Fixed sample, equal groups, two-sided α = 5%, 80% power. Normal approximation with independent users. Validate logging and device allocation first.',
-          '固定標本、均等割付、両側有意水準5%、検出力80%。独立したユーザーを仮定する正規近似です。先に表示記録と端末別の割付を検証してください。')}</p>
+          <p class="small muted">${t('The calculation assumes a fixed sample size, equal groups, a two-sided significance level of 5% and 80% power. It uses a normal approximation and assumes independent visitors. Check logging and assignment by device first.',
+          '標本数を事前に決め、両群に均等に割り付ける場合の試算です。各訪問者の行動が独立だと仮定し、両側検定の有意水準を5%、検出力を80%として正規近似で求めます。まず表示ログと端末別の割付を確認してください。')}</p>
         </section>
         <section class="panel stack"><h2>${t('04 / Stop at the first win?','04 / 有意になったら止める？')}</h2>
           <label>${t('Number of looks','途中確認を含む検定回数')} <select data-looks>${[1,2,5,10,20,30].map(i => `<option${(state.looks ?? 10) === i ? ' selected':''}>${i}</option>`).join('')}</select></label>
           <div data-sim></div>
-          <p class="small muted">${t('6,000 simulated tests with zero effect. Each look adds an equal block of information. Stopping at any two-sided p &lt; .05 raises the false positive rate. Use a fixed end point or a sequential design.',
-            '真の効果がゼロの実験を6,000回シミュレート。毎回同じ情報量を追加します。両側p値が初めて0.05を下回った時点で止めると偽陽性率が上がります。終了条件を事前に決めるか、逐次検定を設計します。')}</p>
+          <p class="small muted">${t('We simulated 6,000 tests with no true effect, adding the same amount of data between checks. Stopping the first time the two-sided p-value falls below 0.05 increases the false positive rate. Set an end point in advance or use a sequential test.',
+            '真の効果がゼロの実験を6,000回シミュレートし、検定のたびに同じ量のデータを追加します。両側p値が初めて0.05を下回った時点で止めると、偽陽性率が上がります。終了時点を事前に決めるか、逐次検定を使いましょう。')}</p>
         </section>
       </div></div>`;
     const el = key => root.querySelector('[data-' + key + ']');
@@ -147,10 +147,10 @@
           ${pair.map((r,i) => bar(r.group, r.n, full[0].n, fmt(r.n), i ? 'var(--green)' : 'var(--accent)')).join('')}
           <p class="small">SRM · 50/50 · p ${srm < .0001 ? '' : '= '}${pValue(srm)}</p>
           </div><div class="note">${fixed ?
-          t('Hold rollout. B has 20 fewer buyers. The interval includes zero and the device mix needs investigation. A balanced total rules out only one symptom.',
-            '展開は保留です。Bの購入者は20人少ないものの、信頼区間はゼロを含みます。全体の人数が均等でも、端末別の構成は要調査です。') :
+          t('Hold off on rolling out B. It had 20 fewer buyers, but the confidence interval for the difference includes zero. The groups are the same size, yet the device mix still needs investigation.',
+            'Bの採用は保留しましょう。Bの購入者はAより20人少ないものの、購入率の差の信頼区間はゼロを含みます。両群の人数は同じでも、端末構成の違いを調べる必要があります。') :
           t('Stop. The sample ratio mismatch (SRM) flags a gap. B lacks 2,000 display records. Buyers and the denominator come from different populations, so inference is disabled.',
-            '判定を停止します。標本比率の不一致（SRM）を検出しました。Bの表示記録が2,000人分欠け、分子と分母の対象が異なるため統計的な判定は行いません。')}</div></div>` +
+            '標本比率の不一致（SRM）を検出しました。Bの表示ログが2,000人分欠けており、分子と分母の対象者が一致しないため、統計的な判定は保留します。')}</div></div>` +
         (fixed ? metrics([[t('95% interval · B − A','95%信頼区間 · B − A'), fmt(result.lower*100,2) + ' … ' + fmt(result.upper*100,2), t('Percentage points','ポイント')],
           [t('Two-sided p','両側p値'), fmt(result.p, 4), t('Pooled z test','比率の差のz検定')],
           ['P(B > A)', pct(result.posterior), t('Independent Beta(1,1) priors','独立なBeta(1,1)事前分布')]]) : '');
@@ -164,7 +164,7 @@
       el('replay').innerHTML = `<p><b>B · ${pct(full[1].k / b)}</b> (${fmt(full[1].k)} / ${fmt(b)}) · SRM p ${srm < .0001 ? '' : '= '}${pValue(srm)}</p>
         <p class="note">${!missing ? t('All display records restored. The device imbalance still needs investigation.',
           '表示記録がすべて復旧しました。端末別の偏りは引き続き検証が必要です。') :
-          t(fmt(missing) + ' records still missing. ', fmt(missing) + '人分がまだ欠損しています。') +
+          t(fmt(missing) + ' records still missing. ', fmt(missing) + '人分の表示ログがまだ欠けています。') +
           (srm < .05 ? t('The imbalance is detectable at the 5% level.','有意水準5%で偏りを検出できました。') :
             t('The test misses this shortfall at the 5% level. Reconcile individual IDs as well.',
               '有意水準5%では偏りを検出できません。ID単位でも照合してください。'))}</p>`;

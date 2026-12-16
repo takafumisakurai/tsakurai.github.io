@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title data-ja="Adobe Tagsの発火条件 | Takafumi Sakurai" data-en="Adobe Tags Simulator | Takafumi Sakurai">Adobe Tagsの発火条件 | Takafumi Sakurai</title>
-  <meta name="description" content="Adobe Tagsの条件と実行順を変更して、簡易購入の欠落と二重送信の原因を調べます。">
+  <meta name="description" content="Adobe Tagsの発火条件とルールの実行順を変え、簡易購入が計測されない原因や、注文が二重に送信される原因を調べます。">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/tags.css">
@@ -25,7 +25,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://www.tsakurai.com/ja/lab/tags.html">
   <meta property="og:title" content="Adobe Tagsの発火条件 | Takafumi Sakurai">
-  <meta property="og:description" content="Adobe Tagsの条件と実行順を変更して、簡易購入の欠落と二重送信の原因を調べます。">
+  <meta property="og:description" content="Adobe Tagsの発火条件とルールの実行順を変え、簡易購入が計測されない原因や、注文が二重に送信される原因を調べます。">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/tags.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/lab/tags.html">
   <link rel="alternate" hreflang="x-default" href="https://www.tsakurai.com/lab/tags.html">
   <link rel="canonical" href="https://www.tsakurai.com/ja/lab/tags.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Adobe Tagsの発火条件 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/tags.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Adobe Tagsの条件と実行順を変更して、簡易購入の欠落と二重送信の原因を調べます。","image":"https://www.tsakurai.com/image/share/tags.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Adobe Tagsの発火条件 | Takafumi Sakurai","url":"https://www.tsakurai.com/ja/lab/tags.html","inLanguage":"ja","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Adobe Tagsの発火条件とルールの実行順を変え、簡易購入が計測されない原因や、注文が二重に送信される原因を調べます。","image":"https://www.tsakurai.com/image/share/tags.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -44,10 +44,10 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="Adobe Experience Platform · ルールの検証" data-en="Adobe Experience Platform · Rule testing">Adobe Experience Platform · ルールの検証</p>
       <h1 data-ja="Adobe Tagsの発火条件" data-en="Adobe Tags Simulator">Adobe Tagsの発火条件</h1>
-      <p data-ja="通常購入83件と簡易購入17件。2つのルールを調整し、注文が確定したときだけ、購入を1件ずつ計測してみましょう。" data-en="83 standard orders. 17 express orders. Tune two rules to record each purchase exactly once, only after checkout completes.">通常購入83件と簡易購入17件。2つのルールを調整し、注文が確定したときだけ、購入を1件ずつ計測してみましょう。</p>
-      <p class="lab-note" data-ja="架空の注文を使ったブラウザー内の演習です。実際のタグの実行、イベントの送信、同意設定の変更はありません。" data-en="This exercise uses fictional orders in your browser. It runs no real tags, sends no events and leaves consent settings untouched.">架空の注文を使ったブラウザー内の演習です。実際のタグの実行、イベントの送信、同意設定の変更はありません。</p>
+      <p data-ja="通常購入が83件、簡易購入が17件あります。2つのルールを調整し、注文が確定したときに1件につき1回だけ計測してみましょう。" data-en="The store has 83 standard orders and 17 express orders. Adjust two rules to record each purchase exactly once, when checkout is complete.">通常購入が83件、簡易購入が17件あります。2つのルールを調整し、注文が確定したときに1件につき1回だけ計測してみましょう。</p>
+      <p class="lab-note" data-ja="架空の注文を使ったブラウザ内の演習です。実際のタグの実行、イベントの送信、同意設定の変更はありません。" data-en="This exercise uses fictional orders in your browser. It runs no real tags, sends no events and leaves consent settings untouched.">架空の注文を使ったブラウザ内の演習です。実際のタグの実行、イベントの送信、同意設定の変更はありません。</p>
     </section>
-    <noscript>Enable JavaScript to test rules. ルールの検証には JavaScript が必要です。</noscript>
+    <noscript>Enable JavaScript to test rules. ルールの検証にはJavaScriptが必要です。</noscript>
     <div class="tag-cases" role="group" aria-labelledby="tag-scenarios">
       <span id="tag-scenarios" data-ja="シナリオ" data-en="Scenario">シナリオ</span>
       <button type="button" data-case="missing" aria-pressed="true" data-ja="消えた17件" data-en="17 missing">消えた17件</button>
@@ -57,7 +57,7 @@
     <div class="tag-lab">
       <section class="lab-panel tag-editor" aria-labelledby="tag-editor-title">
         <h2 id="tag-editor-title" data-ja="ルールを編集" data-en="Edit rules">ルールを編集</h2>
-        <p class="lab-note" data-ja="どちらのルールも計測の同意が必要です。設定を変えるとすべての注文を再テストします。" data-en="Both rules require consent. Each change replays every order.">どちらのルールも計測の同意が必要です。設定を変えるとすべての注文を再テストします。</p>
+        <p class="lab-note" data-ja="どちらのルールも計測への同意が前提です。設定を変えるたびに100件すべての注文を再テストします。" data-en="Both rules require consent. Each change replays every order.">どちらのルールも計測への同意が前提です。設定を変えるたびに100件すべての注文を再テストします。</p>
         <label class="tag-order"><span data-ja="ルールの実行順" data-en="Rule order">ルールの実行順</span>
           <select id="tag-order">
             <option value="AB" data-ja="A（10）→ B（50）" data-en="A (10) → B (50)">A（10）→ B（50）</option>
@@ -116,7 +116,7 @@
       <div class="lr-bar">
         <div>
           <h2 id="lab-report-title" data-ja="検証レポート" data-en="Lab report">検証レポート</h2>
-          <p class="lab-note" data-ja="結果を端末に保存するか、同じ条件を再現できるリンクを共有できます。" data-en="Save results locally or share a link to replay these settings.">結果を端末に保存するか、同じ条件を再現できるリンクを共有できます。</p>
+          <p class="lab-note" data-ja="結果を端末に保存できます。同じ設定で試せるリンクも共有できます。" data-en="Save the results to your device or share a link that opens this example with your settings.">結果を端末に保存できます。同じ設定で試せるリンクも共有できます。</p>
         </div>
         <div class="lr-actions">
           <button type="button" class="lab-button secondary" id="lab-share" data-ja="設定リンクをコピー" hidden data-en="Copy settings link">設定リンクをコピー</button>
@@ -133,9 +133,9 @@
     </section>
     <section class="tag-method" aria-labelledby="tag-model">
       <h2 id="tag-model" data-ja="このモデルの前提" data-en="How the replay works">このモデルの前提</h2>
-      <p data-ja="Adobe Tags では、イベントが発生すると条件を判定し、条件を満たしたルールのアクションを実行します。同じイベントを使うルールは順序の値が小さいものから開始します。非同期の処理では、開始順に完了するとは限りません。" data-en="In Adobe Tags, an event triggers the condition checks. Actions run when those checks pass. For rules sharing an event, the lower order number starts first. Asynchronous work can finish in a different order.">Adobe Tags では、イベントが発生すると条件を判定し、条件を満たしたルールのアクションを実行します。同じイベントを使うルールは順序の値が小さいものから開始します。非同期の処理では、開始順に完了するとは限りません。</p>
+      <p data-ja="Adobe Tags では、イベントが発生すると条件を判定し、条件を満たしたルールのアクションを実行します。同じイベントを使うルールは、実行順を示す番号が小さいものから処理を始めます。非同期の処理では、開始順に完了するとは限りません。" data-en="In Adobe Tags, an event triggers the condition checks. Actions run when those checks pass. For rules sharing an event, the lower order number starts first. Asynchronous work can finish in a different order.">Adobe Tags では、イベントが発生すると条件を判定し、条件を満たしたルールのアクションを実行します。同じイベントを使うルールは、実行順を示す番号が小さいものから処理を始めます。非同期の処理では、開始順に完了するとは限りません。</p>
       <p data-ja="この演習では各イベントを独立して同期処理します。「データ作成」でその注文の購入データを用意し、「送信」はデータがある場合のみ送信回数を1回増やします。「作成＋送信」は両方を実行します。これは演習用に設定した動作です。実際のレポートへの反映や重複除外は扱いません。" data-en="Here, each event starts with an empty payload and runs synchronously. Prepare builds the purchase payload. Send adds one simulated request only if a payload exists. Prepare + send does both. These actions are specific to the exercise. Report processing and deduplication are outside the model.">この演習では各イベントを独立して同期処理します。「データ作成」でその注文の購入データを用意し、「送信」はデータがある場合のみ送信回数を1回増やします。「作成＋送信」は両方を実行します。これは演習用に設定した動作です。実際のレポートへの反映や重複除外は扱いません。</p>
-      <p data-ja="確定した100件はすべて同意ありとします。別に、通常購入と簡易購入のそれぞれで「購入開始時」と「同意なしでの購入確定時」に送信がないか、合計4件を検証します。" data-en="All 100 completed orders have consent. Four separate checks test that neither checkout path sends at checkout start or at completion without consent.">確定した100件はすべて同意ありとします。別に、通常購入と簡易購入のそれぞれで「購入開始時」と「同意なしでの購入確定時」に送信がないか、合計4件を検証します。</p>
+      <p data-ja="確定した100件の注文はすべて計測への同意があるものとします。これとは別に、通常購入と簡易購入のそれぞれで、購入開始時と同意がないまま購入が確定したときにデータが送信されないことを確認します。合計4通りのテストです。" data-en="Assume shoppers agreed to tracking for all 100 orders. Four additional checks cover both checkout paths. Neither path should send a purchase when checkout starts or when an order is completed without consent.">確定した100件の注文はすべて計測への同意があるものとします。これとは別に、通常購入と簡易購入のそれぞれで、購入開始時と同意がないまま購入が確定したときにデータが送信されないことを確認します。合計4通りのテストです。</p>
       <div class="lab-actions">
         <a href="/lab/case-study.html#purchase" data-ja="消えた購入を調査 →" data-en="Investigate missing purchases →">消えた購入を調査 →</a>
         <a href="/ja/lab/incident.html" data-ja="欠損17件の調査と報告 →" data-en="Investigate and report the 17 missing orders →">欠損17件の調査と報告 →</a>
@@ -145,8 +145,8 @@
     </section>
     <!-- public reading -->
     <section class="worked-example">
-      <h2 data-ja="模擬データで分かること" data-en="Worked example">模擬データで分かること</h2>
-      <p data-ja="「消えた17件」でルールAの条件を「両方の購入」に変更します。データ作成の後に送信すると100件を各1回計測できます。実行順を逆にすると送信時点でデータが空のため、1件も送信されません。" data-en="In “17 missing”, change Rule A to “Both paths”. Running Prepare before Send records all 100 orders once. Reverse the rule order and Send finds no purchase data, so it sends nothing.">「消えた17件」でルールAの条件を「両方の購入」に変更します。データ作成の後に送信すると100件を各1回計測できます。実行順を逆にすると送信時点でデータが空のため、1件も送信されません。</p>
+      <h2 data-ja="データで見る具体例" data-en="Worked example">データで見る具体例</h2>
+      <p data-ja="「消えた17件」でルールAの条件を「両方の購入」に変更します。「データ作成」の後に「送信」を実行すると、100件の注文を1件につき1回ずつ送信できます。実行順を逆にすると、送信時点で購入データがないため、1件も送信されません。" data-en="In “17 missing”, change the condition for Rule A to “Both paths”. When Prepare runs before Send, each of the 100 orders generates one request. Reverse the rule order and Send runs before any purchase data is ready. No requests go out.">「消えた17件」でルールAの条件を「両方の購入」に変更します。「データ作成」の後に「送信」を実行すると、100件の注文を1件につき1回ずつ送信できます。実行順を逆にすると、送信時点で購入データがないため、1件も送信されません。</p>
     </section>
     <!-- end reading -->
   </main>

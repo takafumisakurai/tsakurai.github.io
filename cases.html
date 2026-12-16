@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Engineering Case Studies | Takafumi Sakurai</title>
-  <meta name="description" content="Five engineering investigations on this site, from incorrect page names to a search dialog that took two presses of Escape to close.">
+  <meta name="description" content="Five investigations into issues on this site, including a false 404 in Analytics and a search dialog that took two presses of Escape to close.">
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/guide.css">
@@ -17,14 +17,14 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/cases.html">
   <meta property="og:title" content="Engineering Case Studies | Takafumi Sakurai">
-  <meta property="og:description" content="Five engineering investigations on this site, from incorrect page names to a search dialog that took two presses of Escape to close.">
+  <meta property="og:description" content="Five investigations into issues on this site, including a false 404 in Analytics and a search dialog that took two presses of Escape to close.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/cases.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Engineering Case Studies | Takafumi Sakurai">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.tsakurai.com/cases.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Engineering Case Studies | Takafumi Sakurai","url":"https://www.tsakurai.com/cases.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Five engineering investigations on this site, from incorrect page names to a search dialog that took two presses of Escape to close.","image":"https://www.tsakurai.com/image/share/cases.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Engineering Case Studies | Takafumi Sakurai","url":"https://www.tsakurai.com/cases.html","inLanguage":"en","isPartOf":{"@id":"https://www.tsakurai.com/#website"},"description":"Five investigations into issues on this site, including a false 404 in Analytics and a search dialog that took two presses of Escape to close.","image":"https://www.tsakurai.com/image/share/cases.png"}</script>
   <!-- end catalog -->
 </head>
 <body class="lab-page">
@@ -33,7 +33,7 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="このサイトの開発記録">Engineering notes  /  This site</p>
       <h1 data-ja="技術課題と解決事例">Engineering Case Studies</h1>
-      <p data-ja="ページ名の誤りや検索の操作など、このサイトで起きた問題をどう調べ、修正を確かめたか。5つの事例を紹介します。">Five investigations from this site. Follow the evidence from a misleading page name to a search dialog that took two presses of Escape to close.</p>
+      <p data-ja="ページ名の誤りや検索画面の不具合など、このサイトで起きた5つの問題を取り上げ、調査の手順と確認できたことを紹介します。">Why did Analytics flag a working page as a 404? Why did it take two presses of Escape to close search? These five cases show how I investigated issues on this site and what I could verify.</p>
     </section>
     <div class="guide-links">
       <a href="#alias" data-ja="01　ページ名">01　Page names</a>
@@ -46,12 +46,12 @@
       <div>
         <p class="lab-kicker" data-ja="01　修正済み · 2026年12月12日">01　Fixed · 12 Dec 2026</p>
         <h2 data-ja="ページは開くのに、計測では404">A page that looked like a 404</h2>
-        <p data-ja="9月の調査で、/Cookie/ は HTTP 200 を返したのに、計測コードのテストではページ名が not-found になりました。">In September, /Cookie/ returned HTTP 200. In a test of the tracker, the page name came back as not-found.</p>
+        <p data-ja="9月の調査では、/Cookie/ にアクセスするとHTTP 200が返りました。ところが、計測コードのテストではページ名が not-found になりました。">In September, a request to /Cookie/ returned HTTP 200, but a test of the tracking code identified the page as not-found.</p>
         <a href="/insights.html#page-id" data-ja="当時の検証ノート →">Original field note →</a>
       </div>
       <div>
-        <h3 data-ja="同じ文書に、2つのURL">Two paths to the same document</h3>
-        <p data-ja="サーバーはディレクトリ名でもページを返します。計測コードが認識するのは、ファイル名まで一致するURLでした。そこで計測が始まる前に、確認済みの4つのパスだけに index.html を補いました。">The server accepted the directory URL. The tracker recognized only the full filename. I now add index.html to four known paths before measurement starts.</p>
+        <h3 data-ja="同じページを指す2つのURL">Two paths to the same document</h3>
+        <p data-ja="サーバーは /Cookie/ と /Cookie/index.html のどちらでも同じページを返します。計測コードが認識できたのは、ファイル名を含む後者だけでした。そこで、確認済みの4つのパスに限り、計測前に index.html を補うようにしました。">The server returned the same page for /Cookie/ and /Cookie/index.html. The tracker recognized only the second URL. I changed the code to append index.html to four known directory paths before tracking begins.</p>
         <section class="lab-panel path-proof">
           <label for="example-path" data-ja="計測コードのテストを再現">Replay a tracker test</label>
           <select id="example-path">
@@ -62,24 +62,24 @@
             <dt data-ja="修正前のページ名">Previous name</dt><dd id="old-id">tsakurai:not-found</dd>
             <dt data-ja="修正後のページ名">Current name</dt><dd id="current-id">tsakurai:Cookie/index.html</dd>
           </dl>
-          <p class="lab-note" id="path-note" data-ja="選択した例をブラウザ内で再現します。通信は発生しません。">This replay uses fixed examples in your browser.</p>
+          <p class="lab-note" id="path-note" data-ja="選択した例をブラウザ内で再現します。外部への通信は発生しません。">Your browser runs this example without sending any data.</p>
         </section>
         <h3 data-ja="修正後に確認したこと">What the test established</h3>
-        <p data-ja="4つのパスでページ名が正式なURLと一致し、クエリとページ内リンクも維持されました。未知のURLは個人情報を含む可能性があるため、固定の not-found を使います。過去のレポートへの影響件数は未確認です。">For all four aliases the mock tracker used the expected page name. Query strings and fragments survived. Unknown paths keep a fixed label to avoid disclosing personal details. The historical impact on reports is still unknown.</p>
+        <p data-ja="模擬トラッカーで4つのパスを検証し、ファイル名の有無にかかわらずページ名が一致することを確認しました。クエリ文字列とフラグメントも維持されています。未登録のパスには個人情報が含まれる可能性があるため、一律に not-found と記録します。過去のレポートへの影響は未確認です。">For all four directories, the mock tracker returned the same page name with or without the filename. The fix preserved query strings and URL fragments. The tracker still labels unknown paths as not-found to avoid exposing personal information. The impact on past reports remains unknown.</p>
       </div>
     </article>
     <article class="story" id="placement">
       <div>
         <p class="lab-kicker" data-ja="02　調査記録 · 2026年9月">02　Investigation · Sep 2026</p>
         <h2 data-ja="同じ文言のボタンを区別できるか">Can we tell three identical buttons apart?</h2>
-        <p data-ja="上部、商品欄、下部で「詳しく見る」を押しました。画面のログでは区別できても、SDKへの入力は3つとも同じでした。">I clicked “Learn more” at the top, in a product section and in the footer. The page log could distinguish the three clicks. The SDK input looked identical.</p>
+        <p data-ja="ページ上部、商品欄、フッターの「詳しく見る」をそれぞれクリックしました。画面のログでは3つを区別できましたが、SDKに渡す値は同じでした。">I clicked “Learn more” at the top of the page, in the product section and in the footer. The page log showed where each click occurred, but the SDK received the same values for all three.</p>
         <a href="/insights.html#placement" data-ja="クリックの検証ノート →">Read the click investigation →</a>
       </div>
       <div>
         <h3 data-ja="画面のログと送信用の値を比べる">Compare the log with the payload</h3>
-        <p data-ja="ボタンの位置は画面用の詳細欄にありました。送信用の処理ではシナリオ名を選び、位置は含めていませんでした。">Each button kept its position in the detail string used for the page log. The adapter selected the scenario name for the outgoing event and left out the position.</p>
+        <p data-ja="画面上のログには、ボタンの位置が詳細欄に記録されていました。SDKにデータを渡す処理ではシナリオ名だけを取り出し、位置の情報を省いていました。">The page log included the button’s location in the details for each click. The adapter passed only the scenario name to the SDK, omitting the location.</p>
         <section class="lab-panel path-proof">
-          <label for="example-zone" data-ja="配置を切り替えて入力を比較">Replay a click by placement</label>
+          <label for="example-zone" data-ja="ボタンの位置を選んで値を比較する">Choose a button location</label>
           <select id="example-zone"><option value="hero" data-ja="上部">Top</option><option value="product" data-ja="商品欄">Product</option><option value="footer" data-ja="下部">Footer</option></select>
           <dl aria-live="polite">
             <dt data-ja="画面の詳細欄">On-page detail</dt><dd id="zone-detail">zone=hero</dd>
@@ -87,26 +87,26 @@
             <dt data-ja="改善案">Proposed field</dt><dd id="zone-field">placement=hero</dd>
           </dl>
         </section>
-        <p data-ja="改善案は、位置だけを3つの固定値から選んで渡す方法です。ここでは変更案を再現しています。このボタンの本番計測には未適用です。">I would send a placement field limited to three known values. The example previews that proposal. The live button still uses the original mapping.</p>
+        <p data-ja="改善案では、ボタンの位置を hero、product、footer のいずれかで表し、placement として送信します。ここでは変更後の値を試せます。本番のボタンにはまだ適用していません。">I propose adding a placement field with three possible values — hero, product or footer. The example shows what the SDK would receive. The live buttons still use the original mapping.</p>
       </div>
     </article>
     <article class="story" id="traffic">
       <div>
         <p class="lab-kicker" data-ja="03　計測設計">03　Measurement design</p>
         <h2 data-ja="テスト注文を本番の成果に混ぜない">Keeping test orders out of the portfolio report</h2>
-        <p data-ja="トップページの閲覧と、デモで購入を繰り返す操作。どちらもこのドメインで発生します。">A homepage visit and a dozen test purchases can come from the same browser on this domain.</p>
+        <p data-ja="同じブラウザでホームページを開き、続けてデモで何度も注文できます。閲覧とテスト注文をどう区別すればよいでしょうか。">A visitor can open the homepage and place a dozen test orders in the same browser. How can we keep those purchases out of the portfolio report?</p>
         <a href="/architecture.html" data-ja="送信先を切り替えてみる →">Explore the routing →</a>
       </div>
       <div>
         <h3 data-ja="ページと実行条件で送信先を決める">Route by page and context</h3>
-        <p data-ja="AppMeasurementでは、同意がある通常の本番ホームだけをポートフォリオ用に集計します。計測デモとQAは検証用に分け、注文の再送は同じページ内で購入IDを照合して防ぎます。">For AppMeasurement, only a consented visit to the regular production homepage belongs in the portfolio suite. Instrumented demos and QA use a lab suite. On the checkout page, repeated purchase IDs are checked before another event can be sent.</p>
+        <p data-ja="AppMeasurementでは、計測を許可した利用者のデータを送信します。本番のホームページへの通常のアクセスはポートフォリオ用のレポートスイートに、計測デモやQAのデータは検証用のレポートスイートに振り分けます。購入ページでは、同じページ内で購入IDを照合し、重複送信を防ぎます。">With the visitor’s consent, AppMeasurement records regular visits to the live homepage in the portfolio report suite. Demos and QA visits use a separate lab suite. The checkout page checks each purchase ID to prevent duplicate events on that page.</p>
         <dl class="evidence">
           <dt data-ja="通常のホーム">Regular homepage</dt><dd>Portfolio</dd>
           <dt data-ja="検証用の購入">Test purchase</dt><dd>Lab</dd>
-          <dt data-ja="同意のない操作">No consent</dt><dd data-ja="送信なし">No send</dd>
+          <dt data-ja="同意のない操作">No consent</dt><dd data-ja="送信なし">Nothing sent</dd>
         </dl>
-        <h3 data-ja="テストの境界">Where the test stops</h3>
-        <p data-ja="模擬SDKで送信先を照合し、同意前と拒否時はイベントが0件になることを検証しました。実際の集計件数を確認するには、送信時刻と集計期間をそろえたレポートが必要です。">The SDK tests check the selected suite and verify zero hits while consent is pending or declined. Confirming processed counts requires matching the test time with the reporting window.</p>
+        <h3 data-ja="模擬テストで確認できる範囲">What the simulation verifies</h3>
+        <p data-ja="模擬SDKで送信先を確認し、同意前と拒否時にはイベントを送信しないことを確かめました。実際の集計件数を確認するには、テストを実施した時間帯に絞ってレポートを照合する必要があります。">Tests with a mock SDK verified the destination suite and confirmed that the tracker sent no hits while consent was pending or after a visitor declined. To verify the final counts, I also need to check the report for the test period.</p>
       </div>
     </article>
     <article class="story" id="release">
@@ -116,35 +116,35 @@
         <p data-ja="サイトのソースと、外部から読み込むAdobe Launchのライブラリは別々に更新できます。">The site and its Adobe Launch libraries can change independently.</p>
       </div>
       <div>
-        <h3 data-ja="公開時の組み合わせを記録">Record the pair that shipped</h3>
-        <p data-ja="GitHub Actionsで計測コードと、開発・ステージング・本番の各ライブラリのSHA-256を確認し、サイトの変更履歴と対応づけます。差が出た場合はタグの変更内容を調べてから基準値を見直します。">GitHub Actions checks the measurement files and the SHA-256 fingerprints of the development, staging and production libraries. It records the pairing with the site revision. A mismatch calls for reviewing the library change before accepting a new fingerprint.</p>
+        <h3 data-ja="公開時のバージョンを記録する">Record the versions in each release</h3>
+        <p data-ja="GitHub Actionsで計測用ファイルと、開発・ステージング・本番の各ライブラリのSHA-256ハッシュ値を確認し、サイトのリビジョンとともに記録します。値が一致しない場合は、基準値を更新する前に変更内容を確認します。">GitHub Actions checks the measurement files and the SHA-256 hashes of the development, staging and production libraries. It records the results alongside the site revision. If a hash changes, I review the changes before updating the baseline.</p>
         <dl class="evidence">
           <dt data-ja="計測ファイル">Pinned source files</dt><dd>04</dd>
           <dt data-ja="Launchの環境">Launch environments</dt><dd>03</dd>
           <dt data-ja="12月12日のデザイン統一版">12 Dec design release</dt><dd data-ja="照合一致">Matched</dd>
         </dl>
-        <p data-ja="照合でわかるのは、確認時点のファイルが基準と一致したことです。ブラウザでの通信とレポートへの反映は、別々に検証します。">A matching fingerprint establishes which bytes were served at the time of the check. Browser delivery and processed reporting need their own evidence.</p>
+        <p data-ja="照合でわかるのは、確認時点のファイルが基準と一致したことです。ブラウザでの通信とレポートへの反映は、別々に検証します。">A matching hash confirms that the file served at the time of the check matched the reviewed version. I check browser requests and report totals separately.</p>
         <a href="/insights.html#edge" data-ja="送信成功でわかる範囲 →">What a successful response proves →</a>
       </div>
     </article>
     <article class="story" id="search-ime">
       <div>
         <p class="lab-kicker" data-ja="05　修正済み · 2026年12月13日">05　Fixed · 13 Dec 2026</p>
-        <h2 data-ja="検索を閉じるのにEscが2回必要だった">Why did search need two presses of Escape?</h2>
-        <p data-ja="Chromeでサイト内検索に文字を入力し、Escを1回押すと、文字だけが消えて検索画面が残りました。">With a query in the Chrome search box, pressing Escape cleared the text and left the dialog open.</p>
+        <h2 data-ja="検索を閉じるのに、なぜEscキーを2回押す必要があったのか">Why did I have to press Escape twice to close search?</h2>
+        <p data-ja="Chromeでサイト内検索に文字を入力し、Escキーを1回押すと、文字だけが消えて検索画面は開いたままでした。">In Chrome, pressing Escape after typing a query into the site’s search box cleared the text but left the dialog open.</p>
         <a href="/health.html#history" data-ja="検証履歴を見る →">View release checks →</a>
       </div>
       <div>
         <h3 data-ja="検索欄とダイアログの両方がEscを使う">Two controls shared one key</h3>
-        <p data-ja="検索欄が最初のEscで文字を消すと、ダイアログは閉じません。さらに、候補が0件のときは、候補の移動を扱う処理が途中で終了していました。">Chrome used the first press to clear a search input. The keyboard handler also returned early when there were no suggestions to navigate.</p>
+        <p data-ja="Chromeの検索欄は最初のEscキーで入力内容を消去します。さらに、検索候補がない場合は、ダイアログを閉じる処理に進む前にキー入力の処理が終了していました。">Chrome used the first press of Escape to clear the search field. When there were no suggestions, the site’s keyboard handler also stopped before it could close the dialog.</p>
         <section class="lab-panel path-proof">
           <h3 data-ja="今の検索で確かめる">Try the current search</h3>
-          <p data-ja="「二重計上」を入力した状態で検索を開きます。Escを1回押すと、このボタンに戻ります。スマホでは閉じるボタンを使えます。">Open search with “double counting” filled in. Press Escape once to return here, or use the close button on a phone.</p>
+          <p data-ja="「二重計上」と入力した状態で検索画面を開きます。Escキーを1回押すと、このボタンに戻ります。スマートフォンでは閉じるボタンを使えます。">Open search with “double counting” filled in. Press Escape once to return here, or use the close button on a phone.</p>
           <button type="button" class="lab-button" id="try-search" data-ja="「二重計上」を検索">Search for “double counting”</button>
         </section>
-        <h3 data-ja="入力中の操作を守る">Preserve text composition</h3>
-        <p data-ja="日本語の変換中は入力側に操作を任せます。変換中でなければ、候補の有無を調べる前にEscで検索を閉じます。検索文字列は送信も保存もしません。">While an input method is composing text, it keeps control of Escape. Otherwise, search handles Escape before checking the result list. Queries stay in memory on the page.</p>
-        <p data-ja="PC幅とスマートフォン幅のChromeで検索を開き、文字を入れてからEscを1回押し、閉じることを確認しました。実機の日本語入力は別の手動確認項目です。">The Chrome test opens search at desktop and phone widths, enters a query and checks that one Escape closes it. Physical keyboards and native input methods still need device testing.</p>
+        <h3 data-ja="日本語の変換操作を妨げないために">Keeping Escape available during text composition</h3>
+        <p data-ja="日本語の変換中は、Escキーの操作を日本語入力システムに任せます。それ以外のときは、候補の有無を調べる前にEscキーで検索画面を閉じます。検索語は送信も保存もしません。">While you compose text in Japanese, your input method handles Escape. Otherwise, the site closes the dialog before checking for suggestions. The search tool never sends or saves your query.</p>
+        <p data-ja="Chromeの表示幅をPCとスマートフォンに合わせてテストしました。どちらの幅でも、検索語を入力してからEscキーを1回押すと検索画面が閉じました。実機での日本語入力は、別途手動で確認する必要があります。">I ran the Chrome test at desktop and mobile screen widths. At both widths, one press of Escape closed the dialog after I entered a query. Japanese input and physical keyboards still need testing on actual devices.</p>
       </div>
     </article>
   </main>

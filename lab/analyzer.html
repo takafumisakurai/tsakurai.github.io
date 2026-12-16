@@ -37,7 +37,7 @@
     <section class="lab-intro">
       <p class="lab-kicker" data-ja="機械学習 · ブラウザ内で実行">Machine learning · Runs locally</p>
       <h1>AI Log Analyzer</h1>
-      <p data-ja="架空のログを使って件数が変わる区間を探し、次に確認することを整理します。">Use fictional counts to locate a gap and choose the next check.</p>
+      <p data-ja="サンプルのログを使い、操作からレポートへの反映まで、各段階の件数を比べます。差が生じた箇所を見つけ、次に何を調べるか決めましょう。">Compare event counts at each stage to see where they diverge and decide what to check next.</p>
     </section>
 
     <section id="case-counts" class="lab-panel" aria-labelledby="case-label" hidden>
@@ -58,22 +58,22 @@
         <h2 id="log-title" data-ja="集計ログ">Batch log</h2>
         <label for="preset" data-ja="シナリオ">Scenario</label>
         <select id="preset">
-          <option value="purchase" data-ja="購入の不足 · 100件 → 83件">Missing purchases · 100 → 83</option>
+          <option value="purchase" data-ja="購入の計測漏れ · 100件 → 83件">Missing purchases · 100 → 83</option>
           <option value="healthy" data-ja="各段階で一致">Matching counts</option>
           <option value="transport" data-ja="送信後の減少">Delivery gap</option>
           <option value="duplicate" data-ja="送信の重複">Repeated sends</option>
           <option value="reporting" data-ja="レポート反映時の減少">Reporting gap</option>
           <option value="mixed" data-ja="複数の差異 · 合計は一致">Mixed gaps · matching totals</option>
-          <option value="express" data-ja="注文ID突合 · 簡易購入17件の欠損">Order IDs · 17 missing purchases</option>
-          <option value="audit-000" data-ja="注文ID突合 · 注文も集計も100件">Order IDs · 100 orders, 100 reported</option>
+          <option value="express" data-ja="注文IDの照合 · 簡易購入17件の計測漏れ">Order IDs · 17 missing purchases</option>
+          <option value="audit-000" data-ja="注文IDの照合 · 台帳もレポートも100件">Order IDs · 100 orders, 100 reported</option>
           <option value="cart" data-ja="カート追加 · 24回 → 48件">Cart · 24 updates, 48 additions</option>
           <option value="person" data-ja="CJA · 80行 → 72行">CJA · 80 rows, 72 added</option>
           <option value="custom" disabled data-ja="カスタム入力">Custom input</option>
         </select>
-        <label for="batch-log" data-ja="架空のCSV · 最大24行のデータ">Synthetic CSV · Up to 24 data rows</label>
+        <label for="batch-log" data-ja="サンプルCSV · データは最大24行">Synthetic CSV · Up to 24 data rows</label>
         <textarea id="batch-log" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-describedby="log-guide log-error">actions,attempted,accepted,reported
 100,83,83,83</textarea>
-        <p class="lab-note" id="log-guide" data-ja="1行につき同じ集計対象の操作数、送信試行数、受理数、レポート件数を0〜100の整数で入力します。実データは使用しないでください。入力内容の送信や保存はありません。">Use one row per batch. Enter actions, send attempts, accepted events and reported events as integers from 0 to 100. Use fictional counts only. The tool never sends or saves the log.</p>
+        <p class="lab-note" id="log-guide" data-ja="1行につき1バッチ分の操作数、送信試行数、受理数、レポート件数を、それぞれ0〜100の整数で入力します。実データは使用しないでください。入力内容の送信や保存はありません。">Use one row per batch. Enter actions, send attempts, accepted events and reported events as integers from 0 to 100. Use fictional counts only. The tool never sends or saves the log.</p>
         <p id="log-error" role="alert" hidden></p>
         <div class="lab-actions">
           <button class="lab-button" id="analyze" type="button" data-ja="ログを分析">Analyze log</button>
@@ -102,7 +102,7 @@
           </div>
           <h3 data-ja="各行の判定">Batch predictions</h3>
           <ul id="predictions" tabindex="0" aria-label="k-NN"></ul>
-          <p class="lab-note" data-ja="k近傍法で各行に似た5件の学習例を探します。分数は同じ判定に投票した例の数で、原因の確率は表しません。">The k-nearest neighbors model finds five similar training examples per row. The fraction counts their votes for the leading label. It does not estimate causal probability.</p>
+          <p class="lab-note" data-ja="k近傍法で、各行のデータに最もよく似た学習例を5件選びます。たとえば「4/5」は、5件のうち4件が予測と同じ分類だったという意味です。「その原因である確率が80%」という意味ではありません。">For each row, the k-nearest neighbors model finds the five most similar training examples. A score of 4/5 means that four examples share the predicted label. This score cannot tell you how likely a particular cause is.</p>
         </div>
       </section>
     </div>
@@ -111,7 +111,7 @@
       <section class="lab-panel" aria-labelledby="rank-title">
         <p class="lab-kicker" data-ja="原因候補と調査手順">Possible causes</p>
         <h2 id="rank-title" data-ja="どこから調べるか">Where to investigate</h2>
-        <p class="lab-note" id="rank-guide" data-ja="段階ごとの増減を別々に集計し、差の件数が多い順に表示します。同数ならモデルの支持票を優先します。">Each direction is counted separately. Larger gaps come first. Model votes break ties.</p>
+        <p class="lab-note" id="rank-guide" data-ja="段階ごとに増加分と減少分を分け、差が大きい順に表示します。差が同じ場合は、モデルの得票数が多いものを先に表示します。">The tool counts increases and decreases separately and lists the largest gaps first. Model votes break ties.</p>
         <ol id="ranking"></ol>
       </section>
       <section class="lab-panel" aria-labelledby="reply-title">
@@ -124,7 +124,7 @@
           </div>
         </div>
         <textarea id="reply" readonly aria-labelledby="reply-title" rows="9"></textarea>
-        <p class="lab-note" data-ja="集計結果と調査の優先順位から下書きを作成します。文面を確認してからご利用ください。自動送信は行いません。">This draft uses the counts and the first investigation step. Review it before use. Nothing is sent automatically.</p>
+        <p class="lab-note" data-ja="集計結果と調査の優先順位から下書きを作成します。文面を確認してからご利用ください。自動送信は行いません。">The draft summarizes the counts and suggests what to check first. Review it before use. Nothing is sent automatically.</p>
         <div class="lab-actions">
           <button type="button" id="copy-reply" class="lab-button" data-ja="回答案をコピー">Copy draft</button>
           <span id="copy-state" class="lab-note" role="status"></span>
@@ -142,9 +142,9 @@
     </aside>
     <details id="csv-method" class="lab-panel method">
       <summary data-ja="判定方法と前提">How the analysis works</summary>
-      <p data-ja="完了済みの各バッチで、操作1回につきイベント1件を想定しています。受理数は送信試行数以下、レポート件数は受理数以下です。送信が操作数を上回る場合も扱えます。">Each row is a closed batch with one expected event per action. Accepted counts cannot exceed attempts, and reported counts cannot exceed accepted counts. Repeated attempts are allowed.</p>
-      <p data-ja="Trace Classifierと同じモデルが3区間の相対差を学習例と比較します。学習例は正常か、1区間だけに差がある架空のデータです。複数の差がある場合もモデルは代表ラベルを1つだけ選ぶため、すべての区間の実測差を別途表示します。">The Trace Classifier model compares the three relative changes with synthetic examples that either match or contain one type of gap. It picks one label even for a mixed batch. The investigation list separately includes every observed gap.</p>
-      <p data-ja="調査候補はルールで並べ、回答案は定型文から作成します。件数だけでは個別イベントの一致や原因を確定できません。実際の調査では集計範囲や処理時刻もそろえます。">Rules rank the investigation steps. Templates produce the draft. Counts alone cannot confirm a root cause or an event-by-event match. Check the reporting scope and processing window separately.</p>
+      <p data-ja="完了済みの各バッチで、操作1回につきイベント1件を想定しています。受理数は送信試行数以下、レポート件数は受理数以下です。同じ操作で複数回送信を試みた場合も分析できます。">Each row represents a completed batch. We expect one event per action. Accepted counts cannot exceed attempts, and reported counts cannot exceed accepted counts. Repeated attempts are allowed.</p>
+      <p data-ja="Trace Classifierと同じモデルで、各段階の件数の変化率を学習例と比較します。学習例では、すべての段階で件数が一致するか、1か所だけで件数が変わります。モデルが選ぶ分類はバッチごとに1つですが、調査候補の一覧には見つかった差をすべて表示します。">Trace Classifier compares the relative change between consecutive stages with simulated examples. In each example, the counts either match throughout or differ at just one step. The model assigns one label per batch, but the investigation list shows every gap it finds.</p>
+      <p data-ja="調査候補はルールで並べ、回答案は定型文から作成します。件数だけでは個別イベントの一致や原因を確定できません。実際の調査では集計範囲や処理時刻もそろえます。">The tool ranks the checks using fixed rules and writes the draft from a template. Counts alone cannot confirm a root cause or an event-by-event match. Check the reporting scope and processing window separately.</p>
     </details>
   </main>
   <footer class="lab-footer">

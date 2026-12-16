@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>Why does an Adobe Analytics purchase segment include support pages? | Takafumi Sakurai</title>
-  <meta name="description" content="A Visitor container includes other visits by a qualifying visitor within the report period. A support page can qualify even on the day after a purchase.">
+  <meta name="description" content="With a purchase condition, the Visitor container includes every visit a buyer makes during the reporting period, even a support visit the next day.">
   <link rel="canonical" href="https://www.tsakurai.com/insights/segment-containers.html">
   <link rel="alternate" hreflang="en" href="https://www.tsakurai.com/insights/segment-containers.html">
   <link rel="alternate" hreflang="ja" href="https://www.tsakurai.com/ja/insights/segment-containers.html">
@@ -16,10 +16,10 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.tsakurai.com/insights/segment-containers.html">
   <meta property="og:title" content="Why does an Adobe Analytics purchase segment include support pages? | Takafumi Sakurai">
-  <meta property="og:description" content="A Visitor container includes other visits by a qualifying visitor within the report period. A support page can qualify even on the day after a purchase.">
+  <meta property="og:description" content="With a purchase condition, the Visitor container includes every visit a buyer makes during the reporting period, even a support visit the next day.">
   <meta property="og:image" content="https://www.tsakurai.com/image/share/segments.png">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why does an Adobe Analytics purchase segment include support pages?","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/seg-containers","https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/segmentation-workflow/seg-build"],"url":"https://www.tsakurai.com/insights/segment-containers.html","name":"Why does an Adobe Analytics purchase segment include support pages? | Takafumi Sakurai","inLanguage":"en","description":"A Visitor container includes other visits by a qualifying visitor within the report period. A support page can qualify even on the day after a purchase.","image":"https://www.tsakurai.com/image/share/segments.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why does an Adobe Analytics purchase segment include support pages?","datePublished":"2026-12-13","dateModified":"2026-12-13","citation":["https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/seg-containers","https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/segmentation-workflow/seg-build"],"url":"https://www.tsakurai.com/insights/segment-containers.html","name":"Why does an Adobe Analytics purchase segment include support pages? | Takafumi Sakurai","inLanguage":"en","description":"With a purchase condition, the Visitor container includes every visit a buyer makes during the reporting period, even a support visit the next day.","image":"https://www.tsakurai.com/image/share/segments.png","isPartOf":{"@id":"https://www.tsakurai.com/#website"}}</script>
   <link rel="icon" href="/image/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/lab-shell.css">
   <link rel="stylesheet" href="/css/discovery.css">
@@ -35,23 +35,23 @@
       <header>
         <a class="lab-kicker" href="/insights.html">Insights / Investigation</a>
         <h1>Why does an Adobe Analytics purchase segment include support pages?</h1>
-        <p class="lede">A Visitor container includes other visits by a qualifying visitor within the report period. A support page can qualify even on the day after a purchase.</p>
+        <p class="lede">With a purchase condition, the Visitor container includes every visit a buyer makes during the reporting period, even a support visit the next day.</p>
         <time class="published" datetime="2026-12-13">13 December 2026</time>
       </header>
       <div class="reading">
-        <section><h2>Trace visitor B across two days</h2><p>B viewed a product, added it to the cart and bought it on day one. On day two, B opened the home and support pages. With Purchase and Both days selected, the Visitor container includes all five hits from B and six from A.</p></section>
+        <section><h2>Trace visitor B across two days</h2><p>On day one, B viewed a product, added it to the cart and bought it. On day two, B opened the home page and visited a support page. Select “Purchase” and “Both days”. The Visitor container includes all five hits from B and all six from A, who made a purchase on day two.</p></section>
         <table>
-          <caption>Hits included by a Purchase condition across 18 sample hits and six visits</caption>
+          <caption>How each container applies the same purchase condition to 18 hits across six visits</caption>
           <thead><tr><th scope="col">Container</th><th scope="col">Included hits</th><th scope="col">Purchase hits</th></tr></thead>
           <tbody><tr><th scope="row">Hit</th><td>2</td><td>2</td></tr><tr><th scope="row">Visit</th><td>6</td><td>2</td></tr><tr><th scope="row">Visitor</th><td>11</td><td>2</td></tr></tbody>
         </table>
         <a class="lab-button" href="/lab/segments.html#sim1.segments.buy.both.visitor">Follow visitor B →</a>
-        <section><h2>Change one boundary at a time</h2><p>Choose Visit. B’s purchase visit stays in scope and the next day’s support visit drops out. Hit keeps just the two purchase actions. Switch back to Visitor and select Day 2 only. B no longer qualifies, leaving three hits from A out of nine that day.</p></section><section><h2>Decide which question the segment answers</h2><p>Use Hit for purchase actions, Visit for activity during buying visits and Visitor for buyers’ journeys in the period. In Workspace, keep the date range and purchase condition fixed while changing the container. The example uses one action per hit and excludes nested conditions and variable persistence.</p></section>
+        <section><h2>Change the container, then the date range</h2><p>Switch to Visit. The segment keeps every hit from B’s first visit and drops the next day’s support visit. Switch to Hit and only the two purchases remain. Now return to Visitor and select “Day 2 only”. B’s purchase falls outside the date range. Of the nine hits that day, only A’s three remain.</p></section><section><h2>Choose the container that fits your question</h2><p>Use Hit to count purchase actions, Visit to see what happened during visits that led to a purchase, and Visitor to follow buyers across the reporting period. In Analysis Workspace, keep the date range and purchase condition fixed while changing the container. The lab records one action per hit and omits nested conditions and variable persistence.</p></section>
         <section class="references"><h2>Adobe documentation</h2>
           <ul class="directory"><li><a href="https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/seg-containers" rel="noopener noreferrer" target="_blank">Adobe Analytics · Segment containers ↗</a></li>
           <li><a href="https://experienceleague.adobe.com/en/docs/analytics/components/segmentation/segmentation-workflow/seg-build" rel="noopener noreferrer" target="_blank">Adobe Analytics · Build segments ↗</a></li></ul>
         </section>
-        <a class="return" href="/insights.html#segments">← Back to field notes</a>
+        <a class="return" href="/insights.html#segments">← Back to Insights</a>
       </div>
     </article>
   </main>
