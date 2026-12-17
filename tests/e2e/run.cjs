@@ -46,8 +46,18 @@ function checkFixtures() {
   console.log('Fixtures available:', routes.length, 'pages plus their local styles and scripts.');
 }
 
+async function checkNotice(page) {
+  const notice = page.locator('body > footer .site-disclaimer');
+  assert.equal(await notice.count(), 1, page.url());
+  assert.ok(await notice.isVisible(), page.url());
+  const lang = await page.locator('html').getAttribute('lang');
+  assert.match(await notice.innerText(), lang === 'ja' ? /特定の企業・団体の公式サイトではありません/ :
+    /not an official website of any company or organization/, page.url());
+}
+
 async function layout(page) {
   await page.locator('h1').first().waitFor();
+  await checkNotice(page);
   const overflow = await page.evaluate(async () => {
     await document.fonts.ready;
     return document.documentElement.scrollWidth - document.documentElement.clientWidth;
@@ -134,6 +144,7 @@ async function featuredHome(page) {
   await page.locator('[data-filter=featured]').click();
   await page.locator('[data-scope=featured]').click();
   await page.locator('#language').click();
+  await checkNotice(page);
   assert.equal(await page.locator('html').getAttribute('lang'), 'ja');
   await checkSelection('featured', 'featured', 3, 6);
   const dimensions = await page.evaluate(() => {
@@ -159,6 +170,7 @@ async function featuredHome(page) {
   await page.locator('#studio .close').click();
   await page.waitForURL(url => url.hash === '#projects');
   await page.locator('#language').click();
+  await checkNotice(page);
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');
 }
 
@@ -355,6 +367,16 @@ async function qaProject(page) {
   } finally { await qa.close(); }
 }
 
+async function notices(page) {
+  await visit(page, '/login/index.html');
+  await visit(page, '/404.html');
+  await visit(page, '/advanced.html#ja/home');
+  assert.equal(await page.locator('html').getAttribute('lang'), 'ja');
+  await page.locator('#language').click();
+  await page.locator('html[lang="en"]').waitFor();
+  await checkNotice(page);
+}
+
 async function replayLinks(page) {
   const hash='#sim1.evar.first.never.last.visit.next.1';
   await visit(page,'/lab/evar.html?lang=ja&cid=private'+hash);
@@ -371,6 +393,7 @@ async function replayLinks(page) {
   assert.equal(await page.locator('#ev-a-expiry').inputValue(),'never');
   assert.match(await page.title(),/eVarの配分と有効期限/);
   await page.locator('#lab-language').click();
+  await checkNotice(page);
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
   assert.match(await page.title(),/Analytics Simulator/);
   assert.equal(new URL(page.url()).hash,hash);
@@ -486,7 +509,7 @@ async function main() {
       page.setDefaultTimeout(7000);
       page.on('pageerror',error=>problems.push(error.message));
       const advanced = page => require('./advanced.cjs')(page, origin);
-      for (const test of [caseStudy, featuredHome, exportReport, dashboard, japanese, navigation, qaProject, investigations, accessibility, replayLinks, advanced]) {
+      for (const test of [caseStudy, featuredHome, exportReport, dashboard, japanese, navigation, qaProject, investigations, accessibility, replayLinks, advanced, notices]) {
         console.log('Checking', viewport.width, test.name);
         try {
           await test(page);

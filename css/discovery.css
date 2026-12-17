@@ -48,3 +48,9 @@ body:has(#site-search[open]) {overflow:hidden}
   .lab-page .lab-nav {gap:5px;font-size:13px}
 }
 #site-search input:focus-visible {outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* Keep the personal-site notice below the existing navigation in every footer. */
+footer.wrap {flex-wrap:wrap;row-gap:16px;padding-block:22px 28px}
+footer .site-disclaimer {flex:0 0 100%;min-width:0;margin:0;color:inherit;font-size:14px;line-height:1.7;text-wrap:pretty}
+footer .site-disclaimer:lang(ja) {line-height:1.85;line-break:strict}
+footer.demo-footer {margin-top:32px;padding:20px 0;border-top:1px solid #dddddf;color:#575861;font-family:sans-serif}
