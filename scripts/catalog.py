@@ -32,7 +32,37 @@ JP = {
 assert JP.keys() == OUTCOMES.keys()
 JP['insights'] = ('検証ノート', 'Adobe Analytics、CJA、Web SDKで注文数や売上がずれる原因を調べます。サンプルデータで試せる事例と、このサイトで実際に起きた計測トラブルの調査記録を紹介します。')
 CHECK = '--check' in sys.argv
+
+# The default copy is static, including on pages where JavaScript is disabled.
+NOTICE = {
+    'en': 'This is my personal site, not an official website of any company or organization. The views expressed here are my own.',
+    'ja': '当サイトは個人で運営しており、特定の企業・団体の公式サイトではありません。掲載内容は運営者個人の見解です。',
+}
+
+def with_notice(path, source):
+    japanese = path.relative_to(ROOT).parts[0] in ('ja', 'login', 'misc')
+    lang = 'ja' if japanese else 'en'
+    attrs = ''
+    # lab-shell and the home page use data-ja, preserving English on Japanese pages.
+    if 'data-reader=' not in source and 'data-guide=' not in source and (
+            'js/lab-shell.js' in source or 'js/site.js' in source or path.name == 'advanced.html'):
+        attrs = f' data-ja="{escape(NOTICE["ja"])}"'
+        if japanese or path.name == 'advanced.html':
+            attrs += f' data-en="{escape(NOTICE["en"])}"'
+    notice = f'<p class="site-disclaimer"{attrs}>{escape(NOTICE[lang], quote=False)}</p>'
+    if source.count('</footer>') != 1:
+        raise ValueError(f'Expected one page footer in {path}')
+    source = re.sub(r' *<p class="site-disclaimer"[^>]*>[^<]*</p>\n?', '', source)
+    before, after = source.split('</footer>')
+    indent = re.match(r' *', before.split('\n')[-1])[0]
+    return before.rstrip() + '\n' + indent + '  ' + notice + '\n' + indent + '</footer>' + after
+
+catalog_pages = set()
+
 def save(path,s):
+    if path.suffix == '.html':
+        catalog_pages.add(path)
+        s = with_notice(path, s)
     if path.exists() and path.read_text()==s: return
     if CHECK: raise SystemExit('Regenerate with python3 scripts/catalog.py: '+str(path.relative_to(ROOT)))
     path.parent.mkdir(exist_ok=True, parents=True)
@@ -196,6 +226,14 @@ for card in sorted((ROOT/'image/share').glob('*.png')):
         lang=lang.replace('<head>','<head>\n  <!-- Generated from '+path+' by scripts/catalog.py -->',1)
         save(ROOT/'ja'/source.relative_to(ROOT),add_meta(lang,slug,path,'ja'))
         urls.append('/ja'+path)
+# Include standalone pages and noindex demos that have no catalog entry.
+for path in sorted(ROOT.rglob('*.html')):
+    if path in catalog_pages or path.is_symlink():
+        continue
+    if any(part.startswith('.') or part in ('node_modules', 'tests') for part in path.relative_to(ROOT).parts):
+        continue
+    save(path, path.read_text())
+
 # This index only points at canonical, publicly searchable HTML pages.
 guide = ['# Takafumi Sakurai', '',
          'Explore Adobe Analytics, Customer Journey Analytics, Adobe Experience Platform and the Web SDK through interactive labs and technical notes. The exercises use simulated data. The engineering notes also document tracking issues observed on this site.', '',

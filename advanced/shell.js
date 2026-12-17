@@ -183,6 +183,8 @@
     current=chosen?.id||(['engineering','research'].includes(parts[0])?parts[0]:'home');
     ctx=context(current,lang);({t,fmt,esc}=ctx);
     document.documentElement.lang=lang;
+    const notice=$('.site-disclaimer');
+    if(notice) notice.textContent=notice.dataset[lang];
     const guides=$('#case-guides');
     if(guides){
       guides.querySelectorAll('a').forEach(a=>{
