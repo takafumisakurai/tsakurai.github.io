@@ -41,8 +41,11 @@
       <img src="/image/share/target-feed-validator.png" alt="" width="1200" height="630">
     </div>
     <section class="lab-panel">
-      <h2 data-ja="操作例">Try this</h2>
-      <p data-ja="「エラーを含む例」を開き、エラーが出た行を「エラーのない例」と比べて修正します。検証はブラウザ内で完結します。実際の取り込み結果はAdobe Targetで確認してください。">Load the sample with errors. Compare the flagged rows with a valid feed, then correct the values. The browser checks the file locally. Confirm the final import in Adobe Target.</p>
+      <h2 data-ja="サンプルCSVのエラー3件と警告1件を直す">Fix three errors and one warning in the sample CSV</h2>
+      <p data-ja="「エラーを含む例」を選びます。ヘッダーが1行目です。2行目のノートの価格を「&quot;12,50&quot;」から「12.50」に直します。引用符で囲むとカンマを含む値を1つのセルに収められますが、価格の小数点にはピリオドが必要です。">Choose Sample with errors. The header counts as line 1. On line 2, change the notebook price from &quot;12,50&quot; to 12.50. The quotes keep the comma inside one CSV field, but the price check still expects a decimal point.</p>
+      <p data-ja="3行目の万年筆にはノートと同じIDの NB-01 が入っているため、警告が出ます。万年筆のIDを PN-02、在庫数を1.5から8に直します。4行目のインクは先頭の空欄に IN-03 を入れます。">The pen on line 3 shares the notebook’s ID, NB-01, which triggers the warning. Restore the pen’s ID to PN-02 and change its stock from 1.5 to 8. On line 4, enter IN-03 in the empty first field for the ink.</p>
+      <p data-ja="「検証する」を押すと「問題は見つかりませんでした」と表示されます。ここまでの検証はブラウザ内で完結します。実際の取り込み結果はAdobe Targetで確認してください。">Select Validate. You should see “No issues found” for all three data rows. These checks run in your browser. Confirm the actual import in Adobe Target.</p>
+      <p><a href="/lab/shop.html" data-ja="別のサンプルで模擬ショップの4商品を確認する →">Explore the separate four-item catalog in the sample shop →</a></p>
     </section>
     <p class="lab-note" data-ja="このページのURLを共有しても、入力内容や操作結果は相手に伝わりません。">You can share this page’s URL without sharing your inputs or results.</p>
   </main>

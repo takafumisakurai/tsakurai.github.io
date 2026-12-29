@@ -32,8 +32,22 @@ assert.equal(paths.size, entries.length);
 const directory = read('sitemap_with_titles.html');
 const notes=read('insights.html');
 const home=read('index.html');
-for (const [,path] of directory.matchAll(/<a href="(\/[^"]*)"/g)) {
-  assert.ok(paths.has(path),path);
+const canonical = new Set([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
+const directoryLinks = new Set();
+for (const [tag,path] of directory.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"[^>]*>/g)) {
+  directoryLinks.add(path);
+  // Translations share one bilingual search entry. Verify both destinations.
+  if (path.startsWith('/ja/') && path!=='/ja/') {
+    assert.match(tag,/hreflang="ja"/);
+    assert.ok(canonical.has(path) && paths.has(path.slice(3)),path);
+    assert.ok(read(path.slice(4)).includes('hreflang="ja" href="https://www.tsakurai.com'+path+'"'),path);
+  } else assert.ok(paths.has(path),path);
+}
+for (const path of canonical) {
+  assert.ok(directoryLinks.has(path),'Missing canonical link in HTML site map: '+path);
+  if (path.startsWith('/projects/')) {
+    assert.ok(read('start.html').includes('href="'+path+'"'),path);
+  }
 }
 for(const [,id] of notes.matchAll(/class="note" data-section="\w+" id="([^"]+)"/g)){
   assert.ok(paths.has('/insights.html#'+id),id);

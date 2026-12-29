@@ -3,6 +3,7 @@ from datetime import date
 from html import escape
 import json
 from articles import ARTICLES as STANDARD
+from content_dates import LAST_MODIFIED
 from revenue_note import REVENUE
 from experiment_note import EXPERIMENT
 
@@ -45,11 +46,13 @@ def article_links(lang):
     return '\n        '.join(items)
 
 
-def article(entry, lang):
+def article(entry, lang, modified):
     ja = lang == 'ja'
     note = entry[lang]
     title = escape(note['title'])
     day = date(2026, 12, 15) if entry.get("advanced") else PUBLISHED
+    if modified < day:
+        raise ValueError(f'Modification date precedes publication for {title}')
     display_date = (f'{day.year}年{day.month}月{day.day}日' if ja else
                     f'{day.day} {day.strftime("%B")} {day.year}')
     sections = [f'<section><h2>{escape(heading)}</h2><p>{escape(text)}</p></section>'
@@ -93,7 +96,7 @@ def article(entry, lang):
       </div>
     </article>"""
     meta = {'@type': 'Article', 'headline': note['title'],
-            'datePublished': day.isoformat(), 'dateModified': day.isoformat(),
+            'datePublished': day.isoformat(), 'dateModified': modified.isoformat(),
             'citation': [url for _, url in note['sources']]}
     return note['title']+' | Takafumi Sakurai', note['summary'], content, meta
 
@@ -101,8 +104,9 @@ def article(entry, lang):
 def reader(path, lang, entry):
     ja = lang == 'ja'
     other = localized(path, 'en' if ja else 'ja')
-    url = BASE + localized(path, lang)
-    title, summary, body, meta = article(entry, lang)
+    route = localized(path, lang)
+    url = BASE + route
+    title, summary, body, meta = article(entry, lang, LAST_MODIFIED[route])
     image = BASE + '/image/share/' + entry['lab'] + '.png'
     meta.update(url=url, name=title, inLanguage=lang, description=summary, image=image,
                 isPartOf={'@id': SITE_ID})

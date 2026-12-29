@@ -52,6 +52,7 @@ require('./glossary.test.cjs');
 require('./har-qa.test.cjs');
 require('./lab-share.test.cjs');
 require('./catalog.test.cjs');
+require('./content-dates.test.cjs');
 require('./advanced-core.test.cjs');
 require('./advanced-incident.test.cjs');
 require('./advanced-stats.test.cjs');

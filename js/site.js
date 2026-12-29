@@ -147,6 +147,8 @@
       '/1.html':'browser','/2.html':'time','/4.html':'transitions',
       '/#trace-classifier':'classifier','/#event-inspector':'inspector',
       '/#signal-studio':'studio','/#target-feed-validator':'feed-validator',
+      '/projects/trace-classifier.html':'classifier','/projects/event-inspector.html':'inspector',
+      '/projects/signal-studio.html':'studio','/projects/target-feed-validator.html':'feed-validator',
       '/5.html#commerce':'commerce','/3.html':'links','/customlink/custom_scroll.html':'scroll',
       '/Cookie/index.html':'consent','/5.html':'analytics'
     };

@@ -41,8 +41,11 @@
       <img src="/image/share/trace-classifier.png" alt="" width="1200" height="630">
     </div>
     <section class="lab-panel">
-      <h2 data-ja="操作例">Try this</h2>
-      <p data-ja="操作と送信を50件のままにして、正常な応答の件数を減らしてみてください。似た事例5件のうち、最も多い原因が調査候補に選ばれます。得票数だけでは、その原因がどれほど有力かは分かりません。">Keep Actions and Attempted at 50. Lower Accepted and watch the suggested cause change. The vote count tells you how many of the five closest examples agree. It doesn’t tell you how likely that cause is.</p>
+      <h2 data-ja="同じ19件の不足でも、どこから調べる？">Where did the 19 events go?</h2>
+      <p data-ja="「レポートの件数不足」を選びます。50回の操作に対して50件を送信し、すべて正常な応答がありました。集計は31件です。差が出たのは応答の後なので、まず送信先、集計期間、フィルターを確認します。">Choose Fewer events in the report. All 50 actions led to send attempts and all 50 received a successful response. Only 31 appear in the report. The gap comes after delivery, so check the destination, date range and filters first.</p>
+      <p data-ja="「応答成功」だけを31に下げます。今度は正常な応答があった31件がすべて集計されています。残る19件は、通信の失敗やリクエストのブロックから調べます。">Lower only Accepted to 31. Now every accepted event appears in the report. The other 19 requests lack a successful response. Look for failed or blocked requests in the network log.</p>
+      <p data-ja="どちらの設定でも、最も近い5事例の判定は5件とも一致します。この数字は事例同士の一致度を示します。実際の原因を確かめるにはログが必要です。">In both runs, all five nearest examples agree on a starting point. The vote measures agreement. You still need the logs to confirm the cause.</p>
+      <p><a href="/lab/analyzer.html#trace=50,50,31,31" data-ja="2つ目の例をAI Log Analyzerで調べる →">Investigate the second example in AI Log Analyzer →</a></p>
     </section>
     <p class="lab-note" data-ja="このページのURLを共有しても、入力内容や操作結果は相手に伝わりません。">You can share this page’s URL without sharing your inputs or results.</p>
   </main>
