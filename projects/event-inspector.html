@@ -41,8 +41,11 @@
       <img src="/image/share/event-inspector.png" alt="" width="1200" height="630">
     </div>
     <section class="lab-panel">
-      <h2 data-ja="操作例">Try this</h2>
-      <p data-ja="ノートを2回カートに追加します。履歴から、商品を表示したときとカートに追加したときの計3件を選び、商品IDとカート内の点数を見比べてください。">Add the notebook to your cart twice. In the event menu, compare the first product view with each of the two cart additions. What happens to the product ID and the item count?</p>
+      <h2 data-ja="ノートを2冊入れたのに、なぜ quantity は1？">Why does quantity stay at 1 after two clicks?</h2>
+      <p data-ja="「リセット」を押し、1冊1,200円の方眼ノートをカートに2回追加します。「イベントを選択」で履歴を古い順に見てください。3件とも商品IDは NOTE-01 です。">Select Reset, then add the ¥1,200 notebook twice. In the event menu, read the three entries from oldest to newest. They all refer to product NOTE-01.</p>
+      <p data-ja="最初の view_item ではカートは空です。次の2件の add_to_cart では、1回に追加した冊数を表す quantity はどちらも1です。カートの合計冊数を表す cartCount は1から2に増えます。">The cart is empty at view_item. Each add_to_cart records a quantity of 1 because each click adds one notebook. The running total, cartCount, rises from 1 to 2.</p>
+      <p data-ja="cartValue は1,200円、2,400円と変わります。両方を足すと、最初の1冊を二重に数えてしまいます。カートの現在額は最後の値の2,400円です。">The two cartValue readings are ¥1,200 and ¥2,400. Adding them counts the first notebook twice. Use the latest reading for the current cart value of ¥2,400.</p>
+      <p><a href="/lab/flow.html" data-ja="別の例で「カートに追加」がWeb SDKからCJAに届くまでを追う →">Trace a sample cart addition from Web SDK to CJA →</a></p>
     </section>
     <p class="lab-note" data-ja="このページのURLを共有しても、入力内容や操作結果は相手に伝わりません。">You can share this page’s URL without sharing your inputs or results.</p>
   </main>

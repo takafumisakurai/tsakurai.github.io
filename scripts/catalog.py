@@ -8,6 +8,7 @@ import json
 import sys
 
 sys.dont_write_bytecode = True
+from content_dates import LAST_MODIFIED
 from lab_outcomes import OUTCOMES
 from reader import (ARTICLES, BASE, SITE_ID, article_links, article_path,
                     home_schema, localized, reader, structured)
@@ -263,6 +264,12 @@ for heading, matches in [('Engineering and projects', lambda p: not p.startswith
 save(ROOT/'llms.txt','\n'.join(guide)+'\n')
 
 assert len(urls) == len(set(urls))
-entries=''.join('  <url><loc>'+BASE+u+'</loc></url>\n' for u in urls)
+unmatched = set(urls) ^ LAST_MODIFIED.keys()
+if unmatched:
+    raise SystemExit('Update the canonical paths in scripts/content_dates.py: '+', '.join(sorted(unmatched)))
+entries = ''.join(
+    f'  <url><loc>{BASE}{u}</loc><lastmod>{LAST_MODIFIED[u].isoformat()}</lastmod></url>\n'
+    for u in urls
+)
 save(ROOT/'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+entries+'</urlset>\n')
 print(len(urls),'indexable pages,',sum(path.startswith('/ja/') for path in urls),'Japanese URLs')

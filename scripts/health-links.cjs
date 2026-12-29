@@ -40,7 +40,7 @@ function scenario(file,hash) {
   if (lab && hash.startsWith('sim1.')) {
     return Boolean(require('../js/lab-share.js').decode(lab, '#'+hash));
   }
-  return (lab === 'analyzer' && hash === 'mixed') ||
+  return (lab === 'analyzer' && (hash === 'mixed' || /^trace=\d{1,3}(,\d{1,3}){3}$/.test(hash))) ||
     (lab === 'flow' && hash === 'person') ||
     (lab === 'challenges' && /^case-[1-5]$/.test(hash)) ||
     (lab === 'case-study' && /^(purchase|duplicate)$/.test(hash)) ||

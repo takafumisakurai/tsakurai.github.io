@@ -71,6 +71,9 @@ assert.match(draft.value,/individual counts differ/);
 fragment('#trace=50,50,50,31');
 assert.match(input.value,/50,50,50,31/);
 assert.match(draft.value,/31 reported events/);
+fragment('#trace=50,50,31,31');
+assert.match(input.value,/50,50,31,31/);
+assert.match(byId('predictions').text,/Delivery gap/);
 fragment('#mixed');
 assert.equal(ranking.children.length,3);
 for(let i=0; i<8; i++){
